@@ -123,6 +123,54 @@
       "title": "Functions"
     },
     {
+      "id": "06-classes",
+      "lessons": [
+        {
+          "exerciseFile": "modules/06-classes/01-classes-and-objects.ex.json",
+          "id": "01-classes-and-objects",
+          "theoryFile": "modules/06-classes/01-classes-and-objects.md",
+          "title": "Classes, Objects & Methods"
+        },
+        {
+          "exerciseFile": "modules/06-classes/02-constructors-and-immutability.ex.json",
+          "id": "02-constructors-and-immutability",
+          "theoryFile": "modules/06-classes/02-constructors-and-immutability.md",
+          "title": "Constructors & Immutability"
+        },
+        {
+          "exerciseFile": "modules/06-classes/03-getters-setters-and-static.ex.json",
+          "id": "03-getters-setters-and-static",
+          "theoryFile": "modules/06-classes/03-getters-setters-and-static.md",
+          "title": "Getters, Setters & Static Members"
+        }
+      ],
+      "title": "Classes"
+    },
+    {
+      "id": "07-nullability",
+      "lessons": [
+        {
+          "exerciseFile": "modules/07-nullability/01-nullable-types-and-promotion.ex.json",
+          "id": "01-nullable-types-and-promotion",
+          "theoryFile": "modules/07-nullability/01-nullable-types-and-promotion.md",
+          "title": "Nullable Types & Type Promotion"
+        },
+        {
+          "exerciseFile": "modules/07-nullability/02-null-aware-operators.ex.json",
+          "id": "02-null-aware-operators",
+          "theoryFile": "modules/07-nullability/02-null-aware-operators.md",
+          "title": "Null-Aware Operators & Avoiding !"
+        },
+        {
+          "exerciseFile": "modules/07-nullability/03-late-and-nullable-collections.ex.json",
+          "id": "03-late-and-nullable-collections",
+          "theoryFile": "modules/07-nullability/03-late-and-nullable-collections.md",
+          "title": "late Variables & Null Safety in Collections"
+        }
+      ],
+      "title": "Nullability"
+    },
+    {
       "id": "02-collections",
       "lessons": [
         {
@@ -130,9 +178,69 @@
           "id": "01-lists-maps",
           "theoryFile": "modules/02-collections/01-lists-maps.md",
           "title": "Lists & Maps"
+        },
+        {
+          "exerciseFile": "modules/02-collections/02-sets-and-collection-operators.ex.json",
+          "id": "02-sets-and-collection-operators",
+          "theoryFile": "modules/02-collections/02-sets-and-collection-operators.md",
+          "title": "Sets & Collection Operators"
+        },
+        {
+          "exerciseFile": "modules/02-collections/03-higher-order-collection-methods.ex.json",
+          "id": "03-higher-order-collection-methods",
+          "theoryFile": "modules/02-collections/03-higher-order-collection-methods.md",
+          "title": "Higher-Order Collection Methods"
         }
       ],
       "title": "Collections"
+    },
+    {
+      "id": "09-advanced-classes",
+      "lessons": [
+        {
+          "exerciseFile": "modules/09-advanced-classes/01-inheritance-and-overrides.ex.json",
+          "id": "01-inheritance-and-overrides",
+          "theoryFile": "modules/09-advanced-classes/01-inheritance-and-overrides.md",
+          "title": "Inheritance & Method Overriding"
+        },
+        {
+          "exerciseFile": "modules/09-advanced-classes/02-abstract-classes-and-interfaces.ex.json",
+          "id": "02-abstract-classes-and-interfaces",
+          "theoryFile": "modules/09-advanced-classes/02-abstract-classes-and-interfaces.md",
+          "title": "Abstract Classes & Interfaces"
+        },
+        {
+          "exerciseFile": "modules/09-advanced-classes/03-mixins-and-extensions.ex.json",
+          "id": "03-mixins-and-extensions",
+          "theoryFile": "modules/09-advanced-classes/03-mixins-and-extensions.md",
+          "title": "Mixins & Extension Methods"
+        }
+      ],
+      "title": "Advanced Classes"
+    },
+    {
+      "id": "10-async-programming",
+      "lessons": [
+        {
+          "exerciseFile": "modules/10-async-programming/01-futures-and-async-await.ex.json",
+          "id": "01-futures-and-async-await",
+          "theoryFile": "modules/10-async-programming/01-futures-and-async-await.md",
+          "title": "Futures & async / await"
+        },
+        {
+          "exerciseFile": "modules/10-async-programming/02-async-error-handling.ex.json",
+          "id": "02-async-error-handling",
+          "theoryFile": "modules/10-async-programming/02-async-error-handling.md",
+          "title": "Async Error Handling & Future.wait"
+        },
+        {
+          "exerciseFile": "modules/10-async-programming/03-streams.ex.json",
+          "id": "03-streams",
+          "theoryFile": "modules/10-async-programming/03-streams.md",
+          "title": "Streams"
+        }
+      ],
+      "title": "Asynchronous Programming"
     }
   ],
   "runner": {
@@ -145,5 +253,5 @@
     "timeoutSeconds": 10
   },
   "title": "Dart Fundamentals",
-  "version": "1.1.0"
+  "version": "1.2.0"
 }
