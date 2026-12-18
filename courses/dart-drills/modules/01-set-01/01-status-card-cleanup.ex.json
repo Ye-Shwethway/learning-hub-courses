@@ -1,0 +1,19 @@
+{
+  "lessonId": "01-status-card-cleanup",
+  "exercises": [
+    {
+      "id": "drill-01-ex-1",
+      "title": "Placeholder",
+      "type": "code_runner",
+      "instructions": "Placeholder",
+      "starterCode": "void main() {}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "OK"
+      },
+      "hints": [
+        "Placeholder"
+      ]
+    }
+  ]
+}

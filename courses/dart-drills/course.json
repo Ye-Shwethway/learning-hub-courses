@@ -1,0 +1,29 @@
+{
+  "id": "dart-drills",
+  "title": "Dart Drills — Mixed Practice",
+  "language": "dart",
+  "version": "1.0.0",
+  "runner": {
+    "command": "dart",
+    "args": [
+      "run",
+      "{file}"
+    ],
+    "fileExtension": ".dart",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-set-01",
+      "title": "Set 01 — Console Output, Order & Comments",
+      "lessons": [
+        {
+          "id": "01-status-card-cleanup",
+          "title": "Drill 1: Clean Up a Noisy Status Card",
+          "theoryFile": "modules/01-set-01/01-status-card-cleanup.md",
+          "exerciseFile": "modules/01-set-01/01-status-card-cleanup.ex.json"
+        }
+      ]
+    }
+  ]
+}
