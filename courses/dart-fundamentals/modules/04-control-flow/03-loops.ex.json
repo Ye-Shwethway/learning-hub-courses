@@ -1,0 +1,46 @@
+{
+  "lessonId": "03-loops",
+  "exercises": [
+    {
+      "id": "loop-ex-1",
+      "title": "Step 1: Countdown Loop",
+      "type": "code_runner",
+      "instructions": "Using a `for` loop, print the numbers `5`, `4`, `3`, `2`, `1` (one per line), followed by `Liftoff!` on the final line.",
+      "starterCode": "void main() {\n  // Write a for loop counting down from 5 to 1, then print Liftoff!\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "5\n4\n3\n2\n1\nLiftoff!"
+      },
+      "hints": [
+        "Start at var i = 5, continue while i >= 1, and decrement with i--.",
+        "Put print('Liftoff!'); after the loop closes."
+      ]
+    },
+    {
+      "id": "loop-ex-2",
+      "title": "Step 2: Sum of Even Numbers",
+      "type": "code_runner",
+      "instructions": "Write a function `sumEvenUpTo(int limit)` that returns the sum of all even integers from `2` through `limit` inclusive (for example, `sumEvenUpTo(6)` returns `2 + 4 + 6 = 12`; `sumEvenUpTo(1)` returns `0`). Do NOT write `main()`.",
+      "starterCode": "int sumEvenUpTo(int limit) {\n  // Sum all even numbers from 2 up to limit.\n  return -1;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(sumEvenUpTo(6) == 12, 'even6');\n  check(sumEvenUpTo(7) == 12, 'odd7');\n  check(sumEvenUpTo(1) == 0, 'under2');\n  check(sumEvenUpTo(10) == 30, 'even10');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Start total = 0 and loop for (var i = 2; i <= limit; i += 2) { total += i; }.",
+        "Return total after the loop."
+      ]
+    },
+    {
+      "id": "loop-fill-1",
+      "title": "Step 3: Skip One Iteration",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that skips only the current loop iteration and moves on to the next one.",
+      "promptText": "if (i == 3) ____; // skip only this iteration",
+      "expectedAnswer": "continue",
+      "hints": [
+        "Unlike break, this keyword keeps the loop running for the remaining iterations."
+      ]
+    }
+  ]
+}

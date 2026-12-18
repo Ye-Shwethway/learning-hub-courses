@@ -1,0 +1,52 @@
+{
+  "lessonId": "02-boolean-logic-and-switch",
+  "exercises": [
+    {
+      "id": "sw-ex-1",
+      "title": "Step 1: Ticket Category",
+      "type": "code_runner",
+      "instructions": "Write a function `ticketLabel(int age)` that returns `'child'` when `age < 12`, `'adult'` when `age < 65`, and `'senior'` otherwise. Do NOT write `main()`.",
+      "starterCode": "String ticketLabel(int age) {\n  // Return 'child', 'adult', or 'senior'.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(ticketLabel(8) == 'child', 'child');\n  check(ticketLabel(12) == 'adult', 'boundary12');\n  check(ticketLabel(40) == 'adult', 'adult');\n  check(ticketLabel(65) == 'senior', 'boundary65');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Check age < 12 first, then age < 65.",
+        "You can also use a nested ternary: return age < 12 ? 'child' : (age < 65 ? 'adult' : 'senior');"
+      ]
+    },
+    {
+      "id": "sw-ex-2",
+      "title": "Step 2: Weekend or Weekday",
+      "type": "code_runner",
+      "instructions": "Write a function `dayType(String day)` using a `switch` statement that returns `'weekend'` for `'sat'` and `'sun'`, `'weekday'` for `'mon'`, `'tue'`, `'wed'`, `'thu'`, `'fri'`, and `'unknown'` for anything else. Do NOT write `main()`.",
+      "starterCode": "String dayType(String day) {\n  // Use switch(day) to classify the day string.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(dayType('sat') == 'weekend', 'sat');\n  check(dayType('sun') == 'weekend', 'sun');\n  check(dayType('mon') == 'weekday', 'mon');\n  check(dayType('fri') == 'weekday', 'fri');\n  check(dayType('holiday') == 'unknown', 'unknown');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Group matching cases together: case 'sat': case 'sun': return 'weekend';",
+        "Use default: return 'unknown';"
+      ]
+    },
+    {
+      "id": "sw-quiz-1",
+      "title": "Step 3: Negated Boolean Expression",
+      "type": "quiz",
+      "instructions": "Evaluate the Boolean expression carefully from inside the parentheses outward.",
+      "question": "What does `!(true && false)` evaluate to in Dart?",
+      "options": [
+        "true",
+        "false",
+        "null",
+        "A compile-time error"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "First evaluate (true && false), then apply ! to flip the result."
+      ]
+    }
+  ]
+}
