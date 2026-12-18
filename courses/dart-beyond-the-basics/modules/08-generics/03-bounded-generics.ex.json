@@ -1,0 +1,30 @@
+{
+  "lessonId": "03-bounded-generics",
+  "exercises": [
+    {
+      "id": "gen-ex-3",
+      "title": "Bounded Generic Minimum Finder",
+      "type": "code_runner",
+      "instructions": "Write `T? findMin<T extends Comparable<dynamic>>(List<T> items)` that returns the smallest element in `items` using `compareTo`, or `null` if `items` is empty.",
+      "starterCode": "T? findMin<T extends Comparable<dynamic>>(List<T> items) {\n  // TODO\n  return null;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(findMin<int>([]) == null, 'empty');\n  check(findMin([9, 3, 7, 1, 5]) == 1, 'min int');\n  check(findMin(['zebra', 'apple', 'mango']) == 'apple', 'min string');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Start with `var best = items.first;` and update when `item.compareTo(best) < 0`."
+      ]
+    },
+    {
+      "id": "gen-ex-4",
+      "title": "Constraining a Type Parameter",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to restrict a generic type parameter to a subtype.",
+      "promptText": "class NumericBox<T ____ num> {}",
+      "expectedAnswer": "extends",
+      "hints": [
+        "Dart uses the same keyword for generic bounds as for class inheritance."
+      ]
+    }
+  ]
+}

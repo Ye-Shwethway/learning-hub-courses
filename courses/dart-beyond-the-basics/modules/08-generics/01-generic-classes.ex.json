@@ -1,0 +1,20 @@
+{
+  "lessonId": "01-generic-classes",
+  "exercises": [
+    {
+      "id": "gen-ex-1",
+      "title": "Generic Stack<E>",
+      "type": "code_runner",
+      "instructions": "Implement a generic `class Stack<E>` backed by a private `List<E>` with: `void push(E value)`, `E? pop()` (returns `null` if empty), `E? peek()` (returns top element without removing, or `null` if empty), and `bool get isEmpty`.",
+      "starterCode": "class Stack<E> {\n  // TODO: push, pop, peek, isEmpty\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final ints = Stack<int>();\n  check(ints.isEmpty, 'starts empty');\n  check(ints.pop() == null && ints.peek() == null, 'empty pop/peek null');\n  ints.push(10);\n  ints.push(20);\n  check(!ints.isEmpty && ints.peek() == 20, 'peek top');\n  check(ints.pop() == 20, 'pop 20');\n  check(ints.pop() == 10, 'pop 10');\n  check(ints.isEmpty, 'empty again');\n\n  final words = Stack<String>();\n  words.push('dart');\n  check(words.peek() == 'dart', 'works with String');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Keep `final List<E> _items = [];`.",
+        "`pop()` checks `_items.isEmpty ? null : _items.removeLast()`."
+      ]
+    }
+  ]
+}

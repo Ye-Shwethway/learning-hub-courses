@@ -1,0 +1,19 @@
+{
+  "lessonId": "02-generic-functions",
+  "exercises": [
+    {
+      "id": "gen-ex-2",
+      "title": "Generic Swap Pair Function",
+      "type": "code_runner",
+      "instructions": "Write a generic class `class Pair<A, B>` holding `final A first;` and `final B second;`, and a generic function `Pair<B, A> swapPair<A, B>(Pair<A, B> pair)` that returns a new `Pair` with `second` and `first` swapped.",
+      "starterCode": "class Pair<A, B> {\n  const Pair(this.first, this.second);\n  final A first;\n  final B second;\n}\n\nPair<B, A> swapPair<A, B>(Pair<A, B> pair) {\n  // TODO\n  throw UnimplementedError();\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final p = const Pair<String, int>('age', 30);\n  final swapped = swapPair(p);\n  check(swapped.first == 30 && swapped.second == 'age', 'swapped values and types');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Return `Pair<B, A>(pair.second, pair.first);`."
+      ]
+    }
+  ]
+}

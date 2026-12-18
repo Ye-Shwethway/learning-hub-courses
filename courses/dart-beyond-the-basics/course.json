@@ -156,6 +156,30 @@
           "exerciseFile": "modules/07-extension-methods/02-generic-and-domain-extensions.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-generics",
+      "title": "Generics",
+      "lessons": [
+        {
+          "id": "01-generic-classes",
+          "title": "Creating Generic Classes",
+          "theoryFile": "modules/08-generics/01-generic-classes.md",
+          "exerciseFile": "modules/08-generics/01-generic-classes.ex.json"
+        },
+        {
+          "id": "02-generic-functions",
+          "title": "Creating Generic Functions",
+          "theoryFile": "modules/08-generics/02-generic-functions.md",
+          "exerciseFile": "modules/08-generics/02-generic-functions.ex.json"
+        },
+        {
+          "id": "03-bounded-generics",
+          "title": "Generics of a Specified Subtype (extends)",
+          "theoryFile": "modules/08-generics/03-bounded-generics.md",
+          "exerciseFile": "modules/08-generics/03-bounded-generics.ex.json"
+        }
+      ]
     }
   ]
 }
