@@ -19,6 +19,10 @@ enforces the audited schema rules:
       exercise file's lessonId == lesson id. (IDs are immutable once
       published — they key learner progress.)
   A6. Module, lesson and exercise IDs are unique within their scope.
+  A7. The starterCode of a test_harness exercise must NOT contain
+      'void main(' — the grader appends its own test main, so a starter
+      main would collide with it. Starter code for harness exercises is
+      the bare function skeleton only.
 
 Usage:
     python3 validate_course.py <course-pack-dir> [--schema-dir <dir>]
@@ -161,6 +165,14 @@ def validate_pack(pack_dir, schema_dir=None) -> list[str]:
                         errors.append(
                             f"A1: exercise '{eid}' (lesson '{lid}') testCode contains 'assert(' — "
                             "assertions are stripped in compiled builds; use explicit check() throws instead"
+                        )
+                    # A7: starter code must not define main() — the grader
+                    # appends its own test main.
+                    starter_code = ex.get("starterCode", "")
+                    if "void main(" in starter_code:
+                        errors.append(
+                            f"A7: exercise '{eid}' (lesson '{lid}') starterCode contains 'void main(' — "
+                            "the grader adds its own test main; starter code must be the function skeleton only"
                         )
                     # A2: success marker required.
                     if "ALL_TESTS_PASSED" not in test_code:
