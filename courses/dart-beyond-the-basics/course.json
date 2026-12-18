@@ -222,6 +222,24 @@
           "exerciseFile": "modules/10-error-handling/03-custom-exceptions.ex.json"
         }
       ]
+    },
+    {
+      "id": "11-concurrency",
+      "title": "Concurrency",
+      "lessons": [
+        {
+          "id": "01-single-threaded-event-loop",
+          "title": "Single-Threaded Dart & the Event Loop",
+          "theoryFile": "modules/11-concurrency/01-single-threaded-event-loop.md",
+          "exerciseFile": "modules/11-concurrency/01-single-threaded-event-loop.ex.json"
+        },
+        {
+          "id": "02-microtask-vs-event-queue",
+          "title": "Microtask Queue vs Event Queue Ordering",
+          "theoryFile": "modules/11-concurrency/02-microtask-vs-event-queue.md",
+          "exerciseFile": "modules/11-concurrency/02-microtask-vs-event-queue.ex.json"
+        }
+      ]
     }
   ]
 }

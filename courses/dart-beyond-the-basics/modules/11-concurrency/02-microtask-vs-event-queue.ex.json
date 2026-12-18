@@ -1,0 +1,31 @@
+{
+  "lessonId": "02-microtask-vs-event-queue",
+  "exercises": [
+    {
+      "id": "con-ex-3",
+      "title": "Predict and Record Event Loop Execution Order",
+      "type": "code_runner",
+      "instructions": "Write `Future<List<String>> collectOrder()` that appends `'sync-1'`, schedules `Future(() => log.add('event-1'))`, schedules `Future.microtask(() => log.add('micro-1'))`, appends `'sync-2'`, waits briefly (`await Future.delayed(const Duration(milliseconds: 10))`), and returns `log`.",
+      "starterCode": "Future<List<String>> collectOrder() async {\n  final log = <String>[];\n  // TODO: record sync-1, event-1, micro-1, sync-2 in the order described\n  return log;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  final order = await collectOrder();\n  check(order.join(',') == 'sync-1,sync-2,micro-1,event-1', 'sync -> microtask -> event');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Schedule `Future(() => log.add('event-1'));` and `Future.microtask(() => log.add('micro-1'));` without awaiting them immediately.",
+        "After `log.add('sync-2');`, await `Future.delayed(const Duration(milliseconds: 10))` before returning `log`."
+      ]
+    },
+    {
+      "id": "con-ex-4",
+      "title": "Scheduling a Microtask",
+      "type": "fill_blank",
+      "instructions": "Fill in the `Future` factory constructor name that places a callback onto the microtask queue.",
+      "promptText": "Future.____(() => print('runs before events'));",
+      "expectedAnswer": "microtask",
+      "hints": [
+        "It matches the name of the high-priority queue."
+      ]
+    }
+  ]
+}

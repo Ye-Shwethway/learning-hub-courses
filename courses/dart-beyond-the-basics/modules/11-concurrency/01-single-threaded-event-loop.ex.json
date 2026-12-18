@@ -1,0 +1,36 @@
+{
+  "lessonId": "01-single-threaded-event-loop",
+  "exercises": [
+    {
+      "id": "con-ex-1",
+      "title": "Observe Synchronous vs Event Queue Order",
+      "type": "code_runner",
+      "instructions": "Write a `main()` program that schedules `Future(() => print('queued'))` between `print('first')` and `print('second')`, producing the exact console output `first`, `second`, `queued` on separate lines.",
+      "starterCode": "void main() {\n  // TODO: print 'first', schedule Future(() => print('queued')), print 'second'\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "first\nsecond\nqueued"
+      },
+      "hints": [
+        "Call `print('first');`, then `Future(() => print('queued'));`, then `print('second');`."
+      ]
+    },
+    {
+      "id": "con-ex-2",
+      "title": "Event Loop Priority Rule",
+      "type": "quiz",
+      "instructions": "Select the correct execution priority in Dart's event loop.",
+      "question": "In what order does Dart's event loop execute pending work?",
+      "options": [
+        "Event queue first, then microtask queue, then synchronous code.",
+        "Synchronous code first, then the entire microtask queue, then the next item in the event queue.",
+        "Randomly across background OS threads.",
+        "Microtask queue and event queue alternate one-by-one."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Microtasks always drain completely before the next event-queue item runs."
+      ]
+    }
+  ]
+}
