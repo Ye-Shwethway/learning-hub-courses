@@ -1,0 +1,36 @@
+{
+  "lessonId": "01-exceptions-vs-errors",
+  "exercises": [
+    {
+      "id": "err-ex-1",
+      "title": "Safe Integer Parser with Default",
+      "type": "code_runner",
+      "instructions": "Write `int parseOrDefault(String raw, int fallback)` using `try { return int.parse(raw); } on FormatException { return fallback; }`.",
+      "starterCode": "int parseOrDefault(String raw, int fallback) {\n  // TODO\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(parseOrDefault('42', -1) == 42, 'valid int');\n  check(parseOrDefault('abc', -1) == -1, 'invalid returns fallback');\n  check(parseOrDefault('', 7) == 7, 'empty returns fallback');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Wrap `int.parse(raw)` in `try ... on FormatException`."
+      ]
+    },
+    {
+      "id": "err-ex-2",
+      "title": "Exception vs Error in Dart",
+      "type": "quiz",
+      "instructions": "Choose the accurate distinction between `Exception` and `Error` in Dart.",
+      "question": "In Dart's standard library, how does an `Error` differ from an `Exception`?",
+      "options": [
+        "`Error` is for recoverable runtime issues; `Exception` is for syntax mistakes.",
+        "`Exception` represents recoverable conditions callers should handle; `Error` indicates a programmer bug that should be fixed rather than caught.",
+        "`Error` cannot be thrown in Dart.",
+        "There is no difference; they are aliases."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think about `FormatException` vs `RangeError`."
+      ]
+    }
+  ]
+}

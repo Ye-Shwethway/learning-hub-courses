@@ -1,0 +1,30 @@
+{
+  "lessonId": "02-specific-catch-and-rethrow",
+  "exercises": [
+    {
+      "id": "err-ex-3",
+      "title": "Track Cleanup in finally with rethrow",
+      "type": "code_runner",
+      "instructions": "Write `void runWithCleanup(void Function() work, List<String> log)` that adds `'start'` to `log`, calls `work()`, logs `'error'` and `rethrow`s if `work()` throws anything, and always logs `'cleanup'` in a `finally` block.",
+      "starterCode": "void runWithCleanup(void Function() work, List<String> log) {\n  // TODO: start -> work() -> catch(error + rethrow) -> finally(cleanup)\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final log1 = <String>[];\n  runWithCleanup(() => log1.add('ok'), log1);\n  check(log1.join(',') == 'start,ok,cleanup', 'success path');\n\n  final log2 = <String>[];\n  var caught = false;\n  try {\n    runWithCleanup(() => throw const FormatException('bad'), log2);\n  } on FormatException {\n    caught = true;\n  }\n  check(caught, 'rethrew FormatException');\n  check(log2.join(',') == 'start,error,cleanup', 'error + finally path');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Put `log.add('error'); rethrow;` in `catch (_)` and `log.add('cleanup');` in `finally`."
+      ]
+    },
+    {
+      "id": "err-ex-4",
+      "title": "Preserving the Original Stack Trace",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that re-raises the active exception while keeping its original stack trace.",
+      "promptText": "catch (e) { logError(e); ____; }",
+      "expectedAnswer": "rethrow",
+      "hints": [
+        "One word, without naming `e`."
+      ]
+    }
+  ]
+}

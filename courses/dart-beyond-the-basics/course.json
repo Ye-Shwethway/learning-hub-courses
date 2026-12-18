@@ -198,6 +198,30 @@
           "exerciseFile": "modules/09-enhanced-enums/02-enums-interfaces-and-operators.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-error-handling",
+      "title": "Error Handling",
+      "lessons": [
+        {
+          "id": "01-exceptions-vs-errors",
+          "title": "Exceptions vs Errors & try-catch-finally",
+          "theoryFile": "modules/10-error-handling/01-exceptions-vs-errors.md",
+          "exerciseFile": "modules/10-error-handling/01-exceptions-vs-errors.ex.json"
+        },
+        {
+          "id": "02-specific-catch-and-rethrow",
+          "title": "Catching Specific Types & rethrow",
+          "theoryFile": "modules/10-error-handling/02-specific-catch-and-rethrow.md",
+          "exerciseFile": "modules/10-error-handling/02-specific-catch-and-rethrow.ex.json"
+        },
+        {
+          "id": "03-custom-exceptions",
+          "title": "Writing Custom Exception Classes",
+          "theoryFile": "modules/10-error-handling/03-custom-exceptions.md",
+          "exerciseFile": "modules/10-error-handling/03-custom-exceptions.ex.json"
+        }
+      ]
     }
   ]
 }

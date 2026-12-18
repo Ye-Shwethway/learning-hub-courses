@@ -1,0 +1,20 @@
+{
+  "lessonId": "03-custom-exceptions",
+  "exercises": [
+    {
+      "id": "err-ex-5",
+      "title": "Custom InvalidPostalCodeException",
+      "type": "code_runner",
+      "instructions": "Create `class InvalidPostalCodeException implements Exception` with `final String message;` and `const InvalidPostalCodeException(this.message);`. Then write `String parsePostalCode(String input)` that trims `input` and throws `InvalidPostalCodeException('Must be 5 digits')` unless it matches `RegExp(r'^\\d{5}$')`, otherwise returning the trimmed string.",
+      "starterCode": "class InvalidPostalCodeException implements Exception {\n  // TODO\n}\n\nString parsePostalCode(String input) {\n  // TODO\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(parsePostalCode(' 90210 ') == '90210', 'valid postal code');\n  var threw = false;\n  try {\n    parsePostalCode('1234');\n  } on InvalidPostalCodeException catch (e) {\n    threw = e.message.isNotEmpty;\n  }\n  check(threw, 'throws InvalidPostalCodeException on invalid');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Trim first: `final cleaned = input.trim();`.",
+        "Test `RegExp(r'^\\d{5}$').hasMatch(cleaned)`."
+      ]
+    }
+  ]
+}
