@@ -1,0 +1,46 @@
+{
+  "lessonId": "03-expressions-and-math",
+  "exercises": [
+    {
+      "id": "math-ex-1",
+      "title": "Step 1: Packing Boxes",
+      "type": "code_runner",
+      "instructions": "You have `23` items and each box holds `5` items. Using `~/` and `%`, print two lines:\n\n1. `Full boxes: 4`\n2. `Leftover: 3`",
+      "starterCode": "void main() {\n  var items = 23;\n  var perBox = 5;\n  // Compute fullBoxes and leftover, then print both lines.\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Full boxes: 4\nLeftover: 3"
+      },
+      "hints": [
+        "var fullBoxes = items ~/ perBox;",
+        "var leftover = items % perBox;"
+      ]
+    },
+    {
+      "id": "math-ex-2",
+      "title": "Step 2: Remaining Minutes",
+      "type": "code_runner",
+      "instructions": "Write a function `minutesRemaining(int totalMinutes)` that returns how many minutes remain after full 60-minute hours are removed (for example, `135` returns `15`). Do NOT write `main()`.",
+      "starterCode": "int minutesRemaining(int totalMinutes) {\n  // Return the leftover minutes after full hours.\n  return -1;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(minutesRemaining(135) == 15, 'case1');\n  check(minutesRemaining(60) == 0, 'case2');\n  check(minutesRemaining(45) == 45, 'case3');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use the modulo operator % with 60.",
+        "return totalMinutes % 60;"
+      ]
+    },
+    {
+      "id": "math-fill-1",
+      "title": "Step 3: Integer Division Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in Dart's truncating integer division operator.",
+      "promptText": "var wholeBoxes = 23 ____ 5;",
+      "expectedAnswer": "~/",
+      "hints": [
+        "It combines a tilde and a forward slash."
+      ]
+    }
+  ]
+}

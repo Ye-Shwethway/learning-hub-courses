@@ -1,0 +1,52 @@
+{
+  "lessonId": "04-naming-and-mutation",
+  "exercises": [
+    {
+      "id": "mut-ex-1",
+      "title": "Step 1: Compound Updates",
+      "type": "code_runner",
+      "instructions": "Start with `var counter = 10;`. Add `5` using `+=`, subtract `3` using `-=`, increment once with `++`, and print the final value (`13`).",
+      "starterCode": "void main() {\n  var counter = 10;\n  // Update counter using +=, -=, and ++, then print it.\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "13"
+      },
+      "hints": [
+        "counter += 5; counter -= 3; counter++;",
+        "Finish with print(counter);"
+      ]
+    },
+    {
+      "id": "mut-quiz-1",
+      "title": "Step 2: Compile-Time vs Runtime",
+      "type": "quiz",
+      "instructions": "Identify why `const now = DateTime.now();` fails to compile in Dart.",
+      "question": "Why is `const now = DateTime.now();` a compile-time error?",
+      "options": [
+        "DateTime.now() returns a String instead of an int.",
+        "const requires a value known at compile time, while DateTime.now() is computed at run time.",
+        "const variables cannot store objects of any kind.",
+        "The variable name now is a reserved keyword in Dart."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think about when DateTime.now() actually knows the current clock time."
+      ]
+    },
+    {
+      "id": "mut-ex-2",
+      "title": "Challenge: Temperature Converter",
+      "type": "code_runner",
+      "instructions": "Write a function `fahrenheitToCelsius(double f)` that converts Fahrenheit to Celsius using `(f - 32) * 5 / 9`. Do NOT write `main()`.",
+      "starterCode": "double fahrenheitToCelsius(double f) {\n  // Convert Fahrenheit to Celsius.\n  return 0.0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check((fahrenheitToCelsius(32) - 0.0).abs() < 0.001, 'freezing');\n  check((fahrenheitToCelsius(212) - 100.0).abs() < 0.001, 'boiling');\n  check((fahrenheitToCelsius(68) - 20.0).abs() < 0.001, 'room');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Subtract 32 first inside parentheses, then multiply by 5 and divide by 9.",
+        "return (f - 32) * 5 / 9;"
+      ]
+    }
+  ]
+}
