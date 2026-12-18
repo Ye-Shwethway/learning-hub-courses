@@ -1,0 +1,19 @@
+{
+  "lessonId": "01-consuming-and-cancelling-streams",
+  "exercises": [
+    {
+      "id": "str2-ex-1",
+      "title": "Take First N Events via StreamSubscription",
+      "type": "code_runner",
+      "instructions": "Write `Future<List<int>> takeFirstN(Stream<int> stream, int count)` that collects at most `count` values from `stream` and stops early (either using `take(count)` or cancelling a subscription).",
+      "starterCode": "Future<List<int>> takeFirstN(Stream<int> stream, int count) async {\n  // TODO\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  final s = Stream<int>.fromIterable([10, 20, 30, 40, 50]);\n  final got = await takeFirstN(s, 3);\n  check(got.length == 3 && got[0] == 10 && got[2] == 30, 'takes first 3');\n  final empty = await takeFirstN(Stream<int>.fromIterable([1, 2]), 0);\n  check(empty.isEmpty, 'takes 0');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "`return stream.take(count).toList();` is clean and cancels upstream automatically."
+      ]
+    }
+  ]
+}

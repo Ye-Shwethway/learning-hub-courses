@@ -1,0 +1,19 @@
+{
+  "lessonId": "02-transforming-streams-and-errors",
+  "exercises": [
+    {
+      "id": "str2-ex-2",
+      "title": "Filter, Transform, and Ignore Stream Errors",
+      "type": "code_runner",
+      "instructions": "Write `Future<List<String>> cleanUppercase(Stream<String> source)` that handles any stream errors without throwing (via `handleError`), trims each string, drops empty strings, converts remaining strings to uppercase, and returns them as a `List<String>`.",
+      "starterCode": "Future<List<String>> cleanUppercase(Stream<String> source) async {\n  // TODO\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\nimport 'dart:async';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  final c = StreamController<String>();\n  c.add(' dart ');\n  c.addError(Exception('transient'));\n  c.add('   ');\n  c.add('streams');\n  c.close();\n\n  final out = await cleanUppercase(c.stream);\n  check(out.length == 2 && out[0] == 'DART' && out[1] == 'STREAMS', 'cleaned and recovered from error');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Chain `source.handleError((_) {}).map((s) => s.trim()).where((s) => s.isNotEmpty).map((s) => s.toUpperCase()).toList()`."
+      ]
+    }
+  ]
+}

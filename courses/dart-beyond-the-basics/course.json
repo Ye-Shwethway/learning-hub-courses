@@ -264,6 +264,30 @@
           "exerciseFile": "modules/12-futures/03-creating-futures-with-completer.ex.json"
         }
       ]
+    },
+    {
+      "id": "13-streams",
+      "title": "Streams",
+      "lessons": [
+        {
+          "id": "01-consuming-and-cancelling-streams",
+          "title": "Listening, Cancelling & Broadcast Streams",
+          "theoryFile": "modules/13-streams/01-consuming-and-cancelling-streams.md",
+          "exerciseFile": "modules/13-streams/01-consuming-and-cancelling-streams.ex.json"
+        },
+        {
+          "id": "02-transforming-streams-and-errors",
+          "title": "Transforming Streams & Stream Error Handling",
+          "theoryFile": "modules/13-streams/02-transforming-streams-and-errors.md",
+          "exerciseFile": "modules/13-streams/02-transforming-streams-and-errors.ex.json"
+        },
+        {
+          "id": "03-creating-streams-async-star-and-controller",
+          "title": "Creating Streams with async* & StreamController",
+          "theoryFile": "modules/13-streams/03-creating-streams-async-star-and-controller.md",
+          "exerciseFile": "modules/13-streams/03-creating-streams-async-star-and-controller.ex.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "lessonId": "03-creating-streams-async-star-and-controller",
+  "exercises": [
+    {
+      "id": "str2-ex-3",
+      "title": "Countdown Stream Generator with async*",
+      "type": "code_runner",
+      "instructions": "Write `Stream<int> countdown(int start)` using `async*` and `yield` that emits `start, start - 1, ..., 1` (or nothing if `start <= 0`).",
+      "starterCode": "Stream<int> countdown(int start) async* {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  check((await countdown(4).toList()).join(',') == '4,3,2,1', 'countdown 4..1');\n  check((await countdown(0).toList()).isEmpty, 'start <= 0 empty');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Loop `for (var i = start; i >= 1; i--) { yield i; }`."
+      ]
+    },
+    {
+      "id": "str2-ex-4",
+      "title": "Emitting a Value From an async* Function",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used inside an `async*` function to emit a value onto the stream.",
+      "promptText": "Stream<int> ones() async* { ____ 1; }",
+      "expectedAnswer": "yield",
+      "hints": [
+        "It is the stream equivalent of `return` for each emitted item."
+      ]
+    }
+  ]
+}
