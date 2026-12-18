@@ -20,9 +20,14 @@ enforces the audited schema rules:
       published — they key learner progress.)
   A6. Module, lesson and exercise IDs are unique within their scope.
   A7. The starterCode of a test_harness exercise must NOT contain
-      'void main(' — the grader appends its own test main, so a starter
-      main would collide with it. Starter code for harness exercises is
-      the bare function skeleton only.
+      'void main(' — under Option A the harness is a separate file
+      (test_runner.dart) with its own main() that imports the learner's
+      solution.dart, so the starter is the bare function skeleton only.
+  A8. (Option A, language 'dart') A test_harness exercise's testCode
+      must begin with "import 'solution.dart';" as its first line — the
+      app writes testCode verbatim to test_runner.dart, which imports
+      the learner's solution.dart; without the import the harness does
+      not compile.
 
 Usage:
     python3 validate_course.py <course-pack-dir> [--schema-dir <dir>]
@@ -166,14 +171,27 @@ def validate_pack(pack_dir, schema_dir=None) -> list[str]:
                             f"A1: exercise '{eid}' (lesson '{lid}') testCode contains 'assert(' — "
                             "assertions are stripped in compiled builds; use explicit check() throws instead"
                         )
-                    # A7: starter code must not define main() — the grader
-                    # appends its own test main.
+                    # A7: starter code must not define main() — under
+                    # Option A the harness lives in its own file
+                    # (test_runner.dart) with its own main(); the starter
+                    # is the bare function skeleton only.
                     starter_code = ex.get("starterCode", "")
                     if "void main(" in starter_code:
                         errors.append(
                             f"A7: exercise '{eid}' (lesson '{lid}') starterCode contains 'void main(' — "
-                            "the grader adds its own test main; starter code must be the function skeleton only"
+                            "under Option A the harness is a separate test_runner.dart with its own main(); "
+                            "starter code must be the function skeleton only"
                         )
+                    # A8 (Option A, dart): testCode is written verbatim to
+                    # test_runner.dart and must import solution.dart.
+                    if course.get("language") == "dart":
+                        first_line = test_code.split("\n", 1)[0].strip() if test_code else ""
+                        if first_line != "import 'solution.dart';":
+                            errors.append(
+                                f"A8: exercise '{eid}' (lesson '{lid}') testCode must begin with "
+                                "\"import 'solution.dart';\" as its first line (Option A: the app writes "
+                                "testCode verbatim to test_runner.dart, which imports the learner's solution.dart)"
+                            )
                     # A2: success marker required.
                     if "ALL_TESTS_PASSED" not in test_code:
                         errors.append(
