@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-constructors-and-immutability",
+  "exercises": [
+    {
+      "id": "ctor-ex-1",
+      "title": "Step 1: Named & Forwarding Constructor",
+      "type": "code_runner",
+      "instructions": "Define an immutable class `Profile` with `final String name;` and `final int level;`, a default constructor `const Profile(this.name, this.level);`, and a forwarding named constructor `const Profile.starter(String name)` that sets `level` to `1`. Do NOT write `main()`.",
+      "starterCode": "class Profile {\n  const Profile(this.name, this.level);\n\n  // Add const Profile.starter(String name) forwarding to this(name, 1).\n\n  final String name;\n  final int level;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  const p1 = Profile('May', 5);\n  check(p1.name == 'May' && p1.level == 5, 'defaultCtor');\n  const p2 = Profile.starter('Aung');\n  check(p2.name == 'Aung' && p2.level == 1, 'starterCtor');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Forward with a colon: const Profile.starter(String name) : this(name, 1);"
+      ]
+    },
+    {
+      "id": "ctor-ex-2",
+      "title": "Step 2: Factory Constructor from Map",
+      "type": "code_runner",
+      "instructions": "Add a `factory Item.fromMap(Map<String, Object> map)` constructor to `Item` that reads `map['name'] as String` and `map['price'] as int` and returns an `Item`. Do NOT write `main()`.",
+      "starterCode": "class Item {\n  const Item({required this.name, required this.price});\n\n  // Add factory Item.fromMap(Map<String, Object> map).\n\n  final String name;\n  final int price;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final it = Item.fromMap({'name': 'Notebook', 'price': 1500});\n  check(it.name == 'Notebook' && it.price == 1500, 'fromMap');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "factory Item.fromMap(Map<String, Object> map) { return Item(name: map['name'] as String, price: map['price'] as int); }"
+      ]
+    },
+    {
+      "id": "ctor-quiz-1",
+      "title": "Step 3: Requirements for a `const` Constructor",
+      "type": "quiz",
+      "instructions": "Choose what must be true for a class to declare a `const` constructor in Dart.",
+      "question": "Which requirement must hold for a class to have a `const` constructor?",
+      "options": [
+        "Every method in the class must return void.",
+        "All instance fields in the class must be declared final.",
+        "The class must have a factory constructor.",
+        "The class cannot have any named constructors."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Compile-time constants cannot mutate after creation."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "lessonId": "03-getters-setters-and-static",
+  "exercises": [
+    {
+      "id": "prop-ex-1",
+      "title": "Step 1: Computed Getter",
+      "type": "code_runner",
+      "instructions": "Complete `Circle` with a getter `double get circumference` returning `2 * 3.14 * radius` and a getter `bool get isLarge` returning `radius >= 10`. Do NOT write `main()`.",
+      "starterCode": "class Circle {\n  const Circle(this.radius);\n\n  final double radius;\n\n  double get circumference => 0;\n  bool get isLarge => false;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  const small = Circle(5);\n  check((small.circumference - 31.4).abs() < 0.01, 'circ5');\n  check(small.isLarge == false, 'notLarge');\n  const big = Circle(10);\n  check(big.isLarge == true, 'large10');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "double get circumference => 2 * 3.14 * radius;",
+        "bool get isLarge => radius >= 10;"
+      ]
+    },
+    {
+      "id": "prop-ex-2",
+      "title": "Step 2: Static Counter",
+      "type": "code_runner",
+      "instructions": "Add a `static int created = 0;` field to `Ticket` that increments inside the constructor body every time a `Ticket` is instantiated, plus a `static void reset()` method that sets `created = 0`. Do NOT write `main()`.",
+      "starterCode": "class Ticket {\n  Ticket(this.label) {\n    // Increment the static counter here.\n  }\n\n  final String label;\n  static int created = 0;\n\n  static void reset() {\n    // Reset created to 0.\n  }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  Ticket.reset();\n  check(Ticket.created == 0, 'startZero');\n  Ticket('A');\n  Ticket('B');\n  check(Ticket.created == 2, 'countTwo');\n  Ticket.reset();\n  check(Ticket.created == 0, 'afterReset');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Write created++; inside the Ticket(this.label) constructor body.",
+        "Write created = 0; inside reset()."
+      ]
+    },
+    {
+      "id": "prop-quiz-1",
+      "title": "Step 3: Library Privacy in Dart",
+      "type": "quiz",
+      "instructions": "Recall how Dart enforces visibility for underscore-prefixed members.",
+      "question": "What does prefixing a field with `_` (for example `_secret`) mean in Dart?",
+      "options": [
+        "It is private to the single class block only.",
+        "It is private to the Dart library (file) where it is declared.",
+        "It is read-only everywhere.",
+        "It is automatically static."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Dart scopes privacy at the library level rather than the class level."
+      ]
+    }
+  ]
+}

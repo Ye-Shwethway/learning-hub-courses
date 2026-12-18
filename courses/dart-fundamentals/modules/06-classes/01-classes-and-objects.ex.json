@@ -1,0 +1,46 @@
+{
+  "lessonId": "01-classes-and-objects",
+  "exercises": [
+    {
+      "id": "cls-ex-1",
+      "title": "Step 1: Rectangle Area Method",
+      "type": "code_runner",
+      "instructions": "Define a class `Rectangle` with `double width = 0;` and `double height = 0;` and a method `double area()` returning `width * height`. Do NOT write `main()`.",
+      "starterCode": "class Rectangle {\n  double width = 0;\n  double height = 0;\n\n  double area() {\n    // Return width * height.\n    return 0;\n  }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final r = Rectangle()..width = 4..height = 5;\n  check((r.area() - 20.0).abs() < 0.001, 'area20');\n  final r2 = Rectangle()..width = 2.5..height = 4.0;\n  check((r2.area() - 10.0).abs() < 0.001, 'area10');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Multiply width by height inside area().",
+        "double area() => width * height;"
+      ]
+    },
+    {
+      "id": "cls-ex-2",
+      "title": "Step 2: Custom `toString()` & Cascade",
+      "type": "code_runner",
+      "instructions": "In `main()`, create a `Point` using cascade notation (`..x = 3..y = 7`) and print it. Complete `Point.toString()` so it prints `(3, 7)`.",
+      "starterCode": "class Point {\n  int x = 0;\n  int y = 0;\n\n  @override\n  String toString() => '';\n}\n\nvoid main() {\n  // Create a Point with x = 3 and y = 7 using cascade notation, then print it.\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "(3, 7)"
+      },
+      "hints": [
+        "Override toString() to return '($x, $y)'.",
+        "final p = Point()..x = 3..y = 7; print(p);"
+      ]
+    },
+    {
+      "id": "cls-fill-1",
+      "title": "Step 3: Cascade Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in Dart's cascade operator used to chain assignments on the same object.",
+      "promptText": "final p = Point()____x = 10;",
+      "expectedAnswer": "..",
+      "hints": [
+        "It consists of two consecutive dots."
+      ]
+    }
+  ]
+}
