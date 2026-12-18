@@ -1,0 +1,45 @@
+{
+  "lessonId": "02-parameters-and-scope",
+  "exercises": [
+    {
+      "id": "param-ex-1",
+      "title": "Step 1: Named Parameter with Default",
+      "type": "code_runner",
+      "instructions": "Write a function `greetUser(String name, {String greeting = 'Hello'})` that returns `'$greeting, $name!'`. Do NOT write `main()`.",
+      "starterCode": "String greetUser(String name, {String greeting = 'Hello'}) {\n  // Return the formatted greeting.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(greetUser('Aung') == 'Hello, Aung!', 'defaultGreeting');\n  check(greetUser('May', greeting: 'Welcome') == 'Welcome, May!', 'customGreeting');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use string interpolation: return '$greeting, $name!';"
+      ]
+    },
+    {
+      "id": "param-ex-2",
+      "title": "Step 2: Required Named Parameter",
+      "type": "code_runner",
+      "instructions": "Write a function `applyDiscount(double price, {required double percent})` that returns `price * (1 - percent / 100)`. Do NOT write `main()`.",
+      "starterCode": "double applyDiscount(double price, {required double percent}) {\n  // Calculate and return the discounted price.\n  return 0.0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check((applyDiscount(100.0, percent: 20.0) - 80.0).abs() < 0.001, 'twentyOff');\n  check((applyDiscount(50.0, percent: 0.0) - 50.0).abs() < 0.001, 'zeroOff');\n  check((applyDiscount(200.0, percent: 15.0) - 170.0).abs() < 0.001, 'fifteenOff');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Multiply price by (1 - percent / 100).",
+        "return price * (1 - percent / 100);"
+      ]
+    },
+    {
+      "id": "param-fill-1",
+      "title": "Step 3: Mandatory Named Parameter",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that forces callers to provide a named parameter.",
+      "promptText": "void logMessage({____ String text}) { print(text); }",
+      "expectedAnswer": "required",
+      "hints": [
+        "It is an eight-letter lowercase keyword placed before the parameter type."
+      ]
+    }
+  ]
+}

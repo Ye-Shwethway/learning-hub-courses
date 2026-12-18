@@ -1,0 +1,52 @@
+{
+  "lessonId": "03-anonymous-and-arrow-functions",
+  "exercises": [
+    {
+      "id": "anon-ex-1",
+      "title": "Step 1: Higher-Order Transform",
+      "type": "code_runner",
+      "instructions": "Write a function `applyTwice(int value, int Function(int) transform)` that applies `transform` to `value` and then applies `transform` again to that result. Do NOT write `main()`.",
+      "starterCode": "int applyTwice(int value, int Function(int) transform) {\n  // Call transform twice and return the result.\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(applyTwice(3, (x) => x * 2) == 12, 'doubleTwice');\n  check(applyTwice(2, (x) => x * x) == 16, 'squareTwice');\n  check(applyTwice(5, (x) => x + 1) == 7, 'incTwice');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Pass the result of the first call into the second call.",
+        "return transform(transform(value));"
+      ]
+    },
+    {
+      "id": "anon-ex-2",
+      "title": "Challenge: Prime Checker",
+      "type": "code_runner",
+      "instructions": "Write a function `isPrime(int n)` that returns `true` if `n` is a prime number (`>= 2` with no divisors other than `1` and itself) and `false` otherwise. Do NOT write `main()`.",
+      "starterCode": "bool isPrime(int n) {\n  // Return true when n is prime, false otherwise.\n  return false;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(isPrime(1) == false, 'one');\n  check(isPrime(2) == true, 'two');\n  check(isPrime(6) == false, 'six');\n  check(isPrime(13) == true, 'thirteen');\n  check(isPrime(25) == false, 'twentyFive');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Return false immediately if n < 2.",
+        "Loop for (var d = 2; d * d <= n; d++) { if (n % d == 0) return false; } then return true;"
+      ]
+    },
+    {
+      "id": "anon-quiz-1",
+      "title": "Step 3: What Is a Closure?",
+      "type": "quiz",
+      "instructions": "Select the statement that accurately describes a closure in Dart.",
+      "question": "What makes an anonymous function act as a closure?",
+      "options": [
+        "It always uses arrow syntax (=>).",
+        "It captures and remembers variables from its enclosing lexical scope.",
+        "It can only be called once before being garbage-collected.",
+        "It must return void."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think about how makeAdder(bonus) still knows bonus after makeAdder returns."
+      ]
+    }
+  ]
+}
