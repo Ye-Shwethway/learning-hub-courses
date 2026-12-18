@@ -1,0 +1,37 @@
+{
+  "lessonId": "02-constrained-mixins-and-composition",
+  "exercises": [
+    {
+      "id": "mix-ex-3",
+      "title": "Constrained Timestamped Mixin",
+      "type": "code_runner",
+      "instructions": "Given `abstract class Record { String get title; }`, write `mixin Tagged on Record` adding `String tag(String label) => '[$label] $title';`. Then create `class Note extends Record with Tagged` taking `this.title`.",
+      "starterCode": "abstract class Record {\n  String get title;\n}\n\nmixin Tagged on Record {\n  // TODO\n}\n\nclass Note extends Record with Tagged {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final n = Note('Buy milk');\n  check(n is Record && n is Tagged, 'types match');\n  check(n.tag('todo') == '[todo] Buy milk', 'uses title from Record');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Inside `mixin Tagged on Record`, you can read `title` directly.",
+        "In `Note`, declare `Note(this.title); @override final String title;`."
+      ]
+    },
+    {
+      "id": "mix-ex-4",
+      "title": "Mixin Precedence Rule",
+      "type": "quiz",
+      "instructions": "Pick the correct behavior when two mixins define the same method.",
+      "question": "If `mixin A` and `mixin B` both define `String speak()`, and `class C with A, B {}` does not override `speak()`, which implementation runs when `C().speak()` is called?",
+      "options": [
+        "`A.speak()` runs because it is listed first.",
+        "`B.speak()` runs because the rightmost mixin wins.",
+        "Both run in order and their strings are concatenated.",
+        "Dart refuses to compile any class with two mixins."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Mixins are applied left-to-right, so later mixins override earlier ones."
+      ]
+    }
+  ]
+}

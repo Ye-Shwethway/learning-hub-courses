@@ -120,6 +120,24 @@
           "exerciseFile": "modules/05-interfaces/02-extending-vs-implementing.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-mixins",
+      "title": "Mixins",
+      "lessons": [
+        {
+          "id": "01-sharing-behavior-with-mixins",
+          "title": "Sharing Behavior Across Unrelated Classes with Mixins",
+          "theoryFile": "modules/06-mixins/01-sharing-behavior-with-mixins.md",
+          "exerciseFile": "modules/06-mixins/01-sharing-behavior-with-mixins.ex.json"
+        },
+        {
+          "id": "02-constrained-mixins-and-composition",
+          "title": "Constrained Mixins with on & Linearization",
+          "theoryFile": "modules/06-mixins/02-constrained-mixins-and-composition.md",
+          "exerciseFile": "modules/06-mixins/02-constrained-mixins-and-composition.ex.json"
+        }
+      ]
     }
   ]
 }

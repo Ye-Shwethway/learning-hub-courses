@@ -1,0 +1,30 @@
+{
+  "lessonId": "01-sharing-behavior-with-mixins",
+  "exercises": [
+    {
+      "id": "mix-ex-1",
+      "title": "Calculator with Adder Mixin",
+      "type": "code_runner",
+      "instructions": "Create `mixin Adder` with `int sum(int a, int b) => a + b;`. Then create `class Calculator with Adder`.",
+      "starterCode": "mixin Adder {\n  // TODO: sum(int a, int b)\n}\n\nclass Calculator with Adder {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final calc = Calculator();\n  check(calc is Adder, 'Calculator mixes in Adder');\n  check(calc.sum(4, 9) == 13, 'sum(4, 9)');\n  check(calc.sum(-3, 3) == 0, 'sum(-3, 3)');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Define `int sum(int a, int b) => a + b;` inside `mixin Adder`."
+      ]
+    },
+    {
+      "id": "mix-ex-2",
+      "title": "Keyword to Apply a Mixin",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to attach one or more mixins to a class.",
+      "promptText": "class Duck extends Bird ____ Swimmer, Flyer {}",
+      "expectedAnswer": "with",
+      "hints": [
+        "It comes after `extends` and before `implements`."
+      ]
+    }
+  ]
+}
