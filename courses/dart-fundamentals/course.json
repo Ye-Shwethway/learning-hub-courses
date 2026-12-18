@@ -3,6 +3,24 @@
   "language": "dart",
   "modules": [
     {
+      "id": "00-hello-dart",
+      "lessons": [
+        {
+          "exerciseFile": "modules/00-hello-dart/01-first-program.ex.json",
+          "id": "01-first-program",
+          "theoryFile": "modules/00-hello-dart/01-first-program.md",
+          "title": "Your First Dart Program"
+        },
+        {
+          "exerciseFile": "modules/00-hello-dart/02-comments-and-output.ex.json",
+          "id": "02-comments-and-output",
+          "theoryFile": "modules/00-hello-dart/02-comments-and-output.md",
+          "title": "Comments & Console Output"
+        }
+      ],
+      "title": "Hello, Dart!"
+    },
+    {
       "id": "01-variables-and-types",
       "lessons": [
         {
@@ -16,9 +34,93 @@
           "id": "02-strings",
           "theoryFile": "modules/01-variables-and-types/02-strings.md",
           "title": "Working with Strings"
+        },
+        {
+          "exerciseFile": "modules/01-variables-and-types/03-expressions-and-math.ex.json",
+          "id": "03-expressions-and-math",
+          "theoryFile": "modules/01-variables-and-types/03-expressions-and-math.md",
+          "title": "Expressions & Arithmetic"
+        },
+        {
+          "exerciseFile": "modules/01-variables-and-types/04-naming-and-mutation.ex.json",
+          "id": "04-naming-and-mutation",
+          "theoryFile": "modules/01-variables-and-types/04-naming-and-mutation.md",
+          "title": "Naming Rules, Increment & Constants"
         }
       ],
-      "title": "Variables & Data Types"
+      "title": "Expressions, Variables & Constants"
+    },
+    {
+      "id": "05-types-and-operations",
+      "lessons": [
+        {
+          "exerciseFile": "modules/05-types-and-operations/01-type-inference-and-conversion.ex.json",
+          "id": "01-type-inference-and-conversion",
+          "theoryFile": "modules/05-types-and-operations/01-type-inference-and-conversion.md",
+          "title": "Type Inference & Conversion"
+        },
+        {
+          "exerciseFile": "modules/05-types-and-operations/02-operators-and-casting.ex.json",
+          "id": "02-operators-and-casting",
+          "theoryFile": "modules/05-types-and-operations/02-operators-and-casting.md",
+          "title": "Type Checking, num, dynamic & Object"
+        },
+        {
+          "exerciseFile": "modules/05-types-and-operations/03-string-operations-and-unicode.ex.json",
+          "id": "03-string-operations-and-unicode",
+          "theoryFile": "modules/05-types-and-operations/03-string-operations-and-unicode.md",
+          "title": "String Immutability, Multi-line & Unicode"
+        }
+      ],
+      "title": "Types & Operations"
+    },
+    {
+      "id": "04-control-flow",
+      "lessons": [
+        {
+          "exerciseFile": "modules/04-control-flow/01-if-else.ex.json",
+          "id": "01-if-else",
+          "theoryFile": "modules/04-control-flow/01-if-else.md",
+          "title": "Making Decisions with if / else"
+        },
+        {
+          "exerciseFile": "modules/04-control-flow/02-boolean-logic-and-switch.ex.json",
+          "id": "02-boolean-logic-and-switch",
+          "theoryFile": "modules/04-control-flow/02-boolean-logic-and-switch.md",
+          "title": "Boolean Logic, Ternary, switch & enum"
+        },
+        {
+          "exerciseFile": "modules/04-control-flow/03-loops.ex.json",
+          "id": "03-loops",
+          "theoryFile": "modules/04-control-flow/03-loops.md",
+          "title": "Loops: while, do-while, for, break & continue"
+        }
+      ],
+      "title": "Control Flow"
+    },
+    {
+      "id": "03-functions",
+      "lessons": [
+        {
+          "exerciseFile": "modules/03-functions/01-functions.ex.json",
+          "id": "01-functions",
+          "theoryFile": "modules/03-functions/01-functions.md",
+          "title": "Writing Functions"
+        },
+        {
+          "exerciseFile": "modules/03-functions/02-parameters-and-scope.ex.json",
+          "id": "02-parameters-and-scope",
+          "theoryFile": "modules/03-functions/02-parameters-and-scope.md",
+          "title": "Optional, Named & Default Parameters"
+        },
+        {
+          "exerciseFile": "modules/03-functions/03-anonymous-and-arrow-functions.ex.json",
+          "id": "03-anonymous-and-arrow-functions",
+          "theoryFile": "modules/03-functions/03-anonymous-and-arrow-functions.md",
+          "title": "First-Class Functions, Closures & Arrow Syntax"
+        }
+      ],
+      "title": "Functions"
     },
     {
       "id": "02-collections",
@@ -31,30 +133,6 @@
         }
       ],
       "title": "Collections"
-    },
-    {
-      "id": "03-functions",
-      "lessons": [
-        {
-          "exerciseFile": "modules/03-functions/01-functions.ex.json",
-          "id": "01-functions",
-          "theoryFile": "modules/03-functions/01-functions.md",
-          "title": "Writing Functions"
-        }
-      ],
-      "title": "Functions"
-    },
-    {
-      "id": "04-control-flow",
-      "lessons": [
-        {
-          "exerciseFile": "modules/04-control-flow/01-if-else.ex.json",
-          "id": "01-if-else",
-          "theoryFile": "modules/04-control-flow/01-if-else.md",
-          "title": "Making Decisions with if / else"
-        }
-      ],
-      "title": "Control Flow"
     }
   ],
   "runner": {
@@ -67,5 +145,5 @@
     "timeoutSeconds": 10
   },
   "title": "Dart Fundamentals",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }
