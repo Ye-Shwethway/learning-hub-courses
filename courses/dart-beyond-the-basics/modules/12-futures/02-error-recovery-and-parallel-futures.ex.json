@@ -1,0 +1,19 @@
+{
+  "lessonId": "02-error-recovery-and-parallel-futures",
+  "exercises": [
+    {
+      "id": "fut-ex-2",
+      "title": "Fetch in Parallel with Fallback on Error",
+      "type": "code_runner",
+      "instructions": "Write `Future<List<int>> fetchAllSafe(List<Future<int> Function()> tasks, int fallback)` that runs all tasks concurrently with `Future.wait`, substituting `fallback` for any individual task that throws an error.",
+      "starterCode": "Future<List<int>> fetchAllSafe(\n  List<Future<int> Function()> tasks,\n  int fallback,\n) async {\n  // TODO: run concurrently and replace failing task results with fallback\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  final res = await fetchAllSafe([\n    () => Future.value(10),\n    () => Future<int>.error(Exception('boom')),\n    () => Future.delayed(const Duration(milliseconds: 5), () => 30),\n  ], -1);\n  check(res.length == 3 && res[0] == 10 && res[1] == -1 && res[2] == 30, 'parallel with fallback');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Wrap each task in a helper `() async { try { return await t(); } catch (_) { return fallback; } }()` and pass all of them to `Future.wait`."
+      ]
+    }
+  ]
+}

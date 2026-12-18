@@ -1,0 +1,36 @@
+{
+  "lessonId": "03-creating-futures-with-completer",
+  "exercises": [
+    {
+      "id": "fut-ex-3",
+      "title": "Bridge a Callback API with Completer",
+      "type": "code_runner",
+      "instructions": "Write `Future<int> fromCallback(void Function(void Function(int) onSuccess, void Function(Object) onError) starter)` using `Completer<int>` (import `dart:async`) so that calling `onSuccess(v)` completes the future with `v` and calling `onError(e)` completes it with error `e`.",
+      "starterCode": "import 'dart:async';\n\nFuture<int> fromCallback(\n  void Function(void Function(int) onSuccess, void Function(Object) onError) starter,\n) {\n  // TODO: use Completer<int>\n  throw UnimplementedError();\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  final v = await fromCallback((ok, err) => Future.microtask(() => ok(99)));\n  check(v == 99, 'completes with value');\n\n  var caught = false;\n  try {\n    await fromCallback((ok, err) => Future.microtask(() => err(const FormatException('bad'))));\n  } on FormatException {\n    caught = true;\n  }\n  check(caught, 'completes with error');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Create `final completer = Completer<int>();`, call `starter(completer.complete, completer.completeError);`, and return `completer.future;`."
+      ]
+    },
+    {
+      "id": "fut-ex-4",
+      "title": "Completing a Completer Twice",
+      "type": "quiz",
+      "instructions": "Choose what happens if `completer.complete(...)` is called more than once.",
+      "question": "What happens if you call `completer.complete(1)` and then `completer.complete(2)` on the same `Completer<int>`?",
+      "options": [
+        "The future's value is updated to `2`.",
+        "The second call is silently ignored.",
+        "It throws a `StateError` because a `Future` can only complete once.",
+        "It converts the `Future` into a `Stream`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "A `Future` represents a single eventual outcome."
+      ]
+    }
+  ]
+}

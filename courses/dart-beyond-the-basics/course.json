@@ -240,6 +240,30 @@
           "exerciseFile": "modules/11-concurrency/02-microtask-vs-event-queue.ex.json"
         }
       ]
+    },
+    {
+      "id": "12-futures",
+      "title": "Futures",
+      "lessons": [
+        {
+          "id": "01-futures-callbacks-and-async-await",
+          "title": "Futures, Callbacks & async/await in Depth",
+          "theoryFile": "modules/12-futures/01-futures-callbacks-and-async-await.md",
+          "exerciseFile": "modules/12-futures/01-futures-callbacks-and-async-await.ex.json"
+        },
+        {
+          "id": "02-error-recovery-and-parallel-futures",
+          "title": "Handling Future Errors & Parallel Future.wait",
+          "theoryFile": "modules/12-futures/02-error-recovery-and-parallel-futures.md",
+          "exerciseFile": "modules/12-futures/02-error-recovery-and-parallel-futures.ex.json"
+        },
+        {
+          "id": "03-creating-futures-with-completer",
+          "title": "Creating Futures From Scratch with Completer",
+          "theoryFile": "modules/12-futures/03-creating-futures-with-completer.md",
+          "exerciseFile": "modules/12-futures/03-creating-futures-with-completer.ex.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "lessonId": "01-futures-callbacks-and-async-await",
+  "exercises": [
+    {
+      "id": "fut-ex-1",
+      "title": "Chain Async Steps with async/await",
+      "type": "code_runner",
+      "instructions": "Write `Future<String> loadProfileSummary(Future<String> Function() fetchName, Future<int> Function(String) fetchScore)` that awaits `fetchName()`, then awaits `fetchScore(name)`, and returns `'$name: $score'`.",
+      "starterCode": "Future<String> loadProfileSummary(\n  Future<String> Function() fetchName,\n  Future<int> Function(String) fetchScore,\n) async {\n  // TODO\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  final out = await loadProfileSummary(\n    () => Future.value('Ada'),\n    (n) => Future.value(n.length * 10),\n  );\n  check(out == 'Ada: 30', 'chained async values');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "`final name = await fetchName(); final score = await fetchScore(name);`"
+      ]
+    }
+  ]
+}
