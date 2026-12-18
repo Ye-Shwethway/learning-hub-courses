@@ -7,12 +7,12 @@ HTTPS and never changes when a new course is added.
 ## Layout
 
 ```text
-schema/    JSON Schemas (Schema v1.1): course.schema.json, exercise.schema.json
+schema/    JSON Schemas (Schema v1.2): course.schema.json, exercise.schema.json
 tools/     validate_course.py — the shared validator (standalone + MCP pre-commit gate)
 courses/   one directory per course pack: courses/<course-id>/course.json + modules/
 ```
 
-## Schema v1.1 rules (binding)
+## Schema v1.2 rules (binding)
 
 1. **IDs are immutable once published** — course/module/lesson/exercise IDs key
    learner progress. Never rename an ID; add a new one and retire the old.
@@ -24,6 +24,11 @@ courses/   one directory per course pack: courses/<course-id>/course.json + modu
    per line, normalise line endings, ignore a single trailing newline.
 4. File layout must mirror the IDs: course dir == course id, module dir ==
    module id, theory/exercise file stems == lesson id.
+5. **Exercise types (v1.2):** `code_runner` (starterCode + validation),
+   `quiz` (question + options + correctIndex, graded locally by index),
+   `fill_blank` (promptText with exactly one `____` marker +
+   expectedAnswer, graded trim + case-insensitive + collapsed whitespace).
+   Fields must match the type — the validator enforces this (rules A9–A11).
 
 ## Validating a pack
 

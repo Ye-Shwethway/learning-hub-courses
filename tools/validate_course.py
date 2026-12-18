@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Learning Hub course pack validator — Schema v1.1 + audit rules.
+"""Learning Hub course pack validator — Schema v1.2 + audit rules.
 
 Validates one course pack directory (the directory containing course.json)
 against schema/course.schema.json and schema/exercise.schema.json, and
@@ -28,6 +28,19 @@ enforces the audited schema rules:
       app writes testCode verbatim to test_runner.dart, which imports
       the learner's solution.dart; without the import the harness does
       not compile.
+  A9. (v1.2) A quiz exercise's correctIndex must point inside its
+      options list (0 <= correctIndex < len(options)) — JSON Schema
+      cannot express this cross-field range.
+  A10. (v1.2) A fill_blank exercise's promptText must contain exactly
+      one '____' marker, and expectedAnswer must be non-empty after
+      trimming (the app grades trim + case-insensitive + collapsed
+      whitespace, so a whitespace-only answer could never be matched
+      intentionally).
+  A11. (v1.2) Exercise fields must match the exercise type: quiz and
+      fill_blank carry no starterCode/validation (no runner is
+      involved), and code_runner carries no question/options/
+      correctIndex/promptText/expectedAnswer. Mixed shapes are
+      authoring mistakes, not extensions.
 
 Usage:
     python3 validate_course.py <course-pack-dir> [--schema-dir <dir>]
@@ -161,6 +174,41 @@ def validate_pack(pack_dir, schema_dir=None) -> list[str]:
                     errors.append(f"A6: duplicate exercise id '{eid}' in lesson '{lid}'")
                 seen_exercises.add(eid)
 
+                # A11 (v1.2): fields must match the exercise type.
+                ex_type = ex.get("type")
+                foreign = {
+                    "code_runner": ("question", "options", "correctIndex", "promptText", "expectedAnswer"),
+                    "quiz": ("starterCode", "validation", "promptText", "expectedAnswer"),
+                    "fill_blank": ("starterCode", "validation", "question", "options", "correctIndex"),
+                }.get(ex_type, ())
+                for field in foreign:
+                    if field in ex:
+                        errors.append(
+                            f"A11: exercise '{eid}' (lesson '{lid}') is type '{ex_type}' but carries "
+                            f"'{field}', which belongs to another exercise type"
+                        )
+                if ex_type == "quiz":
+                    # A9: correctIndex must point inside options.
+                    options = ex.get("options") or []
+                    idx = ex.get("correctIndex")
+                    if not isinstance(idx, int) or not (0 <= idx < len(options)):
+                        errors.append(
+                            f"A9: exercise '{eid}' (lesson '{lid}') quiz correctIndex {idx!r} "
+                            f"is outside its {len(options)} options"
+                        )
+                elif ex_type == "fill_blank":
+                    # A10: exactly one blank marker; answer non-blank.
+                    markers = str(ex.get("promptText", "")).count("____")
+                    if markers != 1:
+                        errors.append(
+                            f"A10: exercise '{eid}' (lesson '{lid}') fill_blank promptText contains "
+                            f"{markers} '____' markers; exactly one is required"
+                        )
+                    if not str(ex.get("expectedAnswer", "")).strip():
+                        errors.append(
+                            f"A10: exercise '{eid}' (lesson '{lid}') fill_blank expectedAnswer is empty/whitespace"
+                        )
+
                 validation = ex.get("validation", {})
                 mode = validation.get("mode")
                 if mode == "test_harness":
@@ -208,7 +256,7 @@ def validate_pack(pack_dir, schema_dir=None) -> list[str]:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Validate a Learning Hub course pack (Schema v1.1).")
+    parser = argparse.ArgumentParser(description="Validate a Learning Hub course pack (Schema v1.2).")
     parser.add_argument("pack_dir", help="Course pack directory containing course.json")
     parser.add_argument("--schema-dir", default=None, help="Directory holding course.schema.json / exercise.schema.json")
     args = parser.parse_args(argv)

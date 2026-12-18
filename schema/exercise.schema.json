@@ -1,1 +1,196 @@
-{"$id":"https://github.com/Ye-Shwethway/learning-hub-courses/schema/exercise.schema.json","$schema":"http://json-schema.org/draft-07/schema#","additionalProperties":false,"properties":{"exercises":{"items":{"additionalProperties":false,"properties":{"hints":{"items":{"minLength":1,"type":"string"},"type":"array"},"id":{"description":"Exercise ID, unique within the lesson. Immutable once published.","pattern":"^[a-z0-9]+(-[a-z0-9]+)*$","type":"string"},"instructions":{"minLength":1,"type":"string"},"starterCode":{"type":"string"},"title":{"minLength":1,"type":"string"},"type":{"enum":["code_runner"],"type":"string"},"validation":{"additionalProperties":false,"allOf":[{"if":{"properties":{"mode":{"const":"stdout_exact"}}},"then":{"required":["expectedOutput"]}},{"if":{"properties":{"mode":{"const":"test_harness"}}},"then":{"required":["testCode"]}}],"properties":{"expectedOutput":{"type":"string"},"mode":{"enum":["stdout_exact","test_harness"],"type":"string"},"testCode":{"type":"string"}},"required":["mode"],"type":"object"}},"required":["id","title","type","instructions","starterCode","validation","hints"],"type":"object"},"minItems":1,"type":"array"},"lessonId":{"description":"Must equal the lesson ID in course.json and the file stem. Immutable once published.","pattern":"^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$","type":"string"}},"required":["lessonId","exercises"],"title":"Learning Hub Exercise File (Schema v1.1)","type":"object"}
+{
+  "$id": "https://github.com/Ye-Shwethway/learning-hub-courses/schema/exercise.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "properties": {
+    "exercises": {
+      "items": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "code_runner"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "starterCode",
+                "validation"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "quiz"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "question",
+                "options",
+                "correctIndex"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "fill_blank"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "promptText",
+                "expectedAnswer"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "correctIndex": {
+            "description": "Quiz only: index into options of the correct answer (range checked by validator rule A9).",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "expectedAnswer": {
+            "description": "Fill-blank only: expected answer; app compares after trim + case-insensitive + collapsed whitespace.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "hints": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Exercise ID, unique within the lesson. Immutable once published.",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "instructions": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "options": {
+            "description": "Quiz only: selectable options.",
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "promptText": {
+            "description": "Fill-blank only: prompt containing exactly one '____' marker (count checked by validator rule A10).",
+            "minLength": 1,
+            "type": "string"
+          },
+          "question": {
+            "description": "Quiz only: the question text.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "starterCode": {
+            "type": "string"
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "code_runner",
+              "quiz",
+              "fill_blank"
+            ],
+            "type": "string"
+          },
+          "validation": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "mode": {
+                      "const": "stdout_exact"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "expectedOutput"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "mode": {
+                      "const": "test_harness"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "testCode"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "expectedOutput": {
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "stdout_exact",
+                  "test_harness"
+                ],
+                "type": "string"
+              },
+              "testCode": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "instructions",
+          "hints"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "lessonId": {
+      "description": "Must equal the lesson ID in course.json and the file stem. Immutable once published.",
+      "pattern": "^[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lessonId",
+    "exercises"
+  ],
+  "title": "Learning Hub Exercise File (Schema v1.2)",
+  "type": "object"
+}
