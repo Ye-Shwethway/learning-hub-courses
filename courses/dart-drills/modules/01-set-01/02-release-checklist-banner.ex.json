@@ -1,0 +1,20 @@
+{
+  "lessonId": "02-release-checklist-banner",
+  "exercises": [
+    {
+      "id": "drill-02-ex-1",
+      "title": "Print the Framed Release Checklist",
+      "type": "code_runner",
+      "instructions": "Write a complete `void main()` program organized with `///` and `//` comments that prints the exact 7-line release checklist shown in the project brief, including `Result: \"READY\"` with literal double quotes.",
+      "starterCode": "/// Prints the pre-release checklist for Learning Hub.\nvoid main() {\n  // Header\n\n  // Steps\n\n  // Summary\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "=== Release Checklist ===\n1. Run static analysis\n2. Run all unit tests\n3. Build desktop bundle\n-------------------------\nApp: Learning Hub\nResult: \"READY\""
+      },
+      "hints": [
+        "Use single-quoted Dart strings (`'...'`) when printing text that contains literal double quotes (`\"READY\"`), e.g. `print('Result: \"READY\"');`.",
+        "Count the dashes in the divider line carefully: there are 25 `-` characters."
+      ]
+    }
+  ]
+}

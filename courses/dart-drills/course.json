@@ -22,6 +22,12 @@
           "title": "Drill 1: Clean Up a Noisy Status Card",
           "theoryFile": "modules/01-set-01/01-status-card-cleanup.md",
           "exerciseFile": "modules/01-set-01/01-status-card-cleanup.ex.json"
+        },
+        {
+          "id": "02-release-checklist-banner",
+          "title": "Drill 2: Multi-Section Release Checklist",
+          "theoryFile": "modules/01-set-01/02-release-checklist-banner.md",
+          "exerciseFile": "modules/01-set-01/02-release-checklist-banner.ex.json"
         }
       ]
     }
