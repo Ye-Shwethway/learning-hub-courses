@@ -288,6 +288,24 @@
           "exerciseFile": "modules/13-streams/03-creating-streams-async-star-and-controller.ex.json"
         }
       ]
+    },
+    {
+      "id": "14-isolates",
+      "title": "Isolates",
+      "lessons": [
+        {
+          "id": "01-isolate-run-and-one-way-ports",
+          "title": "Offloading CPU Work with Isolate.run & One-Way Ports",
+          "theoryFile": "modules/14-isolates/01-isolate-run-and-one-way-ports.md",
+          "exerciseFile": "modules/14-isolates/01-isolate-run-and-one-way-ports.ex.json"
+        },
+        {
+          "id": "02-two-way-isolate-communication",
+          "title": "Two-Way Isolate Communication with SendPort & ReceivePort",
+          "theoryFile": "modules/14-isolates/02-two-way-isolate-communication.md",
+          "exerciseFile": "modules/14-isolates/02-two-way-isolate-communication.ex.json"
+        }
+      ]
     }
   ]
 }

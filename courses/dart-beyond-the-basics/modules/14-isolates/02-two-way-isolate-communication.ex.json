@@ -1,0 +1,21 @@
+{
+  "lessonId": "02-two-way-isolate-communication",
+  "exercises": [
+    {
+      "id": "iso-ex-3",
+      "title": "Two-Way Request/Reply Worker Isolate",
+      "type": "code_runner",
+      "instructions": "Import `dart:isolate` and write `Future<List<int>> doubleAllInWorker(List<int> inputs)` that spawns a worker isolate via `Isolate.spawn`, performs a two-way `ReceivePort`/`SendPort` handshake, sends each integer in `inputs` to the worker, collects the doubled replies in order, closes ports cleanly, and returns the resulting `List<int>`.",
+      "starterCode": "import 'dart:isolate';\n\nFuture<List<int>> doubleAllInWorker(List<int> inputs) async {\n  // TODO: two-way Isolate.spawn + ReceivePort/SendPort handshake\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  final out = await doubleAllInWorker([2, 5, 11]);\n  check(out.length == 3 && out[0] == 4 && out[1] == 10 && out[2] == 22, 'doubles via two-way isolate');\n  final empty = await doubleAllInWorker([]);\n  check(empty.isEmpty, 'handles empty list');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Define a top-level `void _doublerWorker(SendPort mainSendPort)` function.",
+        "In the worker, create `workerPort = ReceivePort()`, send `workerPort.sendPort` first, and on `'stop'` call `workerPort.close()`.",
+        "On the main side, use `final events = mainPort.asBroadcastStream();` or a `StreamIterator(mainPort)` to read the worker `SendPort` first, then send each int and await its reply, then send `'stop'` and close `mainPort`."
+      ]
+    }
+  ]
+}

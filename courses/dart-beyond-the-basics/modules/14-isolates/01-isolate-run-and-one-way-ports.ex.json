@@ -1,0 +1,36 @@
+{
+  "lessonId": "01-isolate-run-and-one-way-ports",
+  "exercises": [
+    {
+      "id": "iso-ex-1",
+      "title": "Compute Factorial in a Background Isolate",
+      "type": "code_runner",
+      "instructions": "Import `dart:isolate` and write `Future<int> sumSquaresInIsolate(int n)` using `Isolate.run` to compute `1*1 + 2*2 + ... + n*n` on a worker isolate.",
+      "starterCode": "import 'dart:isolate';\n\nFuture<int> sumSquaresInIsolate(int n) {\n  // TODO: use Isolate.run\n  return Future.value(0);\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nFuture<void> main() async {\n  check(await sumSquaresInIsolate(3) == 14, '1+4+9 = 14');\n  check(await sumSquaresInIsolate(5) == 55, '1+4+9+16+25 = 55');\n  check(await sumSquaresInIsolate(0) == 0, '0 -> 0');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Wrap the loop inside `Isolate.run(() { ... })`."
+      ]
+    },
+    {
+      "id": "iso-ex-2",
+      "title": "Why Dart Isolates Avoid Data Races",
+      "type": "quiz",
+      "instructions": "Select the reason Dart isolates do not suffer from shared-memory race conditions.",
+      "question": "How do Dart isolates communicate with each other?",
+      "options": [
+        "By locking shared global variables with mutexes.",
+        "By passing messages over ports, because each isolate has its own isolated memory heap.",
+        "By writing to a shared SQLite database.",
+        "Isolates cannot communicate once spawned."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "That is literally why they are called *isolates*."
+      ]
+    }
+  ]
+}
