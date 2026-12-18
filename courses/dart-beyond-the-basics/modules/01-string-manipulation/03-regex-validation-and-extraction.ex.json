@@ -1,0 +1,33 @@
+{
+  "lessonId": "03-regex-validation-and-extraction",
+  "exercises": [
+    {
+      "id": "sm-ex-6",
+      "title": "Validate a Strong Password",
+      "type": "code_runner",
+      "instructions": "Write `bool isValidPassword(String password)` that returns `true` only if `password` is at least 8 characters long and contains at least one lowercase letter, one uppercase letter, and one digit.",
+      "starterCode": "bool isValidPassword(String password) {\n  // TODO: validate length >= 8, lowercase, uppercase, and digit\n  return false;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(isValidPassword('Dart2026'), 'valid password');\n  check(!isValidPassword('Dart26'), 'too short');\n  check(!isValidPassword('dart2026'), 'missing uppercase');\n  check(!isValidPassword('DART2026'), 'missing lowercase');\n  check(!isValidPassword('DartCode'), 'missing digit');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "You can check `password.length >= 8` and three small `RegExp` patterns: `r'[a-z]'`, `r'[A-Z]'`, and `r'[0-9]'`."
+      ]
+    },
+    {
+      "id": "sm-ex-7",
+      "title": "Extract Hashtags from Text",
+      "type": "code_runner",
+      "instructions": "Write `List<String> extractHashtags(String text)` that finds every `#word` token (letters, digits, or underscores after `#`) and returns the tag names **without** the leading `#`, in order of appearance.",
+      "starterCode": "List<String> extractHashtags(String text) {\n  // TODO: use RegExp.allMatches and a capture group\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final tags = extractHashtags('Learning #dart and #flutter_desktop in #2026!');\n  check(tags.length == 3 && tags[0] == 'dart' && tags[1] == 'flutter_desktop' && tags[2] == '2026', 'extracts all tags');\n  check(extractHashtags('No tags here').isEmpty, 'no tags');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use `RegExp(r'#(\\w+)')` and read `match.group(1)!` for each match."
+      ]
+    }
+  ]
+}

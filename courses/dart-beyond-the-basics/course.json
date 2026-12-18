@@ -1,0 +1,41 @@
+{
+  "id": "dart-beyond-the-basics",
+  "title": "Dart Apprentice: Beyond the Basics",
+  "language": "dart",
+  "version": "1.0.0",
+  "runner": {
+    "command": "dart",
+    "args": [
+      "run",
+      "{file}"
+    ],
+    "fileExtension": ".dart",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-string-manipulation",
+      "title": "String Manipulation",
+      "lessons": [
+        {
+          "id": "01-basic-string-manipulation",
+          "title": "Case, Trimming, Padding & Splitting",
+          "theoryFile": "modules/01-string-manipulation/01-basic-string-manipulation.md",
+          "exerciseFile": "modules/01-string-manipulation/01-basic-string-manipulation.ex.json"
+        },
+        {
+          "id": "02-building-strings-with-stringbuffer",
+          "title": "Building Strings Efficiently with StringBuffer",
+          "theoryFile": "modules/01-string-manipulation/02-building-strings-with-stringbuffer.md",
+          "exerciseFile": "modules/01-string-manipulation/02-building-strings-with-stringbuffer.ex.json"
+        },
+        {
+          "id": "03-regex-validation-and-extraction",
+          "title": "String Validation & Extracting Text with RegExp",
+          "theoryFile": "modules/01-string-manipulation/03-regex-validation-and-extraction.md",
+          "exerciseFile": "modules/01-string-manipulation/03-regex-validation-and-extraction.ex.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "lessonId": "01-basic-string-manipulation",
+  "exercises": [
+    {
+      "id": "sm-ex-1",
+      "title": "Format a Digital Clock Timestamp",
+      "type": "code_runner",
+      "instructions": "Write a function `String formatTime(int hours, int minutes, int seconds)` that returns a `HH:MM:SS` string where each component is zero-padded to 2 digits using `padLeft`.",
+      "starterCode": "String formatTime(int hours, int minutes, int seconds) {\n  // TODO: format as HH:MM:SS\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(formatTime(9, 5, 3) == '09:05:03', 'single-digit padding');\n  check(formatTime(14, 30, 0) == '14:30:00', 'mixed digits');\n  check(formatTime(0, 0, 59) == '00:00:59', 'midnight');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Convert each integer with `.toString().padLeft(2, '0')`.",
+        "Join the three padded parts with `:`."
+      ]
+    },
+    {
+      "id": "sm-ex-2",
+      "title": "Normalize a CSV Tag List",
+      "type": "code_runner",
+      "instructions": "Write a function `List<String> normalizeTags(String rawCsv)` that splits `rawCsv` on commas, trims whitespace from each entry, converts each to lowercase, and omits any empty entries.",
+      "starterCode": "List<String> normalizeTags(String rawCsv) {\n  // TODO: split, trim, lowercase, and drop empties\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final r1 = normalizeTags(' Dart , FLUTTER, , Server ');\n  check(r1.length == 3 && r1[0] == 'dart' && r1[1] == 'flutter' && r1[2] == 'server', 'trims and lowercases');\n  final r2 = normalizeTags('  ,  ');\n  check(r2.isEmpty, 'drops all empty entries');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Split on `,`, then trim and lowercase each item.",
+        "Filter out items where `isEmpty` is true."
+      ]
+    },
+    {
+      "id": "sm-ex-3",
+      "title": "Immutability of String Operations",
+      "type": "quiz",
+      "instructions": "Choose the statement that accurately describes Dart string methods.",
+      "question": "What happens when you call `name.toUpperCase()` on a Dart `String` variable `name`?",
+      "options": [
+        "It mutates `name` in place and returns `void`.",
+        "It returns a new `String` and leaves `name` unchanged.",
+        "It throws an error unless `name` was declared with `var`.",
+        "It only changes the first character of `name`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Strings in Dart are immutable."
+      ]
+    }
+  ]
+}

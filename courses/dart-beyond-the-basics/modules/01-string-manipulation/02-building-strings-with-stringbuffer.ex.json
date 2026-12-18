@@ -1,0 +1,31 @@
+{
+  "lessonId": "02-building-strings-with-stringbuffer",
+  "exercises": [
+    {
+      "id": "sm-ex-4",
+      "title": "Build a Numbered Markdown List",
+      "type": "code_runner",
+      "instructions": "Write a function `String buildNumberedList(List<String> items)` using `StringBuffer` that returns lines formatted as `1. first`, `2. second`, etc., separated by `\\n` with no trailing newline. Return `''` for an empty list.",
+      "starterCode": "String buildNumberedList(List<String> items) {\n  // TODO: build numbered list using StringBuffer\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(buildNumberedList([]) == '', 'empty list');\n  check(buildNumberedList(['Alpha']) == '1. Alpha', 'single item');\n  check(buildNumberedList(['One', 'Two', 'Three']) == '1. One\\n2. Two\\n3. Three', 'three items');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Loop with an index `i` from `0` to `items.length - 1`.",
+        "Write `'\\n'` before items when `i > 0` so there is no trailing newline."
+      ]
+    },
+    {
+      "id": "sm-ex-5",
+      "title": "StringBuffer Finalization Method",
+      "type": "fill_blank",
+      "instructions": "Fill in the method name that turns a `StringBuffer` into a `String`.",
+      "promptText": "final output = buffer.____();",
+      "expectedAnswer": "toString",
+      "hints": [
+        "It is the standard Dart method for converting an object to its String representation."
+      ]
+    }
+  ]
+}
