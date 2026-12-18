@@ -84,6 +84,24 @@
           "exerciseFile": "modules/03-inheritance/03-runtime-types-and-composition.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-abstract-classes",
+      "title": "Abstract Classes",
+      "lessons": [
+        {
+          "id": "01-defining-abstract-classes",
+          "title": "Defining Abstract Classes & Methods",
+          "theoryFile": "modules/04-abstract-classes/01-defining-abstract-classes.md",
+          "exerciseFile": "modules/04-abstract-classes/01-defining-abstract-classes.ex.json"
+        },
+        {
+          "id": "02-concrete-subclasses-and-contracts",
+          "title": "Concrete Subclasses & Abstract Contracts",
+          "theoryFile": "modules/04-abstract-classes/02-concrete-subclasses-and-contracts.md",
+          "exerciseFile": "modules/04-abstract-classes/02-concrete-subclasses-and-contracts.ex.json"
+        }
+      ]
     }
   ]
 }

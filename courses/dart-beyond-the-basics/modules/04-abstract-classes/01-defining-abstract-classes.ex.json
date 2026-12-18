@@ -1,0 +1,37 @@
+{
+  "lessonId": "01-defining-abstract-classes",
+  "exercises": [
+    {
+      "id": "abs-ex-1",
+      "title": "Abstract Shape with Circle and Rectangle",
+      "type": "code_runner",
+      "instructions": "Define `abstract class Shape` with an abstract getter `double get area;`. Then implement `class Rectangle extends Shape` (`width`, `height`) and `class Square extends Shape` (`side`). Also write `double totalArea(List<Shape> shapes)` returning the sum of areas.",
+      "starterCode": "abstract class Shape {\n  double get area;\n}\n\nclass Rectangle extends Shape {\n  // TODO\n}\n\nclass Square extends Shape {\n  // TODO\n}\n\ndouble totalArea(List<Shape> shapes) {\n  // TODO\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final r = Rectangle(3, 4);\n  final s = Square(5);\n  check(r.area == 12.0, 'rectangle area');\n  check(s.area == 25.0, 'square area');\n  check(totalArea([r, s]) == 37.0, 'totalArea polymorphism');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "`Rectangle(this.width, this.height);` with `@override double get area => width * height;`.",
+        "`Square(this.side);` with `@override double get area => side * side;`."
+      ]
+    },
+    {
+      "id": "abs-ex-2",
+      "title": "Instantiating an Abstract Class",
+      "type": "quiz",
+      "instructions": "Choose what happens if you attempt to construct an abstract class directly.",
+      "question": "If `abstract class Storage {}` is declared, what happens when you write `final s = Storage();`?",
+      "options": [
+        "It creates an empty `Storage` object.",
+        "It causes a compile-time error because abstract classes cannot be instantiated.",
+        "It throws a `NullThrownError` at runtime.",
+        "It instantiates the first subclass alphabetically."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Abstract classes exist to be subclassed or implemented, not instantiated directly."
+      ]
+    }
+  ]
+}

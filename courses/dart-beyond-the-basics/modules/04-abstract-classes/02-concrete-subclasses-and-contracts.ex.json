@@ -1,0 +1,20 @@
+{
+  "lessonId": "02-concrete-subclasses-and-contracts",
+  "exercises": [
+    {
+      "id": "abs-ex-3",
+      "title": "Abstract Storage with Local and Cloud Implementations",
+      "type": "code_runner",
+      "instructions": "Define `abstract class Storage` with `void save(String data);` and `String retrieve();`. Implement `class LocalStorage extends Storage` (stores `data` in an in-memory field, defaulting to `''`) and `class CloudStorage extends Storage` (prefixes saved data with `'cloud:'` when retrieved, or `''` if nothing was saved yet).",
+      "starterCode": "abstract class Storage {\n  void save(String data);\n  String retrieve();\n}\n\nclass LocalStorage extends Storage {\n  // TODO\n}\n\nclass CloudStorage extends Storage {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  Storage local = LocalStorage();\n  check(local.retrieve() == '', 'local default empty');\n  local.save('notes');\n  check(local.retrieve() == 'notes', 'local save/retrieve');\n\n  Storage cloud = CloudStorage();\n  check(cloud.retrieve() == '', 'cloud default empty');\n  cloud.save('backup');\n  check(cloud.retrieve() == 'cloud:backup', 'cloud prefix');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Keep a private `String _data = '';` in each subclass.",
+        "In `CloudStorage.retrieve()`, return `_data.isEmpty ? '' : 'cloud:$_data'`."
+      ]
+    }
+  ]
+}
