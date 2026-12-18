@@ -1,0 +1,36 @@
+{
+  "lessonId": "01-enum-constructors-fields-methods",
+  "exercises": [
+    {
+      "id": "een-ex-1",
+      "title": "HTTP Status Enhanced Enum",
+      "type": "code_runner",
+      "instructions": "Create an enhanced `enum HttpStatus` with values `ok(200, 'OK')`, `notFound(404, 'Not Found')`, and `serverError(500, 'Server Error')`. Store `final int code;` and `final String label;`, and add a getter `bool get isSuccess => code >= 200 && code < 300;`.",
+      "starterCode": "enum HttpStatus {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(HttpStatus.ok.code == 200 && HttpStatus.ok.label == 'OK', 'ok fields');\n  check(HttpStatus.ok.isSuccess, 'ok isSuccess');\n  check(!HttpStatus.notFound.isSuccess && HttpStatus.notFound.code == 404, 'notFound');\n  check(!HttpStatus.serverError.isSuccess && HttpStatus.serverError.label == 'Server Error', 'serverError');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "End the list of values with `;` before `const HttpStatus(this.code, this.label);`."
+      ]
+    },
+    {
+      "id": "een-ex-2",
+      "title": "Enhanced Enum Constructor Requirement",
+      "type": "quiz",
+      "instructions": "Select the required modifier for generative constructors in an enhanced enum.",
+      "question": "What modifier must a generative constructor on an enhanced `enum` have in Dart?",
+      "options": [
+        "`factory`",
+        "`const`",
+        "`static`",
+        "`late`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Enum values are compile-time constants."
+      ]
+    }
+  ]
+}

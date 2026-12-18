@@ -1,0 +1,19 @@
+{
+  "lessonId": "02-enums-interfaces-and-operators",
+  "exercises": [
+    {
+      "id": "een-ex-3",
+      "title": "Day Enum with + Operator",
+      "type": "code_runner",
+      "instructions": "Create `enum Day` with `monday, tuesday, wednesday, thursday, friday, saturday, sunday;` and implement `Day operator +(int days)` that wraps around `Day.values` (handling positive and negative offsets cleanly via `%`).",
+      "starterCode": "enum Day {\n  monday, tuesday, wednesday, thursday, friday, saturday, sunday;\n\n  Day operator +(int days) {\n    // TODO\n    return this;\n  }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(Day.monday + 2 == Day.wednesday, 'monday + 2');\n  check(Day.friday + 3 == Day.monday, 'wrap forward');\n  check(Day.monday + -1 == Day.sunday, 'wrap backward');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "In Dart, `(index + days) % Day.values.length` always returns a non-negative Euclidean remainder!"
+      ]
+    }
+  ]
+}

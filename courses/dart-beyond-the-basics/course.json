@@ -180,6 +180,24 @@
           "exerciseFile": "modules/08-generics/03-bounded-generics.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-enhanced-enums",
+      "title": "Enhanced Enums",
+      "lessons": [
+        {
+          "id": "01-enum-constructors-fields-methods",
+          "title": "Enum Constructors, Fields & Methods",
+          "theoryFile": "modules/09-enhanced-enums/01-enum-constructors-fields-methods.md",
+          "exerciseFile": "modules/09-enhanced-enums/01-enum-constructors-fields-methods.ex.json"
+        },
+        {
+          "id": "02-enums-interfaces-and-operators",
+          "title": "Enums Implementing Interfaces & Operators",
+          "theoryFile": "modules/09-enhanced-enums/02-enums-interfaces-and-operators.md",
+          "exerciseFile": "modules/09-enhanced-enums/02-enums-interfaces-and-operators.ex.json"
+        }
+      ]
     }
   ]
 }
