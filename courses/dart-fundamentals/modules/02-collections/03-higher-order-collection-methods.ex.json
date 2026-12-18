@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-higher-order-collection-methods",
+  "exercises": [
+    {
+      "id": "ho-ex-1",
+      "title": "Step 1: Filter & Transform Pipeline",
+      "type": "code_runner",
+      "instructions": "Write a function `loudLongWords(List<String> words)` that keeps only words with `length >= 4` and converts them to uppercase, returning a `List<String>`. Do NOT write `main()`.",
+      "starterCode": "List<String> loudLongWords(List<String> words) {\n  // Chain .where(...) and .map(...) then .toList().\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final out = loudLongWords(['hi', 'dart', 'is', 'great']);\n  check(out.length == 2 && out[0] == 'DART' && out[1] == 'GREAT', 'pipeline');\n  check(loudLongWords(['a', 'bb']).isEmpty, 'noneMatch');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "return words.where((w) => w.length >= 4).map((w) => w.toUpperCase()).toList();"
+      ]
+    },
+    {
+      "id": "ho-ex-2",
+      "title": "Step 2: Product with `fold`",
+      "type": "code_runner",
+      "instructions": "Write a function `productOf(List<int> nums)` using `fold` that multiplies all numbers in `nums` together (returning `1` for an empty list). Do NOT write `main()`.",
+      "starterCode": "int productOf(List<int> nums) {\n  // Use nums.fold(1, ...) to compute the product.\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(productOf([2, 3, 4]) == 24, 'prod24');\n  check(productOf([]) == 1, 'emptyIsOne');\n  check(productOf([5]) == 5, 'single');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "return nums.fold(1, (acc, n) => acc * n);"
+      ]
+    },
+    {
+      "id": "ho-quiz-1",
+      "title": "Step 3: `fold` vs `reduce` on Empty Lists",
+      "type": "quiz",
+      "instructions": "Compare how `fold` and `reduce` behave when called on an empty list.",
+      "question": "Why is `fold` safer than `reduce` when a list might be empty?",
+      "options": [
+        "fold automatically skips null values.",
+        "fold takes an explicit initial value, whereas reduce throws a StateError on an empty collection.",
+        "reduce only works on Sets, not Lists.",
+        "fold runs in parallel on multiple threads."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "reduce has no initial accumulator to return when there is no first element."
+      ]
+    }
+  ]
+}

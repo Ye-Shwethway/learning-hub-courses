@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-sets-and-collection-operators",
+  "exercises": [
+    {
+      "id": "set-ex-1",
+      "title": "Step 1: Shared Tags",
+      "type": "code_runner",
+      "instructions": "Write a function `sharedTags(Set<String> a, Set<String> b)` that returns a `Set<String>` containing only the tags present in **both** `a` and `b`. Do NOT write `main()`.",
+      "starterCode": "Set<String> sharedTags(Set<String> a, Set<String> b) {\n  // Return the intersection of a and b.\n  return <String>{};\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final r = sharedTags({'dart', 'flutter', 'ui'}, {'flutter', 'web', 'dart'});\n  check(r.length == 2 && r.contains('dart') && r.contains('flutter'), 'overlap');\n  check(sharedTags({'a'}, {'b'}).isEmpty, 'disjoint');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use Set's built-in intersection method: return a.intersection(b);"
+      ]
+    },
+    {
+      "id": "set-ex-2",
+      "title": "Step 2: Collection `if` & Spread",
+      "type": "code_runner",
+      "instructions": "Write a function `buildMenu(List<String> mains, {required bool includeDessert})` that returns a new list starting with `'soup'`, spreading `mains`, and appending `'cake'` only when `includeDessert` is `true`. Do NOT write `main()`.",
+      "starterCode": "List<String> buildMenu(List<String> mains, {required bool includeDessert}) {\n  // Build and return the menu using ... and collection if.\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final m1 = buildMenu(['rice', 'curry'], includeDessert: true);\n  check(m1.join(',') == 'soup,rice,curry,cake', 'withDessert');\n  final m2 = buildMenu(['noodles'], includeDessert: false);\n  check(m2.join(',') == 'soup,noodles', 'noDessert');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "return ['soup', ...mains, if (includeDessert) 'cake'];"
+      ]
+    },
+    {
+      "id": "set-fill-1",
+      "title": "Step 3: Spread Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in Dart's spread operator to unpack `more` into `combined`.",
+      "promptText": "final combined = [1, 2, ____more];",
+      "expectedAnswer": "...",
+      "hints": [
+        "Three dots placed immediately before the collection name."
+      ]
+    }
+  ]
+}
