@@ -138,6 +138,24 @@
           "exerciseFile": "modules/06-mixins/02-constrained-mixins-and-composition.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-extension-methods",
+      "title": "Extension Methods",
+      "lessons": [
+        {
+          "id": "01-extending-strings-and-ints",
+          "title": "Extension Syntax on String & int",
+          "theoryFile": "modules/07-extension-methods/01-extending-strings-and-ints.md",
+          "exerciseFile": "modules/07-extension-methods/01-extending-strings-and-ints.ex.json"
+        },
+        {
+          "id": "02-generic-and-domain-extensions",
+          "title": "Generic Extensions & Static Dispatch",
+          "theoryFile": "modules/07-extension-methods/02-generic-and-domain-extensions.md",
+          "exerciseFile": "modules/07-extension-methods/02-generic-and-domain-extensions.ex.json"
+        }
+      ]
     }
   ]
 }

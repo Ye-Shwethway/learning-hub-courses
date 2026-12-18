@@ -1,0 +1,36 @@
+{
+  "lessonId": "02-generic-and-domain-extensions",
+  "exercises": [
+    {
+      "id": "ext-ex-3",
+      "title": "Generic List Second Element Extension",
+      "type": "code_runner",
+      "instructions": "Write `extension ListExtras<T> on List<T>` with a getter `T? get secondOrNull` that returns the element at index `1` if the list has at least 2 elements, or `null` otherwise.",
+      "starterCode": "extension ListExtras<T> on List<T> {\n  T? get secondOrNull => null;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check([10, 20, 30].secondOrNull == 20, 'int list');\n  check(['only'].secondOrNull == null, 'length 1');\n  check(<String>[].secondOrNull == null, 'empty');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Check `length < 2 ? null : this[1]`."
+      ]
+    },
+    {
+      "id": "ext-ex-4",
+      "title": "Extension Methods with dynamic",
+      "type": "quiz",
+      "instructions": "Choose what happens when calling an extension method on a `dynamic` variable.",
+      "question": "If you define `extension Ex on String { int get doubledLength => length * 2; }` and write `dynamic s = 'hi'; print(s.doubledLength);`, what happens?",
+      "options": [
+        "It prints `4` normally.",
+        "It fails at runtime with `NoSuchMethodError` because extensions are resolved statically.",
+        "It returns `null`.",
+        "Dart automatically casts `s` to `String`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Extensions are syntactic sugar resolved at compile time from the static type."
+      ]
+    }
+  ]
+}

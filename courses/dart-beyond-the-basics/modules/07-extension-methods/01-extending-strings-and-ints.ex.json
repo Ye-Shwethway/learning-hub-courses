@@ -1,0 +1,33 @@
+{
+  "lessonId": "01-extending-strings-and-ints",
+  "exercises": [
+    {
+      "id": "ext-ex-1",
+      "title": "String Encode & Decode Extension",
+      "type": "code_runner",
+      "instructions": "Write `extension SecretCode on String` with two getters: `String get encoded` (shifts each code unit forward by `+1`) and `String get decoded` (shifts each code unit backward by `-1`).",
+      "starterCode": "extension SecretCode on String {\n  String get encoded => '';\n  String get decoded => '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check('abc'.encoded == 'bcd', 'abc -> bcd');\n  check('bcd'.decoded == 'abc', 'bcd -> abc');\n  check('Dart!'.encoded.decoded == 'Dart!', 'round-trip');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use a private helper `String _shift(int step)` with `StringBuffer` and `runes`."
+      ]
+    },
+    {
+      "id": "ext-ex-2",
+      "title": "Int Minutes & Seconds Extension",
+      "type": "code_runner",
+      "instructions": "Write `extension IntDuration on int` adding getters `Duration get minutes` and `Duration get hours` returning `Duration(minutes: this)` and `Duration(hours: this)`.",
+      "starterCode": "extension IntDuration on int {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(3.minutes == const Duration(minutes: 3), '3.minutes');\n  check(2.hours == const Duration(hours: 2), '2.hours');\n  check((1.hours + 30.minutes).inMinutes == 90, 'combined durations');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "`Duration get minutes => Duration(minutes: this);`"
+      ]
+    }
+  ]
+}
