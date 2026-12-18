@@ -1,0 +1,19 @@
+{
+  "lessonId": "02-overriding-and-hierarchies",
+  "exercises": [
+    {
+      "id": "inh-ex-3",
+      "title": "Multi-Level Override with super",
+      "type": "code_runner",
+      "instructions": "Create a 3-level hierarchy: `Fruit(this.color)` with `String describe() => 'A $color fruit'`, `Melon extends Fruit` overriding `describe()` to return `'${super.describe()} (melon)'`, and `Watermelon extends Melon` overriding `describe()` to return `'${super.describe()} with seeds'`.",
+      "starterCode": "class Fruit {\n  Fruit(this.color);\n  final String color;\n  String describe() => '';\n}\n\nclass Melon extends Fruit {\n  Melon(super.color);\n}\n\nclass Watermelon extends Melon {\n  Watermelon(super.color);\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(Fruit('yellow').describe() == 'A yellow fruit', 'Fruit');\n  check(Melon('orange').describe() == 'A orange fruit (melon)', 'Melon');\n  check(Watermelon('green').describe() == 'A green fruit (melon) with seeds', 'Watermelon');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use `@override` and call `super.describe()` in `Melon` and `Watermelon`."
+      ]
+    }
+  ]
+}

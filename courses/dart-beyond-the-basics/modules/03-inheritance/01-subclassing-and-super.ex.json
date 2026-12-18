@@ -1,0 +1,30 @@
+{
+  "lessonId": "01-subclassing-and-super",
+  "exercises": [
+    {
+      "id": "inh-ex-1",
+      "title": "Fruit and Melon Subclass",
+      "type": "code_runner",
+      "instructions": "Create a class `Fruit` with `final String color;` and a method `String describeColor()` returning `'This fruit is $color.'`. Then create `class Melon extends Fruit` forwarding `super.color` in its constructor.",
+      "starterCode": "class Fruit {\n  // TODO\n}\n\nclass Melon extends Fruit {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final f = Fruit('red');\n  final m = Melon('green');\n  check(f.describeColor() == 'This fruit is red.', 'Fruit describeColor');\n  check(m is Fruit, 'Melon is Fruit');\n  check(m.describeColor() == 'This fruit is green.', 'Melon inherits describeColor');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use `Fruit(this.color);` and `Melon(super.color);`."
+      ]
+    },
+    {
+      "id": "inh-ex-2",
+      "title": "Keyword for Single Inheritance",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to inherit from a superclass in Dart.",
+      "promptText": "class Student ____ Person {}",
+      "expectedAnswer": "extends",
+      "hints": [
+        "Dart uses the same inheritance keyword as Java."
+      ]
+    }
+  ]
+}

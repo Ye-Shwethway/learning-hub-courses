@@ -60,6 +60,30 @@
           "exerciseFile": "modules/02-anonymous-functions/03-closures-and-scope.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-inheritance",
+      "title": "Inheritance",
+      "lessons": [
+        {
+          "id": "01-subclassing-and-super",
+          "title": "Creating Subclasses & Forwarding to super",
+          "theoryFile": "modules/03-inheritance/01-subclassing-and-super.md",
+          "exerciseFile": "modules/03-inheritance/01-subclassing-and-super.ex.json"
+        },
+        {
+          "id": "02-overriding-and-hierarchies",
+          "title": "Overriding Methods & Multi-Level Hierarchies",
+          "theoryFile": "modules/03-inheritance/02-overriding-and-hierarchies.md",
+          "exerciseFile": "modules/03-inheritance/02-overriding-and-hierarchies.ex.json"
+        },
+        {
+          "id": "03-runtime-types-and-composition",
+          "title": "Runtime Type Checks & Composition Over Inheritance",
+          "theoryFile": "modules/03-inheritance/03-runtime-types-and-composition.md",
+          "exerciseFile": "modules/03-inheritance/03-runtime-types-and-composition.ex.json"
+        }
+      ]
     }
   ]
 }

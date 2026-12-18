@@ -1,0 +1,36 @@
+{
+  "lessonId": "03-runtime-types-and-composition",
+  "exercises": [
+    {
+      "id": "inh-ex-4",
+      "title": "Count Subclass Instances with is",
+      "type": "code_runner",
+      "instructions": "Given `class Animal {}`, `class Dog extends Animal {}`, and `class Cat extends Animal {}`, write `int countDogs(List<Animal> animals)` that returns how many elements are `Dog` instances.",
+      "starterCode": "class Animal {}\nclass Dog extends Animal {}\nclass Cat extends Animal {}\n\nint countDogs(List<Animal> animals) {\n  // TODO: count elements where item is Dog\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  check(countDogs([Dog(), Cat(), Dog(), Animal()]) == 2, 'two dogs');\n  check(countDogs([Cat(), Animal()]) == 0, 'zero dogs');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use `animals.whereType<Dog>().length` or `animals.where((a) => a is Dog).length`."
+      ]
+    },
+    {
+      "id": "inh-ex-5",
+      "title": "Composition vs Deep Inheritance",
+      "type": "quiz",
+      "instructions": "Select the best architectural reason to prefer composition over deep inheritance.",
+      "question": "Why does *Dart Apprentice: Beyond the Basics* recommend composition (holding roles in a `List<Role>`) for a `Person` who can be both an athlete and a musician?",
+      "options": [
+        "Dart does not support `extends` on more than 2 levels.",
+        "Single inheritance prevents extending two classes at once, and roles can change dynamically at runtime with composition.",
+        "Composition executes 10x faster in the Dart VM.",
+        "Subclasses cannot have constructors."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think about single inheritance and changing roles over time."
+      ]
+    }
+  ]
+}
