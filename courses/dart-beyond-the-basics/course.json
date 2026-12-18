@@ -102,6 +102,24 @@
           "exerciseFile": "modules/04-abstract-classes/02-concrete-subclasses-and-contracts.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-interfaces",
+      "title": "Interfaces",
+      "lessons": [
+        {
+          "id": "01-coding-interfaces-with-implements",
+          "title": "Coding Interfaces with implements",
+          "theoryFile": "modules/05-interfaces/01-coding-interfaces-with-implements.md",
+          "exerciseFile": "modules/05-interfaces/01-coding-interfaces-with-implements.ex.json"
+        },
+        {
+          "id": "02-extending-vs-implementing",
+          "title": "Extending vs Implementing & Multiple Interfaces",
+          "theoryFile": "modules/05-interfaces/02-extending-vs-implementing.md",
+          "exerciseFile": "modules/05-interfaces/02-extending-vs-implementing.ex.json"
+        }
+      ]
     }
   ]
 }

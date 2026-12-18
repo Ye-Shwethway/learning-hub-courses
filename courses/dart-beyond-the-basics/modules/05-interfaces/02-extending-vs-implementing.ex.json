@@ -1,0 +1,36 @@
+{
+  "lessonId": "02-extending-vs-implementing",
+  "exercises": [
+    {
+      "id": "int-ex-3",
+      "title": "Implement Multiple Interfaces",
+      "type": "code_runner",
+      "instructions": "Given `abstract class Printable { String format(); }` and `abstract class Identifiable { String get id; }`, create `class Ticket implements Printable, Identifiable` taking `(this.id, this.title)` where `format()` returns `'[$id] $title'`.",
+      "starterCode": "abstract class Printable {\n  String format();\n}\n\nabstract class Identifiable {\n  String get id;\n}\n\nclass Ticket implements Printable, Identifiable {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final t = Ticket('T-42', 'Fix login');\n  check(t is Printable && t is Identifiable, 'implements both');\n  check(t.id == 'T-42', 'id getter');\n  check(t.format() == '[T-42] Fix login', 'format output');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "`@override final String id;` satisfies `String get id;`."
+      ]
+    },
+    {
+      "id": "int-ex-4",
+      "title": "Extending vs Implementing Rule",
+      "type": "quiz",
+      "instructions": "Select the true statement about `implements` in Dart.",
+      "question": "If `class B implements A` and `A` has a concrete method `void greet() => print('Hi');`, what must `B` do?",
+      "options": [
+        "Nothing — `B` automatically inherits `greet()`.",
+        "`B` must provide its own implementation of `greet()`.",
+        "`B` can call `super.greet()` to reuse `A`'s body.",
+        "`A` must be marked `abstract` or `implements` will not compile."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`implements` copies only the interface contract, never the method bodies."
+      ]
+    }
+  ]
+}

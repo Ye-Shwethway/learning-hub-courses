@@ -1,0 +1,30 @@
+{
+  "lessonId": "01-coding-interfaces-with-implements",
+  "exercises": [
+    {
+      "id": "int-ex-1",
+      "title": "Bottle Interface with Factory Constructor",
+      "type": "code_runner",
+      "instructions": "Define `abstract class Bottle` with `String open();` and a `factory Bottle() => SodaBottle();` constructor. Implement `class SodaBottle implements Bottle` whose `open()` returns `'Fizz fizz'`.",
+      "starterCode": "abstract class Bottle {\n  // TODO: factory constructor and open()\n}\n\nclass SodaBottle implements Bottle {\n  // TODO\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final Bottle bottle = Bottle();\n  check(bottle is SodaBottle, 'factory returns SodaBottle');\n  check(bottle.open() == 'Fizz fizz', 'open returns Fizz fizz');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Add `factory Bottle() => SodaBottle();` inside `abstract class Bottle`."
+      ]
+    },
+    {
+      "id": "int-ex-2",
+      "title": "Keyword to Implement an Interface",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to promise a class provides every member of an interface.",
+      "promptText": "class FakeRepo ____ DataRepository {}",
+      "expectedAnswer": "implements",
+      "hints": [
+        "Unlike `extends`, this keyword does not inherit method bodies."
+      ]
+    }
+  ]
+}
