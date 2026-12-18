@@ -36,6 +36,30 @@
           "exerciseFile": "modules/01-string-manipulation/03-regex-validation-and-extraction.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-anonymous-functions",
+      "title": "Anonymous Functions",
+      "lessons": [
+        {
+          "id": "01-functions-as-values-and-collections",
+          "title": "Functions as Values & Higher-Order Collections",
+          "theoryFile": "modules/02-anonymous-functions/01-functions-as-values-and-collections.md",
+          "exerciseFile": "modules/02-anonymous-functions/01-functions-as-values-and-collections.ex.json"
+        },
+        {
+          "id": "02-callbacks-and-tear-offs",
+          "title": "Callback Functions, Typedefs & Tear-Offs",
+          "theoryFile": "modules/02-anonymous-functions/02-callbacks-and-tear-offs.md",
+          "exerciseFile": "modules/02-anonymous-functions/02-callbacks-and-tear-offs.ex.json"
+        },
+        {
+          "id": "03-closures-and-scope",
+          "title": "Closures & Lexical Scope",
+          "theoryFile": "modules/02-anonymous-functions/03-closures-and-scope.md",
+          "exerciseFile": "modules/02-anonymous-functions/03-closures-and-scope.ex.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "lessonId": "02-callbacks-and-tear-offs",
+  "exercises": [
+    {
+      "id": "af-ex-3",
+      "title": "Button with Optional Callback",
+      "type": "code_runner",
+      "instructions": "Create a class `ActionButton` with `final String label;` and an optional callback `final void Function(String label)? onPressed;`. Add a `void press()` method that invokes `onPressed?.call(label)`.",
+      "starterCode": "class ActionButton {\n  // TODO: label, optional onPressed callback, and press()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  String? clicked;\n  final save = ActionButton(label: 'Save', onPressed: (l) => clicked = l);\n  save.press();\n  check(clicked == 'Save', 'invokes callback with label');\n\n  final disabled = ActionButton(label: 'Cancel');\n  disabled.press(); // must not throw\n  check(disabled.label == 'Cancel', 'null callback safe');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use named parameters in the constructor: `ActionButton({required this.label, this.onPressed});`.",
+        "Call `onPressed?.call(label);` inside `press()`."
+      ]
+    },
+    {
+      "id": "af-ex-4",
+      "title": "Choosing fold vs reduce",
+      "type": "quiz",
+      "instructions": "Pick the correct difference between `fold` and `reduce` on a Dart `List`.",
+      "question": "Why is `fold` safer than `reduce` when summing a list that might be empty?",
+      "options": [
+        "`reduce` only works on `String` lists.",
+        "`fold` takes an explicit initial value, whereas `reduce` throws a `StateError` on an empty list.",
+        "`fold` sorts the list automatically before combining.",
+        "`reduce` runs asynchronously and returns a `Future`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`reduce` needs at least one element to seed the accumulator."
+      ]
+    }
+  ]
+}

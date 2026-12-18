@@ -1,0 +1,33 @@
+{
+  "lessonId": "03-closures-and-scope",
+  "exercises": [
+    {
+      "id": "af-ex-5",
+      "title": "Closure-Based Multiplier Factory",
+      "type": "code_runner",
+      "instructions": "Write `num Function(num) makeScaler(num factor)` that returns a closure multiplying its argument by `factor`.",
+      "starterCode": "num Function(num) makeScaler(num factor) {\n  // TODO: return closure multiplying by factor\n  return (x) => 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final triple = makeScaler(3);\n  final half = makeScaler(0.5);\n  check(triple(4) == 12, 'triple(4)');\n  check(half(10) == 5.0, 'half(10)');\n  check(triple(2) == 6, 'independent closures');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Return `(num value) => value * factor;`."
+      ]
+    },
+    {
+      "id": "af-ex-6",
+      "title": "Stateful Running Total Closure",
+      "type": "code_runner",
+      "instructions": "Write `int Function(int) makeAccumulator([int initial = 0])` that returns a closure. Each time the returned closure is called with an `int delta`, it adds `delta` to its private running total and returns the new total.",
+      "starterCode": "int Function(int) makeAccumulator([int initial = 0]) {\n  // TODO: capture mutable total and return updater closure\n  return (delta) => 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw Exception('FAILED: $name');\n}\n\nvoid main() {\n  final acc1 = makeAccumulator();\n  check(acc1(5) == 5, '0 + 5');\n  check(acc1(3) == 8, '5 + 3');\n  check(acc1(-2) == 6, '8 - 2');\n  final acc2 = makeAccumulator(100);\n  check(acc2(10) == 110, 'separate state');\n  check(acc1(1) == 7, 'acc1 untouched');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Declare `var total = initial;` inside `makeAccumulator` and update `total += delta;` inside the returned closure."
+      ]
+    }
+  ]
+}
