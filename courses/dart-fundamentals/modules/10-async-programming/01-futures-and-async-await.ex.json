@@ -1,0 +1,45 @@
+{
+  "lessonId": "01-futures-and-async-await",
+  "exercises": [
+    {
+      "id": "fut-ex-1",
+      "title": "Step 1: Awaiting a Future",
+      "type": "code_runner",
+      "instructions": "Write an async function `Future<String> loadLabel(Future<String> source) async` that awaits `source` and returns it uppercased. Do NOT write `main()`.",
+      "starterCode": "Future<String> loadLabel(Future<String> source) async {\n  // Await source and return its uppercase string.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nFuture<void> main() async {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final res = await loadLabel(Future.value('dart async'));\n  check(res == 'DART ASYNC', 'upper');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "final text = await source;",
+        "return text.toUpperCase();"
+      ]
+    },
+    {
+      "id": "fut-ex-2",
+      "title": "Step 2: Combining Two Futures",
+      "type": "code_runner",
+      "instructions": "Write `Future<int> sumFutures(Future<int> a, Future<int> b) async` that awaits both futures and returns their sum. Do NOT write `main()`.",
+      "starterCode": "Future<int> sumFutures(Future<int> a, Future<int> b) async {\n  // Await both futures and return their sum.\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nFuture<void> main() async {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(await sumFutures(Future.value(10), Future.value(32)) == 42, 'sum42');\n  check(await sumFutures(Future.value(-5), Future.value(5)) == 0, 'sumZero');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "return (await a) + (await b);"
+      ]
+    },
+    {
+      "id": "fut-fill-1",
+      "title": "Step 3: Unwrapping a Future",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that pauses an `async` function until a `Future` completes.",
+      "promptText": "final data = ____ fetchData();",
+      "expectedAnswer": "await",
+      "hints": [
+        "A five-letter lowercase keyword paired with async."
+      ]
+    }
+  ]
+}

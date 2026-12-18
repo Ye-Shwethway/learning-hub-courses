@@ -1,0 +1,51 @@
+{
+  "lessonId": "02-async-error-handling",
+  "exercises": [
+    {
+      "id": "aerr-ex-1",
+      "title": "Step 1: Recover with Fallback",
+      "type": "code_runner",
+      "instructions": "Write `Future<String> readOrFallback(Future<String> task, String fallback) async` that awaits `task` inside a `try / catch` and returns `fallback` if `task` completes with an error. Do NOT write `main()`.",
+      "starterCode": "Future<String> readOrFallback(Future<String> task, String fallback) async {\n  // Await task inside try/catch and return fallback on error.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nFuture<void> main() async {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(await readOrFallback(Future.value('ok'), 'fb') == 'ok', 'success');\n  check(await readOrFallback(Future<String>.error('boom'), 'fb') == 'fb', 'errorFallback');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "try { return await task; } catch (_) { return fallback; }"
+      ]
+    },
+    {
+      "id": "aerr-ex-2",
+      "title": "Step 2: Concurrent `Future.wait`",
+      "type": "code_runner",
+      "instructions": "Write `Future<int> sumAll(List<Future<int>> tasks) async` using `Future.wait(tasks)` to collect all integer results and return their sum (`0` if empty). Do NOT write `main()`.",
+      "starterCode": "Future<int> sumAll(List<Future<int>> tasks) async {\n  // Await Future.wait(tasks) and sum the returned list.\n  return -1;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nFuture<void> main() async {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final s = await sumAll([Future.value(3), Future.value(7), Future.value(10)]);\n  check(s == 20, 'sum20');\n  check(await sumAll([]) == 0, 'empty');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "final values = await Future.wait(tasks);",
+        "return values.fold<int>(0, (acc, n) => acc + n);"
+      ]
+    },
+    {
+      "id": "aerr-quiz-1",
+      "title": "Step 3: Concurrency vs Parallelism in Dart",
+      "type": "quiz",
+      "instructions": "Recall how Dart's single-isolate event loop handles `Future`s.",
+      "question": "How does Dart schedule asynchronous `Future` tasks on the main isolate?",
+      "options": [
+        "By spawning a new OS thread for every await call.",
+        "Concurrently on a single thread using an event loop with microtask and event queues.",
+        "By blocking the thread until every network call completes.",
+        "By executing all futures in random order simultaneously."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Dart uses a single-threaded event loop per isolate for async concurrency."
+      ]
+    }
+  ]
+}
