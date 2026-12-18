@@ -1,0 +1,46 @@
+{
+  "lessonId": "03-late-and-nullable-collections",
+  "exercises": [
+    {
+      "id": "late-ex-1",
+      "title": "Step 1: Sum Non-Null Elements",
+      "type": "code_runner",
+      "instructions": "Write a function `sumNonNull(List<int?> values)` that sums only the non-null integers in `values` (returning `0` if empty or all `null`). Do NOT write `main()`.",
+      "starterCode": "int sumNonNull(List<int?> values) {\n  // Sum all non-null numbers in values.\n  return -1;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(sumNonNull([1, null, 4, null, 5]) == 10, 'mixed');\n  check(sumNonNull([null, null]) == 0, 'allNull');\n  check(sumNonNull([]) == 0, 'empty');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Loop for (final v in values) { if (v != null) total += v; }",
+        "Or total += v ?? 0;"
+      ]
+    },
+    {
+      "id": "late-ex-2",
+      "title": "Step 2: Safe First Element of Nullable List",
+      "type": "code_runner",
+      "instructions": "Write a function `firstOrDefault(List<String>? items, String fallback)` that returns `items.first` when `items` is non-null and non-empty, otherwise `fallback`. Do NOT write `main()`.",
+      "starterCode": "String firstOrDefault(List<String>? items, String fallback) {\n  // Return the first element or fallback.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(firstOrDefault(null, 'none') == 'none', 'nullList');\n  check(firstOrDefault([], 'none') == 'none', 'emptyList');\n  check(firstOrDefault(['a', 'b'], 'none') == 'a', 'nonEmpty');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "if (items == null || items.isEmpty) return fallback;",
+        "return items.first;"
+      ]
+    },
+    {
+      "id": "late-fill-1",
+      "title": "Step 3: Null-Aware Index Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in the operator that safely reads index `0` from a nullable list `items`.",
+      "promptText": "int? first = items____[0];",
+      "expectedAnswer": "?",
+      "hints": [
+        "A single question mark placed right before [0]."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "lessonId": "01-nullable-types-and-promotion",
+  "exercises": [
+    {
+      "id": "null-ex-1",
+      "title": "Step 1: Safe Length with Promotion",
+      "type": "code_runner",
+      "instructions": "Write a function `safeLength(String? text)` that returns `0` when `text` is `null`, and `text.length` otherwise. Do NOT write `main()`.",
+      "starterCode": "int safeLength(String? text) {\n  // Return 0 if text is null, otherwise its length.\n  return -1;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(safeLength(null) == 0, 'nullCase');\n  check(safeLength('') == 0, 'emptyCase');\n  check(safeLength('Dart') == 4, 'wordCase');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "if (text == null) return 0;",
+        "After the null guard, return text.length;"
+      ]
+    },
+    {
+      "id": "null-ex-2",
+      "title": "Step 2: Double or Zero",
+      "type": "code_runner",
+      "instructions": "Write a function `doubleOrZero(int? value)` that returns `value * 2` when `value` is non-null and `0` when `value` is `null`. Do NOT write `main()`.",
+      "starterCode": "int doubleOrZero(int? value) {\n  // Return value * 2 or 0 if null.\n  return -1;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(doubleOrZero(null) == 0, 'nullCase');\n  check(doubleOrZero(7) == 14, 'seven');\n  check(doubleOrZero(-3) == -6, 'negative');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Check if (value == null) return 0; then return value * 2;"
+      ]
+    },
+    {
+      "id": "null-fill-1",
+      "title": "Step 3: Nullable Type Syntax",
+      "type": "fill_blank",
+      "instructions": "Fill in the nullable String type annotation so `nickname` can hold `null`.",
+      "promptText": "____ nickname = null;",
+      "expectedAnswer": "String?",
+      "hints": [
+        "Add a question mark directly after String."
+      ]
+    }
+  ]
+}

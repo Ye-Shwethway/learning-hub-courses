@@ -1,0 +1,52 @@
+{
+  "lessonId": "02-null-aware-operators",
+  "exercises": [
+    {
+      "id": "nullop-ex-1",
+      "title": "Step 1: Fallback Greeting",
+      "type": "code_runner",
+      "instructions": "Write a function `greetOrGuest(String? name)` that uses `?.` and `??` so a non-null name is trimmed and returned inside `'Hello, <name>!'`, while `null` produces `'Hello, Guest!'`. Do NOT write `main()`.",
+      "starterCode": "String greetOrGuest(String? name) {\n  // Use ?. and ?? to format the greeting.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(greetOrGuest(null) == 'Hello, Guest!', 'nullName');\n  check(greetOrGuest('  May  ') == 'Hello, May!', 'trimmedName');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "final display = name?.trim() ?? 'Guest';",
+        "return 'Hello, $display!';"
+      ]
+    },
+    {
+      "id": "nullop-ex-2",
+      "title": "Step 2: Null-Aware Assignment (`??=`)",
+      "type": "code_runner",
+      "instructions": "In `main()`, start with `String? theme;` and `String? lang = 'Dart';`. Use `??=` to set `theme` to `'dark'` and `lang` to `'Python'`, then print `theme` and `lang` on two lines (`dark` then `Dart`).",
+      "starterCode": "void main() {\n  String? theme;\n  String? lang = 'Dart';\n  // Use ??= on both variables, then print them.\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "dark\nDart"
+      },
+      "hints": [
+        "theme ??= 'dark'; lang ??= 'Python';",
+        "Because lang already has a value, ??= leaves it as 'Dart'."
+      ]
+    },
+    {
+      "id": "nullop-quiz-1",
+      "title": "Step 3: Risk of the Bang Operator (`!`)",
+      "type": "quiz",
+      "instructions": "Recall what happens when `!` is applied to a variable that turns out to be `null` at run time.",
+      "question": "What happens if you evaluate `username!` when `username` is `null`?",
+      "options": [
+        "It returns an empty string ''.",
+        "It safely evaluates to null.",
+        "It throws a runtime error (Null check operator used on a null value).",
+        "The compiler silently converts it to ??."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "! bypasses compile-time safety and turns a null into an immediate crash."
+      ]
+    }
+  ]
+}
