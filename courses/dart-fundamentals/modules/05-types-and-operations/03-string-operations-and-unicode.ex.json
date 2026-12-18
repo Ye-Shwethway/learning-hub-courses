@@ -1,0 +1,46 @@
+{
+  "lessonId": "03-string-operations-and-unicode",
+  "exercises": [
+    {
+      "id": "uni-ex-1",
+      "title": "Step 1: Raw Windows Path",
+      "type": "code_runner",
+      "instructions": "Declare a raw string holding `C:\\dart\\bin` (using `r'...'` so no double backslashes are needed) and print it.",
+      "starterCode": "void main() {\n  // Print the literal path C:\\dart\\bin using a raw string.\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "C:\\dart\\bin"
+      },
+      "hints": [
+        "Prefix the single-quoted string with r: var path = r'C:\\dart\\bin';",
+        "Then print(path);"
+      ]
+    },
+    {
+      "id": "uni-ex-2",
+      "title": "Step 2: Format a User Badge",
+      "type": "code_runner",
+      "instructions": "Write a function `formatBadge(String role, String name)` that trims surrounding spaces from `name`, uppercases `role`, and returns `'[ROLE] Name'` (e.g. `formatBadge('admin', '  May  ')` -> `'[ADMIN] May'`). Do NOT write `main()`.",
+      "starterCode": "String formatBadge(String role, String name) {\n  // Format and return the badge string.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(formatBadge('admin', '  May  ') == '[ADMIN] May', 'case1');\n  check(formatBadge('dev', 'Aung') == '[DEV] Aung', 'case2');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use role.toUpperCase() and name.trim().",
+        "Wrap expressions inside interpolation with ${...}: return '[${role.toUpperCase()}] ${name.trim()}';"
+      ]
+    },
+    {
+      "id": "uni-fill-1",
+      "title": "Step 3: Raw String Prefix",
+      "type": "fill_blank",
+      "instructions": "Fill in the single-letter prefix that turns a Dart string literal into a raw string.",
+      "promptText": "var path = ____'C:\\new\\test';",
+      "expectedAnswer": "r",
+      "hints": [
+        "It stands for 'raw'."
+      ]
+    }
+  ]
+}

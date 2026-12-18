@@ -1,0 +1,45 @@
+{
+  "lessonId": "01-type-inference-and-conversion",
+  "exercises": [
+    {
+      "id": "type-ex-1",
+      "title": "Step 1: Parse & Add",
+      "type": "code_runner",
+      "instructions": "Parse `rawCount` (`'42'`) as an `int` and `rawBonus` (`'3.5'`) as a `double`, add them together, and print the result (`45.5`).",
+      "starterCode": "void main() {\n  var rawCount = '42';\n  var rawBonus = '3.5';\n  // Parse both strings, add them, and print the total.\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "45.5"
+      },
+      "hints": [
+        "Use int.parse(rawCount) and double.parse(rawBonus).",
+        "print(int.parse(rawCount) + double.parse(rawBonus));"
+      ]
+    },
+    {
+      "id": "type-ex-2",
+      "title": "Step 2: Whole Dollars",
+      "type": "code_runner",
+      "instructions": "Write a function `wholeDollars(double price)` that drops the cents and returns only the whole-dollar `int` portion (e.g. `19.99` -> `19`). Do NOT write `main()`.",
+      "starterCode": "int wholeDollars(double price) {\n  // Return the truncated integer part of price.\n  return -1;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(wholeDollars(19.99) == 19, 'case1');\n  check(wholeDollars(5.0) == 5, 'case2');\n  check(wholeDollars(0.75) == 0, 'case3');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Call .toInt() on price."
+      ]
+    },
+    {
+      "id": "type-fill-1",
+      "title": "Step 3: Parsing an Integer",
+      "type": "fill_blank",
+      "instructions": "Fill in the method name that converts a string of digits into an `int`.",
+      "promptText": "int count = int.____('128');",
+      "expectedAnswer": "parse",
+      "hints": [
+        "It is a five-letter static method on int and double."
+      ]
+    }
+  ]
+}
