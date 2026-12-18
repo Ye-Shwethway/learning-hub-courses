@@ -1,0 +1,48 @@
+{
+  "lessonId": "01-first-program",
+  "exercises": [
+    {
+      "id": "hello-ex-1",
+      "title": "Step 1: Two Lines of Output",
+      "type": "code_runner",
+      "instructions": "Inside `main()`, print two lines in order:\n\n1. `Hello, Dart!`\n2. `Ready to build.`",
+      "starterCode": "void main() {\n  // Print both lines here.\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Hello, Dart!\nReady to build."
+      },
+      "hints": [
+        "Call print() twice, once for each line.",
+        "Make sure spelling, punctuation, and capitalization match exactly."
+      ]
+    },
+    {
+      "id": "hello-quiz-1",
+      "title": "Step 2: Program Entry Point",
+      "type": "quiz",
+      "instructions": "Select the function that the Dart VM runs first when executing a program.",
+      "question": "Which top-level function serves as the entry point of a Dart program?",
+      "options": [
+        "start()",
+        "run()",
+        "main()",
+        "init()"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Look at the function name wrapping the print() calls in the lesson."
+      ]
+    },
+    {
+      "id": "hello-fill-1",
+      "title": "Step 3: Console Output Function",
+      "type": "fill_blank",
+      "instructions": "Fill in the built-in function name that writes a line to the console.",
+      "promptText": "____('Welcome to Dart!');",
+      "expectedAnswer": "print",
+      "hints": [
+        "It is a five-letter lowercase function name."
+      ]
+    }
+  ]
+}

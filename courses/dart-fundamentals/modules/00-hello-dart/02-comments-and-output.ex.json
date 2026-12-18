@@ -1,0 +1,37 @@
+{
+  "lessonId": "02-comments-and-output",
+  "exercises": [
+    {
+      "id": "cmt-ex-1",
+      "title": "Step 1: Silence Debug Lines",
+      "type": "code_runner",
+      "instructions": "Comment out the two debug lines in `main()` so that only `System ready` is printed.",
+      "starterCode": "void main() {\n  print('DEBUG: loading config');\n  print('System ready');\n  print('DEBUG: done');\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "System ready"
+      },
+      "hints": [
+        "Place // in front of the two print lines that contain DEBUG.",
+        "Leave print('System ready'); uncommented."
+      ]
+    },
+    {
+      "id": "cmt-quiz-1",
+      "title": "Step 2: Documentation Comments",
+      "type": "quiz",
+      "instructions": "Identify the comment syntax used for Dart API documentation.",
+      "question": "Which comment prefix is standard for Dart documentation comments?",
+      "options": [
+        "//",
+        "///",
+        "#",
+        "--"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "It uses one extra slash compared to a regular single-line comment."
+      ]
+    }
+  ]
+}
