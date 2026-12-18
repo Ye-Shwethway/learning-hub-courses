@@ -1,0 +1,46 @@
+{
+  "lessonId": "03-mixins-and-extensions",
+  "exercises": [
+    {
+      "id": "mix-ex-1",
+      "title": "Step 1: Reusable Mixin",
+      "type": "code_runner",
+      "instructions": "Define `mixin Timestamped` with a method `String stamp(String msg) => '[LOG] $msg';`, and mix it into `class Logger with Timestamped {}`. Do NOT write `main()`.",
+      "starterCode": "// Define mixin Timestamped and class Logger with Timestamped here.\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final log = Logger();\n  check(log.stamp('started') == '[LOG] started', 'stamp');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "mixin Timestamped { String stamp(String msg) => '[LOG] $msg'; }",
+        "class Logger with Timestamped {}"
+      ]
+    },
+    {
+      "id": "mix-ex-2",
+      "title": "Step 2: `String` Extension Method",
+      "type": "code_runner",
+      "instructions": "Write an extension `StringTitleCase on String` adding a method `String capitalize()` that returns `''` for an empty string, otherwise returns the first character uppercased followed by the rest of the string unchanged (e.g. `'dart'.capitalize()` -> `'Dart'`). Do NOT write `main()`.",
+      "starterCode": "extension StringTitleCase on String {\n  String capitalize() {\n    // Return '' if empty, else first char uppercased + substring(1).\n    return '';\n  }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check('dart'.capitalize() == 'Dart', 'word');\n  check(''.capitalize() == '', 'empty');\n  check('a'.capitalize() == 'A', 'single');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "if (isEmpty) return '';",
+        "return this[0].toUpperCase() + substring(1);"
+      ]
+    },
+    {
+      "id": "mix-fill-1",
+      "title": "Step 3: Applying a Mixin",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to apply a mixin to a class.",
+      "promptText": "class Duck ____ Swimmer {}",
+      "expectedAnswer": "with",
+      "hints": [
+        "A four-letter lowercase preposition."
+      ]
+    }
+  ]
+}

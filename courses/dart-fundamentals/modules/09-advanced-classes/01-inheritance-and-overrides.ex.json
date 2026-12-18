@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-inheritance-and-overrides",
+  "exercises": [
+    {
+      "id": "inh-ex-1",
+      "title": "Step 1: Subclass with `@override`",
+      "type": "code_runner",
+      "instructions": "Create a subclass `ElectricCar extends Vehicle` with constructor `const ElectricCar(super.brand);` that overrides `fuelType()` to return `'electric'`. Do NOT write `main()`.",
+      "starterCode": "class Vehicle {\n  const Vehicle(this.brand);\n  final String brand;\n\n  String fuelType() => 'gasoline';\n}\n\n// Define ElectricCar extending Vehicle here.\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  const Vehicle v = ElectricCar('Rivian');\n  check(v.brand == 'Rivian', 'brand');\n  check(v.fuelType() == 'electric', 'overrideFuel');\n  const base = Vehicle('Toyota');\n  check(base.fuelType() == 'gasoline', 'baseFuel');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "class ElectricCar extends Vehicle { const ElectricCar(super.brand); @override String fuelType() => 'electric'; }"
+      ]
+    },
+    {
+      "id": "inh-ex-2",
+      "title": "Step 2: Calling `super` in an Override",
+      "type": "code_runner",
+      "instructions": "Complete `VipMember` (which extends `Member`) so `badge()` returns `'VIP: ' + super.badge()`. Do NOT write `main()`.",
+      "starterCode": "class Member {\n  const Member(this.name);\n  final String name;\n  String badge() => name;\n}\n\nclass VipMember extends Member {\n  const VipMember(super.name);\n\n  @override\n  String badge() {\n    // Call super.badge() with 'VIP: ' in front.\n    return '';\n  }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  const m = VipMember('Aung');\n  check(m.badge() == 'VIP: Aung', 'vipBadge');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "return 'VIP: ${super.badge()}';"
+      ]
+    },
+    {
+      "id": "inh-fill-1",
+      "title": "Step 3: Inheritance Keyword",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to inherit from a superclass in Dart.",
+      "promptText": "class Cat ____ Animal {}",
+      "expectedAnswer": "extends",
+      "hints": [
+        "A seven-letter lowercase keyword."
+      ]
+    }
+  ]
+}
