@@ -3,16 +3,18 @@
   "exercises": [
     {
       "id": "drill-01-ex-1",
-      "title": "Placeholder",
+      "title": "Clean Up the Status Card Printer",
       "type": "code_runner",
-      "instructions": "Placeholder",
-      "starterCode": "void main() {}\n",
+      "instructions": "Fix the starter program by commenting out the `[DEBUG]` lines (using `//` and `/* ... */`), fixing the statement order so `System` comes before `Mode` and `Status`, adding a `///` doc comment above `main()`, and adding the missing bottom `+----------------------+` border line.",
+      "starterCode": "void main() {\n  print('[DEBUG] starting status check...');\n  print('+----------------------+');\n  print('| Mode:   Offline OK   |');\n  print('[DEBUG] checking local database...');\n  print('[DEBUG] checking course cache...');\n  print('| System: Learning Hub |');\n  print('| Status: Ready        |');\n  // TODO: add the closing border line\n}\n",
       "validation": {
         "mode": "stdout_exact",
-        "expectedOutput": "OK"
+        "expectedOutput": "+----------------------+\n| System: Learning Hub |\n| Mode:   Offline OK   |\n| Status: Ready        |\n+----------------------+"
       },
       "hints": [
-        "Placeholder"
+        "Comment out all three `[DEBUG]` `print(...)` calls with `//` or `/* ... */`.",
+        "Statements inside `void main()` run top-to-bottom: put `| System: Learning Hub |` before `| Mode:   Offline OK   |`.",
+        "Finish with `print('+----------------------+');` as the final line."
       ]
     }
   ]
