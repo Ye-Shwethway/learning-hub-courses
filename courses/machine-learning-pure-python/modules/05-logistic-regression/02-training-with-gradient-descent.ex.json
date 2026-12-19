@@ -2,6 +2,23 @@
   "lessonId": "02-training-with-gradient-descent",
   "exercises": [
     {
+      "id": "ml-05-6",
+      "title": "Why Log Loss Penalizes Confident Mistakes",
+      "type": "quiz",
+      "instructions": "Choose how log loss behaves as a wrong prediction approaches 100% confidence.",
+      "question": "If the true label is `1` and the model predicts probability `p = 0.001`, what happens to the log loss?",
+      "options": [
+        "It approaches `0`.",
+        "It becomes very large (`-ln(0.001) ≈ 6.9`), strongly pushing the gradient to fix the confident error.",
+        "It caps at `1.0`.",
+        "It becomes negative."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`-ln(p)` shoots toward $+\\infty$ as $p \\to 0$."
+      ]
+    },
+    {
       "id": "ml-05-4",
       "title": "Compute Binary Log Loss by Hand",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Compute `err = p - target`, accumulate `grad_w[j] += err * row[j]` and `grad_b += err`, then update with `lr / n`."
-      ]
-    },
-    {
-      "id": "ml-05-6",
-      "title": "Why Log Loss Penalizes Confident Mistakes",
-      "type": "quiz",
-      "instructions": "Choose how log loss behaves as a wrong prediction approaches 100% confidence.",
-      "question": "If the true label is `1` and the model predicts probability `p = 0.001`, what happens to the log loss?",
-      "options": [
-        "It approaches `0`.",
-        "It becomes very large (`-ln(0.001) ≈ 6.9`), strongly pushing the gradient to fix the confident error.",
-        "It caps at `1.0`.",
-        "It becomes negative."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "`-ln(p)` shoots toward $+\\infty$ as $p \\to 0$."
       ]
     }
   ]
