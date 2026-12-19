@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-update",
+  "exercises": [
+    {
+      "id": "sql-08-02-1",
+      "title": "Restock One Out-of-Stock Item",
+      "type": "code_runner",
+      "instructions": "Update `items` to set `stock = 10` for `id = 9` (`Face Masks`) **only**. All other 9 items must keep their original stock.",
+      "starterCode": "-- Restock item id = 9 to stock = 10\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'item 9 stock should be 10' WHERE (SELECT stock FROM items WHERE id = 9) != 10;\nINSERT INTO _failures SELECT 'other items were overwritten' WHERE (SELECT SUM(stock) FROM items) != 175;\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Write `UPDATE items SET stock = 10 WHERE id = 9;`."
+      ]
+    },
+    {
+      "id": "sql-08-02-2",
+      "title": "Raise Prices in One Department Only",
+      "type": "code_runner",
+      "instructions": "Increase `price` by `1.00` (`SET price = price + 1.00`) for all items where `department_id = 1` **only**. Verify First Aid prices become `4.50, 5.25, 7.00` while all other items stay unchanged.",
+      "starterCode": "-- Add 1.00 to price for department_id = 1 only\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'dept 1 sum wrong' WHERE abs((SELECT SUM(price) FROM items WHERE department_id = 1) - 16.75) > 0.001;\nINSERT INTO _failures SELECT 'other items changed' WHERE abs((SELECT SUM(price) FROM items WHERE department_id IS NOT 1) - 109.00) > 0.001;\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Write `UPDATE items SET price = price + 1.00 WHERE department_id = 1;`."
+      ]
+    },
+    {
+      "id": "sql-08-02-3",
+      "title": "Clause That Limits Which Rows UPDATE Modifies",
+      "type": "fill_blank",
+      "instructions": "Fill in the SQL clause that restricts an `UPDATE` to specific rows instead of the whole table.",
+      "promptText": "Always include a ____ clause in `UPDATE` unless you genuinely want to overwrite every row.",
+      "expectedAnswer": "WHERE",
+      "hints": [
+        "Five letters."
+      ]
+    }
+  ]
+}

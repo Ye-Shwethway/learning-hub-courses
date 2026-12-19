@@ -197,6 +197,12 @@
           "title": "INSERT",
           "theoryFile": "modules/08-changing-data/01-insert.md",
           "exerciseFile": "modules/08-changing-data/01-insert.ex.json"
+        },
+        {
+          "id": "02-update",
+          "title": "UPDATE",
+          "theoryFile": "modules/08-changing-data/02-update.md",
+          "exerciseFile": "modules/08-changing-data/02-update.ex.json"
         }
       ]
     }
