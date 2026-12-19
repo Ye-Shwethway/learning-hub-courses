@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-strings-and-template-literals",
+  "exercises": [
+    {
+      "id": "js-01-02-1",
+      "type": "fill_blank",
+      "title": "Template Literal Delimiter",
+      "instructions": "Fill in the blank.",
+      "promptText": "Template literals that evaluate `${expression}` must be wrapped in ____ characters (name the character).",
+      "expectedAnswer": "backtick",
+      "hints": [
+        "Backticks (`) enable `${...}` interpolation."
+      ]
+    },
+    {
+      "id": "js-01-02-2",
+      "type": "code_runner",
+      "title": "Format a Patient Greeting",
+      "instructions": "Given `const name = \"Mya\";` and `const room = 4;`, use a template literal to print exactly `Mya -> Room 4`.",
+      "starterCode": "const name = \"Mya\";\nconst room = 4;\n// Print using a template literal\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Mya -> Room 4"
+      },
+      "hints": [
+        "Use ``console.log(`${name} -> Room ${room}`);``."
+      ]
+    },
+    {
+      "id": "js-01-02-3",
+      "type": "code_runner",
+      "title": "Normalise a Clinic Code",
+      "instructions": "Export `formatCode(raw)` that trims whitespace, converts to uppercase, and returns `\"CODE-\" + cleaned` (using a template literal).",
+      "starterCode": "function formatCode(raw) {\n  return \"\";\n}\n\nmodule.exports = { formatCode };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.formatCode(\"  ab12  \") === \"CODE-AB12\", \"formatCode('  ab12  ') -> 'CODE-AB12'\");\ncheck(mod.formatCode(\"rx9\") === \"CODE-RX9\", \"formatCode('rx9') -> 'CODE-RX9'\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `` `CODE-${raw.trim().toUpperCase()}` ``."
+      ]
+    }
+  ]
+}

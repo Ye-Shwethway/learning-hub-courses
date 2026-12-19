@@ -21,6 +21,12 @@
           "title": "Values, Types, and Operators",
           "theoryFile": "modules/01-values-and-operators/01-values-types-and-operators.md",
           "exerciseFile": "modules/01-values-and-operators/01-values-types-and-operators.ex.json"
+        },
+        {
+          "id": "02-strings-and-template-literals",
+          "title": "Strings and Template Literals",
+          "theoryFile": "modules/01-values-and-operators/02-strings-and-template-literals.md",
+          "exerciseFile": "modules/01-values-and-operators/02-strings-and-template-literals.ex.json"
         }
       ]
     }
