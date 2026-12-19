@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-the-forward-pass/03-forward-pass-in-code.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-loss-functions",
+      "title": "Loss Functions",
+      "lessons": [
+        {
+          "id": "01-mse-for-networks",
+          "title": "MSE for Networks",
+          "theoryFile": "modules/03-loss-functions/01-mse-for-networks.md",
+          "exerciseFile": "modules/03-loss-functions/01-mse-for-networks.ex.json"
+        }
+      ]
     }
   ]
 }

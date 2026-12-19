@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-mse-for-networks",
+  "exercises": [
+    {
+      "id": "dl-03-01-1",
+      "title": "MSE Loss and Gradient",
+      "type": "code_runner",
+      "instructions": "Write `mse_loss(preds, targets)` returning the mean squared error float, and `mse_grad(preds, targets)` returning the list of derivatives `[2*(p - y)/n for p, y in zip(preds, targets)]`.",
+      "starterCode": "def mse_loss(preds, targets):\n    return 0.0\n\ndef mse_grad(preds, targets):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.mse_loss([2.0, 4.0], [1.0, 2.0]) - 2.5) < 1e-9, 'mse value')\ncheck(abs(solution.mse_loss([1.0, 1.0], [1.0, 1.0]) - 0.0) < 1e-9, 'zero mse')\ng = solution.mse_grad([2.0, 4.0], [1.0, 2.0])\ncheck(len(g) == 2 and abs(g[0] - 1.0) < 1e-9 and abs(g[1] - 2.0) < 1e-9, 'mse grad')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "For `n = len(preds)`, MSE is `sum((p - y)**2) / n` and each gradient entry is `2.0 * (p - y) / n`."
+      ]
+    },
+    {
+      "id": "dl-03-01-2",
+      "title": "Check Whether a Weight Nudge Lowered MSE",
+      "type": "code_runner",
+      "instructions": "Write `nudge_improves_mse(xs, ys, w, dw)` for a simple model `pred = w * x`. Return `(loss_before, loss_after, improved)` where `improved` is `True` if `loss_after < loss_before`.",
+      "starterCode": "def nudge_improves_mse(xs, ys, w, dw):\n    return 0.0, 0.0, False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [1.0, 2.0, 3.0, 4.0]\nys = [2.0, 4.0, 6.0, 8.0]\nlb, la, imp = solution.nudge_improves_mse(xs, ys, 1.0, 0.5)\ncheck(abs(lb - 7.5) < 1e-9, 'loss before')\ncheck(abs(la - 1.875) < 1e-9, 'loss after')\ncheck(imp is True, 'improved True')\nlb2, la2, imp2 = solution.nudge_improves_mse(xs, ys, 2.0, 0.5)\ncheck(imp2 is False and la2 > lb2, 'moving away worsens loss')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute MSE with `w` and with `w + dw`, then return `(loss_before, loss_after, loss_after < loss_before)`."
+      ]
+    },
+    {
+      "id": "dl-03-01-3",
+      "title": "How MSE Treats Large Errors",
+      "type": "quiz",
+      "instructions": "Pick the true statement about Mean Squared Error.",
+      "question": "If one prediction is off by `3.0` instead of `1.0`, how much larger is its squared error term?",
+      "options": [
+        "9 times larger",
+        "3 times larger",
+        "2 times larger",
+        "The same size"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Squaring 3 gives 9, while squaring 1 gives 1."
+      ]
+    }
+  ]
+}
