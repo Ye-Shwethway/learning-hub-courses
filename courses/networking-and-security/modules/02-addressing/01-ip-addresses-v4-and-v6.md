@@ -35,5 +35,6 @@ for s in ("192.168.1.20", "127.0.0.1", "2001:db8::1", "8.8.8.8"):
 - **Treating an IP address as a user's identity:** In a hospital or home network, 50 staff phones and laptops share **one** public IPv4 address via NAT, and DHCP hands out different private IPs every morning. Banning or trusting a user solely by IP address either locks out the entire clinic or lets the wrong device in! Authenticate users with real credentials/tokens (Module 09).
 
 ## Key Points
-- IPv4 uses 32 bits (`4 × 0..255`); IPv6 uses 128 bits in hex (`::` compresses zero runs).\n- `127.0.0.1` and `::1` are loopback (`localhost`) addresses.
+- IPv4 uses 32 bits (`4 × 0..255`); IPv6 uses 128 bits in hex (`::` compresses zero runs).
+- `127.0.0.1` and `::1` are loopback (`localhost`) addresses.
 - An IP address identifies a network interface *right now* — never treat it as a person's identity.
