@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-reading-files",
+  "exercises": [
+    {
+      "id": "py-fil-1",
+      "title": "Write, Read Back, and Replace Words",
+      "type": "code_runner",
+      "instructions": "Write `replace_in_file(filename, initial_text, old, new)` using `pathlib.Path`: write `initial_text` to `Path(filename)`, read it back with `read_text()`, replace all occurrences of `old` with `new`, and return the list of non-empty lines (`splitlines()`).",
+      "starterCode": "from pathlib import Path\n\ndef replace_in_file(filename, initial_text, old, new):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ntext = 'In Python you can build tools.\\nIn Python you can automate tasks.'\nout = solution.replace_in_file('learning.txt', text, 'Python', 'Dart')\ncheck(out == ['In Dart you can build tools.', 'In Dart you can automate tasks.'], 'replaced lines')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `p = Path(filename)`, `p.write_text(initial_text, encoding='utf-8')`, then `p.read_text(encoding='utf-8').replace(old, new).splitlines()`."
+      ]
+    },
+    {
+      "id": "py-fil-2",
+      "title": "Count Words in a Created File",
+      "type": "code_runner",
+      "instructions": "Write `write_and_count_words(filename, text)` that writes `text` to `Path(filename)`, reads it back with `read_text()`, and returns `len(contents.split())`.",
+      "starterCode": "from pathlib import Path\n\ndef write_and_count_words(filename, text):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.write_and_count_words('sample.txt', 'one two\\nthree four five') == 5, 'counts 5 words')\ncheck(solution.write_and_count_words('empty.txt', '   ') == 0, 'empty')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`p.read_text(encoding='utf-8').split()` splits on any whitespace."
+      ]
+    },
+    {
+      "id": "py-fil-3",
+      "title": "Standard Library Path Class",
+      "type": "fill_blank",
+      "instructions": "Fill in the class imported from `pathlib` for modern file paths.",
+      "promptText": "from pathlib import ____",
+      "expectedAnswer": "Path",
+      "hints": [
+        "Capitalized four-letter word."
+      ]
+    }
+  ]
+}
