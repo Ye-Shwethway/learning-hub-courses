@@ -171,6 +171,12 @@
           "title": "The Cascade, Specificity, and Inheritance",
           "theoryFile": "modules/07-css-foundations/02-the-cascade-and-inheritance.md",
           "exerciseFile": "modules/07-css-foundations/02-the-cascade-and-inheritance.ex.json"
+        },
+        {
+          "id": "03-colour",
+          "title": "Colour Formats and Readable Contrast",
+          "theoryFile": "modules/07-css-foundations/03-colour.md",
+          "exerciseFile": "modules/07-css-foundations/03-colour.ex.json"
         }
       ]
     }
