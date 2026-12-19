@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-build-it",
+  "exercises": [
+    {
+      "id": "rs-10-02-q1",
+      "type": "quiz",
+      "title": "Why use .lines() instead of .split('\\n')",
+      "instructions": "Select the practical advantage of `.lines()` on cross-platform text.",
+      "question": "Why is `text.lines()` preferred over `text.split('\\n')` when parsing log files in Rust?",
+      "options": [
+        "`split('\\n')` is deprecated in Rust 2021.",
+        "`.lines()` strips both `\\n` and Windows `\\r\\n` endings and does not emit an extra empty string after a trailing newline.",
+        "`.lines()` automatically sorts the lines alphabetically.",
+        "`.lines()` clones every line into a `String`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think about Windows CRLF (`\\r\\n`) and trailing newlines."
+      ]
+    },
+    {
+      "id": "rs-10-02-e1",
+      "type": "code_runner",
+      "title": "Parse a pipe-delimited log line",
+      "instructions": "Given `#[derive(Debug, PartialEq)] struct Entry<'a> { level: &'a str, service: &'a str, msg: &'a str }`, implement `fn parse_entry(line: &str) -> Result<Entry<'_>, String>` splitting on `'|'` with `splitn(3, '|')` and returning `Err` if fewer than 3 parts or if `level` or `service` is empty.",
+      "starterCode": "#[derive(Debug, PartialEq)]\nstruct Entry<'a> {\n    level: &'a str,\n    service: &'a str,\n    msg: &'a str,\n}\n\nfn parse_entry(line: &str) -> Result<Entry<'_>, String> {\n    // Parse LEVEL|SERVICE|MSG\n    Err(String::from(\"todo\"))\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let e = parse_entry(\"WARN|vpn|retry|2\").expect(\"valid\");\n    if e != (Entry { level: \"WARN\", service: \"vpn\", msg: \"retry|2\" }) { panic!(\"got {:?}\", e); }\n    if !parse_entry(\"broken line\").is_err() { panic!(\"broken\"); }\n    if !parse_entry(\"|vpn|ok\").is_err() { panic!(\"empty level\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `let mut parts = line.trim().splitn(3, '|');` and check each `.next()`."
+      ]
+    },
+    {
+      "id": "rs-10-02-e2",
+      "type": "code_runner",
+      "title": "Filter log lines matching a service and query",
+      "instructions": "Implement `fn filter_logs<'a>(raw: &'a str, service: &str, query: &str) -> Vec<&'a str>` that iterates `raw.lines()`, keeps non-empty lines whose second `'|'`-separated field equals `service` AND whose third field contains `query`.",
+      "starterCode": "fn filter_logs<'a>(raw: &'a str, service: &str, query: &str) -> Vec<&'a str> {\n    // Return matching lines from raw\n    Vec::new()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let log = \"INFO|db|connected\\nERROR|db|timeout on query\\nERROR|web|timeout\\n\";\n    let hits = filter_logs(log, \"db\", \"timeout\");\n    if hits != vec![\"ERROR|db|timeout on query\"] { panic!(\"got {:?}\", hits); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Split each line with `splitn(3, '|')`; check `svc == service && msg.contains(query)`."
+      ]
+    }
+  ]
+}

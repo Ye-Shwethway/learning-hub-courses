@@ -239,6 +239,12 @@
           "title": "Plan a Small CLI Tool",
           "theoryFile": "modules/10-capstone/01-plan-a-small-cli-tool.md",
           "exerciseFile": "modules/10-capstone/01-plan-a-small-cli-tool.ex.json"
+        },
+        {
+          "id": "02-build-it",
+          "title": "Build It",
+          "theoryFile": "modules/10-capstone/02-build-it.md",
+          "exerciseFile": "modules/10-capstone/02-build-it.ex.json"
         }
       ]
     }
