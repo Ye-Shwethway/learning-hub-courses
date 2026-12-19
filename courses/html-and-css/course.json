@@ -107,6 +107,18 @@
           "exerciseFile": "modules/04-images-and-media/03-audio-and-video-elements.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-tables",
+      "title": "Tables",
+      "lessons": [
+        {
+          "id": "01-table-structure",
+          "title": "Basic Table Structure",
+          "theoryFile": "modules/05-tables/01-table-structure.md",
+          "exerciseFile": "modules/05-tables/01-table-structure.ex.json"
+        }
+      ]
     }
   ]
 }
