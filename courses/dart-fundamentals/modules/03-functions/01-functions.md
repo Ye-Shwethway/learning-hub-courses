@@ -1,56 +1,53 @@
 # Writing Functions
 
-A **function** is a named, reusable block of code. It can take inputs
-(**parameters**) and produce an output (the **return value**).
+In Module 00 you learned the minimal function header so you could complete graded exercises. Now let's build full fluency with functions: multiple parameters, boolean return values, and arrow syntax.
 
-## Defining and calling
+## Multiple Parameters & Boolean Results
+
+A function can accept several comma-separated parameters and return a `bool` using the equality check `==`:
 
 ```dart
 int add(int a, int b) {
   return a + b;
 }
 
-void main() {
-  var result = add(2, 3);  // result is 5
-  print(result);
+bool isDivisibleByThree(int n) {
+  return n % 3 == 0;
 }
 ```
 
-- `int` before the name is the **return type** — what the function gives back.
-- `return` hands the value to the caller and ends the function.
-- A function that returns nothing uses `void`.
+### Trace
 
-## Arrow syntax
+1. `add(4, 9)` binds `a = 4`, `b = 9`, computes `4 + 9 = 13`, and returns `13`.
+2. `isDivisibleByThree(9)` computes `9 % 3`, which is `0`. `0 == 0` evaluates to `true`, so it returns `true`.
+3. `isDivisibleByThree(10)` computes `10 % 3 == 1`. `1 == 0` is `false`, so it returns `false`.
 
-A function whose body is a single expression can use `=>`:
+<!-- page -->
+
+## Arrow Syntax (`=>`) for One-Expression Functions
+
+When a function's body is a single `return expression;`, Dart lets you shorten it with `=>`:
 
 ```dart
 int square(int n) => n * n;
-String greet(String name) => 'Hello, $name!';
-```
 
-## Why functions matter
-
-- **Reuse:** write the logic once, call it many times.
-- **Names:** `getFirstWord(text)` explains itself better than five loose lines.
-- **Testing:** a small function with clear inputs and outputs is easy to
-  check — the exercises in this course do exactly that.
-
-## Parameters recap
-
-```dart
-double average(double a, double b) {
-  return (a + b) / 2;
+void main() {
+  print(square(5));
 }
-
-average(10, 20); // 15.0
 ```
 
-The values you pass (`10`, `20`) are called **arguments**; the names in
-the definition (`a`, `b`) are **parameters**.
+### Trace
 
-## Key points
+1. `main()` calls `square(5)`.
+2. `square` evaluates `5 * 5 = 25` and returns `25` directly.
+3. `print(25)` writes `25` to the console.
 
-- Declare the return type; use `void` when nothing is returned.
-- `return` exits the function immediately with a value.
-- Single-expression functions can use the arrow form `=>`.
+> **Watch out:** Never write `return` after `=>` (`=> return n * n;` is a syntax error). The arrow `=>` *already* means "evaluate this single expression and return it."
+
+<!-- page -->
+
+## Key Points
+
+- Functions group reusable logic with typed parameters and an explicit return type.
+- Use `==` to compare values and return a `bool`.
+- Use `=> expr;` as a clean shorthand for one-expression functions.
