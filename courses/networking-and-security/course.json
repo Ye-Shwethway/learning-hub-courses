@@ -219,6 +219,12 @@
           "title": "MFA, Cryptographic Tokens, and Session Expiry",
           "theoryFile": "modules/09-authentication-and-secrets/02-mfa-tokens-and-sessions.md",
           "exerciseFile": "modules/09-authentication-and-secrets/02-mfa-tokens-and-sessions.ex.json"
+        },
+        {
+          "id": "03-api-keys-and-secret-hygiene",
+          "title": "API Keys, Environment Variables, and Secret Hygiene",
+          "theoryFile": "modules/09-authentication-and-secrets/03-api-keys-and-secret-hygiene.md",
+          "exerciseFile": "modules/09-authentication-and-secrets/03-api-keys-and-secret-hygiene.ex.json"
         }
       ]
     }
