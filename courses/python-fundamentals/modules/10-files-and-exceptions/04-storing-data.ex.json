@@ -1,0 +1,44 @@
+{
+  "lessonId": "04-storing-data",
+  "exercises": [
+    {
+      "id": "py-jsn-1",
+      "title": "Save and Reload a Favorite Number in JSON",
+      "type": "code_runner",
+      "instructions": "Write `save_favorite(filename, number)` (serializes `{'favorite': number}` to `Path(filename)` with `json.dumps`) and `load_favorite(filename)` (returns the saved number, or `None` if the file does not exist).",
+      "starterCode": "import json\nfrom pathlib import Path\n\ndef save_favorite(filename, number):\n    pass\n\ndef load_favorite(filename):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.load_favorite('no_fav.json') is None, 'missing returns None')\nsolution.save_favorite('fav.json', 42)\ncheck(solution.load_favorite('fav.json') == 42, 'round-trip json')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `json.dumps({'favorite': number})` and `json.loads(...)['favorite']`, checking `p.exists()` first."
+      ]
+    },
+    {
+      "id": "py-jsn-2",
+      "title": "Round-Trip User Dictionary",
+      "type": "code_runner",
+      "instructions": "Write `save_and_load_profile(filename, profile)` that writes `profile` as JSON to `Path(filename)` and returns the decoded dict from `json.loads`.",
+      "starterCode": "import json\nfrom pathlib import Path\n\ndef save_and_load_profile(filename, profile):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndata = {'username': 'ada', 'roles': ['admin', 'author'], 'active': True}\nout = solution.save_and_load_profile('profile.json', data)\ncheck(out == data, 'exact round-trip')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Write `json.dumps(profile)` with `write_text`, then return `json.loads(p.read_text(encoding='utf-8'))`."
+      ]
+    },
+    {
+      "id": "py-jsn-3",
+      "title": "Parsing a JSON String",
+      "type": "fill_blank",
+      "instructions": "Fill in the `json` module function that parses a JSON string back into a Python object.",
+      "promptText": "data = json.____(raw_json_text)",
+      "expectedAnswer": "loads",
+      "hints": [
+        "`load` + `s` for string."
+      ]
+    }
+  ]
+}
