@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-a-neuron-that-learns",
+  "exercises": [
+    {
+      "id": "dl-01-03-1",
+      "title": "One Sigmoid Neuron Update Step",
+      "type": "code_runner",
+      "instructions": "Write `neuron_step(x, y, weights, bias, lr)` that runs one forward pass with sigmoid, computes `delta = (a - y) * a * (1 - a)`, and returns `(new_weights, new_bias)` after subtracting `lr * grad`.",
+      "starterCode": "import math\n\ndef neuron_step(x, y, weights, bias, lr):\n    return list(weights), bias\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nx = [1.0, 0.5]\nw = [0.2, -0.4]\nb = 0.1\nz = 0.2 * 1.0 + (-0.4) * 0.5 + 0.1\na = 1.0 / (1.0 + math.exp(-z))\ndelta = (a - 1.0) * a * (1.0 - a)\nnw, nb = solution.neuron_step(x, 1.0, w, b, 0.5)\ncheck(abs(nw[0] - (w[0] - 0.5 * delta * 1.0)) < 1e-9, 'w0 updated')\ncheck(abs(nw[1] - (w[1] - 0.5 * delta * 0.5)) < 1e-9, 'w1 updated')\ncheck(abs(nb - (b - 0.5 * delta)) < 1e-9, 'b updated')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Do not mutate the input list if you can return a new list `[wi - lr * delta * xi for wi, xi in zip(weights, x)]`."
+      ]
+    },
+    {
+      "id": "dl-01-03-2",
+      "title": "Train One Neuron on Logical AND",
+      "type": "code_runner",
+      "instructions": "Write `train_single_neuron(xs, ys, weights, bias, lr, epochs)` that updates `(weights, bias)` sample-by-sample for `epochs` passes using the sigmoid squared-error rule and returns `(weights, bias)`. Starting from `weights=[0.1, -0.1], bias=0.0`, after 400 epochs with `lr=0.5`, the neuron must classify all 4 AND inputs cleanly.",
+      "starterCode": "import math\n\ndef train_single_neuron(xs, ys, weights, bias, lr, epochs):\n    return list(weights), bias\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]\nys = [0.0, 0.0, 0.0, 1.0]\nw, b = solution.train_single_neuron(xs, ys, [0.1, -0.1], 0.0, 0.5, 400)\npreds = [1.0 / (1.0 + math.exp(-(x[0]*w[0] + x[1]*w[1] + b))) for x in xs]\ncheck(preds[0] < 0.15, 'AND(0,0) < 0.15')\ncheck(preds[1] < 0.25, 'AND(0,1) < 0.25')\ncheck(preds[2] < 0.25, 'AND(1,0) < 0.25')\ncheck(preds[3] > 0.75, 'AND(1,1) > 0.75')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop `for _ in range(epochs): for x, y in zip(xs, ys):` and apply the sigmoid gradient update."
+      ]
+    },
+    {
+      "id": "dl-01-03-3",
+      "title": "Sign of the Gradient Update",
+      "type": "quiz",
+      "instructions": "Choose the right direction to move weights during gradient descent.",
+      "question": "If `dL/dw` is positive for a weight `w`, which way should gradient descent move `w` to reduce the loss?",
+      "options": [
+        "Decrease `w` (subtract `lr * dL/dw`).",
+        "Increase `w` (add `lr * dL/dw`).",
+        "Set `w` to zero.",
+        "Double `w`."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "A positive slope means increasing `w` increases the loss, so we step in the opposite direction."
+      ]
+    }
+  ]
+}

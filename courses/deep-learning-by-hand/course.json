@@ -27,6 +27,12 @@
           "title": "One Neuron, Three Activations",
           "theoryFile": "modules/01-from-perceptron-to-neuron/02-one-neuron-three-activations.md",
           "exerciseFile": "modules/01-from-perceptron-to-neuron/02-one-neuron-three-activations.ex.json"
+        },
+        {
+          "id": "03-a-neuron-that-learns",
+          "title": "A Neuron That Learns",
+          "theoryFile": "modules/01-from-perceptron-to-neuron/03-a-neuron-that-learns.md",
+          "exerciseFile": "modules/01-from-perceptron-to-neuron/03-a-neuron-that-learns.ex.json"
         }
       ]
     }
