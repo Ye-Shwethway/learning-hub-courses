@@ -75,6 +75,12 @@
           "title": "In-Page Fragments and Opening New Tabs",
           "theoryFile": "modules/03-links-and-navigation/02-linking-to-fragments-and-new-tabs.md",
           "exerciseFile": "modules/03-links-and-navigation/02-linking-to-fragments-and-new-tabs.ex.json"
+        },
+        {
+          "id": "03-a-navigation-bar",
+          "title": "Building a Semantic Navigation Bar",
+          "theoryFile": "modules/03-links-and-navigation/03-a-navigation-bar.md",
+          "exerciseFile": "modules/03-links-and-navigation/03-a-navigation-bar.ex.json"
         }
       ]
     }

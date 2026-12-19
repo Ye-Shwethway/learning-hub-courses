@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-a-navigation-bar",
+  "exercises": [
+    {
+      "id": "html-03-03-1",
+      "type": "fill_blank",
+      "title": "Navigation Landmark Element",
+      "instructions": "Fill in the blank.",
+      "promptText": "A site's primary list of navigation links should be wrapped inside a ____ element.",
+      "expectedAnswer": "nav",
+      "hints": [
+        "HTML5 provides `<nav>` for primary navigation blocks."
+      ]
+    },
+    {
+      "id": "html-03-03-2",
+      "type": "code_runner",
+      "title": "Build a 3-Link Navigation Bar",
+      "instructions": "Complete `HTML_DOC` with `<header>` containing `<nav> → <ul>` with 3 `<li>` items linking to `index.html`, `services.html`, and `contact.html`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Nav</title></head>\n<body>\n  <header>\n    <!-- TODO: nav > ul > 3 li > a -->\n  </header>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nnav = find_first(root, \"nav\")\ncheck(nav is not None and has_ancestor(nav, \"header\"), \"Need <nav> inside <header>\")\nul = find_first(nav, \"ul\")\ncheck(ul is not None, \"Need <ul> inside <nav>\")\nlis = [c for c in ul.children if c.tag == \"li\"]\ncheck(len(lis) == 3, \"Need exactly 3 <li> items in <ul>\")\nhrefs = [find_first(li, \"a\").attrs.get(\"href\", \"\") for li in lis if find_first(li, \"a\") is not None]\ncheck(hrefs == [\"index.html\", \"services.html\", \"contact.html\"], \"Links must be index.html, services.html, contact.html in order\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Inside `<nav><ul>`, add 3 `<li><a href=\"...\">...</a></li>` items."
+      ]
+    },
+    {
+      "id": "html-03-03-3",
+      "type": "code_runner",
+      "title": "Mark the Active Page in Navigation",
+      "instructions": "Complete `HTML_DOC` with a `<nav><ul>` containing at least 2 `<li><a>` links where the `services.html` link carries `aria-current=\"page\"`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Services</title></head>\n<body>\n  <nav>\n    <ul>\n      <!-- TODO: links with aria-current=\"page\" on services.html -->\n    </ul>\n  </nav>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nnav = find_first(root, \"nav\")\ncheck(nav is not None, \"Missing <nav>\")\nlinks = [a for a in find_all(nav, \"a\") if has_ancestor(a, \"li\")]\ncheck(len(links) >= 2, \"Need at least 2 links inside <li>\")\nactive = [a for a in links if a.attrs.get(\"href\") == \"services.html\" and a.attrs.get(\"aria-current\") == \"page\"]\ncheck(len(active) == 1, 'The services.html link must have aria-current=\"page\"')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Add `aria-current=\"page\"` to `<a href=\"services.html\" aria-current=\"page\">Services</a>`."
+      ]
+    }
+  ]
+}
