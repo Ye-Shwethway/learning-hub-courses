@@ -1,0 +1,47 @@
+{
+  "lessonId": "02-confusion-matrix-and-accuracy",
+  "exercises": [
+    {
+      "id": "ml-04-4",
+      "title": "Count Confusion Matrix Cells & Accuracy",
+      "type": "code_runner",
+      "instructions": "Write `confusion_counts(y_true, y_pred)` returning `{'tp': ..., 'fp': ..., 'fn': ..., 'tn': ..., 'accuracy': ...}` for binary `0/1` lists. Tolerance: `1e-4`.",
+      "starterCode": "def confusion_counts(y_true, y_pred):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ny_t = [1, 1, 1, 0, 0, 0, 0, 0]\ny_p = [1, 1, 0, 1, 0, 0, 0, 0]\nc = solution.confusion_counts(y_t, y_p)\ncheck(c['tp'] == 2 and c['fp'] == 1 and c['fn'] == 1 and c['tn'] == 4, 'counts')\ncheck(abs(c['accuracy'] - 0.75) < 1e-4, 'accuracy 6/8 = 0.75')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop `for t, p in zip(y_true, y_pred):` and increment `tp`, `fp`, `fn`, or `tn`."
+      ]
+    },
+    {
+      "id": "ml-04-5",
+      "title": "Accuracy Trap on Skewed Classes",
+      "type": "quiz",
+      "instructions": "Choose why 99% accuracy can still mean a useless classifier.",
+      "question": "A rare-defect detector predicts `'no defect'` for every single item on a dataset where 1% of items are defective. What is its accuracy?",
+      "options": [
+        "0%",
+        "50%",
+        "99% — even though it missed 100% of actual defects.",
+        "1%"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "99 out of 100 items truly have no defect, so predicting 0 always gets 99/100 right."
+      ]
+    },
+    {
+      "id": "ml-04-6",
+      "title": "Missed Positive Label",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-letter abbreviation for an actual positive (`1`) that the model wrongly predicted as negative (`0`).",
+      "promptText": "Actual = 1, Predicted = 0 is counted as a ____.",
+      "expectedAnswer": "FN",
+      "hints": [
+        "False Negative."
+      ]
+    }
+  ]
+}
