@@ -1,24 +1,32 @@
 # Hello, Python!
 
-Python is an interpreted, general-purpose language designed for readability. Unlike languages that require boilerplate wrapper functions, a Python script can start executing from its very first line.
+Python runs source files saved with the **`.py`** extension from top to bottom, one line at a time. Unlike some languages, you do not need any boilerplate wrapper just to print a line of text.
 
-## Your First Program
+## Printing Text With `print()`
 
-Every Python source file uses the `.py` extension. To display text on the console, call the built-in `print()` function:
+Pass a **string literal** — text wrapped in matching single quotes (`'...'`) or double quotes (`"..."`) — to `print(...)`:
 
 ```python
 print("Hello, Python!")
+print("Ready to learn.")
 ```
 
-When you run this file, Python reads each line from top to bottom and evaluates every statement in order:
+### Trace
 
-```python
-print("Step 1: Write a .py file")
-print("Step 2: Run it with python")
-```
+1. Line 1 runs `print("Hello, Python!")`, writing `Hello, Python!` to the console followed by a newline.
+2. Line 2 runs `print("Ready to learn.")`, writing `Ready to learn.` on the next line.
+3. Exact output:
+   ```text
+   Hello, Python!
+   Ready to learn.
+   ```
+
+> **Watch out:** Python is **case-sensitive** — `Print("Hi")` fails with a `NameError` because the built-in function is lowercase `print`.
+
+<!-- page -->
 
 ## Key Points
 
-- Python files end with `.py`.
-- `print(...)` writes a line of text to standard output.
-- Statements run sequentially from top to bottom, with no semicolons required at the end of lines.
+- Save Python source files with the `.py` extension.
+- Call `print(...)` to write a line of output to the console.
+- Wrap text in matching single (`'...'`) or double (`"..."`) quotes.
