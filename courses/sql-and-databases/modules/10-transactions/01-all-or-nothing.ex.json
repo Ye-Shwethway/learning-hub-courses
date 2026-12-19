@@ -8,12 +8,12 @@
       "instructions": "Pick why recording a sale and decrementing stock belong in one transaction.",
       "question": "Why should inserting into `sales` and reducing `items.stock` run inside a single transaction?",
       "options": [
-        "So either both changes succeed together or neither takes effect, preventing half-finished inconsistent data.",
         "Because SQLite forbids `UPDATE` outside a transaction.",
+        "So either both changes succeed together or neither takes effect, preventing half-finished inconsistent data.",
         "To double the speed of `SELECT *`.",
         "To bypass `FOREIGN KEY` constraints."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hints": [
         "Atomicity means all-or-nothing."
       ]
@@ -36,12 +36,12 @@
       "instructions": "Select the command that finalises an open transaction.",
       "question": "Which SQL statement finalises an open transaction so all its changes become permanent?",
       "options": [
-        "`COMMIT;`",
         "`BEGIN;`",
         "`ROLLBACK;`",
+        "`COMMIT;`",
         "`HAVING;`"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "hints": [
         "`BEGIN` opens, `ROLLBACK` cancels, and `COMMIT` finalises."
       ]
