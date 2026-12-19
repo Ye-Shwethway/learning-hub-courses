@@ -1,0 +1,47 @@
+{
+  "lessonId": "02-the-full-algorithm",
+  "exercises": [
+    {
+      "id": "ml-09-4",
+      "title": "Run Full k-Means & Compute Inertia",
+      "type": "code_runner",
+      "instructions": "Write `fit_kmeans(points, init_centroids, max_iters=20)` starting from literal `init_centroids`, looping until assignments stabilize or `max_iters` is reached, and returning `(centroids, assignments, inertia)` where `inertia` is the sum of squared Euclidean distances from each point to its centroid. Tolerance: `1e-4`.",
+      "starterCode": "def fit_kmeans(points, init_centroids, max_iters=20):\n    return ([], [], 0.0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\npts = [[0.0, 0.0], [2.0, 0.0], [1.0, 2.0], [10.0, 10.0], [12.0, 10.0], [11.0, 12.0]]\ninit_c = [[0.0, 0.0], [10.0, 10.0]]\ncentroids, asgn, inertia = solution.fit_kmeans(pts, init_c, max_iters=20)\ncheck(asgn == [0, 0, 0, 1, 1, 1], 'clean 2-cluster assignment')\ncheck(abs(centroids[0][0] - 1.0) < 1e-4 and abs(centroids[1][0] - 11.0) < 1e-4, 'final centroids')\n# Each cluster has pts around (1, 2/3): sq dists = (1+4/9)+(1+4/9)+(0+16/9) = 14/3 -> 2 clusters = 28/3 = 9.3333\ncheck(abs(inertia - (28.0 / 3.0)) < 0.01, f'inertia near 9.333, got {inertia}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Stop early when `new_asgn == prev_asgn` and compute `inertia` after the loop."
+      ]
+    },
+    {
+      "id": "ml-09-5",
+      "title": "Why You Cannot Just Pick k with Minimum Inertia",
+      "type": "quiz",
+      "instructions": "Choose why minimizing inertia alone would pick a useless `k`.",
+      "question": "If you always picked the value of `k` that gives the smallest possible inertia, what `k` would win?",
+      "options": [
+        "`k = 1`",
+        "`k = n` (one cluster per point, giving inertia = 0 with zero grouping).",
+        "`k = 2` always.",
+        "Inertia increases as `k` grows."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "When every point is its own centroid, every distance is 0."
+      ]
+    },
+    {
+      "id": "ml-09-6",
+      "title": "Within-Cluster Sum of Squared Distances",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard term for the sum of squared distances from points to their assigned centroids.",
+      "promptText": "The elbow method plots k-Means ____ against the number of clusters k.",
+      "expectedAnswer": "inertia",
+      "hints": [
+        "Seven letters, starts with `inert`."
+      ]
+    }
+  ]
+}

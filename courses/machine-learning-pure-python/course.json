@@ -213,6 +213,12 @@
           "title": "One k-Means Iteration: Assign & Recompute",
           "theoryFile": "modules/09-clustering-with-k-means/01-one-iteration-by-hand.md",
           "exerciseFile": "modules/09-clustering-with-k-means/01-one-iteration-by-hand.ex.json"
+        },
+        {
+          "id": "02-the-full-algorithm",
+          "title": "Full k-Means Loop, Inertia & the Elbow Idea",
+          "theoryFile": "modules/09-clustering-with-k-means/02-the-full-algorithm.md",
+          "exerciseFile": "modules/09-clustering-with-k-means/02-the-full-algorithm.ex.json"
         }
       ]
     }
