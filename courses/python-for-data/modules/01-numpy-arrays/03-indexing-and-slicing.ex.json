@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-indexing-and-slicing",
+  "exercises": [
+    {
+      "id": "pfd-np-7",
+      "title": "Extract Submatrix Copy Safely",
+      "type": "code_runner",
+      "instructions": "Write `top_right_doubled(grid)` that extracts the top-2 rows and last-2 columns of 2D array `grid` as an independent `.copy()`, multiplies the copy by `2`, and returns it without modifying `grid`.",
+      "starterCode": "import numpy as np\n\ndef top_right_doubled(grid):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ng = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])\nout = solution.top_right_doubled(g)\ncheck(out.tolist() == [[4, 6], [10, 12]], 'doubled top-right 2x2')\ncheck(g[0, 1] == 2 and g[1, 2] == 6, 'original grid untouched')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `sub = grid[:2, -2:].copy()` and `sub *= 2`."
+      ]
+    },
+    {
+      "id": "pfd-np-8",
+      "title": "Print Specific 2D Elements",
+      "type": "code_runner",
+      "instructions": "Given `m = np.array([[10, 20, 30], [40, 50, 60]])`, print two lines:\n`center: 50`\n`col1: [20, 50]`",
+      "starterCode": "import numpy as np\n\nm = np.array([[10, 20, 30], [40, 50, 60]])\n# Print center and col1 using NumPy indexing\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "center: 50\ncol1: [20, 50]"
+      },
+      "hints": [
+        "Use `int(m[1, 1])` and `m[:, 1].tolist()`."
+      ]
+    },
+    {
+      "id": "pfd-np-9",
+      "title": "NumPy Slice Memory Behavior",
+      "type": "quiz",
+      "instructions": "Choose what happens when you modify a NumPy slice.",
+      "question": "If `sub = arr[1:4]` on a NumPy array `arr`, and you run `sub[0] = 999`, what happens to `arr`?",
+      "options": [
+        "`arr` is unchanged because slicing always copies data.",
+        "`arr[1]` also becomes `999` because basic slicing returns a view sharing memory.",
+        "NumPy raises a `ValueError`.",
+        "`arr` is resized to length 3."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "NumPy slices are zero-copy views unless you call `.copy()`."
+      ]
+    }
+  ]
+}
