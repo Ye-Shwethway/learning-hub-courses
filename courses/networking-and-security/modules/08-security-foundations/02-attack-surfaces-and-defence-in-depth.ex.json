@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-attack-surfaces-and-defence-in-depth",
+  "exercises": [
+    {
+      "id": "ns-08-02-1",
+      "type": "quiz",
+      "title": "Why Opening a Test Port on a VPS Is Dangerous",
+      "instructions": "Choose the best answer.",
+      "question": "You temporarily open PostgreSQL (port `5432`) to `0.0.0.0/0` on your cloud VPS \"just for 10 minutes to test\". Why is this a classic way servers get compromised?",
+      "options": [
+        "PostgreSQL refuses connections on port 5432.",
+        "Automated internet scanners probe all public IPv4 addresses continuously and attack exposed database/admin ports within minutes.",
+        "Firewalls automatically close ports after 10 seconds.",
+        "Port 5432 is reserved for HTTPS."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Public IPv4 space is continuously scanned by bots — never expose admin or DB ports to `0.0.0.0/0`."
+      ]
+    },
+    {
+      "id": "ns-08-02-2",
+      "type": "code_runner",
+      "title": "Flag Risky Public Firewall Rules",
+      "instructions": "Write `risky_public_rules(rules)` where each rule is `{'port': int, 'source': str, 'service': str}`. Return a sorted list of `service` names whose `source == '0.0.0.0/0'` and `port not in (80, 443)`.",
+      "starterCode": "def risky_public_rules(rules):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nrs = [{\"port\": 443, \"source\": \"0.0.0.0/0\", \"service\": \"https\"}, {\"port\": 5432, \"source\": \"0.0.0.0/0\", \"service\": \"postgres\"}, {\"port\": 22, \"source\": \"10.0.0.0/24\", \"service\": \"ssh\"}]\ncheck(solution.risky_public_rules(rs) == [\"postgres\"], \"only postgres is publicly exposed non-web\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Filter `r['source'] == '0.0.0.0/0' and r['port'] not in (80, 443)` and sort `r['service']`."
+      ]
+    },
+    {
+      "id": "ns-08-02-3",
+      "type": "code_runner",
+      "title": "Least-Privilege Permission Check",
+      "instructions": "Write `excess_permissions(granted, required)` returning a sorted list of permissions in `granted` that are NOT in `required`.",
+      "starterCode": "def excess_permissions(granted, required):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.excess_permissions([\"read\", \"write\", \"drop_db\"], [\"read\"]) == [\"drop_db\", \"write\"], \"excess perms\")\ncheck(solution.excess_permissions([\"read\"], [\"read\"]) == [], \"minimal\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Return `sorted(set(granted) - set(required))`."
+      ]
+    }
+  ]
+}

@@ -189,6 +189,12 @@
           "title": "Threat Models and the CIA Triad",
           "theoryFile": "modules/08-security-foundations/01-threat-models-and-the-cia-triad.md",
           "exerciseFile": "modules/08-security-foundations/01-threat-models-and-the-cia-triad.ex.json"
+        },
+        {
+          "id": "02-attack-surfaces-and-defence-in-depth",
+          "title": "Attack Surfaces, Open Ports, and Defence in Depth",
+          "theoryFile": "modules/08-security-foundations/02-attack-surfaces-and-defence-in-depth.md",
+          "exerciseFile": "modules/08-security-foundations/02-attack-surfaces-and-defence-in-depth.ex.json"
         }
       ]
     }
