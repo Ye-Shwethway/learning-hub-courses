@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-classes-and-instances",
+  "exercises": [
+    {
+      "id": "py-cls-4",
+      "title": "Car Odometer with Rollback Guard",
+      "type": "code_runner",
+      "instructions": "Create `class Car` with `make`, `model`, default `odometer_reading = 0`, `update_odometer(self, mileage)` (updates only if `mileage >= self.odometer_reading`, returning `True` if updated and `False` if rejected), and `increment_odometer(self, miles)` (adds `miles` only if `miles > 0`).",
+      "starterCode": "class Car:\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nc = solution.Car('Toyota', 'Corolla')\ncheck(c.odometer_reading == 0, 'starts at 0')\ncheck(c.update_odometer(150) is True and c.odometer_reading == 150, 'forward update')\ncheck(c.update_odometer(100) is False and c.odometer_reading == 150, 'rejects rollback')\nc.increment_odometer(25)\ncheck(c.odometer_reading == 175, 'increments')\nc.increment_odometer(-10)\ncheck(c.odometer_reading == 175, 'ignores negative increment')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if mileage >= self.odometer_reading:` in `update_odometer` and `if miles > 0:` in `increment_odometer`."
+      ]
+    },
+    {
+      "id": "py-cls-5",
+      "title": "Login Attempt Counter",
+      "type": "code_runner",
+      "instructions": "Create `class Account` with `username`, default `login_attempts = 0`, `increment_login_attempts(self)` (+1), and `reset_login_attempts(self)` (sets back to 0).",
+      "starterCode": "class Account:\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\na = solution.Account('ada')\ncheck(a.login_attempts == 0, 'default 0')\na.increment_login_attempts()\na.increment_login_attempts()\ncheck(a.login_attempts == 2, 'incremented twice')\na.reset_login_attempts()\ncheck(a.login_attempts == 0, 'reset to 0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Initialize `self.login_attempts = 0` inside `__init__`."
+      ]
+    },
+    {
+      "id": "py-cls-6",
+      "title": "Role of self in Methods",
+      "type": "quiz",
+      "instructions": "Select what `self` represents inside a Python instance method.",
+      "question": "Why does every instance method in Python take `self` as its first parameter?",
+      "options": [
+        "It refers to the specific instance calling the method so the method can access its attributes.",
+        "It is a global variable shared across all classes.",
+        "It prevents the class from being subclassed.",
+        "It is only required in `__init__`."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Python passes the object instance automatically as the first argument."
+      ]
+    }
+  ]
+}

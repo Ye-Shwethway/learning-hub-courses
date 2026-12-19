@@ -231,6 +231,12 @@
           "title": "Creating & Using Classes",
           "theoryFile": "modules/09-classes/01-creating-classes.md",
           "exerciseFile": "modules/09-classes/01-creating-classes.ex.json"
+        },
+        {
+          "id": "02-classes-and-instances",
+          "title": "Working with Instances & Default Attributes",
+          "theoryFile": "modules/09-classes/02-classes-and-instances.md",
+          "exerciseFile": "modules/09-classes/02-classes-and-instances.ex.json"
         }
       ]
     }
