@@ -107,6 +107,18 @@
           "exerciseFile": "modules/04-data-structures/03-json-and-destructuring.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-higher-order-functions",
+      "title": "Higher-Order Functions",
+      "lessons": [
+        {
+          "id": "01-map-filter-reduce",
+          "title": "Transforming Arrays with map, filter, and reduce",
+          "theoryFile": "modules/05-higher-order-functions/01-map-filter-reduce.md",
+          "exerciseFile": "modules/05-higher-order-functions/01-map-filter-reduce.ex.json"
+        }
+      ]
     }
   ]
 }

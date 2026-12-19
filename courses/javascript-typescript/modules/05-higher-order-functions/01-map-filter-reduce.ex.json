@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-map-filter-reduce",
+  "exercises": [
+    {
+      "id": "js-05-01-1",
+      "type": "quiz",
+      "title": "Empty Array with reduce",
+      "instructions": "Choose the best answer.",
+      "question": "What happens if you call `[].reduce((acc, x) => acc + x)` without passing an initial value?",
+      "options": [
+        "It returns `0`.",
+        "It returns `[]`.",
+        "It throws a `TypeError` because there is no initial value and no first element.",
+        "It returns `null`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Always pass `0` (or the appropriate identity value) as the second argument to `.reduce()`."
+      ]
+    },
+    {
+      "id": "js-05-01-2",
+      "type": "code_runner",
+      "title": "Filter and Square Evens",
+      "instructions": "Export `evenSquares(nums)` using `.filter()` and `.map()` to return the squares of all even numbers in `nums`.",
+      "starterCode": "function evenSquares(nums) {\n  return [];\n}\n\nmodule.exports = { evenSquares };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(deepEqual(mod.evenSquares([1, 2, 3, 4, 5]), [4, 16]), \"evenSquares([1..5]) -> [4, 16]\");\ncheck(deepEqual(mod.evenSquares([1, 3]), []), \"no evens -> []\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `nums.filter((n) => n % 2 === 0).map((n) => n * n);`."
+      ]
+    },
+    {
+      "id": "js-05-01-3",
+      "type": "code_runner",
+      "title": "Sum Revenue with reduce",
+      "instructions": "Export `totalRevenue(orders)` taking `[{ price, qty }, ...]` and returning the total `price * qty` using `.reduce(..., 0)`.",
+      "starterCode": "function totalRevenue(orders) {\n  return 0;\n}\n\nmodule.exports = { totalRevenue };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.totalRevenue([{ price: 5, qty: 2 }, { price: 10, qty: 3 }]) === 40, \"5*2 + 10*3 = 40\");\ncheck(mod.totalRevenue([]) === 0, \"empty orders -> 0\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `orders.reduce((sum, o) => sum + o.price * o.qty, 0)`."
+      ]
+    }
+  ]
+}
