@@ -1,14 +1,45 @@
 # Table Aliases and Join Conditions
 
-When both `items` and `departments` have columns named `id` and `name`, you must qualify which table each column comes from. Short **table aliases** (`i`, `d`, `s`) keep joins clean:
+Typing full table names like `departments.name` everywhere gets noisy fast. Short **table aliases** (`items AS i`, `departments AS d`, `sales AS s`) make joins concise and readable. Once you give a table an alias in `FROM` or `JOIN`, use that alias consistently across `SELECT`, `ON`, and `WHERE`.
+
+<!-- page -->
+
+## Worked Query & Exact Result Table
+
+Joining `sales AS s` to `items AS i` to compute each sale's `line_total`:
 
 ```sql
-SELECT i.name, d.name, i.price
-FROM items AS i
-INNER JOIN departments AS d ON i.department_id = d.id
-WHERE i.price < 6.00;
+SELECT s.id, i.name, printf('%.2f', s.qty * i.price) AS line_total
+FROM sales AS s
+INNER JOIN items AS i ON s.item_id = i.id
+WHERE s.id <= 4
+ORDER BY s.id;
 ```
 
-## Watch Out for Accidental Cross Joins!
+| id |        name         | line_total |
+|----|---------------------|------------|
+|  1 | Adhesive Bandages   | 10.50      |
+|  2 | Digital Thermometer | 14.50      |
+|  3 | Hand Sanitiser      | 10.00      |
+|  4 | Adhesive Bandages   | 7.00       |
 
-If you write `FROM items, departments` (or `JOIN` without an `ON` condition), SQL pairs **every** item with **every** department (`10 * 4 = 40` rows) — a **cross join** (Cartesian product). Always write an explicit `JOIN ... ON ...` condition.
+<!-- page -->
+
+## The Missing-`ON` Cross-Join Explosion
+
+**Watch out:**
+- **Joining without an `ON` condition:** If you join `items` (10 rows) with `departments` (4 rows) and forget `ON`, SQL pairs **every** item with **every** department (a Cartesian product / `CROSS JOIN`), producing **`10 × 4 = 40` rows**!
+
+```sql
+SELECT COUNT(*) AS cross_join_rows FROM items CROSS JOIN departments;
+```
+
+| cross_join_rows |
+|-----------------|
+|              40 |
+
+On two 10,000-row tables, a missing `ON` explodes into **100,000,000 rows**!
+
+## Key Points
+- Use concise aliases (`items AS i`, `departments AS d`, `sales AS s`) to qualify columns cleanly.
+- Every `INNER JOIN` needs an explicit `ON` condition; omitting it creates a Cartesian cross join (`rows_A × rows_B`).
