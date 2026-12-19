@@ -1,0 +1,47 @@
+{
+  "lessonId": "02-gradient-descent",
+  "exercises": [
+    {
+      "id": "ml-03-4",
+      "title": "Train Linear Regression with Batch Gradient Descent",
+      "type": "code_runner",
+      "instructions": "Write `fit_gd(X, y, lr=0.05, epochs=300)` starting from `weights = [0.0] * n_features` and `bias = 0.0`, running exact batch gradient descent for `epochs` iterations, and returning `(weights, bias)`. Test tolerance: `0.05` on learned parameters.",
+      "starterCode": "def fit_gd(X, y, lr=0.05, epochs=300):\n    return ([0.0] * len(X[0]), 0.0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\n# True relation: y = 3*x0 - 2*x1 + 5\nX = [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0], [2.0, 1.0], [1.0, 2.0], [2.0, 2.0]]\ny = [5.0, 8.0, 3.0, 9.0, 4.0, 7.0]\nw, b = solution.fit_gd(X, y, lr=0.05, epochs=400)\ncheck(len(w) == 2, 'two weights')\ncheck(abs(w[0] - 3.0) < 0.05, f'w[0] near 3.0, got {w[0]}')\ncheck(abs(w[1] - (-2.0)) < 0.05, f'w[1] near -2.0, got {w[1]}')\ncheck(abs(b - 5.0) < 0.05, f'bias near 5.0, got {b}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "For each epoch, compute errors `err_i = sum(x_ij * w_j) + b - y_i`, then `grad_w[j] = (2 / n) * sum(err_i * X[i][j])` and `grad_b = (2 / n) * sum(err_i)`."
+      ]
+    },
+    {
+      "id": "ml-03-5",
+      "title": "Effect of an Oversized Learning Rate",
+      "type": "quiz",
+      "instructions": "Select what typically happens when the learning rate `lr` is set far too high.",
+      "question": "What happens during gradient descent if the learning rate is much too large?",
+      "options": [
+        "The weights jump across the valley and the cost diverges upward.",
+        "The model automatically shrinks `lr` to 0.",
+        "The training set is shuffled.",
+        "MSE immediately drops to 0 in one step."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Too big a step overshoots the minimum and climbs the opposite wall."
+      ]
+    },
+    {
+      "id": "ml-03-6",
+      "title": "Step-Size Hyperparameter Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-word name of the hyperparameter that scales each gradient descent step.",
+      "promptText": "The step size multiplier in w = w - lr * grad is called the ____.",
+      "expectedAnswer": "learning rate",
+      "hints": [
+        "Two words: `learning ...`."
+      ]
+    }
+  ]
+}

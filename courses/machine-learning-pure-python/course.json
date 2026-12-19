@@ -75,6 +75,12 @@
           "title": "Linear Model Prediction & MSE Cost Function",
           "theoryFile": "modules/03-linear-regression/01-the-model-and-its-cost.md",
           "exerciseFile": "modules/03-linear-regression/01-the-model-and-its-cost.ex.json"
+        },
+        {
+          "id": "02-gradient-descent",
+          "title": "Batch Gradient Descent by Hand",
+          "theoryFile": "modules/03-linear-regression/02-gradient-descent.md",
+          "exerciseFile": "modules/03-linear-regression/02-gradient-descent.ex.json"
         }
       ]
     }
