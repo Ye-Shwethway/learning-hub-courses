@@ -1,0 +1,28 @@
+{
+  "id": "machine-learning-pure-python",
+  "title": "Machine Learning — Pure Python",
+  "language": "python",
+  "version": "1.0.0",
+  "runner": {
+    "command": "python",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".py",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-ml-landscape-and-splitting",
+      "title": "ML Landscape & Splitting",
+      "lessons": [
+        {
+          "id": "01-what-is-ml",
+          "title": "What Is Machine Learning?",
+          "theoryFile": "modules/01-ml-landscape-and-splitting/01-what-is-ml.md",
+          "exerciseFile": "modules/01-ml-landscape-and-splitting/01-what-is-ml.ex.json"
+        }
+      ]
+    }
+  ]
+}

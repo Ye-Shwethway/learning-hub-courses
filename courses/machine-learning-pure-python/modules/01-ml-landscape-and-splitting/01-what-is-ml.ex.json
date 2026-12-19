@@ -1,0 +1,19 @@
+{
+  "lessonId": "01-what-is-ml",
+  "exercises": [
+    {
+      "id": "ml-01-1",
+      "title": "Placeholder",
+      "type": "code_runner",
+      "instructions": "Placeholder",
+      "starterCode": "# TODO\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "OK"
+      },
+      "hints": [
+        "Placeholder"
+      ]
+    }
+  ]
+}
