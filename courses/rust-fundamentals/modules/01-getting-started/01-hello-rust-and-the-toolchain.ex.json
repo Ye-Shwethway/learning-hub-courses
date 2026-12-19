@@ -4,12 +4,47 @@
     {
       "id": "rs-01-01-q1",
       "type": "quiz",
-      "title": "Placeholder",
-      "instructions": "Placeholder",
-      "question": "Placeholder?",
-      "options": ["A", "B"],
-      "correctIndex": 0,
-      "hints": ["Placeholder"]
+      "title": "Why does println! end with an exclamation mark?",
+      "instructions": "Choose the statement that accurately explains the `!` in `println!`.",
+      "question": "What does the `!` at the end of `println!` tell you in Rust?",
+      "options": [
+        "It marks a function that can throw a runtime exception.",
+        "It invokes a macro that expands at compile time rather than a regular function.",
+        "It forces the output to flush stderr instead of stdout.",
+        "It declares that the statement is optional in release builds."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think about how `println!` accepts a variable number of arguments and checks `{}` at compile time."
+      ]
+    },
+    {
+      "id": "rs-01-01-e1",
+      "type": "code_runner",
+      "title": "Print a two-line Rust greeting",
+      "instructions": "Write a `main` function that prints two lines:\nLine 1: `Welcome to Rust!`\nLine 2: `Compiled and ready.`",
+      "starterCode": "fn main() {\n    // Print the two required lines\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Welcome to Rust!\nCompiled and ready."
+      },
+      "hints": [
+        "Use two `println!(...);` calls inside `fn main()`."
+      ]
+    },
+    {
+      "id": "rs-01-01-e2",
+      "type": "code_runner",
+      "title": "Format a summary line with placeholders",
+      "instructions": "Bind `course` to `\"Rust\"` and `modules` to `10`, then print:\n`Course: Rust (10 modules)`",
+      "starterCode": "fn main() {\n    let course = \"Rust\";\n    let modules = 10;\n    // Print the formatted line using println!\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Course: Rust (10 modules)"
+      },
+      "hints": [
+        "Use `println!(\"Course: {} ({} modules)\", course, modules);`."
+      ]
     }
   ]
 }
