@@ -2,6 +2,23 @@
   "lessonId": "01-the-perceptron-recap",
   "exercises": [
     {
+      "id": "dl-01-01-3",
+      "title": "Why the Step Function Limits Learning",
+      "type": "quiz",
+      "instructions": "Pick the main mathematical reason deep networks replace the hard step function.",
+      "question": "Why is the hard step function unsuitable for gradient-based training?",
+      "options": [
+        "It can only accept two inputs at a time.",
+        "Its slope is 0 almost everywhere and undefined at 0, so gradients carry no useful direction.",
+        "It cannot represent negative weights.",
+        "It runs too slowly in Python."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Gradient descent needs a non-zero slope to tell each weight whether to increase or decrease."
+      ]
+    },
+    {
       "id": "dl-01-01-1",
       "title": "Code a Single Perceptron",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Count how many predictions equal their target `y`, then divide by `len(ys)`."
-      ]
-    },
-    {
-      "id": "dl-01-01-3",
-      "title": "Why the Step Function Limits Learning",
-      "type": "quiz",
-      "instructions": "Pick the main mathematical reason deep networks replace the hard step function.",
-      "question": "Why is the hard step function unsuitable for gradient-based training?",
-      "options": [
-        "Its slope is 0 almost everywhere and undefined at 0, so gradients carry no useful direction.",
-        "It can only accept two inputs at a time.",
-        "It cannot represent negative weights.",
-        "It runs too slowly in Python."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Gradient descent needs a non-zero slope to tell each weight whether to increase or decrease."
       ]
     }
   ]
