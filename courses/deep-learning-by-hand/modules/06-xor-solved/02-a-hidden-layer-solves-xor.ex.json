@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-a-hidden-layer-solves-xor",
+  "exercises": [
+    {
+      "id": "dl-06-02-1",
+      "title": "Train a 2-2-1 MLP to Solve XOR",
+      "type": "code_runner",
+      "instructions": "Write `train_xor_mlp(W1, b1, W2, b2, lr, epochs)` that trains a 2-2-1 sigmoid MLP on the 4 XOR rows with full-batch squared-error gradient descent and returns `(W1, b1, W2, b2, preds)`.",
+      "starterCode": "import math\n\ndef train_xor_mlp(W1, b1, W2, b2, lr, epochs):\n    return W1, b1, W2, b2, [0.5, 0.5, 0.5, 0.5]\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW1 = [[0.8, -0.7], [-0.6, 0.9]]\nb1 = [0.1, -0.2]\nW2 = [[0.9, -0.8]]\nb2 = [0.0]\nnW1, nb1, nW2, nb2, preds = solution.train_xor_mlp(W1, b1, W2, b2, 2.5, 2500)\ncheck(len(preds) == 4, '4 preds')\ncheck(preds[0] < 0.15, f'XOR(0,0) < 0.15, got {preds[0]}')\ncheck(preds[1] > 0.85, f'XOR(0,1) > 0.85, got {preds[1]}')\ncheck(preds[2] > 0.85, f'XOR(1,0) > 0.85, got {preds[2]}')\ncheck(preds[3] < 0.15, f'XOR(1,1) < 0.15, got {preds[3]}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Reuse your full-batch 2-layer sigmoid MLP training loop on `xs=[[0,0],[0,1],[1,0],[1,1]]`, `ys=[0,1,1,0]`."
+      ]
+    },
+    {
+      "id": "dl-06-02-2",
+      "title": "Score a 2-2-1 Network on XOR",
+      "type": "code_runner",
+      "instructions": "Write `xor_accuracy(W1, b1, W2, b2)` that evaluates a 2-2-1 sigmoid network on the 4 XOR inputs and returns the fraction classified correctly at threshold `0.5`.",
+      "starterCode": "import math\n\ndef xor_accuracy(W1, b1, W2, b2):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW1_good = [[20.0, 20.0], [-20.0, -20.0]]\nb1_good = [-10.0, 30.0]\nW2_good = [[20.0, 20.0]]\nb2_good = [-30.0]\ncheck(abs(solution.xor_accuracy(W1_good, b1_good, W2_good, b2_good) - 1.0) < 1e-9, 'solved XOR = 1.0')\ncheck(abs(solution.xor_accuracy([[0.0, 0.0], [0.0, 0.0]], [0.0, 0.0], [[0.0, 0.0]], [0.0]) - 0.5) < 1e-9, 'all-0.5 predicts 1 -> 0.5 acc')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Predict `1` when `out >= 0.5` else `0`, and divide the count of matches by `4.0`."
+      ]
+    },
+    {
+      "id": "dl-06-02-3",
+      "title": "Minimum Hidden Width for 2-Input XOR",
+      "type": "fill_blank",
+      "instructions": "Fill in the smallest number of hidden neurons needed in a single hidden layer to solve 2-input XOR.",
+      "promptText": "A single hidden layer needs at least ____ hidden neurons to solve 2-input XOR.",
+      "expectedAnswer": "2",
+      "hints": [
+        "Think of the 2-2-1 network architecture."
+      ]
+    }
+  ]
+}

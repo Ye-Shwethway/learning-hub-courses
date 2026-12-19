@@ -141,6 +141,12 @@
           "title": "Why One Layer Fails",
           "theoryFile": "modules/06-xor-solved/01-why-one-layer-fails.md",
           "exerciseFile": "modules/06-xor-solved/01-why-one-layer-fails.ex.json"
+        },
+        {
+          "id": "02-a-hidden-layer-solves-xor",
+          "title": "A Hidden Layer Solves XOR",
+          "theoryFile": "modules/06-xor-solved/02-a-hidden-layer-solves-xor.md",
+          "exerciseFile": "modules/06-xor-solved/02-a-hidden-layer-solves-xor.ex.json"
         }
       ]
     }
