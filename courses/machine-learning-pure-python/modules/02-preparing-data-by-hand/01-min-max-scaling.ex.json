@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-min-max-scaling",
+  "exercises": [
+    {
+      "id": "ml-02-1",
+      "title": "Min-Max Scale a Single Feature Column",
+      "type": "code_runner",
+      "instructions": "Write `min_max_scale(values)` returning a list of floats rescaled to `[0.0, 1.0]` (returning all `0.0`s if `max == min`). Tolerance in tests: `1e-4`.",
+      "starterCode": "def min_max_scale(values):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.min_max_scale([10, 20, 30, 50])\nexp = [0.0, 0.25, 0.5, 1.0]\ncheck(len(out) == 4 and all(abs(a - b) < 1e-4 for a, b in zip(out, exp)), '0..1 scaling')\nconst = solution.min_max_scale([7, 7, 7])\ncheck(all(abs(a - 0.0) < 1e-4 for a in const), 'constant column safe')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `lo = min(values)` and `hi = max(values)`; if `hi == lo`, return `[0.0] * len(values)`."
+      ]
+    },
+    {
+      "id": "ml-02-2",
+      "title": "Fit Min-Max Bounds & Transform New Data",
+      "type": "code_runner",
+      "instructions": "Write `fit_min_max(X_train)` returning a list of `(col_min, col_max)` tuples (one per feature column), and `transform_min_max(X, bounds)` returning a new list of rows scaled with those bounds.",
+      "starterCode": "def fit_min_max(X_train):\n    return []\n\ndef transform_min_max(X, bounds):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX_tr = [[10, 100], [30, 200], [50, 300]]\nbounds = solution.fit_min_max(X_tr)\ncheck(bounds == [(10, 50), (100, 300)], 'fitted bounds')\nX_te = [[20, 150], [50, 250]]\nscaled = solution.transform_min_max(X_te, bounds)\ncheck(abs(scaled[0][0] - 0.25) < 1e-4 and abs(scaled[0][1] - 0.25) < 1e-4, 'row 0')\ncheck(abs(scaled[1][0] - 1.0) < 1e-4 and abs(scaled[1][1] - 0.75) < 1e-4, 'row 1')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Iterate over column index `j` in `range(len(X_train[0]))` to compute `(min(col), max(col))`."
+      ]
+    },
+    {
+      "id": "ml-02-3",
+      "title": "Output Range of Min-Max Scaling",
+      "type": "quiz",
+      "instructions": "Choose the range of values produced by min-max scaling on training data.",
+      "question": "When min-max scaling is fitted and applied to a non-constant training column, what are its new minimum and maximum?",
+      "options": [
+        "`-1.0` and `1.0`",
+        "`0.0` and `1.0`",
+        "`0.0` and `100.0`",
+        "Mean `0.0` and std `1.0`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "At $x = x_{\\min}$ the numerator is 0; at $x = x_{\\max}$ numerator equals denominator."
+      ]
+    }
+  ]
+}

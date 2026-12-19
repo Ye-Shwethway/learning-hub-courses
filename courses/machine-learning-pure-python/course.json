@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-ml-landscape-and-splitting/03-train-test-split-by-hand.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-preparing-data-by-hand",
+      "title": "Preparing Data by Hand",
+      "lessons": [
+        {
+          "id": "01-min-max-scaling",
+          "title": "Min-Max Scaling (0 to 1) by Hand",
+          "theoryFile": "modules/02-preparing-data-by-hand/01-min-max-scaling.md",
+          "exerciseFile": "modules/02-preparing-data-by-hand/01-min-max-scaling.ex.json"
+        }
+      ]
     }
   ]
 }
