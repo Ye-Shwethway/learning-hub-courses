@@ -2,20 +2,6 @@
   "lessonId": "01-probabilities-from-counts",
   "exercises": [
     {
-      "id": "ml-08-1",
-      "title": "Priors & Laplace-Smoothed Likelihoods",
-      "type": "code_runner",
-      "instructions": "Write `class_priors(y)` returning `{cls: count / len(y)}` and `smoothed_prob(feature_vals, y, target_class, value, num_possible_values)` returning `(matches + 1) / (class_count + num_possible_values)`. Tolerance: `1e-4`.",
-      "starterCode": "from collections import Counter\n\ndef class_priors(y):\n    return {}\n\ndef smoothed_prob(feature_vals, y, target_class, value, num_possible_values):\n    return 0.0\n",
-      "validation": {
-        "mode": "test_harness",
-        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\np = solution.class_priors(['spam', 'ham', 'ham', 'ham'])\ncheck(abs(p['spam'] - 0.25) < 1e-4 and abs(p['ham'] - 0.75) < 1e-4, 'priors')\n# In 'spam' (1 row), value 'free' appeared 0 times, V=2 -> (0+1)/(1+2) = 1/3\nsp = solution.smoothed_prob(['win', 'hi', 'hi', 'bye'], ['spam', 'ham', 'ham', 'ham'], 'spam', 'free', 2)\ncheck(abs(sp - 1/3) < 1e-4, 'Laplace smoothing prevents zero')\nprint('ALL_TESTS_PASSED')\n"
-      },
-      "hints": [
-        "Count `class_count = sum(1 for c in y if c == target_class)` and `matches = sum(1 for v, c in zip(feature_vals, y) if c == target_class and v == value)`."
-      ]
-    },
-    {
       "id": "ml-08-2",
       "title": "Why Laplace Smoothing Exists",
       "type": "quiz",
@@ -30,6 +16,20 @@
       "correctIndex": 0,
       "hints": [
         "Multiplying by zero erases all other evidence."
+      ]
+    },
+    {
+      "id": "ml-08-1",
+      "title": "Priors & Laplace-Smoothed Likelihoods",
+      "type": "code_runner",
+      "instructions": "Write `class_priors(y)` returning `{cls: count / len(y)}` and `smoothed_prob(feature_vals, y, target_class, value, num_possible_values)` returning `(matches + 1) / (class_count + num_possible_values)`. Tolerance: `1e-4`.",
+      "starterCode": "from collections import Counter\n\ndef class_priors(y):\n    return {}\n\ndef smoothed_prob(feature_vals, y, target_class, value, num_possible_values):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\np = solution.class_priors(['spam', 'ham', 'ham', 'ham'])\ncheck(abs(p['spam'] - 0.25) < 1e-4 and abs(p['ham'] - 0.75) < 1e-4, 'priors')\n# In 'spam' (1 row), value 'free' appeared 0 times, V=2 -> (0+1)/(1+2) = 1/3\nsp = solution.smoothed_prob(['win', 'hi', 'hi', 'bye'], ['spam', 'ham', 'ham', 'ham'], 'spam', 'free', 2)\ncheck(abs(sp - 1/3) < 1e-4, 'Laplace smoothing prevents zero')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count `class_count = sum(1 for c in y if c == target_class)` and `matches = sum(1 for v, c in zip(feature_vals, y) if c == target_class and v == value)`."
       ]
     },
     {
