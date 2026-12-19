@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-arrays-and-slices",
+  "exercises": [
+    {
+      "id": "go-04-01-fb1",
+      "type": "fill_blank",
+      "title": "Preallocating a slice with length and capacity",
+      "instructions": "Fill in the built-in Go function used to allocate a slice with a chosen length and capacity.",
+      "promptText": "To allocate a slice of `int` with length `0` and capacity `10`, call `____([]int, 0, 10)`.",
+      "expectedAnswer": "make",
+      "hints": [
+        "It is the 4-letter built-in also used for maps and channels."
+      ]
+    },
+    {
+      "id": "go-04-01-e1",
+      "type": "code_runner",
+      "title": "Return the last n elements of a slice",
+      "instructions": "Implement `func tail(xs []int, n int) []int` returning the last `n` elements of `xs` (if `n <= 0` return `[]int{}`; if `n >= len(xs)` return `xs`).",
+      "starterCode": "package main\n\nfunc tail(xs []int, n int) []int {\n\t// Return last n elements safely\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tgot := tail([]int{1, 2, 3, 4, 5}, 2)\n\tif len(got) != 2 || got[0] != 4 || got[1] != 5 { panic(\"tail 2\") }\n\tif len(tail([]int{1, 2}, 5)) != 2 { panic(\"tail 5\") }\n\tif len(tail([]int{1, 2}, 0)) != 0 { panic(\"tail 0\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "When `0 < n < len(xs)`, return `xs[len(xs)-n:]`."
+      ]
+    },
+    {
+      "id": "go-04-01-e2",
+      "type": "code_runner",
+      "title": "Build a range slice with make",
+      "instructions": "Implement `func rangeSlice(start, count int) []int` using `make([]int, count)` that returns `[start, start+1, ..., start+count-1]` (or empty slice if `count <= 0`).",
+      "starterCode": "package main\n\nfunc rangeSlice(start, count int) []int {\n\t// Allocate with make and fill sequential ints\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tgot := rangeSlice(5, 3)\n\tif len(got) != 3 || got[0] != 5 || got[1] != 6 || got[2] != 7 { panic(\"5,3\") }\n\tif len(rangeSlice(5, 0)) != 0 { panic(\"empty\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`out := make([]int, count); for i := range out { out[i] = start + i }`"
+      ]
+    }
+  ]
+}

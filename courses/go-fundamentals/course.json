@@ -84,6 +84,18 @@
           "exerciseFile": "modules/03-functions/03-first-class-functions-and-closures.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-collections",
+      "title": "Collections",
+      "lessons": [
+        {
+          "id": "01-arrays-and-slices",
+          "title": "Arrays and Slices",
+          "theoryFile": "modules/04-collections/01-arrays-and-slices.md",
+          "exerciseFile": "modules/04-collections/01-arrays-and-slices.ex.json"
+        }
+      ]
     }
   ]
 }
