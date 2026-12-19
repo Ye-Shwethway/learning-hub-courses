@@ -203,6 +203,12 @@
           "title": "UPDATE",
           "theoryFile": "modules/08-changing-data/02-update.md",
           "exerciseFile": "modules/08-changing-data/02-update.ex.json"
+        },
+        {
+          "id": "03-delete",
+          "title": "DELETE",
+          "theoryFile": "modules/08-changing-data/03-delete.md",
+          "exerciseFile": "modules/08-changing-data/03-delete.ex.json"
         }
       ]
     }

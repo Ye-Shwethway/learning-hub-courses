@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-delete",
+  "exercises": [
+    {
+      "id": "sql-08-03-1",
+      "title": "Delete Out-of-Stock Items",
+      "type": "code_runner",
+      "instructions": "Delete all rows from `items` where `stock = 0` (`Face Masks`, which has no sales referencing it). The harness verifies `items` has 9 rows left and `id = 9` is gone.",
+      "starterCode": "-- Delete items with stock = 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'expected 9 items left' WHERE (SELECT COUNT(*) FROM items) != 9;\nINSERT INTO _failures SELECT 'item 9 still exists' WHERE EXISTS (SELECT 1 FROM items WHERE id = 9);\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Write `DELETE FROM items WHERE stock = 0;`."
+      ]
+    },
+    {
+      "id": "sql-08-03-2",
+      "title": "Delete Early January Sales",
+      "type": "code_runner",
+      "instructions": "Delete all rows from `sales` where `sold_on < '2026-01-08'`. The harness verifies 7 rows remain (`id` 4 through 10) and no rows before `'2026-01-08'` remain.",
+      "starterCode": "-- Delete sales before 2026-01-08\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'expected 7 sales left' WHERE (SELECT COUNT(*) FROM sales) != 7;\nINSERT INTO _failures SELECT 'early sales still exist' WHERE EXISTS (SELECT 1 FROM sales WHERE sold_on < '2026-01-08');\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Write `DELETE FROM sales WHERE sold_on < '2026-01-08';`."
+      ]
+    },
+    {
+      "id": "sql-08-03-3",
+      "title": "What DELETE FROM table Without WHERE Does",
+      "type": "quiz",
+      "instructions": "Pick what happens when `DELETE FROM sales;` is executed without a `WHERE` clause.",
+      "question": "What does `DELETE FROM sales;` (with no `WHERE` clause) do?",
+      "options": [
+        "It deletes every single row in `sales`, leaving an empty table.",
+        "It drops the `sales` table structure completely.",
+        "It deletes only the last row.",
+        "SQLite refuses it with a syntax error."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`DELETE` removes rows (all of them if `WHERE` is omitted), while keeping the empty table definition."
+      ]
+    }
+  ]
+}
