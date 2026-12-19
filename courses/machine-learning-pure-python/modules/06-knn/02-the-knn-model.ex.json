@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-the-knn-model",
+  "exercises": [
+    {
+      "id": "ml-06-4",
+      "title": "k-NN Classifier with Deterministic Tie-Break",
+      "type": "code_runner",
+      "instructions": "Write `knn_classify(X_train, y_train, query, k=3)` that finds the `k` nearest rows (breaking distance ties by earlier row index) and returns the majority label (breaking vote ties by smallest label).",
+      "starterCode": "import math\nfrom collections import Counter\n\ndef knn_classify(X_train, y_train, query, k=3):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[0, 0], [0, 1], [10, 10], [10, 11]]\ny = [0, 0, 1, 1]\ncheck(solution.knn_classify(X, y, [0.5, 0.5], k=3) == 0, 'near class 0')\ncheck(solution.knn_classify(X, y, [9.5, 10.5], k=3) == 1, 'near class 1')\n# Vote tie (k=2 between class 0 and class 1) -> smallest label (0) wins\ncheck(solution.knn_classify([[0], [2]], [1, 0], [1], k=2) == 0, 'vote tie smallest label')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count votes with `Counter`, then pick `min(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0]`."
+      ]
+    },
+    {
+      "id": "ml-06-5",
+      "title": "k-NN Regressor",
+      "type": "code_runner",
+      "instructions": "Write `knn_regress(X_train, y_train, query, k=3)` returning the mean of the `k` nearest training targets. Tolerance: `1e-4`.",
+      "starterCode": "import math\n\ndef knn_regress(X_train, y_train, query, k=3):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[1.0], [2.0], [3.0], [10.0]]\ny = [10.0, 20.0, 30.0, 100.0]\ncheck(abs(solution.knn_regress(X, y, [2.1], k=2) - 25.0) < 1e-4, 'mean of 20 and 30')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Average `[y_train[i] for i in nearest_indices]`."
+      ]
+    },
+    {
+      "id": "ml-06-6",
+      "title": "Choosing k in k-NN",
+      "type": "quiz",
+      "instructions": "Choose what happens when `k = 1` on noisy training data.",
+      "question": "Why does `k = 1` often overfit on noisy datasets?",
+      "options": [
+        "It memorizes every single noisy training point and creates jagged decision boundaries.",
+        "It ignores all training labels.",
+        "It always predicts the global average.",
+        "It cannot run on more than 10 rows."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "With 1 neighbour, a single mislabelled point flips the prediction around it."
+      ]
+    }
+  ]
+}

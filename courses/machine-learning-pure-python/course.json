@@ -153,6 +153,12 @@
           "title": "Euclidean Distance & Finding k Nearest Rows",
           "theoryFile": "modules/06-knn/01-distance-and-neighbours.md",
           "exerciseFile": "modules/06-knn/01-distance-and-neighbours.ex.json"
+        },
+        {
+          "id": "02-the-knn-model",
+          "title": "k-NN Classification & Regression",
+          "theoryFile": "modules/06-knn/02-the-knn-model.md",
+          "exerciseFile": "modules/06-knn/02-the-knn-model.ex.json"
         }
       ]
     }
