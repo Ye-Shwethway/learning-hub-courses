@@ -132,6 +132,18 @@
           "exerciseFile": "modules/05-structs-and-methods/03-pointers-vs-values.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-interfaces",
+      "title": "Interfaces",
+      "lessons": [
+        {
+          "id": "01-interfaces-and-satisfaction",
+          "title": "Interfaces and Satisfaction",
+          "theoryFile": "modules/06-interfaces/01-interfaces-and-satisfaction.md",
+          "exerciseFile": "modules/06-interfaces/01-interfaces-and-satisfaction.ex.json"
+        }
+      ]
     }
   ]
 }

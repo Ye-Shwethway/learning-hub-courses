@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-interfaces-and-satisfaction",
+  "exercises": [
+    {
+      "id": "go-06-01-fb1",
+      "type": "fill_blank",
+      "title": "Standard formatting interface",
+      "instructions": "Fill in the name of the `fmt` interface satisfied by any type that defines `String() string`.",
+      "promptText": "Defining a `String() string` method on a Go type automatically satisfies the `fmt.____` interface.",
+      "expectedAnswer": "Stringer",
+      "hints": [
+        "It is `String` + `er`."
+      ]
+    },
+    {
+      "id": "go-06-01-e1",
+      "type": "code_runner",
+      "title": "Implement Shape interface for Circle and Rect",
+      "instructions": "Given `type Shape interface { Area() float64 }`, `type Rect struct { W, H float64 }`, and `type Square struct { Side float64 }`, implement `Area() float64` for both and `func totalArea(shapes []Shape) float64`.",
+      "starterCode": "package main\n\ntype Shape interface {\n\tArea() float64\n}\n\ntype Rect struct{ W, H float64 }\ntype Square struct{ Side float64 }\n\n// Implement Area() for Rect and Square, and totalArea\nfunc totalArea(shapes []Shape) float64 {\n\treturn 0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tlist := []Shape{Rect{W: 3, H: 4}, Square{Side: 5}}\n\tif totalArea(list) != 37.0 { panic(\"expected 37\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`func (r Rect) Area() float64 { return r.W * r.H }` and `func (s Square) Area() float64 { return s.Side * s.Side }`."
+      ]
+    },
+    {
+      "id": "go-06-01-e2",
+      "type": "code_runner",
+      "title": "Implement fmt.Stringer for Version",
+      "instructions": "Given `type Version struct { Major, Minor, Patch int }`, implement `func (v Version) String() string` returning `\"v1.2.3\"`.",
+      "starterCode": "package main\n\nimport \"fmt\"\n\ntype Version struct {\n\tMajor, Minor, Patch int\n}\n\n// Implement String() string\nfunc _unused() { _ = fmt.Sprintf }\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tv := Version{Major: 1, Minor: 2, Patch: 3}\n\tif fmt.Sprint(v) != \"v1.2.3\" { panic(fmt.Sprint(v)) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`func (v Version) String() string { return fmt.Sprintf(\"v%d.%d.%d\", v.Major, v.Minor, v.Patch) }`"
+      ]
+    }
+  ]
+}
