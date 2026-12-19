@@ -161,6 +161,18 @@
           "exerciseFile": "modules/06-knn/02-the-knn-model.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-decision-trees",
+      "title": "Decision Trees",
+      "lessons": [
+        {
+          "id": "01-splits-and-impurity",
+          "title": "Gini Impurity & Scoring a Candidate Split",
+          "theoryFile": "modules/07-decision-trees/01-splits-and-impurity.md",
+          "exerciseFile": "modules/07-decision-trees/01-splits-and-impurity.ex.json"
+        }
+      ]
     }
   ]
 }
