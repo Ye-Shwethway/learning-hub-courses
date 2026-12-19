@@ -27,6 +27,12 @@
           "title": "Strings and Template Literals",
           "theoryFile": "modules/01-values-and-operators/02-strings-and-template-literals.md",
           "exerciseFile": "modules/01-values-and-operators/02-strings-and-template-literals.ex.json"
+        },
+        {
+          "id": "03-type-coercion-and-its-traps",
+          "title": "Type Coercion and Its Traps",
+          "theoryFile": "modules/01-values-and-operators/03-type-coercion-and-its-traps.md",
+          "exerciseFile": "modules/01-values-and-operators/03-type-coercion-and-its-traps.ex.json"
         }
       ]
     }

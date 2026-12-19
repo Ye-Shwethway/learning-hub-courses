@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-type-coercion-and-its-traps",
+  "exercises": [
+    {
+      "id": "js-01-03-1",
+      "type": "quiz",
+      "title": "Strict vs Loose Equality",
+      "instructions": "Choose the best answer.",
+      "question": "What do `\"5\" == 5` and `\"5\" === 5` evaluate to in JavaScript?",
+      "options": [
+        "`false` and `false`",
+        "`true` and `true`",
+        "`true` and `false` (`==` coerces types; `===` requires same type and value)",
+        "`false` and `true`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "`==` converts `\"5\"` to `5`; `===` rejects different types immediately."
+      ]
+    },
+    {
+      "id": "js-01-03-2",
+      "type": "code_runner",
+      "title": "Safe Numeric Addition",
+      "instructions": "Export `safeAdd(a, b)` that converts both `a` and `b` with `Number(...)`; if either result is `NaN` (check `Number.isNaN`), return `null`, otherwise return their numeric sum.",
+      "starterCode": "function safeAdd(a, b) {\n  return null;\n}\n\nmodule.exports = { safeAdd };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.safeAdd(\"5\", \"7\") === 12, \"safeAdd('5','7') -> 12\");\ncheck(mod.safeAdd(3, \"2.5\") === 5.5, \"safeAdd(3,'2.5') -> 5.5\");\ncheck(mod.safeAdd(\"abc\", 1) === null, \"safeAdd('abc',1) -> null\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Convert with `const na = Number(a), nb = Number(b);` and guard `if (Number.isNaN(na) || Number.isNaN(nb)) return null;`."
+      ]
+    },
+    {
+      "id": "js-01-03-3",
+      "type": "code_runner",
+      "title": "Strict Match Helper",
+      "instructions": "Export `strictMatch(a, b)` returning `true` only when `a === b` (so `strictMatch(0, \"\")` and `strictMatch(5, \"5\")` both return `false`).",
+      "starterCode": "function strictMatch(a, b) {\n  return a == b;\n}\n\nmodule.exports = { strictMatch };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.strictMatch(5, 5) === true, \"5 === 5\");\ncheck(mod.strictMatch(5, \"5\") === false, \"5 !== '5'\");\ncheck(mod.strictMatch(0, \"\") === false, \"0 !== ''\");\ncheck(mod.strictMatch(false, \"\") === false, \"false !== ''\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Replace `==` with `===`."
+      ]
+    }
+  ]
+}
