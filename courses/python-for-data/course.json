@@ -51,6 +51,12 @@
           "title": "Boolean Masks, Filtering & np.where",
           "theoryFile": "modules/02-numpy-computation/02-boolean-masks.md",
           "exerciseFile": "modules/02-numpy-computation/02-boolean-masks.ex.json"
+        },
+        {
+          "id": "03-broadcasting",
+          "title": "Broadcasting Rules (Scalars, Rows & Columns)",
+          "theoryFile": "modules/02-numpy-computation/03-broadcasting.md",
+          "exerciseFile": "modules/02-numpy-computation/03-broadcasting.ex.json"
         }
       ]
     }

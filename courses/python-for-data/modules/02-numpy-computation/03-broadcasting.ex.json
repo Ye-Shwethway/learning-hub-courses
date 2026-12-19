@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-broadcasting",
+  "exercises": [
+    {
+      "id": "pfd-brd-1",
+      "title": "Center Each Column by Subtracting Column Means",
+      "type": "code_runner",
+      "instructions": "Write `center_columns(matrix)` that subtracts each column's mean (`matrix.mean(axis=0)`) from every row of 2D array `matrix` via broadcasting, returning the result rounded to 2 decimal places.",
+      "starterCode": "import numpy as np\n\ndef center_columns(matrix):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nm = np.array([[10.0, 20.0], [20.0, 40.0], [30.0, 60.0]])\nout = solution.center_columns(m)\ncheck(out.tolist() == [[-10.0, -20.0], [0.0, 0.0], [10.0, 20.0]], 'centered columns')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`means = matrix.mean(axis=0)` has shape `(cols,)`, which broadcasts directly against `(rows, cols)`."
+      ]
+    },
+    {
+      "id": "pfd-brd-2",
+      "title": "Scale Each Row by a 1D Weight Vector",
+      "type": "code_runner",
+      "instructions": "Write `scale_rows(matrix, row_weights)` where `matrix` has shape `(r, c)` and `row_weights` has shape `(r,)`. Reshape `row_weights` to `(r, 1)` and multiply via broadcasting.",
+      "starterCode": "import numpy as np\n\ndef scale_rows(matrix, row_weights):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nm = np.array([[1, 2, 3], [4, 5, 6]])\nw = np.array([10, 100])\nout = solution.scale_rows(m, w)\ncheck(out.tolist() == [[10, 20, 30], [400, 500, 600]], 'row-wise scaling')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `matrix * row_weights.reshape(-1, 1)`."
+      ]
+    },
+    {
+      "id": "pfd-brd-3",
+      "title": "Broadcasting Compatibility",
+      "type": "quiz",
+      "instructions": "Choose which pair of shapes can be broadcast together without reshaping.",
+      "question": "Which pair of NumPy shapes is broadcast-compatible?",
+      "options": [
+        "`(3, 4)` and `(3,)`",
+        "`(3, 4)` and `(4,)`",
+        "`(3, 4)` and `(2, 4)`",
+        "`(3, 4)` and `(4, 3)`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Align trailing (rightmost) dimensions: `4` matches `4`."
+      ]
+    }
+  ]
+}
