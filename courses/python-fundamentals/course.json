@@ -210,7 +210,7 @@
         },
         {
           "id": "03-return-values",
-          "title": "Returning Values, Optional Args & Dictionaries",
+          "title": "Return Values, Dictionaries & None",
           "theoryFile": "modules/08-functions/03-return-values.md",
           "exerciseFile": "modules/08-functions/03-return-values.ex.json"
         },

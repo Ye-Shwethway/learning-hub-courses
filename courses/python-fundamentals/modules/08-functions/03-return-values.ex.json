@@ -2,6 +2,17 @@
   "lessonId": "03-return-values",
   "exercises": [
     {
+      "id": "py-fn-9",
+      "title": "Default Return Value in Python",
+      "type": "fill_blank",
+      "instructions": "Fill in the special value returned by a Python function that has no `return` statement.",
+      "promptText": "A function without a return statement implicitly returns ____.",
+      "expectedAnswer": "None",
+      "hints": [
+        "Python's representation of the absence of a value."
+      ]
+    },
+    {
       "id": "py-fn-7",
       "title": "Build a Music Album Dictionary",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Branch on `if middle:` and call `.title()` on the combined string."
-      ]
-    },
-    {
-      "id": "py-fn-9",
-      "title": "Default Return Value in Python",
-      "type": "fill_blank",
-      "instructions": "Fill in the special value returned by a Python function that has no `return` statement.",
-      "promptText": "A function without a return statement implicitly returns ____.",
-      "expectedAnswer": "None",
-      "hints": [
-        "Python's representation of the absence of a value."
       ]
     }
   ]
