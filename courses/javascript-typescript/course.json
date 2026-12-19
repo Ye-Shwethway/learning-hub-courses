@@ -203,6 +203,18 @@
           "exerciseFile": "modules/08-typescript-foundations/03-unions-and-narrowing.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-typescript-in-practice",
+      "title": "TypeScript in Practice",
+      "lessons": [
+        {
+          "id": "01-generics",
+          "title": "Generics: Reusable Type-Safe Helpers",
+          "theoryFile": "modules/09-typescript-in-practice/01-generics.md",
+          "exerciseFile": "modules/09-typescript-in-practice/01-generics.ex.json"
+        }
+      ]
     }
   ]
 }
