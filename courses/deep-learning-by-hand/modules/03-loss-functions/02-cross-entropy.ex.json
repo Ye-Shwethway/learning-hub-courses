@@ -2,6 +2,17 @@
   "lessonId": "02-cross-entropy",
   "exercises": [
     {
+      "id": "dl-03-02-3",
+      "title": "Preventing log(0) Crashes",
+      "type": "fill_blank",
+      "instructions": "Fill in the name of the operation that bounds a probability inside `[eps, 1 - eps]` before taking `math.log`.",
+      "promptText": "To avoid `math.log(0)`, we ____ predicted probabilities into `[eps, 1 - eps]`.",
+      "expectedAnswer": "clamp",
+      "hints": [
+        "Also called clipping, starts with 'cl' (5 letters)."
+      ]
+    },
+    {
       "id": "dl-03-02-1",
       "title": "Binary Cross-Entropy With Safe Clamping",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Only the index where `y == 1` contributes non-zero weight, and clamping avoids `math.log(0)`."
-      ]
-    },
-    {
-      "id": "dl-03-02-3",
-      "title": "Preventing log(0) Crashes",
-      "type": "fill_blank",
-      "instructions": "Fill in the name of the operation that bounds a probability inside `[eps, 1 - eps]` before taking `math.log`.",
-      "promptText": "To avoid `math.log(0)`, we ____ predicted probabilities into `[eps, 1 - eps]`.",
-      "expectedAnswer": "clamp",
-      "hints": [
-        "Also called clipping, starts with 'cl' (5 letters)."
       ]
     }
   ]
