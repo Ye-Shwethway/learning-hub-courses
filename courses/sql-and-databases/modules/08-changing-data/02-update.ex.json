@@ -2,6 +2,17 @@
   "lessonId": "02-update",
   "exercises": [
     {
+      "id": "sql-08-02-3",
+      "title": "Clause That Limits Which Rows UPDATE Modifies",
+      "type": "fill_blank",
+      "instructions": "Fill in the SQL clause that restricts an `UPDATE` to specific rows instead of the whole table.",
+      "promptText": "Always include a ____ clause in `UPDATE` unless you genuinely want to overwrite every row.",
+      "expectedAnswer": "WHERE",
+      "hints": [
+        "Five letters."
+      ]
+    },
+    {
       "id": "sql-08-02-1",
       "title": "Restock One Out-of-Stock Item",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `UPDATE items SET price = price + 1.00 WHERE department_id = 1;`."
-      ]
-    },
-    {
-      "id": "sql-08-02-3",
-      "title": "Clause That Limits Which Rows UPDATE Modifies",
-      "type": "fill_blank",
-      "instructions": "Fill in the SQL clause that restricts an `UPDATE` to specific rows instead of the whole table.",
-      "promptText": "Always include a ____ clause in `UPDATE` unless you genuinely want to overwrite every row.",
-      "expectedAnswer": "WHERE",
-      "hints": [
-        "Five letters."
       ]
     }
   ]
