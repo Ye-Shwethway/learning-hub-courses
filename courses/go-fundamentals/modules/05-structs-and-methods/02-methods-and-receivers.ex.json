@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-methods-and-receivers",
+  "exercises": [
+    {
+      "id": "go-05-02-q1",
+      "type": "quiz",
+      "title": "Why a mutating method needs a pointer receiver",
+      "instructions": "Select what happens when a method with a value receiver modifies a struct field.",
+      "question": "If `func (a Account) Deposit(n int) { a.Balance += n }` uses a value receiver and you call `acc.Deposit(50)`, what happens to `acc.Balance`?",
+      "options": [
+        "`acc.Balance` increases by `50`.",
+        "Go refuses to compile field assignments inside value receivers.",
+        "It panics at runtime.",
+        "`acc.Balance` is unchanged because `Deposit` modified only a local copy of `acc`."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Value receivers receive a copy of the struct."
+      ]
+    },
+    {
+      "id": "go-05-02-e1",
+      "type": "code_runner",
+      "title": "Implement Counter with Inc and Value methods",
+      "instructions": "Given `type Counter struct { n int }`, add a pointer-receiver method `func (c *Counter) Inc(delta int)` and a value-receiver method `func (c Counter) Value() int`.",
+      "starterCode": "package main\n\ntype Counter struct {\n\tn int\n}\n\n// Add Inc(delta int) and Value() int methods\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tvar c Counter\n\tc.Inc(3)\n\tc.Inc(4)\n\tif c.Value() != 7 { panic(\"expected 7\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`func (c *Counter) Inc(delta int) { c.n += delta }` and `func (c Counter) Value() int { return c.n }`."
+      ]
+    },
+    {
+      "id": "go-05-02-e2",
+      "type": "code_runner",
+      "title": "Implement BankAccount Deposit and Withdraw",
+      "instructions": "Given `type Account struct { Balance int }`, implement `func (a *Account) Deposit(amt int)` (adds if `amt > 0`) and `func (a *Account) Withdraw(amt int) bool` (subtracts and returns `true` if `amt > 0 && amt <= a.Balance`, else returns `false`).",
+      "starterCode": "package main\n\ntype Account struct {\n\tBalance int\n}\n\n// Implement Deposit and Withdraw with pointer receivers\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\ta := Account{Balance: 100}\n\ta.Deposit(50)\n\ta.Deposit(-10)\n\tif !a.Withdraw(80) || a.Balance != 70 { panic(\"withdraw 80\") }\n\tif a.Withdraw(100) || a.Balance != 70 { panic(\"overdraft\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Check `if amt > 0 && amt <= a.Balance` inside `Withdraw`."
+      ]
+    }
+  ]
+}
