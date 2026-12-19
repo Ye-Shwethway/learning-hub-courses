@@ -3,16 +3,41 @@
   "exercises": [
     {
       "id": "pfd-np-1",
-      "title": "Placeholder",
+      "title": "Build Evenly Spaced Grid & Step Sequence",
       "type": "code_runner",
-      "instructions": "Placeholder",
-      "starterCode": "import numpy as np\n",
+      "instructions": "Write `build_sequences()` returning a tuple `(evens, grid)` where `evens` is `np.arange(2, 12, 2)` and `grid` is `np.linspace(0.0, 1.0, 5)`.",
+      "starterCode": "import numpy as np\n\ndef build_sequences():\n    return (None, None)\n",
       "validation": {
-        "mode": "stdout_exact",
-        "expectedOutput": "OK"
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nevens, grid = solution.build_sequences()\ncheck(isinstance(evens, np.ndarray) and evens.tolist() == [2, 4, 6, 8, 10], 'arange evens')\ncheck(isinstance(grid, np.ndarray) and [round(float(x), 2) for x in grid] == [0.0, 0.25, 0.5, 0.75, 1.0], 'linspace 0..1')\nprint('ALL_TESTS_PASSED')\n"
       },
       "hints": [
-        "Placeholder"
+        "Use `np.arange(2, 12, 2)` and `np.linspace(0.0, 1.0, 5)`."
+      ]
+    },
+    {
+      "id": "pfd-np-2",
+      "title": "Create a Zero Matrix with Ones Border",
+      "type": "code_runner",
+      "instructions": "Write `make_grid(rows, cols)` returning a `(rows, cols)` integer array (`dtype=np.int64`) filled with `0`s except the top row (`[0, :]`), which is set to `1`.",
+      "starterCode": "import numpy as np\n\ndef make_grid(rows, cols):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ng = solution.make_grid(3, 4)\ncheck(isinstance(g, np.ndarray) and g.shape == (3, 4), 'shape (3, 4)')\ncheck(g.dtype == np.int64, 'int64 dtype')\ncheck(g.tolist() == [[1, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 0]], 'top row ones')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Start with `arr = np.zeros((rows, cols), dtype=np.int64)`, then assign `arr[0, :] = 1`."
+      ]
+    },
+    {
+      "id": "pfd-np-3",
+      "title": "Evenly Spaced Points Including Both Endpoints",
+      "type": "fill_blank",
+      "instructions": "Fill in the NumPy function that creates `num` evenly spaced numbers from `start` to `stop` inclusive.",
+      "promptText": "pts = np.____(0.0, 10.0, 5)",
+      "expectedAnswer": "linspace",
+      "hints": [
+        "Short for linear space."
       ]
     }
   ]
