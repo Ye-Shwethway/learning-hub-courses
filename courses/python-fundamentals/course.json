@@ -51,6 +51,12 @@
           "title": "Integers, Floats & Constants",
           "theoryFile": "modules/02-variables-and-data-types/03-numbers.md",
           "exerciseFile": "modules/02-variables-and-data-types/03-numbers.ex.json"
+        },
+        {
+          "id": "04-comments-and-zen",
+          "title": "Comments & The Zen of Python",
+          "theoryFile": "modules/02-variables-and-data-types/04-comments-and-zen.md",
+          "exerciseFile": "modules/02-variables-and-data-types/04-comments-and-zen.ex.json"
         }
       ]
     }
