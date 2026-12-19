@@ -195,6 +195,12 @@
           "title": "Attack Surfaces, Open Ports, and Defence in Depth",
           "theoryFile": "modules/08-security-foundations/02-attack-surfaces-and-defence-in-depth.md",
           "exerciseFile": "modules/08-security-foundations/02-attack-surfaces-and-defence-in-depth.ex.json"
+        },
+        {
+          "id": "03-malware-phishing-and-social-engineering",
+          "title": "Phishing, Social Engineering, and Ransomware Defence",
+          "theoryFile": "modules/08-security-foundations/03-malware-phishing-and-social-engineering.md",
+          "exerciseFile": "modules/08-security-foundations/03-malware-phishing-and-social-engineering.ex.json"
         }
       ]
     }
