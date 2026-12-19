@@ -45,6 +45,12 @@
           "title": "IP Addresses: IPv4 and IPv6",
           "theoryFile": "modules/02-addressing/01-ip-addresses-v4-and-v6.md",
           "exerciseFile": "modules/02-addressing/01-ip-addresses-v4-and-v6.ex.json"
+        },
+        {
+          "id": "02-subnets-and-cidr",
+          "title": "Subnets and CIDR Notation",
+          "theoryFile": "modules/02-addressing/02-subnets-and-cidr.md",
+          "exerciseFile": "modules/02-addressing/02-subnets-and-cidr.ex.json"
         }
       ]
     }

@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-subnets-and-cidr",
+  "exercises": [
+    {
+      "id": "ns-02-02-1",
+      "type": "fill_blank",
+      "title": "Usable Hosts in a /24 Subnet",
+      "instructions": "Fill in the blank.",
+      "promptText": "A standard `/24` IPv4 subnet (`256` total addresses) provides ____ usable host addresses after reserving network and broadcast.",
+      "expectedAnswer": "254",
+      "hints": [
+        "`2^(32 - 24) - 2 = 256 - 2 = 254`."
+      ]
+    },
+    {
+      "id": "ns-02-02-2",
+      "type": "code_runner",
+      "title": "Compute Subnet Summary",
+      "instructions": "Write `subnet_info(cidr)` (accepting host IPs via `strict=False`) returning `{'network': str, 'broadcast': str, 'netmask': str, 'usable_hosts': int}` (usable = `max(0, net.num_addresses - 2)`).",
+      "starterCode": "import ipaddress\n\ndef subnet_info(cidr):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.subnet_info(\"192.168.10.50/26\") == {\"network\": \"192.168.10.0\", \"broadcast\": \"192.168.10.63\", \"netmask\": \"255.255.255.192\", \"usable_hosts\": 62}, \"/26\")\ncheck(solution.subnet_info(\"10.0.0.0/24\")[\"usable_hosts\"] == 254, \"/24\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `net = ipaddress.ip_network(cidr, strict=False)`."
+      ]
+    },
+    {
+      "id": "ns-02-02-3",
+      "type": "code_runner",
+      "title": "Check CIDR Containment",
+      "instructions": "Write `in_same_subnet(ip_a, ip_b, prefix_len)` returning `True` if `ip_a` and `ip_b` belong to the same `/prefix_len` IPv4 subnet.",
+      "starterCode": "import ipaddress\n\ndef in_same_subnet(ip_a, ip_b, prefix_len):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.in_same_subnet(\"192.168.10.5\", \"192.168.10.60\", 26) is True, \"both in .0/26\")\ncheck(solution.in_same_subnet(\"192.168.10.5\", \"192.168.10.70\", 26) is False, \".70 is in .64/26\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Check `ipaddress.ip_address(ip_b) in ipaddress.ip_network(f'{ip_a}/{prefix_len}', strict=False)`."
+      ]
+    }
+  ]
+}
