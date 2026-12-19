@@ -196,6 +196,12 @@
           "title": "Channels",
           "theoryFile": "modules/08-concurrency-i/02-channels.md",
           "exerciseFile": "modules/08-concurrency-i/02-channels.ex.json"
+        },
+        {
+          "id": "03-buffered-channels-and-range-close",
+          "title": "Buffered Channels, range, and close",
+          "theoryFile": "modules/08-concurrency-i/03-buffered-channels-and-range-close.md",
+          "exerciseFile": "modules/08-concurrency-i/03-buffered-channels-and-range-close.ex.json"
         }
       ]
     }

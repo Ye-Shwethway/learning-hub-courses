@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-buffered-channels-and-range-close",
+  "exercises": [
+    {
+      "id": "go-08-03-fb1",
+      "type": "fill_blank",
+      "title": "Signaling end of stream on a channel",
+      "instructions": "Fill in the built-in Go function a sender calls so `for v := range ch` terminates cleanly.",
+      "promptText": "Once a producer goroutine has finished sending all values on `ch`, it calls `____(ch)` so receivers ranging over `ch` exit cleanly.",
+      "expectedAnswer": "close",
+      "hints": [
+        "It is the 5-letter built-in function paired with `range` on channels."
+      ]
+    },
+    {
+      "id": "go-08-03-e1",
+      "type": "code_runner",
+      "title": "Stream even numbers and close the channel",
+      "instructions": "Implement `func evenStream(max int) <-chan int` that launches a goroutine sending all even numbers from `2` through `max` (inclusive) to a channel, then closes the channel.",
+      "starterCode": "package main\n\nfunc evenStream(max int) <-chan int {\n\tch := make(chan int)\n\tclose(ch)\n\treturn ch\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tvar got []int\n\tfor v := range evenStream(8) {\n\t\tgot = append(got, v)\n\t}\n\tif len(got) != 4 || got[0] != 2 || got[1] != 4 || got[2] != 6 || got[3] != 8 { panic(\"evens\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Spawn `go func() { defer close(ch); for i := 2; i <= max; i += 2 { ch <- i } }()`."
+      ]
+    },
+    {
+      "id": "go-08-03-e2",
+      "type": "code_runner",
+      "title": "Square every value in a pipeline stage",
+      "instructions": "Implement `func squareStage(in <-chan int) <-chan int` that reads every `v` from `in`, sends `v * v` to an output channel, and closes the output channel when `in` closes.",
+      "starterCode": "package main\n\nfunc squareStage(in <-chan int) <-chan int {\n\tout := make(chan int)\n\tclose(out)\n\treturn out\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tin := make(chan int, 3)\n\tin <- 2\n\tin <- 3\n\tin <- 5\n\tclose(in)\n\tvar got []int\n\tfor v := range squareStage(in) {\n\t\tgot = append(got, v)\n\t}\n\tif len(got) != 3 || got[0] != 4 || got[1] != 9 || got[2] != 25 { panic(\"squares\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Inside a goroutine with `defer close(out)`, loop `for v := range in { out <- v * v }`."
+      ]
+    }
+  ]
+}
