@@ -2,6 +2,17 @@
   "lessonId": "03-scoring-the-network",
   "exercises": [
     {
+      "id": "dl-07-03-3",
+      "title": "Where Correct Predictions Live",
+      "type": "fill_blank",
+      "instructions": "Fill in the name of the line of cells `M[0][0], M[1][1], ..., M[K-1][K-1]` in a confusion matrix.",
+      "promptText": "All correct predictions in a confusion matrix sit on the main ____.",
+      "expectedAnswer": "diagonal",
+      "hints": [
+        "8 letters, starts with 'd'."
+      ]
+    },
+    {
       "id": "dl-07-03-1",
       "title": "Compute Multiclass Accuracy",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Create `M = [[0] * num_classes for _ in range(num_classes)]` and increment `M[y][p] += 1`."
-      ]
-    },
-    {
-      "id": "dl-07-03-3",
-      "title": "Where Correct Predictions Live",
-      "type": "fill_blank",
-      "instructions": "Fill in the name of the line of cells `M[0][0], M[1][1], ..., M[K-1][K-1]` in a confusion matrix.",
-      "promptText": "All correct predictions in a confusion matrix sit on the main ____.",
-      "expectedAnswer": "diagonal",
-      "hints": [
-        "8 letters, starts with 'd'."
       ]
     }
   ]
