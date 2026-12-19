@@ -2,6 +2,23 @@
   "lessonId": "01-mse-for-networks",
   "exercises": [
     {
+      "id": "dl-03-01-3",
+      "title": "How MSE Treats Large Errors",
+      "type": "quiz",
+      "instructions": "Pick the true statement about Mean Squared Error.",
+      "question": "If one prediction is off by `3.0` instead of `1.0`, how much larger is its squared error term?",
+      "options": [
+        "9 times larger",
+        "3 times larger",
+        "2 times larger",
+        "The same size"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Squaring 3 gives 9, while squaring 1 gives 1."
+      ]
+    },
+    {
       "id": "dl-03-01-1",
       "title": "MSE Loss and Gradient",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Compute MSE with `w` and with `w + dw`, then return `(loss_before, loss_after, loss_after < loss_before)`."
-      ]
-    },
-    {
-      "id": "dl-03-01-3",
-      "title": "How MSE Treats Large Errors",
-      "type": "quiz",
-      "instructions": "Pick the true statement about Mean Squared Error.",
-      "question": "If one prediction is off by `3.0` instead of `1.0`, how much larger is its squared error term?",
-      "options": [
-        "9 times larger",
-        "3 times larger",
-        "2 times larger",
-        "The same size"
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Squaring 3 gives 9, while squaring 1 gives 1."
       ]
     }
   ]
