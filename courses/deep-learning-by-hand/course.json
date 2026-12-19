@@ -107,6 +107,18 @@
           "exerciseFile": "modules/04-backpropagation/03-backprop-through-a-hidden-layer.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-the-training-loop",
+      "title": "The Training Loop",
+      "lessons": [
+        {
+          "id": "01-one-full-training-step",
+          "title": "One Full Training Step",
+          "theoryFile": "modules/05-the-training-loop/01-one-full-training-step.md",
+          "exerciseFile": "modules/05-the-training-loop/01-one-full-training-step.ex.json"
+        }
+      ]
     }
   ]
 }

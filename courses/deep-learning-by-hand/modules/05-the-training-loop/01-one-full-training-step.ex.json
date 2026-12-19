@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-one-full-training-step",
+  "exercises": [
+    {
+      "id": "dl-05-01-1",
+      "title": "Batch Loss Helper for a 2-Layer MLP",
+      "type": "code_runner",
+      "instructions": "Write `mlp_batch_loss(xs, ys, W1, b1, W2, b2)` returning the average `0.5 * (out - y)^2` across all `(x, y)` pairs for a 2-layer sigmoid MLP.",
+      "starterCode": "import math\n\ndef mlp_batch_loss(xs, ys, W1, b1, W2, b2):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW1 = [[0.5, -0.5], [-0.5, 0.5]]\nb1 = [0.0, 0.0]\nW2 = [[0.5, 0.5]]\nb2 = [0.0]\nxs = [[0.0, 0.0], [1.0, 1.0]]\nys = [0.0, 1.0]\nloss = solution.mlp_batch_loss(xs, ys, W1, b1, W2, b2)\nout = 1.0 / (1.0 + math.exp(-0.5))\nexp = 0.5 * (0.5 * (out - 0.0)**2 + 0.5 * (out - 1.0)**2)\ncheck(abs(loss - exp) < 1e-9, 'batch loss exact')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sum `0.5 * (out - y) ** 2` over all rows and divide by `len(xs)`."
+      ]
+    },
+    {
+      "id": "dl-05-01-2",
+      "title": "One Batch Gradient-Descent Step",
+      "type": "code_runner",
+      "instructions": "Write `mlp_train_step(xs, ys, W1, b1, W2, b2, lr)` that averages the backprop gradients of `0.5 * (out - y)^2` over `(xs, ys)`, updates all weights and biases by `-lr * avg_grad`, and returns `(new_W1, new_b1, new_W2, new_b2)`.",
+      "starterCode": "import math\n\ndef mlp_train_step(xs, ys, W1, b1, W2, b2, lr):\n    return W1, b1, W2, b2\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndef batch_loss(xs, ys, W1, b1, W2, b2):\n    sig = lambda z: 1.0 / (1.0 + math.exp(-z))\n    tot = 0.0\n    for x, y in zip(xs, ys):\n        h = [sig(sum(wi * xi for wi, xi in zip(row, x)) + bi) for row, bi in zip(W1, b1)]\n        out = sig(sum(wi * hi for wi, hi in zip(W2[0], h)) + b2[0])\n        tot += 0.5 * (out - y) ** 2\n    return tot / len(xs)\nxs = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]\nys = [0.0, 0.0, 0.0, 1.0]\nW1 = [[0.4, -0.2], [-0.3, 0.5]]\nb1 = [0.1, -0.1]\nW2 = [[0.6, -0.4]]\nb2 = [0.0]\nbefore = batch_loss(xs, ys, W1, b1, W2, b2)\nnW1, nb1, nW2, nb2 = solution.mlp_train_step(xs, ys, W1, b1, W2, b2, 0.5)\nafter = batch_loss(xs, ys, nW1, nb1, nW2, nb2)\ncheck(after < before, f'loss must drop: {before} -> {after}')\ncheck(before - after > 1e-4, 'meaningful drop')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Accumulate `gW1`, `gb1`, `gW2`, `gb2` across all rows, divide each entry by `len(xs)`, then subtract `lr * avg`."
+      ]
+    },
+    {
+      "id": "dl-05-01-3",
+      "title": "Why Average Batch Gradients",
+      "type": "quiz",
+      "instructions": "Pick why we divide accumulated batch gradients by the batch size.",
+      "question": "Why do we divide the sum of gradients in a batch by `len(batch)` before multiplying by `lr`?",
+      "options": [
+        "So the effective step size stays consistent regardless of how many examples are in the batch.",
+        "To force every gradient to become positive.",
+        "To make training take more epochs.",
+        "Because Python cannot add floats without dividing."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Without dividing, doubling the batch size would accidentally double the learning rate."
+      ]
+    }
+  ]
+}
