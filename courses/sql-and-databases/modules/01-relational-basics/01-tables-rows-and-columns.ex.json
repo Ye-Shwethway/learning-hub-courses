@@ -2,6 +2,23 @@
   "lessonId": "01-tables-rows-and-columns",
   "exercises": [
     {
+      "id": "sql-01-01-2",
+      "title": "Rows vs Columns",
+      "type": "quiz",
+      "instructions": "Pick the right relational term.",
+      "question": "In a relational table `items(id, name, price, stock)`, what does a single horizontal row represent?",
+      "options": [
+        "A list of all prices in the shop.",
+        "One individual item record with values for each column.",
+        "The name of the database.",
+        "A backup copy of the table."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Columns are attributes; each row is one entity or record."
+      ]
+    },
+    {
       "id": "sql-01-01-1",
       "title": "Run Your First SQL Query",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Use `SELECT 'Clinic Shop', 3;`."
-      ]
-    },
-    {
-      "id": "sql-01-01-2",
-      "title": "Rows vs Columns",
-      "type": "quiz",
-      "instructions": "Pick the right relational term.",
-      "question": "In a relational table `items(id, name, price, stock)`, what does a single horizontal row represent?",
-      "options": [
-        "One individual item record with values for each column.",
-        "A list of all prices in the shop.",
-        "The name of the database.",
-        "A backup copy of the table."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Columns are attributes; each row is one entity or record."
       ]
     },
     {

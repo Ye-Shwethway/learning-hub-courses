@@ -1,19 +1,49 @@
 # Tables, Rows, and Columns
 
-A relational database stores information in **tables** — grids where:
-- Each **column** defines one attribute (such as `name` or `price`).
-- Each **row** is one individual record (such as a single item on a shelf).
+A **relational database** stores structured data in **tables** — grids made of:
+- **Columns (fields):** named attributes with a consistent meaning (for example `id`, `name`, `price`, `stock`).
+- **Rows (records):** each horizontal row represents one individual entity (one item, one department, or one sale).
 
-## Why Not One Giant Spreadsheet?
+Every SQL query returns a **result table** — even a table-free `SELECT` that returns literal constants!
 
-Imagine storing every sale together with the item name, department name, and department manager in one wide sheet. If a department changes its name, you would have to hunt down and edit hundreds of rows — and missing even one creates contradictory data.
+<!-- page -->
 
-Splitting information into focused tables (`departments`, `items`, `sales`) keeps every fact stored in **one place**.
+## Worked Query & Exact Result Table
 
-## Running Your First SQL Statement
-
-Every SQL statement ends with a semicolon (`;`). In SQLite you can even run a `SELECT` without a table to return literal values:
+A `SELECT` statement can evaluate literal values directly without reading any table:
 
 ```sql
-SELECT 'First Aid', 3;
+SELECT 'Clinic Shop' AS shop, 3 AS departments;
 ```
+
+Exact result from SQLite:
+
+|    shop     | departments |
+|-------------|-------------|
+| Clinic Shop |           3 |
+
+When querying a real table like `departments`, each row is one department record:
+
+```sql
+SELECT id, name FROM departments ORDER BY id;
+```
+
+| id |    name     |
+|----|-------------|
+|  1 | First Aid   |
+|  2 | Diagnostics |
+|  3 | Hygiene     |
+|  4 | Mobility    |
+
+<!-- page -->
+
+## Quoting & Output Traps
+
+**Watch out:**
+- **Unquoted text:** Writing `SELECT Clinic Shop;` fails with a syntax error because SQL treats unquoted words as column or table names. Wrap text literals in single quotes: `'Clinic Shop'`.
+- **SQLite CLI formatting:** When our runner executes your query directly with `sqlite3`, default output separates columns with `|` (`Clinic Shop|3`) and omits headers unless `.headers on` is set.
+
+## Key Points
+- A relational table stores one entity per **row** and one attribute per **column**.
+- Every SQL `SELECT` produces a tabular result, even on table-free literal expressions.
+- Always wrap string values in single quotes (`'...'`).
