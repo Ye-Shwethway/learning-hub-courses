@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-exceptions",
+  "exercises": [
+    {
+      "id": "py-exc-1",
+      "title": "Safe Addition with ValueError Handling",
+      "type": "code_runner",
+      "instructions": "Write `safe_add(a, b)` that converts `a` and `b` with `int(...)` and returns their sum, or returns `None` if either cannot be parsed (`ValueError`).",
+      "starterCode": "def safe_add(a, b):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.safe_add('12', '8') == 20, 'valid strings')\ncheck(solution.safe_add('12', 'abc') is None, 'invalid returns None')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Wrap `int(a) + int(b)` in `try ... except ValueError: return None`."
+      ]
+    },
+    {
+      "id": "py-exc-2",
+      "title": "Read Optional File Handling FileNotFoundError",
+      "type": "code_runner",
+      "instructions": "Write `read_or_default(filename, default='missing')` that reads `Path(filename).read_text(encoding='utf-8')` inside `try`, returning `default` on `FileNotFoundError`.",
+      "starterCode": "from pathlib import Path\n\ndef read_or_default(filename, default='missing'):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfrom pathlib import Path\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.read_or_default('does_not_exist_xyz.txt') == 'missing', 'handles FileNotFoundError')\nPath('present.txt').write_text('hello', encoding='utf-8')\ncheck(solution.read_or_default('present.txt') == 'hello', 'reads existing file')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Catch `FileNotFoundError` and return `default`."
+      ]
+    },
+    {
+      "id": "py-exc-3",
+      "title": "Silent Exception Placeholder",
+      "type": "fill_blank",
+      "instructions": "Fill in the Python no-op statement used inside an `except` block to fail silently.",
+      "promptText": "except FileNotFoundError:\n    ____",
+      "expectedAnswer": "pass",
+      "hints": [
+        "Four-letter Python placeholder statement."
+      ]
+    }
+  ]
+}
