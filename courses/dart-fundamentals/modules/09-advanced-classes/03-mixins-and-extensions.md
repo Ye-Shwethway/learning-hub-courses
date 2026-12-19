@@ -1,36 +1,56 @@
 # Mixins & Extension Methods
 
-Because Dart allows only single inheritance, **mixins** let you share reusable
-behavior across unrelated class hierarchies, and **extensions** let you add
-utility methods to types you don't even own (like `String` or `int`).
+## Sharing Behaviour Across Unrelated Classes With `mixin` & `with`
 
-## Mixins (`mixin` & `with`)
+Because a class can only `extends` one parent, Dart provides **`mixin`** to share reusable methods across multiple classes using **`with`**:
 
 ```dart
-mixin Swimmer {
-  String swim() => 'swimming';
+mixin Timestamped {
+  String stamp(String msg) => '[LOG] $msg';
 }
 
-class Duck with Swimmer {}
+class Logger with Timestamped {}
+
+void main() {
+  print(Logger().stamp('started'));
+}
 ```
 
-A class can mix in multiple mixins (`class Duck with Swimmer, Flyer {}`).
+### Trace
 
-## Extension methods (`extension ... on ...`)
+1. `Logger` mixes in `Timestamped`, gaining `stamp(...)`.
+2. `Logger().stamp('started')` returns `'[LOG] started'` -> prints `[LOG] started`.
 
-Extensions attach new methods or getters onto existing types cleanly without
-subclassing or wrapper classes:
+<!-- page -->
+
+## Adding Helpers to Existing Types With `extension`
+
+An **`extension`** adds new methods to a type you don't own (such as `String` or `int`), using `this` to refer to the receiver value. Combined with `substring(1)` (everything from index 1 onward):
 
 ```dart
-extension IntHelpers on int {
-  int get doubled => this * 2;
+extension StringTitleCase on String {
+  String capitalize() {
+    if (isEmpty) return '';
+    return this[0].toUpperCase() + substring(1);
+  }
 }
 
-// Now 7.doubled evaluates to 14!
+void main() {
+  print('dart'.capitalize());
+}
 ```
 
-## Key points
+### Trace
 
-- Use `mixin` + `with` to share concrete methods across classes without deep inheritance trees.
-- Use `extension Name on TargetType` to add clean helper methods to built-in or third-party types.
-- Inside an extension method, `this` refers to the target value.
+1. `'dart'.isEmpty` is `false`.
+2. `this[0].toUpperCase()` gives `'D'`; `substring(1)` gives `'art'`.
+3. Concatenating returns `'Dart'` -> prints `Dart`.
+
+> **Watch out:** Always guard `if (isEmpty) return '';` before reading `this[0]` or `substring(1)`, otherwise calling `.capitalize()` on `''` throws a `RangeError`.
+
+<!-- page -->
+
+## Key Points
+
+- Define reusable capability blocks with `mixin Name { ... }` and attach them via `class C with Name`.
+- Use `extension Name on Type` to add clean helper methods to built-in types like `String`.

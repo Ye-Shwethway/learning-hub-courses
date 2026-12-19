@@ -2,6 +2,17 @@
   "lessonId": "03-mixins-and-extensions",
   "exercises": [
     {
+      "id": "mix-fill-1",
+      "title": "Step 3: Applying a Mixin",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to apply a mixin to a class.",
+      "promptText": "class Duck ____ Swimmer {}",
+      "expectedAnswer": "with",
+      "hints": [
+        "A four-letter lowercase preposition."
+      ]
+    },
+    {
       "id": "mix-ex-1",
       "title": "Step 1: Reusable Mixin",
       "type": "code_runner",
@@ -29,17 +40,6 @@
       "hints": [
         "if (isEmpty) return '';",
         "return this[0].toUpperCase() + substring(1);"
-      ]
-    },
-    {
-      "id": "mix-fill-1",
-      "title": "Step 3: Applying a Mixin",
-      "type": "fill_blank",
-      "instructions": "Fill in the keyword used to apply a mixin to a class.",
-      "promptText": "class Duck ____ Swimmer {}",
-      "expectedAnswer": "with",
-      "hints": [
-        "A four-letter lowercase preposition."
       ]
     }
   ]
