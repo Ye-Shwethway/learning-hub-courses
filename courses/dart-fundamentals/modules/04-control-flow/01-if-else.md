@@ -1,63 +1,52 @@
-# Making Decisions with if / else
+# Making Decisions with `if` / `else`
 
-Programs choose what to do by testing conditions. A condition is an
-expression that is `true` or `false`.
-
-## The basic shape
+An `if / else if / else` chain checks boolean conditions from top to bottom and executes **only the first branch that evaluates to `true`**:
 
 ```dart
-var age = 20;
-if (age >= 18) {
-  print('adult');
-} else {
-  print('minor');
+void main() {
+  var score = 85;
+  if (score >= 90) {
+    print('A');
+  } else if (score >= 80) {
+    print('B');
+  } else {
+    print('C');
+  }
 }
 ```
 
-The `if` block runs when the condition is `true`; otherwise the `else`
-block runs. The `else` part is optional.
+### Trace
 
-## Comparison operators
+1. `score >= 90` (`85 >= 90`) is `false` -> skip `'A'`.
+2. `score >= 80` (`85 >= 80`) is `true` -> print `B` and **skip** `else`.
 
-| Operator | Meaning |
-| :--- | :--- |
-| `==` | equal to |
-| `!=` | not equal to |
-| `>` / `<` | greater / less than |
-| `>=` / `<=` | greater-or-equal / less-or-equal |
+> **Watch out:** Order matters! If you check `score >= 70` *before* `score >= 90`, a score of `95` will match `>= 70` first and never reach the `'A'` branch.
 
-Watch out: `=` assigns a value, `==` compares. `if (age = 18)` is an error.
+<!-- page -->
 
-## else if — several branches
+## Combining Conditions With `&&`
+
+Use `&&` (logical AND) when **both** conditions must be true:
 
 ```dart
-var score = 85;
-if (score >= 90) {
-  print('A');
-} else if (score >= 75) {
-  print('B');
-} else {
-  print('C');
+String doorPolicy(int age, bool hasTicket) {
+  if (age >= 18 && hasTicket) {
+    return 'come in';
+  }
+  return 'sorry';
 }
 ```
 
-Branches are tested top to bottom; the first true one runs, and the rest
-are skipped.
+### Trace
 
-## Combining conditions
+1. `doorPolicy(20, true)`: `20 >= 18` is `true` AND `hasTicket` is `true` -> returns `'come in'`.
+2. `doorPolicy(20, false)`: `hasTicket` is `false` -> returns `'sorry'`.
+3. `doorPolicy(16, true)`: `16 >= 18` is `false` -> short-circuits and returns `'sorry'`.
 
-- `&&` — both must be true ("and")
-- `||` — at least one must be true ("or")
-- `!` — flips true/false ("not")
+<!-- page -->
 
-```dart
-if (age >= 18 && hasTicket) {
-  print('come in');
-}
-```
+## Key Points
 
-## Key points
-
-- Conditions must be `bool` expressions.
-- `==` compares; `=` assigns — never mix them up.
-- Only the first matching branch of an if / else-if chain runs.
+- `if / else if / else` runs the first matching branch and skips the rest.
+- Comparison operators (`<`, `<=`, `>`, `>=`, `==`, `!=`) produce `bool` values.
+- `&&` requires both sides to be `true`.
