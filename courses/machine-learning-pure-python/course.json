@@ -255,6 +255,12 @@
           "title": "Capstone Part 1: Clean, Encode, Split & Scale",
           "theoryFile": "modules/11-capstone-ml-pipeline/01-prepare-and-split.md",
           "exerciseFile": "modules/11-capstone-ml-pipeline/01-prepare-and-split.ex.json"
+        },
+        {
+          "id": "02-train-two-models",
+          "title": "Capstone Part 2: Train Logistic Regression & k-NN",
+          "theoryFile": "modules/11-capstone-ml-pipeline/02-train-two-models.md",
+          "exerciseFile": "modules/11-capstone-ml-pipeline/02-train-two-models.ex.json"
         }
       ]
     }

@@ -1,0 +1,47 @@
+{
+  "lessonId": "02-train-two-models",
+  "exercises": [
+    {
+      "id": "ml-11-4",
+      "title": "Train & Predict with Both Logistic Regression and k-NN",
+      "type": "code_runner",
+      "instructions": "Write `train_and_predict_both(X_train, y_train, X_test, lr=0.2, epochs=300, k=3)` that trains pure-Python Logistic Regression (`w=0, b=0`) and predicts `logreg_preds` on `X_test`, and runs pure-Python k-NN (`k=k`, deterministic tie-breaks) to produce `knn_preds` on `X_test`, returning `(logreg_preds, knn_preds)`.",
+      "starterCode": "import math\nfrom collections import Counter\n\ndef train_and_predict_both(X_train, y_train, X_test, lr=0.2, epochs=300, k=3):\n    return ([], [])\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX_tr = [[-1.5, -1.2], [-1.0, -0.8], [-0.8, -1.1], [1.0, 0.9], [1.3, 1.4], [1.5, 1.1]]\ny_tr = [0, 0, 0, 1, 1, 1]\nX_te = [[-1.1, -1.0], [1.2, 1.2], [-0.9, -0.7], [1.4, 1.0]]\ny_te = [0, 1, 0, 1]\nlr_p, knn_p = solution.train_and_predict_both(X_tr, y_tr, X_te, lr=0.2, epochs=300, k=3)\ncheck(lr_p == y_te, f'logistic preds match, got {lr_p}')\ncheck(knn_p == y_te, f'knn preds match, got {knn_p}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Combine your `fit_logistic` + `predict_classes` and `knn_classify` functions cleanly."
+      ]
+    },
+    {
+      "id": "ml-11-5",
+      "title": "Why Both Models Share the Exact Same Split",
+      "type": "quiz",
+      "instructions": "Select why comparing two models requires evaluating them on the exact same train/test split.",
+      "question": "Why must Logistic Regression and k-NN be evaluated on the exact same `X_test` / `y_test` split?",
+      "options": [
+        "So score differences reflect model quality rather than one model getting easier test rows.",
+        "Because k-NN deletes `X_train` after predicting.",
+        "Because Logistic Regression only works on even-numbered rows.",
+        "It makes no difference on tiny datasets."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Fair apples-to-apples comparison requires identical evaluation data."
+      ]
+    },
+    {
+      "id": "ml-11-6",
+      "title": "Parametric vs Non-Parametric",
+      "type": "fill_blank",
+      "instructions": "Fill in the model name (`k-NN` or `logistic`) that stores the training rows rather than learning fixed weights.",
+      "promptText": "Unlike logistic regression, ____ stores the training data and computes distances at prediction time.",
+      "expectedAnswer": "k-NN",
+      "hints": [
+        "Four characters including the hyphen."
+      ]
+    }
+  ]
+}
