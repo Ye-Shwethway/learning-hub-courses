@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-return-values",
+  "exercises": [
+    {
+      "id": "py-fn-7",
+      "title": "Build a Music Album Dictionary",
+      "type": "code_runner",
+      "instructions": "Write `make_album(artist, title, tracks=None)` returning `{'artist': artist.title(), 'title': title.title()}` and including `'tracks': tracks` only when `tracks is not None`.",
+      "starterCode": "def make_album(artist, title, tracks=None):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\na1 = solution.make_album('pink floyd', 'animals')\ncheck(a1 == {'artist': 'Pink Floyd', 'title': 'Animals'}, 'without tracks')\na2 = solution.make_album('daft punk', 'discovery', tracks=14)\ncheck(a2 == {'artist': 'Daft Punk', 'title': 'Discovery', 'tracks': 14}, 'with tracks')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if tracks is not None: album['tracks'] = tracks`."
+      ]
+    },
+    {
+      "id": "py-fn-8",
+      "title": "Format Full Name with Optional Middle Name",
+      "type": "code_runner",
+      "instructions": "Write `format_name(first, last, middle='')` returning `'<First> <Middle> <Last>'` (title-cased) when `middle` is non-empty, or `'<First> <Last>'` otherwise.",
+      "starterCode": "def format_name(first, last, middle=''):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.format_name('jimi', 'hendrix') == 'Jimi Hendrix', 'two names')\ncheck(solution.format_name('john', 'hooker', 'lee') == 'John Lee Hooker', 'three names')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Branch on `if middle:` and call `.title()` on the combined string."
+      ]
+    },
+    {
+      "id": "py-fn-9",
+      "title": "Default Return Value in Python",
+      "type": "fill_blank",
+      "instructions": "Fill in the special value returned by a Python function that has no `return` statement.",
+      "promptText": "A function without a return statement implicitly returns ____.",
+      "expectedAnswer": "None",
+      "hints": [
+        "Python's representation of the absence of a value."
+      ]
+    }
+  ]
+}

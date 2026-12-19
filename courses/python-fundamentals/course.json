@@ -201,6 +201,12 @@
           "title": "Positional, Keyword & Default Arguments",
           "theoryFile": "modules/08-functions/02-passing-arguments.md",
           "exerciseFile": "modules/08-functions/02-passing-arguments.ex.json"
+        },
+        {
+          "id": "03-return-values",
+          "title": "Returning Values, Optional Args & Dictionaries",
+          "theoryFile": "modules/08-functions/03-return-values.md",
+          "exerciseFile": "modules/08-functions/03-return-values.ex.json"
         }
       ]
     }
