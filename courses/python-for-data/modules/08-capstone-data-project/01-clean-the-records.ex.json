@@ -2,6 +2,23 @@
   "lessonId": "01-clean-the-records",
   "exercises": [
     {
+      "id": "pfd-cap-3",
+      "title": "Order of Cleaning Operations",
+      "type": "quiz",
+      "instructions": "Pick why string normalization (`strip().title()`) should happen BEFORE `groupby('branch')`.",
+      "question": "Why should you run `.str.strip().str.title()` on a category column before calling `.groupby()`?",
+      "options": [
+        "Otherwise `' north '`, `'North'`, and `'NORTH'` will be split into three separate groups.",
+        "`groupby()` only accepts uppercase strings.",
+        "`.str.title()` sorts the DataFrame automatically.",
+        "It converts strings into integers."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Exact string equality determines which rows land in the same group."
+      ]
+    },
+    {
       "id": "pfd-cap-1",
       "title": "Clean Fictional Shop Ledger CSV",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "`out = df.copy(); out['revenue'] = (out['units'] * out['unit_price']).round(2)`."
-      ]
-    },
-    {
-      "id": "pfd-cap-3",
-      "title": "Order of Cleaning Operations",
-      "type": "quiz",
-      "instructions": "Pick why string normalization (`strip().title()`) should happen BEFORE `groupby('branch')`.",
-      "question": "Why should you run `.str.strip().str.title()` on a category column before calling `.groupby()`?",
-      "options": [
-        "Otherwise `' north '`, `'North'`, and `'NORTH'` will be split into three separate groups.",
-        "`groupby()` only accepts uppercase strings.",
-        "`.str.title()` sorts the DataFrame automatically.",
-        "It converts strings into integers."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Exact string equality determines which rows land in the same group."
       ]
     }
   ]
