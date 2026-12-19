@@ -51,6 +51,12 @@
           "title": "Conditionals, Truthiness, and Nullish Coalescing",
           "theoryFile": "modules/02-program-structure/02-conditionals.md",
           "exerciseFile": "modules/02-program-structure/02-conditionals.ex.json"
+        },
+        {
+          "id": "03-loops",
+          "title": "Loops: while, for, and for...of",
+          "theoryFile": "modules/02-program-structure/03-loops.md",
+          "exerciseFile": "modules/02-program-structure/03-loops.ex.json"
         }
       ]
     }

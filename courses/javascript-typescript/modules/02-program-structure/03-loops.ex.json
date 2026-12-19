@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-loops",
+  "exercises": [
+    {
+      "id": "js-02-03-1",
+      "type": "fill_blank",
+      "title": "Looping Over Array Values",
+      "instructions": "Fill in the blank.",
+      "promptText": "To iterate directly over the element values of an array `items`, write `for (const item ____ items)`.",
+      "expectedAnswer": "of",
+      "hints": [
+        "`for...of` yields values; `for...in` yields string keys."
+      ]
+    },
+    {
+      "id": "js-02-03-2",
+      "type": "code_runner",
+      "title": "FizzBuzz Summary",
+      "instructions": "Export `fizzBuzz(n)` returning an array of strings for `1..n`: `\"FizzBuzz\"` if divisible by 15, `\"Fizz\"` if by 3, `\"Buzz\"` if by 5, else `String(i)`.",
+      "starterCode": "function fizzBuzz(n) {\n  return [];\n}\n\nmodule.exports = { fizzBuzz };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(deepEqual(mod.fizzBuzz(5), [\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]), \"fizzBuzz(5)\");\ncheck(mod.fizzBuzz(15)[14] === \"FizzBuzz\", \"15 -> FizzBuzz\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Check `i % 15 === 0` first before `% 3` and `% 5`."
+      ]
+    },
+    {
+      "id": "js-02-03-3",
+      "type": "code_runner",
+      "title": "Sum Positive Numbers with for...of",
+      "instructions": "Export `sumPositive(nums)` that sums only numbers strictly greater than `0` using a loop and returns the total.",
+      "starterCode": "function sumPositive(nums) {\n  return 0;\n}\n\nmodule.exports = { sumPositive };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.sumPositive([-3, 4, 0, 6, -1]) === 10, \"4 + 6 = 10\");\ncheck(mod.sumPositive([-5, -2]) === 0, \"no positives -> 0\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Loop with `for (const n of nums)` and add `n` only when `n > 0`."
+      ]
+    }
+  ]
+}
