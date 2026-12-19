@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-structs-and-embedding",
+  "exercises": [
+    {
+      "id": "go-05-01-q1",
+      "type": "quiz",
+      "title": "Struct embedding vs inheritance",
+      "instructions": "Select the accurate statement about struct embedding in Go.",
+      "question": "If `Service` embeds `Endpoint`, can you pass a `Service` directly to `func ping(e Endpoint)`?",
+      "options": [
+        "No — embedding is composition, not subtyping; pass `svc.Endpoint` instead.",
+        "Yes — Go automatically upcasts `Service` to `Endpoint`.",
+        "Yes, as long as `Service` adds no extra fields.",
+        "No, because embedded structs cannot be accessed at all."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Go has no class inheritance or implicit struct upcasting."
+      ]
+    },
+    {
+      "id": "go-05-01-e1",
+      "type": "code_runner",
+      "title": "Define a Book struct and constructor",
+      "instructions": "Define `type Book struct { Title string; Pages int }` and implement `func newBook(title string, pages int) Book`.",
+      "starterCode": "package main\n\ntype Book struct {\n\tTitle string\n\tPages int\n}\n\nfunc newBook(title string, pages int) Book {\n\t// Construct and return Book\n\treturn Book{}\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tb := newBook(\"The Go Book\", 380)\n\tif b.Title != \"The Go Book\" || b.Pages != 380 { panic(\"mismatch\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`return Book{Title: title, Pages: pages}`"
+      ]
+    },
+    {
+      "id": "go-05-01-e2",
+      "type": "code_runner",
+      "title": "Promote fields via struct embedding",
+      "instructions": "Given `type Address struct { City string }` and `type Clinic struct { Name string; Address }`, implement `func describeClinic(c Clinic) string` returning `\"<Name> (<City>)\"` using the promoted `c.City` field.",
+      "starterCode": "package main\n\nimport \"fmt\"\n\ntype Address struct {\n\tCity string\n}\n\ntype Clinic struct {\n\tName string\n\tAddress\n}\n\nfunc describeClinic(c Clinic) string {\n\t_ = fmt.Sprintf\n\treturn \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tc := Clinic{Name: \"Central\", Address: Address{City: \"Yangon\"}}\n\tif describeClinic(c) != \"Central (Yangon)\" { panic(\"mismatch\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`return fmt.Sprintf(\"%s (%s)\", c.Name, c.City)`"
+      ]
+    }
+  ]
+}

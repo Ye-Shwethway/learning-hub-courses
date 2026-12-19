@@ -108,6 +108,18 @@
           "exerciseFile": "modules/04-collections/03-maps.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-structs-and-methods",
+      "title": "Structs & Methods",
+      "lessons": [
+        {
+          "id": "01-structs-and-embedding",
+          "title": "Structs and Embedding",
+          "theoryFile": "modules/05-structs-and-methods/01-structs-and-embedding.md",
+          "exerciseFile": "modules/05-structs-and-methods/01-structs-and-embedding.ex.json"
+        }
+      ]
     }
   ]
 }
