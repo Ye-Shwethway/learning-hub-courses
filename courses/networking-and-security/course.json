@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-names-and-routing/03-routers-gateways-and-the-path-a-packet-takes.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-transport",
+      "title": "Transport",
+      "lessons": [
+        {
+          "id": "01-ports-and-sockets",
+          "title": "Ports, Services, and Reading a Socket Example",
+          "theoryFile": "modules/04-transport/01-ports-and-sockets.md",
+          "exerciseFile": "modules/04-transport/01-ports-and-sockets.ex.json"
+        }
+      ]
     }
   ]
 }
