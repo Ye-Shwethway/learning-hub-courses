@@ -2,6 +2,17 @@
   "lessonId": "04-storing-data",
   "exercises": [
     {
+      "id": "py-jsn-3",
+      "title": "Parsing a JSON String",
+      "type": "fill_blank",
+      "instructions": "Fill in the `json` module function that parses a JSON string back into a Python object.",
+      "promptText": "data = json.____(raw_json_text)",
+      "expectedAnswer": "loads",
+      "hints": [
+        "`load` + `s` for string."
+      ]
+    },
+    {
       "id": "py-jsn-1",
       "title": "Save and Reload a Favorite Number in JSON",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `json.dumps(profile)` with `write_text`, then return `json.loads(p.read_text(encoding='utf-8'))`."
-      ]
-    },
-    {
-      "id": "py-jsn-3",
-      "title": "Parsing a JSON String",
-      "type": "fill_blank",
-      "instructions": "Fill in the `json` module function that parses a JSON string back into a Python object.",
-      "promptText": "data = json.____(raw_json_text)",
-      "expectedAnswer": "loads",
-      "hints": [
-        "`load` + `s` for string."
       ]
     }
   ]

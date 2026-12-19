@@ -288,7 +288,7 @@
         },
         {
           "id": "04-storing-data",
-          "title": "Storing Structured Data with json",
+          "title": "Storing Structured Data With json",
           "theoryFile": "modules/10-files-and-exceptions/04-storing-data.md",
           "exerciseFile": "modules/10-files-and-exceptions/04-storing-data.ex.json"
         }
