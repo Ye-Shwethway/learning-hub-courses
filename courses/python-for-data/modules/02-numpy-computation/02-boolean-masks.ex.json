@@ -2,6 +2,23 @@
   "lessonId": "02-boolean-masks",
   "exercises": [
     {
+      "id": "pfd-msk-3",
+      "title": "Combining NumPy Boolean Masks",
+      "type": "quiz",
+      "instructions": "Choose the correct way to combine two NumPy boolean arrays element-wise.",
+      "question": "Why does `(a > 0) and (a < 10)` fail on a NumPy array `a`, and what should you write instead?",
+      "options": [
+        "`and` expects a single truth value; use `(a > 0) & (a < 10)` for element-wise AND.",
+        "`and` only works on floats; convert `a` to `int` first.",
+        "Use `a > 0 && a < 10`.",
+        "NumPy arrays cannot be compared twice."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Use bitwise `&` / `|` with parentheses around each condition."
+      ]
+    },
+    {
       "id": "pfd-msk-1",
       "title": "Filter Readings Within Safe Band",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Return `np.where(scores >= cutoff, 'pass', 'retry').tolist()`."
-      ]
-    },
-    {
-      "id": "pfd-msk-3",
-      "title": "Combining NumPy Boolean Masks",
-      "type": "quiz",
-      "instructions": "Choose the correct way to combine two NumPy boolean arrays element-wise.",
-      "question": "Why does `(a > 0) and (a < 10)` fail on a NumPy array `a`, and what should you write instead?",
-      "options": [
-        "`and` expects a single truth value; use `(a > 0) & (a < 10)` for element-wise AND.",
-        "`and` only works on floats; convert `a` to `int` first.",
-        "Use `a > 0 && a < 10`.",
-        "NumPy arrays cannot be compared twice."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Use bitwise `&` / `|` with parentheses around each condition."
       ]
     }
   ]
