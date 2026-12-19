@@ -171,6 +171,12 @@
           "title": "The DOM Tree: Reading and Updating Pages",
           "theoryFile": "modules/07-modules-and-the-browser/02-the-dom-tree.md",
           "exerciseFile": "modules/07-modules-and-the-browser/02-the-dom-tree.ex.json"
+        },
+        {
+          "id": "03-events-and-forms",
+          "title": "Events, Forms, and a Gentle Event-Loop Intro",
+          "theoryFile": "modules/07-modules-and-the-browser/03-events-and-forms.md",
+          "exerciseFile": "modules/07-modules-and-the-browser/03-events-and-forms.ex.json"
         }
       ]
     }

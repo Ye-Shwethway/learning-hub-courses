@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-events-and-forms",
+  "exercises": [
+    {
+      "id": "js-07-03-1",
+      "type": "quiz",
+      "title": "Predicting Event-Loop Order",
+      "instructions": "Choose the best answer.",
+      "question": "In what order does `console.log(1); setTimeout(() => console.log(2), 0); console.log(3);` print?",
+      "options": [
+        "`1`, `2`, `3`",
+        "`1`, `3`, `2` (`setTimeout` callbacks run only after synchronous code finishes)",
+        "`2`, `1`, `3`",
+        "`3`, `2`, `1`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Synchronous statements (`1` and `3`) always finish before queued timer callbacks (`2`)."
+      ]
+    },
+    {
+      "id": "js-07-03-2",
+      "type": "code_runner",
+      "title": "Form Submit Handler with preventDefault",
+      "instructions": "Export `handleBookingSubmit(event, emailValue)` that calls `event.preventDefault()` and returns `{ ok: true, email: trimmed }` if `emailValue.trim().includes(\"@\")`, else `{ ok: false, error: \"Invalid email\" }`.",
+      "starterCode": "function handleBookingSubmit(event, emailValue) {\n  return { ok: false, error: \"\" };\n}\n\nmodule.exports = { handleBookingSubmit };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nlet prevented = false;\nconst ev = { preventDefault: () => { prevented = true; } };\nconst r1 = mod.handleBookingSubmit(ev, \"  a@b.com \");\ncheck(prevented === true, \"must call event.preventDefault()\");\ncheck(deepEqual(r1, { ok: true, email: \"a@b.com\" }), \"valid email\");\nconst r2 = mod.handleBookingSubmit({ preventDefault: () => {} }, \"bad\");\ncheck(deepEqual(r2, { ok: false, error: \"Invalid email\" }), \"invalid email\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Call `event.preventDefault();`, trim `emailValue`, and check `.includes(\"@\")`."
+      ]
+    },
+    {
+      "id": "js-07-03-3",
+      "type": "code_runner",
+      "title": "Wire an Event Listener",
+      "instructions": "Export `attachClickCounter(button)` that registers a `\"click\"` listener via `button.addEventListener(\"click\", ...)` and returns a function `getClicks()` reporting how many times the click handler ran.",
+      "starterCode": "function attachClickCounter(button) {\n  return () => 0;\n}\n\nmodule.exports = { attachClickCounter };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nlet handler = null;\nconst fakeBtn = { addEventListener: (ev, fn) => { if (ev === \"click\") handler = fn; } };\nconst getClicks = mod.attachClickCounter(fakeBtn);\ncheck(typeof handler === \"function\", \"must register a 'click' listener\");\ncheck(getClicks() === 0, \"starts at 0\");\nhandler(); handler();\ncheck(getClicks() === 2, \"counts 2 clicks\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Store `let clicks = 0;`, register `button.addEventListener(\"click\", () => { clicks += 1; });`, and return `() => clicks`."
+      ]
+    }
+  ]
+}
