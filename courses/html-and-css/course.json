@@ -165,6 +165,12 @@
           "title": "How CSS Works: Rules, Selectors, and Linking",
           "theoryFile": "modules/07-css-foundations/01-how-css-works.md",
           "exerciseFile": "modules/07-css-foundations/01-how-css-works.ex.json"
+        },
+        {
+          "id": "02-the-cascade-and-inheritance",
+          "title": "The Cascade, Specificity, and Inheritance",
+          "theoryFile": "modules/07-css-foundations/02-the-cascade-and-inheritance.md",
+          "exerciseFile": "modules/07-css-foundations/02-the-cascade-and-inheritance.ex.json"
         }
       ]
     }
