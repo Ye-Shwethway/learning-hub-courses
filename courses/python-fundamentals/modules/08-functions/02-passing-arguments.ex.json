@@ -2,6 +2,23 @@
   "lessonId": "02-passing-arguments",
   "exercises": [
     {
+      "id": "py-fn-6",
+      "title": "Parameter Ordering Rule",
+      "type": "quiz",
+      "instructions": "Choose the valid function signature when mixing required and default parameters.",
+      "question": "Which Python function definition is valid?",
+      "options": [
+        "`def greet(name, prefix='Hi'):`",
+        "`def greet(prefix='Hi', name):`",
+        "`def greet(prefix='Hi', name, suffix='!'):`",
+        "Parameters cannot have default values in Python."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "All parameters without defaults must appear before parameters with defaults."
+      ]
+    },
+    {
       "id": "py-fn-4",
       "title": "T-Shirt Order with Defaults",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `.title()` on both `city` and `country`."
-      ]
-    },
-    {
-      "id": "py-fn-6",
-      "title": "Parameter Ordering Rule",
-      "type": "quiz",
-      "instructions": "Choose the valid function signature when mixing required and default parameters.",
-      "question": "Which Python function definition is valid?",
-      "options": [
-        "`def greet(prefix='Hi', name):`",
-        "`def greet(name, prefix='Hi'):`",
-        "`def greet(prefix='Hi', name, suffix='!'):`",
-        "Parameters cannot have default values in Python."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "All parameters without defaults must appear before parameters with defaults."
       ]
     }
   ]
