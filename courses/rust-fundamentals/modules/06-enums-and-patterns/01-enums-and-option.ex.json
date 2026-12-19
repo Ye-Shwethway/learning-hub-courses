@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-enums-and-option",
+  "exercises": [
+    {
+      "id": "rs-06-01-fb1",
+      "type": "fill_blank",
+      "title": "Rust's null replacement",
+      "instructions": "Fill in the standard library enum name that replaces `null` in Rust.",
+      "promptText": "Because Rust has no `null`, a value that may or may not be present is represented with the ____<T> enum (`Some(T)` or `None`).",
+      "expectedAnswer": "Option",
+      "hints": [
+        "Its variants are `Some(T)` and `None`."
+      ]
+    },
+    {
+      "id": "rs-06-01-e1",
+      "type": "code_runner",
+      "title": "Safe integer division returning Option",
+      "instructions": "Implement `fn safe_div(a: i32, b: i32) -> Option<i32>` returning `None` if `b == 0`, otherwise `Some(a / b)`.",
+      "starterCode": "fn safe_div(a: i32, b: i32) -> Option<i32> {\n    // Return None on division by zero, else Some(a / b)\n    None\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if safe_div(10, 2) != Some(5) { panic!(\"10/2\"); }\n    if safe_div(10, 0) != None { panic!(\"10/0\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`if b == 0 { None } else { Some(a / b) }`"
+      ]
+    },
+    {
+      "id": "rs-06-01-e2",
+      "type": "code_runner",
+      "title": "Compute shape area with an enum",
+      "instructions": "Given `enum Shape { Circle(f64), Rect(f64, f64) }`, implement `fn area(s: &Shape) -> f64` using `3.14159 * r * r` for `Circle(r)` and `w * h` for `Rect(w, h)`.",
+      "starterCode": "enum Shape {\n    Circle(f64),\n    Rect(f64, f64),\n}\n\nfn area(s: &Shape) -> f64 {\n    // Match on s and return its area\n    0.0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let c = Shape::Circle(2.0);\n    let r = Shape::Rect(3.0, 4.0);\n    if (area(&c) - 12.56636).abs() > 1e-4 { panic!(\"circle\"); }\n    if (area(&r) - 12.0).abs() > 1e-9 { panic!(\"rect\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Match `Shape::Circle(r) => 3.14159 * r * r, Shape::Rect(w, h) => w * h`."
+      ]
+    }
+  ]
+}

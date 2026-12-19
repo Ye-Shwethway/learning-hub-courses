@@ -133,6 +133,18 @@
           "exerciseFile": "modules/05-structs-and-methods/03-associated-functions-and-builders.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-enums-and-patterns",
+      "title": "Enums & Patterns",
+      "lessons": [
+        {
+          "id": "01-enums-and-option",
+          "title": "Enums and Option",
+          "theoryFile": "modules/06-enums-and-patterns/01-enums-and-option.md",
+          "exerciseFile": "modules/06-enums-and-patterns/01-enums-and-option.ex.json"
+        }
+      ]
     }
   ]
 }
