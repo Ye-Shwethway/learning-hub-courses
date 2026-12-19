@@ -2,6 +2,23 @@
   "lessonId": "02-aliases-expressions-and-distinct",
   "exercises": [
     {
+      "id": "sql-02-02-3",
+      "title": "What DISTINCT Applies To",
+      "type": "quiz",
+      "instructions": "Pick the true statement about `SELECT DISTINCT`.",
+      "question": "When you write `SELECT DISTINCT a, b FROM t;`, what does SQL deduplicate?",
+      "options": [
+        "Duplicate `(a, b)` row combinations across the whole selected column list.",
+        "Only duplicates in column `a`, ignoring column `b`.",
+        "Rows that contain any number greater than 1.",
+        "It permanently deletes duplicate rows from table `t`."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`DISTINCT` always applies to the entire output row produced by the `SELECT` list and never modifies stored tables."
+      ]
+    },
+    {
       "id": "sql-02-02-1",
       "title": "Compute Stock Value Per Item",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Write `SELECT DISTINCT department_id FROM items;`."
-      ]
-    },
-    {
-      "id": "sql-02-02-3",
-      "title": "What DISTINCT Applies To",
-      "type": "quiz",
-      "instructions": "Pick the true statement about `SELECT DISTINCT`.",
-      "question": "When you write `SELECT DISTINCT a, b FROM t;`, what does SQL deduplicate?",
-      "options": [
-        "Duplicate `(a, b)` row combinations across the whole selected column list.",
-        "Only duplicates in column `a`, ignoring column `b`.",
-        "Rows that contain any number greater than 1.",
-        "It permanently deletes duplicate rows from table `t`."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "`DISTINCT` always applies to the entire output row produced by the `SELECT` list and never modifies stored tables."
       ]
     }
   ]
