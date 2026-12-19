@@ -174,7 +174,7 @@
       "lessons": [
         {
           "id": "01-the-input-function",
-          "title": "Understanding input(), Parsing & Modulo",
+          "title": "The input() Function & int() Parsing",
           "theoryFile": "modules/07-input-and-while-loops/01-the-input-function.md",
           "exerciseFile": "modules/07-input-and-while-loops/01-the-input-function.ex.json"
         },

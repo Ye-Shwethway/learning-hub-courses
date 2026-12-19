@@ -2,6 +2,23 @@
   "lessonId": "01-the-input-function",
   "exercises": [
     {
+      "id": "py-inp-3",
+      "title": "Return Type of input()",
+      "type": "quiz",
+      "instructions": "Choose the type always returned by Python's built-in `input()` function.",
+      "question": "If the user types `42` at an `input()` prompt, what type does `input()` return?",
+      "options": [
+        "str",
+        "int",
+        "float",
+        "bool"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`input()` always returns text until you explicitly convert it."
+      ]
+    },
+    {
       "id": "py-inp-1",
       "title": "Parse Party Size for Restaurant Seating",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Return `int(raw_number) % 10 == 0`."
-      ]
-    },
-    {
-      "id": "py-inp-3",
-      "title": "Return Type of input()",
-      "type": "quiz",
-      "instructions": "Choose the type always returned by Python's built-in `input()` function.",
-      "question": "If the user types `42` at an `input()` prompt, what type does `input()` return?",
-      "options": [
-        "int",
-        "float",
-        "str",
-        "bool"
-      ],
-      "correctIndex": 2,
-      "hints": [
-        "`input()` always returns text until you explicitly convert it."
       ]
     }
   ]
