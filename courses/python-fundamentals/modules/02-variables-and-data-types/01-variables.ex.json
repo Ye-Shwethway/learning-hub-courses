@@ -2,6 +2,23 @@
   "lessonId": "01-variables",
   "exercises": [
     {
+      "id": "py-var-3",
+      "title": "Valid Python Variable Names",
+      "type": "quiz",
+      "instructions": "Pick the valid Python variable name.",
+      "question": "Which of the following is a valid Python variable name?",
+      "options": [
+        "1st_place",
+        "user-name",
+        "total_items_2",
+        "for"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Names cannot start with a digit, contain hyphens, or match a reserved keyword."
+      ]
+    },
+    {
       "id": "py-var-1",
       "title": "Assign and Reassign a Message",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "In Python you can simply `return (b, a)`."
-      ]
-    },
-    {
-      "id": "py-var-3",
-      "title": "Valid Python Variable Names",
-      "type": "quiz",
-      "instructions": "Pick the valid Python variable name.",
-      "question": "Which of the following is a valid Python variable name?",
-      "options": [
-        "1st_place",
-        "user-name",
-        "total_items_2",
-        "for"
-      ],
-      "correctIndex": 2,
-      "hints": [
-        "Names cannot start with a digit, contain hyphens, or match a reserved keyword."
       ]
     }
   ]
