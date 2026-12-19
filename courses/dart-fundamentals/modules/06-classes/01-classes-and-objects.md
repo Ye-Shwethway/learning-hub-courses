@@ -1,40 +1,65 @@
 # Classes, Objects & Methods
 
-A **class** is a blueprint that bundles related data (**fields**) and behavior
-(**methods**) into a single custom type. An **object** is a concrete instance
-created from that blueprint.
-
-## Defining a class
+A **`class`** is a blueprint bundling **fields** (data) and **methods** (behaviour) into one custom type. Creating an instance from a class produces an **object**:
 
 ```dart
-class Book {
-  String title = '';
-  int pages = 0;
+class Rectangle {
+  double width = 0;
+  double height = 0;
 
-  String summary() => '$title ($pages pages)';
+  double area() => width * height;
+}
 
-  @override
-  String toString() => 'Book(title: $title, pages: $pages)';
+void main() {
+  var r = Rectangle();
+  r.width = 4;
+  r.height = 3;
+  print(r.area());
 }
 ```
 
-When you pass an object to `print(book)`, Dart calls its `toString()` method.
-Overriding `toString()` turns the default `Instance of 'Book'` into readable
-diagnostic output.
+### Trace
 
-## Cascade notation (`..`)
+1. `Rectangle()` allocates a new object with `width = 0` and `height = 0`.
+2. Setting `r.width = 4` and `r.height = 3` updates its fields.
+3. `r.area()` computes `4 * 3 = 12.0` -> prints `12.0`.
 
-Cascade notation lets you set multiple properties or call multiple methods on
-the same object without repeating its variable name:
+<!-- page -->
+
+## Cascade Notation (`..`) and `toString()`
+
+The **cascade operator `..`** lets you set multiple fields or call several methods on the same object without repeating its name. Overriding `toString()` controls how `print(obj)` displays your object:
 
 ```dart
-final book = Book()
-  ..title = 'Dart Guide'
-  ..pages = 240;
+class Point {
+  int x = 0;
+  int y = 0;
+
+  @override
+  String toString() => '($x, $y)';
+}
+
+void main() {
+  var p = Point()
+    ..x = 3
+    ..y = 7;
+  print(p);
+}
 ```
 
-## Key points
+### Trace
 
-- Classes combine state (fields/properties) and behavior (methods).
-- Override `toString()` to control how an object formats when printed.
-- Use `..` (cascade) to perform a sequence of operations on the same instance.
+1. `Point()` creates a new point at `(0, 0)`.
+2. `..x = 3` sets `x` to `3` and returns the same `Point` object.
+3. `..y = 7` sets `y` to `7` and returns that same `Point`.
+4. `print(p)` calls `p.toString()` -> prints `(3, 7)`.
+
+> **Watch out:** Without overriding `toString()`, `print(p)` prints `Instance of 'Point'` instead of `(3, 7)`.
+
+<!-- page -->
+
+## Key Points
+
+- A `class` bundles fields and methods into a reusable custom type.
+- Use cascade notation (`..`) to configure several members on the same object cleanly.
+- Override `toString()` for readable `print(obj)` output.

@@ -2,6 +2,17 @@
   "lessonId": "01-classes-and-objects",
   "exercises": [
     {
+      "id": "cls-fill-1",
+      "title": "Step 3: Cascade Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in Dart's cascade operator used to chain assignments on the same object.",
+      "promptText": "final p = Point()____x = 10;",
+      "expectedAnswer": "..",
+      "hints": [
+        "It consists of two consecutive dots."
+      ]
+    },
+    {
       "id": "cls-ex-1",
       "title": "Step 1: Rectangle Area Method",
       "type": "code_runner",
@@ -29,17 +40,6 @@
       "hints": [
         "Override toString() to return '($x, $y)'.",
         "final p = Point()..x = 3..y = 7; print(p);"
-      ]
-    },
-    {
-      "id": "cls-fill-1",
-      "title": "Step 3: Cascade Operator",
-      "type": "fill_blank",
-      "instructions": "Fill in Dart's cascade operator used to chain assignments on the same object.",
-      "promptText": "final p = Point()____x = 10;",
-      "expectedAnswer": "..",
-      "hints": [
-        "It consists of two consecutive dots."
       ]
     }
   ]
