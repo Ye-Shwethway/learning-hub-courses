@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-quotations-and-abbreviations",
+  "exercises": [
+    {
+      "id": "html-02-02-1",
+      "type": "fill_blank",
+      "title": "Abbreviation Expansion Attribute",
+      "instructions": "Fill in the blank.",
+      "promptText": "To provide the full expansion of an `<abbr>` element on hover, add the ____ attribute.",
+      "expectedAnswer": "title",
+      "hints": [
+        "Example: `<abbr title=\"Blood Pressure\">BP</abbr>`."
+      ]
+    },
+    {
+      "id": "html-02-02-2",
+      "type": "code_runner",
+      "title": "Blockquote and Abbreviation",
+      "instructions": "Complete `HTML_DOC` with a `<p>` containing `<abbr title=\"Blood Pressure\">BP</abbr>` and a `<blockquote>` containing a `<p>` with non-empty quoted text.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Quote</title></head>\n<body>\n  <!-- TODO: p with abbr, and blockquote with p -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nabbr = find_first(root, \"abbr\")\ncheck(abbr is not None and has_ancestor(abbr, \"p\"), \"Need <abbr> inside <p>\")\ncheck(abbr.attrs.get(\"title\", \"\").lower() == \"blood pressure\", 'abbr title must be \"Blood Pressure\"')\ncheck(abbr.text() == \"BP\", \"abbr text must be 'BP'\")\nbq = find_first(root, \"blockquote\")\ncheck(bq is not None, \"Missing <blockquote>\")\nbqp = find_first(bq, \"p\")\ncheck(bqp is not None and len(bqp.text()) > 0, \"<blockquote> must contain a non-empty <p>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Write `<abbr title=\"Blood Pressure\">BP</abbr>` inside `<p>`, and `<p>...</p>` inside `<blockquote>`."
+      ]
+    },
+    {
+      "id": "html-02-02-3",
+      "type": "code_runner",
+      "title": "Price Revision with <del> and <ins>",
+      "instructions": "Complete `HTML_DOC` with a `<p>` containing `<del>$30</del>` and `<ins>$25</ins>`, plus a `<cite>` element naming a reference work.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Updates</title></head>\n<body>\n  <!-- TODO: p with del and ins, plus cite -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nd = find_first(root, \"del\")\nins = find_first(root, \"ins\")\nc = find_first(root, \"cite\")\ncheck(d is not None and d.text() == \"$30\", \"Need <del>$30</del>\")\ncheck(ins is not None and ins.text() == \"$25\", \"Need <ins>$25</ins>\")\ncheck(c is not None and len(c.text()) > 0, \"Need a non-empty <cite> element\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Include `<del>$30</del>`, `<ins>$25</ins>`, and `<cite>Clinic Handbook</cite>` in `<body>`."
+      ]
+    }
+  ]
+}

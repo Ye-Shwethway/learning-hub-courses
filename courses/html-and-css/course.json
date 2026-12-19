@@ -45,6 +45,12 @@
           "title": "Bold, Italic, and Semantic Emphasis",
           "theoryFile": "modules/02-text-and-meaning/01-bold-italic-and-emphasis.md",
           "exerciseFile": "modules/02-text-and-meaning/01-bold-italic-and-emphasis.ex.json"
+        },
+        {
+          "id": "02-quotations-and-abbreviations",
+          "title": "Quotations, Citations, and Abbreviations",
+          "theoryFile": "modules/02-text-and-meaning/02-quotations-and-abbreviations.md",
+          "exerciseFile": "modules/02-text-and-meaning/02-quotations-and-abbreviations.ex.json"
         }
       ]
     }
