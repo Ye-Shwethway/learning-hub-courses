@@ -2,6 +2,17 @@
   "lessonId": "02-early-stopping",
   "exercises": [
     {
+      "id": "dl-08-02-3",
+      "title": "Early Stopping Wait Limit",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard name for the number of consecutive non-improving epochs allowed before early stopping halts training.",
+      "promptText": "The maximum number of consecutive epochs without validation improvement before stopping is called ____.",
+      "expectedAnswer": "patience",
+      "hints": [
+        "8 letters, starts with 'p'."
+      ]
+    },
+    {
       "id": "dl-08-02-1",
       "title": "Deterministic Early-Stopping Trigger",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Notice that once `wait >= patience`, training stops — so a later epoch is never reached!"
-      ]
-    },
-    {
-      "id": "dl-08-02-3",
-      "title": "Early Stopping Wait Limit",
-      "type": "fill_blank",
-      "instructions": "Fill in the standard name for the number of consecutive non-improving epochs allowed before early stopping halts training.",
-      "promptText": "The maximum number of consecutive epochs without validation improvement before stopping is called ____.",
-      "expectedAnswer": "patience",
-      "hints": [
-        "8 letters, starts with 'p'."
       ]
     }
   ]
