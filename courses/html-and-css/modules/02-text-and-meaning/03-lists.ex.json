@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-lists",
+  "exercises": [
+    {
+      "id": "html-02-03-1",
+      "type": "quiz",
+      "title": "Valid List Nesting",
+      "instructions": "Choose the best answer.",
+      "question": "Where must a nested sublist (`<ul>` or `<ol>`) be placed inside a parent `<ul>`?",
+      "options": [
+        "Inside the parent `<li>` element, before `</li>`.",
+        "Directly inside `<ul>`, between two `<li>` elements.",
+        "Inside `<head>`.",
+        "After the closing `</ul>` tag."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Only `<li>` elements are valid direct children of `<ul>` or `<ol>`."
+      ]
+    },
+    {
+      "id": "html-02-03-2",
+      "type": "code_runner",
+      "title": "Ordered Steps with Nested Unordered List",
+      "instructions": "Complete `HTML_DOC` with an `<ol>` containing 2 `<li>` steps, where the first `<li>` contains a nested `<ul>` with 2 `<li>` sub-items.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Prep</title></head>\n<body>\n  <!-- TODO: ol with 2 li, first li containing a nested ul with 2 li -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nol = find_first(root, \"ol\")\ncheck(ol is not None, \"Missing <ol>\")\ntop_lis = [c for c in ol.children if c.tag == \"li\"]\ncheck(len(top_lis) == 2, \"Need exactly 2 direct <li> children inside <ol>\")\ncheck(all(c.tag == \"li\" for c in ol.children), \"All direct children of <ol> must be <li>\")\nnested_ul = find_first(top_lis[0], \"ul\")\ncheck(nested_ul is not None, \"First <li> must contain a nested <ul>\")\nsub_lis = [c for c in nested_ul.children if c.tag == \"li\"]\ncheck(len(sub_lis) == 2, \"Nested <ul> must have 2 <li> items\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Put `<ul><li>...</li><li>...</li></ul>` inside the first `<li>...</li>` of `<ol>`."
+      ]
+    },
+    {
+      "id": "html-02-03-3",
+      "type": "code_runner",
+      "title": "Build a Definition List",
+      "instructions": "Complete `HTML_DOC` with a `<dl>` containing 2 `<dt>` terms and 2 `<dd>` descriptions.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Glossary</title></head>\n<body>\n  <!-- TODO: dl with 2 dt and 2 dd -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\ndl = find_first(root, \"dl\")\ncheck(dl is not None, \"Missing <dl>\")\ndts = [c for c in dl.children if c.tag == \"dt\" and len(c.text()) > 0]\ndds = [c for c in dl.children if c.tag == \"dd\" and len(c.text()) > 0]\ncheck(len(dts) == 2 and len(dds) == 2, \"Need 2 non-empty <dt> and 2 non-empty <dd> inside <dl>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Pair `<dt>Term</dt><dd>Definition</dd>` twice inside `<dl>`."
+      ]
+    }
+  ]
+}

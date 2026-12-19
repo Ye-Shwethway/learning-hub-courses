@@ -51,6 +51,12 @@
           "title": "Quotations, Citations, and Abbreviations",
           "theoryFile": "modules/02-text-and-meaning/02-quotations-and-abbreviations.md",
           "exerciseFile": "modules/02-text-and-meaning/02-quotations-and-abbreviations.ex.json"
+        },
+        {
+          "id": "03-lists",
+          "title": "Unordered, Ordered, and Definition Lists",
+          "theoryFile": "modules/02-text-and-meaning/03-lists.md",
+          "exerciseFile": "modules/02-text-and-meaning/03-lists.ex.json"
         }
       ]
     }
