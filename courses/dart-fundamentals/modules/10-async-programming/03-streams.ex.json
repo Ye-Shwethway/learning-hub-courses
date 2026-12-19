@@ -2,6 +2,17 @@
   "lessonId": "03-streams",
   "exercises": [
     {
+      "id": "str-async-fill-1",
+      "title": "Step 3: Emitting from an `async*` Generator",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that emits a value from an `async*` stream generator.",
+      "promptText": "Stream<int> oneTwo() async* { ____ 1; yield 2; }",
+      "expectedAnswer": "yield",
+      "hints": [
+        "It is the same five-letter keyword shown on the second emission."
+      ]
+    },
+    {
       "id": "str-async-ex-1",
       "title": "Step 1: Sum a Stream with `await for`",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "for (var i = 2; i <= max; i += 2) { yield i; }"
-      ]
-    },
-    {
-      "id": "str-async-fill-1",
-      "title": "Step 3: Emitting from an `async*` Generator",
-      "type": "fill_blank",
-      "instructions": "Fill in the keyword that emits a value from an `async*` stream generator.",
-      "promptText": "Stream<int> oneTwo() async* { ____ 1; yield 2; }",
-      "expectedAnswer": "yield",
-      "hints": [
-        "It is the same five-letter keyword shown on the second emission."
       ]
     }
   ]
