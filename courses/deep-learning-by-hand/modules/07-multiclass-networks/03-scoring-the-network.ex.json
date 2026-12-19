@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-scoring-the-network",
+  "exercises": [
+    {
+      "id": "dl-07-03-1",
+      "title": "Compute Multiclass Accuracy",
+      "type": "code_runner",
+      "instructions": "Write `multiclass_accuracy(preds, targets)` returning the fraction of indices where `preds[i] == targets[i]`.",
+      "starterCode": "def multiclass_accuracy(preds, targets):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.multiclass_accuracy([0, 1, 2, 1], [0, 1, 2, 1]) - 1.0) < 1e-9, '100%')\ncheck(abs(solution.multiclass_accuracy([0, 2, 2, 1], [0, 1, 2, 1]) - 0.75) < 1e-9, '75%')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count `p == y` across `zip(preds, targets)` and divide by `len(targets)`."
+      ]
+    },
+    {
+      "id": "dl-07-03-2",
+      "title": "Build a Confusion Matrix",
+      "type": "code_runner",
+      "instructions": "Write `confusion_matrix(preds, targets, num_classes)` returning a `num_classes x num_classes` list of lists of ints where `matrix[true][pred]` counts how many times `true` was predicted as `pred`.",
+      "starterCode": "def confusion_matrix(preds, targets, num_classes):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nM = solution.confusion_matrix([0, 0, 2, 1, 2], [0, 1, 1, 1, 2], 3)\ncheck(M == [[1, 0, 0], [1, 1, 1], [0, 0, 1]], f'expected exact matrix, got {M}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Create `M = [[0] * num_classes for _ in range(num_classes)]` and increment `M[y][p] += 1`."
+      ]
+    },
+    {
+      "id": "dl-07-03-3",
+      "title": "Where Correct Predictions Live",
+      "type": "fill_blank",
+      "instructions": "Fill in the name of the line of cells `M[0][0], M[1][1], ..., M[K-1][K-1]` in a confusion matrix.",
+      "promptText": "All correct predictions in a confusion matrix sit on the main ____.",
+      "expectedAnswer": "diagonal",
+      "hints": [
+        "8 letters, starts with 'd'."
+      ]
+    }
+  ]
+}
