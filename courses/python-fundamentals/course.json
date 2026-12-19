@@ -207,6 +207,12 @@
           "title": "Returning Values, Optional Args & Dictionaries",
           "theoryFile": "modules/08-functions/03-return-values.md",
           "exerciseFile": "modules/08-functions/03-return-values.ex.json"
+        },
+        {
+          "id": "04-functions-and-lists",
+          "title": "Passing & Protecting Lists in Functions",
+          "theoryFile": "modules/08-functions/04-functions-and-lists.md",
+          "exerciseFile": "modules/08-functions/04-functions-and-lists.ex.json"
         }
       ]
     }

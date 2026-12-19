@@ -1,0 +1,50 @@
+{
+  "lessonId": "04-functions-and-lists",
+  "exercises": [
+    {
+      "id": "py-fn-10",
+      "title": "Send Messages Without Mutating Original",
+      "type": "code_runner",
+      "instructions": "Write `send_messages_copy(messages)` that moves items from a **copy** of `messages` into a new `sent` list in original order and returns `sent`, leaving `messages` untouched.",
+      "starterCode": "def send_messages_copy(messages):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\norig = ['hi', 'ready', 'done']\nsent = solution.send_messages_copy(orig)\ncheck(sent == ['hi', 'ready', 'done'], 'returns sent')\ncheck(orig == ['hi', 'ready', 'done'], 'caller list preserved')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Copy `pending = messages[:]` before popping into `sent`."
+      ]
+    },
+    {
+      "id": "py-fn-11",
+      "title": "In-Place Prefix Helper",
+      "type": "code_runner",
+      "instructions": "Write `make_great_in_place(magicians)` that mutates `magicians` in place so each element becomes `f'The Great {name}'`, and returns `magicians`.",
+      "starterCode": "def make_great_in_place(magicians):\n    return magicians\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nnames = ['Houdini', 'Teller']\nout = solution.make_great_in_place(names)\ncheck(out is names, 'mutated same list object')\ncheck(names == ['The Great Houdini', 'The Great Teller'], 'prefixed in place')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop with `for i in range(len(magicians)): magicians[i] = f'The Great {magicians[i]}'`."
+      ]
+    },
+    {
+      "id": "py-fn-12",
+      "title": "Preventing List Mutation",
+      "type": "quiz",
+      "instructions": "Pick how to call `consume(items)` so the caller's list `original` is not emptied.",
+      "question": "If `consume(items)` empties the list passed to it, how can you keep `original` intact?",
+      "options": [
+        "Call `consume(original[:])` to pass a shallow copy.",
+        "Call `consume(original)` — Python always copies lists automatically.",
+        "Wrap `original` in `print(original)`.",
+        "Declare `original` in ALL_CAPS."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Slicing `[:]` creates a separate copy of the list."
+      ]
+    }
+  ]
+}
