@@ -2,6 +2,17 @@
   "lessonId": "03-forward-pass-in-code",
   "exercises": [
     {
+      "id": "dl-02-03-3",
+      "title": "Length of the Activation Cache",
+      "type": "fill_blank",
+      "instructions": "Fill in how many entries `activations` holds for a network with 3 layers (including the raw input at index 0).",
+      "promptText": "For a 3-layer network, `activations` contains `[x, a1, a2, a3]`, which is ____ lists.",
+      "expectedAnswer": "4",
+      "hints": [
+        "Count the input vector plus one output list per layer."
+      ]
+    },
+    {
       "id": "dl-02-03-1",
       "title": "General Multi-Layer Forward Pass",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Append `z_vec` to `zs` before applying the activation, and append `a_vec` to `activations` after."
-      ]
-    },
-    {
-      "id": "dl-02-03-3",
-      "title": "Length of the Activation Cache",
-      "type": "fill_blank",
-      "instructions": "Fill in how many entries `activations` holds for a network with 3 layers (including the raw input at index 0).",
-      "promptText": "For a 3-layer network, `activations` contains `[x, a1, a2, a3]`, which is ____ lists.",
-      "expectedAnswer": "4",
-      "hints": [
-        "Count the input vector plus one output list per layer."
       ]
     }
   ]
