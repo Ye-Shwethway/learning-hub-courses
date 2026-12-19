@@ -2,6 +2,17 @@
   "lessonId": "04-reshaping-and-aggregation",
   "exercises": [
     {
+      "id": "pfd-agg-3",
+      "title": "Aggregating Across Each Row",
+      "type": "fill_blank",
+      "instructions": "Fill in the `axis` integer (0 or 1) that computes the sum of each row in a 2D array.",
+      "promptText": "row_totals = matrix.sum(axis=____)",
+      "expectedAnswer": "1",
+      "hints": [
+        "`axis=0` goes down columns; the other axis goes across rows."
+      ]
+    },
+    {
       "id": "pfd-agg-1",
       "title": "Row Totals & Column Averages",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Return `np.vstack([batch_a, batch_b]).T`."
-      ]
-    },
-    {
-      "id": "pfd-agg-3",
-      "title": "Aggregating Across Each Row",
-      "type": "fill_blank",
-      "instructions": "Fill in the `axis` integer (0 or 1) that computes the sum of each row in a 2D array.",
-      "promptText": "row_totals = matrix.sum(axis=____)",
-      "expectedAnswer": "1",
-      "hints": [
-        "`axis=0` goes down columns; the other axis goes across rows."
       ]
     }
   ]
