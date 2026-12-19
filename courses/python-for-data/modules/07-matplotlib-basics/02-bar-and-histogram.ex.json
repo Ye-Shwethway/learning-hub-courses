@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-bar-and-histogram",
+  "exercises": [
+    {
+      "id": "pfd-plt-4",
+      "title": "Department Totals Bar Chart",
+      "type": "code_runner",
+      "instructions": "Write `make_bar_chart(labels, values)` that creates `fig, ax = plt.subplots()`, calls `ax.bar(labels, values)`, and returns `(fig, ax)`.",
+      "starterCode": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndef make_bar_chart(labels, values):\n    return (None, None)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport matplotlib.pyplot as plt\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nfig, ax = solution.make_bar_chart(['Clinic', 'Lab', 'Dental'], [120, 85, 95])\ncheck(len(ax.patches) == 3, '3 bars drawn')\nheights = [round(p.get_height(), 1) for p in ax.patches]\ncheck(heights == [120.0, 85.0, 95.0], 'exact bar heights')\nplt.close(fig)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `ax.bar(labels, values)`."
+      ]
+    },
+    {
+      "id": "pfd-plt-5",
+      "title": "Score Distribution Histogram",
+      "type": "code_runner",
+      "instructions": "Write `make_histogram(values, bins=4)` that creates `fig, ax = plt.subplots()`, calls `ax.hist(values, bins=bins)`, and returns `(fig, ax)`.",
+      "starterCode": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndef make_histogram(values, bins=4):\n    return (None, None)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport matplotlib.pyplot as plt\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nfig, ax = solution.make_histogram([10, 12, 25, 28, 35, 42, 48, 50], bins=4)\ncheck(len(ax.patches) == 4, '4 histogram bins')\ncheck(sum(p.get_height() for p in ax.patches) == 8, 'total count equals 8')\nplt.close(fig)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `ax.hist(values, bins=bins)`."
+      ]
+    },
+    {
+      "id": "pfd-plt-6",
+      "title": "Choosing Bar Chart vs Histogram",
+      "type": "quiz",
+      "instructions": "Choose the right chart type for showing the distribution of 500 continuous waiting times.",
+      "question": "Which chart best displays how continuous waiting times (in minutes) are distributed across ranges?",
+      "options": [
+        "A histogram (`ax.hist`)",
+        "A categorical bar chart (`ax.bar`) with 500 separate bars",
+        "A single scalar `print()`",
+        "A dictionary lookup"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Histograms bin continuous measurements automatically."
+      ]
+    }
+  ]
+}

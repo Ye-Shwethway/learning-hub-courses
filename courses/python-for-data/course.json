@@ -171,6 +171,12 @@
           "title": "Line & Scatter Plots with Matplotlib",
           "theoryFile": "modules/07-matplotlib-basics/01-line-and-scatter.md",
           "exerciseFile": "modules/07-matplotlib-basics/01-line-and-scatter.ex.json"
+        },
+        {
+          "id": "02-bar-and-histogram",
+          "title": "Bar Charts & Histograms",
+          "theoryFile": "modules/07-matplotlib-basics/02-bar-and-histogram.md",
+          "exerciseFile": "modules/07-matplotlib-basics/02-bar-and-histogram.ex.json"
         }
       ]
     }
