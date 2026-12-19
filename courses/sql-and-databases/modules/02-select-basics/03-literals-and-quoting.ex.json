@@ -2,6 +2,17 @@
   "lessonId": "03-literals-and-quoting",
   "exercises": [
     {
+      "id": "sql-02-03-3",
+      "title": "SQLite String Concatenation Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-character operator SQLite uses to concatenate two text values.",
+      "promptText": "In SQLite, text concatenation uses the ____ operator instead of MySQL's `CONCAT()`.",
+      "expectedAnswer": "||",
+      "hints": [
+        "Two vertical pipe characters."
+      ]
+    },
+    {
       "id": "sql-02-03-1",
       "title": "Join Text Literals With ||",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Use `'Dept: ' || name` with single quotes around `'Dept: '`."
-      ]
-    },
-    {
-      "id": "sql-02-03-3",
-      "title": "SQLite String Concatenation Operator",
-      "type": "fill_blank",
-      "instructions": "Fill in the two-character operator SQLite uses to concatenate two text values.",
-      "promptText": "In SQLite, text concatenation uses the ____ operator instead of MySQL's `CONCAT()`.",
-      "expectedAnswer": "||",
-      "hints": [
-        "Two vertical pipe characters."
       ]
     }
   ]
