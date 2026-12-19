@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-scalar-types-and-operators",
+  "exercises": [
+    {
+      "id": "rs-01-03-fb1",
+      "type": "fill_blank",
+      "title": "Default integer type",
+      "instructions": "Fill in the default integer type Rust infers for an unannotated integer literal like `let n = 42;`.",
+      "promptText": "When you write `let n = 42;` without a type annotation or suffix, Rust defaults the type of `n` to ____.",
+      "expectedAnswer": "i32",
+      "hints": [
+        "It is the 32-bit signed integer type."
+      ]
+    },
+    {
+      "id": "rs-01-03-e1",
+      "type": "code_runner",
+      "title": "Compute quotient, remainder, and float average",
+      "instructions": "Given `a = 11` and `b = 4` (both `i32`), print:\n`div=2 rem=3 avg=2.75`",
+      "starterCode": "fn main() {\n    let a: i32 = 11;\n    let b: i32 = 4;\n    // Compute integer div, rem, and f64 avg, then print\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "div=2 rem=3 avg=2.75"
+      },
+      "hints": [
+        "Cast both with `a as f64 / b as f64` and print `{:.2}`."
+      ]
+    },
+    {
+      "id": "rs-01-03-e2",
+      "type": "code_runner",
+      "title": "Saturating byte addition",
+      "instructions": "Implement `fn add_clamped(a: u8, b: u8) -> u8` that adds `a` and `b` without overflowing, clamping at `255` (`u8::MAX`).",
+      "starterCode": "fn add_clamped(a: u8, b: u8) -> u8 {\n    // Return a + b clamped at 255\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if add_clamped(100, 50) != 150 { panic!(\"100+50 should be 150\"); }\n    if add_clamped(200, 100) != 255 { panic!(\"200+100 should clamp to 255\"); }\n    if add_clamped(255, 1) != 255 { panic!(\"255+1 should clamp to 255\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`u8` has a built-in method `a.saturating_add(b)`."
+      ]
+    }
+  ]
+}

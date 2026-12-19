@@ -29,6 +29,12 @@
           "title": "Variables, Mutability, and Shadowing",
           "theoryFile": "modules/01-getting-started/02-variables-mutability-and-shadowing.md",
           "exerciseFile": "modules/01-getting-started/02-variables-mutability-and-shadowing.ex.json"
+        },
+        {
+          "id": "03-scalar-types-and-operators",
+          "title": "Scalar Types and Operators",
+          "theoryFile": "modules/01-getting-started/03-scalar-types-and-operators.md",
+          "exerciseFile": "modules/01-getting-started/03-scalar-types-and-operators.ex.json"
         }
       ]
     }
