@@ -34,7 +34,7 @@
     },
     {
       "id": "ml-11-3",
-      "title": "Binary Channel Feature Encoding",
+      "title": "Reproducible Shuffle Import",
       "type": "fill_blank",
       "instructions": "Fill in the standard Python standard-library module used to seed a reproducible shuffle (`random.Random(42)`).",
       "promptText": "import ____",
