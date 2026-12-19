@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-iterators",
+  "exercises": [
+    {
+      "id": "rs-08-02-q1",
+      "type": "quiz",
+      "title": "Laziness of Rust iterators",
+      "instructions": "Select what happens when an iterator adaptor chain has no consuming method.",
+      "question": "If you write `let _ = nums.iter().map(|x| { println!(\"{}\", x); x * 2 });` without calling `.collect()` or `.count()`, what prints?",
+      "options": [
+        "Every element of `nums` prints twice.",
+        "The first element prints, then it stops.",
+        "It panics at runtime.",
+        "Nothing prints, because `.map(...)` is lazy and never runs until consumed."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Rust iterators do zero work until a consuming adaptor pulls values from them."
+      ]
+    },
+    {
+      "id": "rs-08-02-e1",
+      "type": "code_runner",
+      "title": "Sum of squares of positive numbers",
+      "instructions": "Implement `fn sum_positive_squares(nums: &[i32]) -> i32` using `.iter()`, `.filter()`, `.map()`, and `.sum()`.",
+      "starterCode": "fn sum_positive_squares(nums: &[i32]) -> i32 {\n    // Filter x > 0, square each, and sum\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if sum_positive_squares(&[-3, 0, 2, 4]) != 20 { panic!(\"expected 20\"); }\n    if sum_positive_squares(&[-5, -1]) != 0 { panic!(\"expected 0\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`nums.iter().filter(|&&x| x > 0).map(|&x| x * x).sum()`"
+      ]
+    },
+    {
+      "id": "rs-08-02-e2",
+      "type": "code_runner",
+      "title": "Collect uppercase non-empty labels",
+      "instructions": "Implement `fn clean_labels(items: &[&str]) -> Vec<String>` that trims each string, drops empty ones, and converts the remaining strings to uppercase.",
+      "starterCode": "fn clean_labels(items: &[&str]) -> Vec<String> {\n    // Trim, filter non-empty, uppercase, collect\n    Vec::new()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let out = clean_labels(&[\" ok \", \"\", \"   \", \"warn\"]);\n    if out != vec![String::from(\"OK\"), String::from(\"WARN\")] { panic!(\"got {:?}\", out); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Chain `.iter().map(|s| s.trim()).filter(|s| !s.is_empty()).map(|s| s.to_uppercase()).collect()`."
+      ]
+    }
+  ]
+}

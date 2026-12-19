@@ -191,6 +191,12 @@
           "title": "Vec and HashMap",
           "theoryFile": "modules/08-collections-and-iteration/01-vec-and-hashmap.md",
           "exerciseFile": "modules/08-collections-and-iteration/01-vec-and-hashmap.ex.json"
+        },
+        {
+          "id": "02-iterators",
+          "title": "Iterators",
+          "theoryFile": "modules/08-collections-and-iteration/02-iterators.md",
+          "exerciseFile": "modules/08-collections-and-iteration/02-iterators.ex.json"
         }
       ]
     }
