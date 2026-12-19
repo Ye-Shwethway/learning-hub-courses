@@ -2,6 +2,23 @@
   "lessonId": "02-commit-and-rollback-in-practice",
   "exercises": [
     {
+      "id": "sql-10-02-3",
+      "title": "Uncommitted Transaction at End of Session",
+      "type": "quiz",
+      "instructions": "Select what SQLite does if a script runs `BEGIN;` and modifies rows, then exits without `COMMIT;`.",
+      "question": "What happens if a SQLite session closes while a transaction is still open (never committed)?",
+      "options": [
+        "SQLite automatically commits them.",
+        "The database file is deleted.",
+        "Only the first statement is committed.",
+        "SQLite automatically rolls back the uncommitted changes so none of them persist."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Without `COMMIT;`, an open transaction is rolled back when the connection closes."
+      ]
+    },
+    {
       "id": "sql-10-02-1",
       "title": "Commit a Paired Sale and Stock Deduction",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "End the sale/stock block with `ROLLBACK;`, then run `INSERT INTO departments (id, name) VALUES (5, 'Wellness');`."
-      ]
-    },
-    {
-      "id": "sql-10-02-3",
-      "title": "Uncommitted Transaction at End of Session",
-      "type": "quiz",
-      "instructions": "Select what SQLite does if a script runs `BEGIN;` and modifies rows, then exits without `COMMIT;`.",
-      "question": "What happens if a SQLite session closes while a transaction is still open (never committed)?",
-      "options": [
-        "SQLite automatically rolls back the uncommitted changes so none of them persist.",
-        "SQLite automatically commits them.",
-        "The database file is deleted.",
-        "Only the first statement is committed."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Without `COMMIT;`, an open transaction is rolled back when the connection closes."
       ]
     }
   ]
