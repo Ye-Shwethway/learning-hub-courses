@@ -111,6 +111,12 @@
           "title": "Confusion Matrix & Why Accuracy Can Lie",
           "theoryFile": "modules/04-evaluation-metrics/02-confusion-matrix-and-accuracy.md",
           "exerciseFile": "modules/04-evaluation-metrics/02-confusion-matrix-and-accuracy.ex.json"
+        },
+        {
+          "id": "03-precision-recall-f1",
+          "title": "Precision, Recall & F1 Score by Hand",
+          "theoryFile": "modules/04-evaluation-metrics/03-precision-recall-f1.md",
+          "exerciseFile": "modules/04-evaluation-metrics/03-precision-recall-f1.ex.json"
         }
       ]
     }
