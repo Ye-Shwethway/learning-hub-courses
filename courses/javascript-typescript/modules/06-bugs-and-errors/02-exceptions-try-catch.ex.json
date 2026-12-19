@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-exceptions-try-catch",
+  "exercises": [
+    {
+      "id": "js-06-02-1",
+      "type": "quiz",
+      "title": "Why Throw new Error(...) Instead of a Plain String?",
+      "instructions": "Choose the best answer.",
+      "question": "Why is `throw new Error(\"Negative dose\")` preferred over `throw \"Negative dose\"`?",
+      "options": [
+        "JavaScript forbids throwing strings.",
+        "An `Error` object carries `.message` and a `.stack` trace showing exactly where the failure occurred.",
+        "Strings cannot be caught by `try/catch`.",
+        "`Error` objects automatically retry the function."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`new Error(...)` attaches `.message` and a full `.stack` trace for debugging."
+      ]
+    },
+    {
+      "id": "js-06-02-2",
+      "type": "code_runner",
+      "title": "Safe JSON Parser",
+      "instructions": "Export `safeParseJson(str, fallback)` that returns `JSON.parse(str)` on valid JSON, or `fallback` if `JSON.parse` throws.",
+      "starterCode": "function safeParseJson(str, fallback) {\n  return JSON.parse(str);\n}\n\nmodule.exports = { safeParseJson };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(deepEqual(mod.safeParseJson('{\"a\":1}', null), { a: 1 }), \"valid json\");\ncheck(deepEqual(mod.safeParseJson(\"not json\", { err: true }), { err: true }), \"invalid json -> fallback\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Wrap `return JSON.parse(str);` in `try { ... } catch (err) { return fallback; }`."
+      ]
+    },
+    {
+      "id": "js-06-02-3",
+      "type": "code_runner",
+      "title": "Validate Positive Dosage",
+      "instructions": "Export `checkDose(mg)` that throws `new Error(\"Dose must be positive\")` when `typeof mg !== \"number\" || mg <= 0`, otherwise returns `mg`.",
+      "starterCode": "function checkDose(mg) {\n  return mg;\n}\n\nmodule.exports = { checkDose };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.checkDose(500) === 500, \"500 -> 500\");\nlet threw = false;\ntry { mod.checkDose(-10); } catch (e) { threw = e instanceof Error; }\ncheck(threw, \"negative dose must throw Error\");\nlet threwZero = false;\ntry { mod.checkDose(0); } catch (e) { threwZero = e instanceof Error; }\ncheck(threwZero, \"zero dose must throw Error\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Check `if (typeof mg !== \"number\" || mg <= 0) throw new Error(\"Dose must be positive\");`."
+      ]
+    }
+  ]
+}

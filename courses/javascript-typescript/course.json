@@ -141,6 +141,12 @@
           "title": "Strict Mode and Common Runtime Errors",
           "theoryFile": "modules/06-bugs-and-errors/01-strict-mode-and-common-errors.md",
           "exerciseFile": "modules/06-bugs-and-errors/01-strict-mode-and-common-errors.ex.json"
+        },
+        {
+          "id": "02-exceptions-try-catch",
+          "title": "Throwing and Catching Exceptions",
+          "theoryFile": "modules/06-bugs-and-errors/02-exceptions-try-catch.md",
+          "exerciseFile": "modules/06-bugs-and-errors/02-exceptions-try-catch.ex.json"
         }
       ]
     }
