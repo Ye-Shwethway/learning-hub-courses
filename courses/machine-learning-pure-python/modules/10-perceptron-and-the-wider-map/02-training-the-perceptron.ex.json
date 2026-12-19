@@ -2,6 +2,23 @@
   "lessonId": "02-training-the-perceptron",
   "exercises": [
     {
+      "id": "ml-10-5",
+      "title": "Why XOR Defeats a Single Perceptron",
+      "type": "quiz",
+      "instructions": "Select the geometric reason a single perceptron cannot solve XOR.",
+      "question": "Why can a single perceptron learn logical AND and OR, yet never learn XOR?",
+      "options": [
+        "XOR requires floating-point inputs.",
+        "XOR is not linearly separable — no single straight line can separate `(0,1), (1,0)` from `(0,0), (1,1)`.",
+        "Perceptrons cannot handle 2 features.",
+        "XOR needs a negative learning rate."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "A single perceptron draws one straight decision boundary."
+      ]
+    },
+    {
       "id": "ml-10-4",
       "title": "Train Perceptron on AND (Converges) & Test on XOR (Fails)",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "After `epochs` passes of updates, compute predictions for every row in `X` and divide matches by `len(X)`."
-      ]
-    },
-    {
-      "id": "ml-10-5",
-      "title": "Why XOR Defeats a Single Perceptron",
-      "type": "quiz",
-      "instructions": "Select the geometric reason a single perceptron cannot solve XOR.",
-      "question": "Why can a single perceptron learn logical AND and OR, yet never learn XOR?",
-      "options": [
-        "XOR is not linearly separable — no single straight line can separate `(0,1), (1,0)` from `(0,0), (1,1)`.",
-        "XOR requires floating-point inputs.",
-        "Perceptrons cannot handle 2 features.",
-        "XOR needs a negative learning rate."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "A single perceptron draws one straight decision boundary."
       ]
     },
     {
