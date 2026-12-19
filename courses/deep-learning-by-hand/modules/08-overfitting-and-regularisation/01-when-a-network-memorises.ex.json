@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-when-a-network-memorises",
+  "exercises": [
+    {
+      "id": "dl-08-01-1",
+      "title": "Track Generalisation Gap and Best Validation Epoch",
+      "type": "code_runner",
+      "instructions": "Write `generalisation_summary(train_losses, val_losses)` returning `(gaps, best_val_epoch)` where `gaps` is `[v - t for t, v in zip(train_losses, val_losses)]` and `best_val_epoch` is the earliest index achieving the minimum `val_losses` value.",
+      "starterCode": "def generalisation_summary(train_losses, val_losses):\n    return [], 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ntr = [0.9, 0.6, 0.3, 0.15, 0.05]\nva = [0.95, 0.65, 0.40, 0.45, 0.60]\ngaps, best = solution.generalisation_summary(tr, va)\ncheck(best == 2, 'best val epoch is 2')\ncheck(abs(gaps[0] - 0.05) < 1e-9 and abs(gaps[-1] - 0.55) < 1e-9, 'gaps exact')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `min(range(len(val_losses)), key=lambda i: val_losses[i])` to find the earliest minimum."
+      ]
+    },
+    {
+      "id": "dl-08-01-2",
+      "title": "Detect Overfitting From Loss Curves",
+      "type": "code_runner",
+      "instructions": "Write `is_overfitting(train_losses, val_losses)` returning `True` if `train_losses[-1] < train_losses[0]` AND `val_losses[-1] > min(val_losses)` (with strict improvement followed by worsening), else `False`.",
+      "starterCode": "def is_overfitting(train_losses, val_losses):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.is_overfitting([0.8, 0.4, 0.2, 0.1], [0.85, 0.45, 0.50, 0.70]) is True, 'classic overfitting')\ncheck(solution.is_overfitting([0.8, 0.5, 0.3, 0.2], [0.85, 0.55, 0.35, 0.25]) is False, 'both still improving')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check both conditions: training loss fell overall, and final validation loss is strictly higher than the best validation loss."
+      ]
+    },
+    {
+      "id": "dl-08-01-3",
+      "title": "Classic Signature of Overfitting",
+      "type": "quiz",
+      "instructions": "Pick the curve pattern that signals overfitting.",
+      "question": "Which pattern of training vs validation loss indicates that a network is overfitting?",
+      "options": [
+        "Training loss keeps decreasing while validation loss reaches a minimum and begins rising.",
+        "Both training loss and validation loss decrease steadily together.",
+        "Both training loss and validation loss stay flat from epoch 1.",
+        "Validation loss drops to 0 while training loss climbs."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Overfitting means memorising the training set at the expense of unseen validation examples."
+      ]
+    }
+  ]
+}

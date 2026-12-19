@@ -179,6 +179,18 @@
           "exerciseFile": "modules/07-multiclass-networks/03-scoring-the-network.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-overfitting-and-regularisation",
+      "title": "Overfitting and Regularisation",
+      "lessons": [
+        {
+          "id": "01-when-a-network-memorises",
+          "title": "When a Network Memorises",
+          "theoryFile": "modules/08-overfitting-and-regularisation/01-when-a-network-memorises.md",
+          "exerciseFile": "modules/08-overfitting-and-regularisation/01-when-a-network-memorises.ex.json"
+        }
+      ]
     }
   ]
 }
