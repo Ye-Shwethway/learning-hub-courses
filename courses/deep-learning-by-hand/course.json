@@ -99,6 +99,12 @@
           "title": "Backprop Through One Neuron",
           "theoryFile": "modules/04-backpropagation/02-backprop-through-one-neuron.md",
           "exerciseFile": "modules/04-backpropagation/02-backprop-through-one-neuron.ex.json"
+        },
+        {
+          "id": "03-backprop-through-a-hidden-layer",
+          "title": "Backprop Through a Hidden Layer",
+          "theoryFile": "modules/04-backpropagation/03-backprop-through-a-hidden-layer.md",
+          "exerciseFile": "modules/04-backpropagation/03-backprop-through-a-hidden-layer.ex.json"
         }
       ]
     }

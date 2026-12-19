@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-backprop-through-a-hidden-layer",
+  "exercises": [
+    {
+      "id": "dl-04-03-1",
+      "title": "Backprop Through a 2-Layer Sigmoid MLP",
+      "type": "code_runner",
+      "instructions": "Write `mlp_backward(x, y, W1, b1, W2, b2)` for a 2-layer sigmoid network (`len(W2) == 1`) with loss `0.5 * (out - y)^2`. Return `(dW1, db1, dW2, db2)` matching the shapes of `(W1, b1, W2, b2)`.",
+      "starterCode": "import math\n\ndef mlp_backward(x, y, W1, b1, W2, b2):\n    return [], [], [], []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nx = [0.6, -0.4]\ny = 1.0\nW1 = [[0.5, -0.3], [-0.2, 0.8]]\nb1 = [0.1, -0.2]\nW2 = [[0.7, -0.6]]\nb2 = [0.05]\ndW1, db1, dW2, db2 = solution.mlp_backward(x, y, W1, b1, W2, b2)\ndef loss_fn(w1, bb1, w2, bb2):\n    sig = lambda z: 1.0 / (1.0 + math.exp(-z))\n    h = [sig(sum(wi * xi for wi, xi in zip(row, x)) + bi) for row, bi in zip(w1, bb1)]\n    out = sig(sum(wi * hi for wi, hi in zip(w2[0], h)) + bb2[0])\n    return 0.5 * (out - y) ** 2\neps = 1e-5\nfor j in range(2):\n    for i in range(2):\n        p = [list(r) for r in W1]; m = [list(r) for r in W1]\n        p[j][i] += eps; m[j][i] -= eps\n        num = (loss_fn(p, b1, W2, b2) - loss_fn(m, b1, W2, b2)) / (2 * eps)\n        check(abs(dW1[j][i] - num) < 1e-6, f'dW1[{j}][{i}] matches finite diff')\n    bp, bm = list(b1), list(b1); bp[j] += eps; bm[j] -= eps\n    num = (loss_fn(W1, bp, W2, b2) - loss_fn(W1, bm, W2, b2)) / (2 * eps)\n    check(abs(db1[j] - num) < 1e-6, f'db1[{j}] matches finite diff')\n    wp, wm = [list(W2[0])], [list(W2[0])]; wp[0][j] += eps; wm[0][j] -= eps\n    num = (loss_fn(W1, b1, wp, b2) - loss_fn(W1, b1, wm, b2)) / (2 * eps)\n    check(abs(dW2[0][j] - num) < 1e-6, f'dW2[0][{j}] matches finite diff')\nnum_b2 = (loss_fn(W1, b1, W2, [b2[0] + eps]) - loss_fn(W1, b1, W2, [b2[0] - eps])) / (2 * eps)\ncheck(abs(db2[0] - num_b2) < 1e-6, 'db2[0] matches finite diff')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `delta_out = (out - y) * out * (1 - out)`, then for each hidden neuron `j`, `delta_h[j] = delta_out * W2[0][j] * h[j] * (1 - h[j])`."
+      ]
+    },
+    {
+      "id": "dl-04-03-2",
+      "title": "Finite-Difference Gradient Check for a 2-Layer MLP",
+      "type": "code_runner",
+      "instructions": "Write `gradient_check_mlp(x, y, W1, b1, W2, b2, eps=1e-5)` that computes both analytic backprop gradients and central finite-difference gradients for all parameters (`W1`, `b1`, `W2`, `b2`) and returns the maximum absolute error across every parameter.",
+      "starterCode": "import math\n\ndef gradient_check_mlp(x, y, W1, b1, W2, b2, eps=1e-5):\n    return 1.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nerr = solution.gradient_check_mlp(\n    [0.8, -0.3], 0.0,\n    [[0.4, -0.5], [0.2, 0.7]], [0.1, -0.1],\n    [[-0.6, 0.9]], [0.2]\n)\ncheck(err < 1e-6, f'max gradient check error < 1e-6, got {err}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Perturb each scalar in `W1`, `b1`, `W2`, `b2` by `+eps` and `-eps` on fresh copies, compare to your analytic gradient, and return `max(errors)`."
+      ]
+    },
+    {
+      "id": "dl-04-03-3",
+      "title": "Multiplying Upstream Error by Output Weights",
+      "type": "fill_blank",
+      "instructions": "Fill in the name of the calculus rule that lets us propagate `delta_out` back into `delta_h`.",
+      "promptText": "Backpropagation computes hidden-layer gradients by repeatedly applying the ____ rule.",
+      "expectedAnswer": "chain",
+      "hints": [
+        "Two words in full, fill in the first word (5 letters): '____ rule'."
+      ]
+    }
+  ]
+}
