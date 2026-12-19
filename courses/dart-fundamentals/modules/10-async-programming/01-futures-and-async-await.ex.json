@@ -2,6 +2,17 @@
   "lessonId": "01-futures-and-async-await",
   "exercises": [
     {
+      "id": "fut-fill-1",
+      "title": "Step 3: Unwrapping a Future",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that pauses an `async` function until a `Future` completes.",
+      "promptText": "final data = ____ fetchData();",
+      "expectedAnswer": "await",
+      "hints": [
+        "A five-letter lowercase keyword paired with async."
+      ]
+    },
+    {
       "id": "fut-ex-1",
       "title": "Step 1: Awaiting a Future",
       "type": "code_runner",
@@ -28,17 +39,6 @@
       },
       "hints": [
         "return (await a) + (await b);"
-      ]
-    },
-    {
-      "id": "fut-fill-1",
-      "title": "Step 3: Unwrapping a Future",
-      "type": "fill_blank",
-      "instructions": "Fill in the keyword that pauses an `async` function until a `Future` completes.",
-      "promptText": "final data = ____ fetchData();",
-      "expectedAnswer": "await",
-      "hints": [
-        "A five-letter lowercase keyword paired with async."
       ]
     }
   ]
