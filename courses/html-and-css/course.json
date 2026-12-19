@@ -179,6 +179,18 @@
           "exerciseFile": "modules/07-css-foundations/03-colour.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-styling-text-and-boxes",
+      "title": "Styling Text & Boxes",
+      "lessons": [
+        {
+          "id": "01-fonts-and-text-properties",
+          "title": "Fonts and Text Properties",
+          "theoryFile": "modules/08-styling-text-and-boxes/01-fonts-and-text-properties.md",
+          "exerciseFile": "modules/08-styling-text-and-boxes/01-fonts-and-text-properties.ex.json"
+        }
+      ]
     }
   ]
 }
