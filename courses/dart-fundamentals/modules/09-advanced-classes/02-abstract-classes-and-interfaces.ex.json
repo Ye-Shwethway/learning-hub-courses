@@ -2,6 +2,23 @@
   "lessonId": "02-abstract-classes-and-interfaces",
   "exercises": [
     {
+      "id": "abs-quiz-1",
+      "title": "Step 3: `extends` vs `implements`",
+      "type": "quiz",
+      "instructions": "Distinguish how `extends` and `implements` work in Dart.",
+      "question": "Which statement accurately compares `extends` and `implements` in Dart?",
+      "options": [
+        "A class can extend multiple classes, but implement only one.",
+        "implements automatically copies all private fields from the target class.",
+        "abstract classes can only be used with extends, never implements.",
+        "extends inherits implementation from one superclass; implements adopts the interface contract of one or more types without inheriting their method bodies."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Dart has single inheritance for extends, and multi-interface support for implements."
+      ]
+    },
+    {
       "id": "abs-ex-1",
       "title": "Step 1: Implement an Abstract Shape",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Return 2026 inside currentYear()."
-      ]
-    },
-    {
-      "id": "abs-quiz-1",
-      "title": "Step 3: `extends` vs `implements`",
-      "type": "quiz",
-      "instructions": "Distinguish how `extends` and `implements` work in Dart.",
-      "question": "Which statement accurately compares `extends` and `implements` in Dart?",
-      "options": [
-        "A class can extend multiple classes, but implement only one.",
-        "extends inherits implementation from one superclass; implements adopts the interface contract of one or more types without inheriting their method bodies.",
-        "implements automatically copies all private fields from the target class.",
-        "abstract classes can only be used with extends, never implements."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Dart has single inheritance for extends, and multi-interface support for implements."
       ]
     }
   ]

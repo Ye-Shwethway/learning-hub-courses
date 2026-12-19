@@ -1,52 +1,57 @@
 # Abstract Classes & Interfaces
 
-When you want to define a shared contract without allowing callers to
-instantiate a half-baked base type, use **`abstract class`** and
-**`implements`**.
-
-## Abstract classes
-
-An `abstract class` cannot be instantiated directly (`Shape()` is a compile
-error). It can declare **abstract methods** (signatures with no body) that
-subclasses *must* implement, alongside concrete helper methods:
+An **`abstract class`** defines a shared contract that cannot be instantiated directly (`Shape()` is a compile error). It can declare **abstract methods** (signatures with `;` and no body) that every concrete subclass must implement:
 
 ```dart
 abstract class Shape {
+  const Shape();
   double area();
 }
 
-class Square extends Shape {
-  const Square(this.side);
-  final double side;
+class Triangle extends Shape {
+  const Triangle(this.base, this.height);
+  final double base;
+  final double height;
 
   @override
-  double area() => side * side;
+  double area() => 0.5 * base * height;
 }
 ```
 
-## Implicit interfaces & `implements`
+### Trace
 
-In Dart, **every class defines an implicit interface** containing all of its
-public members. A class can `implements` one or more interfaces — unlike
-`extends`, it inherits **no implementation** and must provide its own bodies
-for every member:
+1. `const t = Triangle(6, 4);` creates a concrete `Shape` with `base = 6`, `height = 4`.
+2. `t.area()` runs `0.5 * 6 * 4` -> returns `12.0`.
+
+<!-- page -->
+
+## `extends` vs `implements`
+
+Every class in Dart implicitly defines an **interface**.
+- **`extends`** inherits real method bodies from **one** superclass.
+- **`implements`** promises to provide **every** method and field of one or more types, inheriting **no** bodies — ideal for test doubles like `FakeClock`:
 
 ```dart
-abstract class DataStore {
-  String read(String key);
+abstract class Clock {
+  int currentYear();
 }
 
-class MemoryStore implements DataStore {
+class FakeClock implements Clock {
   @override
-  String read(String key) => 'value:$key';
+  int currentYear() => 2026;
 }
 ```
 
-This separation lets business logic depend on an abstract interface (`DataStore`)
-while tests swap in an in-memory fake.
+### Trace
 
-## Key points
+1. `FakeClock` adopts `Clock`'s contract and supplies `currentYear() => 2026`.
+2. Any code expecting a `Clock` can call `clock.currentYear()` and get deterministic `2026`.
 
-- `abstract class` cannot be instantiated directly and can declare body-less contract methods.
-- `extends` inherits implementation (single parent); `implements` enforces a contract (multiple interfaces allowed).
-- Programming against abstract interfaces decouples core logic from storage or network details.
+> **Watch out:** When you use `implements`, you must override *every* public member of the target class — even ones that already had bodies in the original class.
+
+<!-- page -->
+
+## Key Points
+
+- `abstract class` defines a contract (with optional abstract methods) that cannot be instantiated directly.
+- `extends` inherits implementation from one class; `implements` adopts one or more interface contracts without inheriting bodies.
