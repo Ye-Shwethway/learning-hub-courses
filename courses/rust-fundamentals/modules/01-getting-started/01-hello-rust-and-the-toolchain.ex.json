@@ -1,0 +1,15 @@
+{
+  "lessonId": "01-hello-rust-and-the-toolchain",
+  "exercises": [
+    {
+      "id": "rs-01-01-q1",
+      "type": "quiz",
+      "title": "Placeholder",
+      "instructions": "Placeholder",
+      "question": "Placeholder?",
+      "options": ["A", "B"],
+      "correctIndex": 0,
+      "hints": ["Placeholder"]
+    }
+  ]
+}
