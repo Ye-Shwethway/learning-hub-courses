@@ -119,6 +119,12 @@
           "title": "Structs and Construction",
           "theoryFile": "modules/05-structs-and-methods/01-structs-and-construction.md",
           "exerciseFile": "modules/05-structs-and-methods/01-structs-and-construction.ex.json"
+        },
+        {
+          "id": "02-impl-blocks-and-methods",
+          "title": "impl Blocks and Methods",
+          "theoryFile": "modules/05-structs-and-methods/02-impl-blocks-and-methods.md",
+          "exerciseFile": "modules/05-structs-and-methods/02-impl-blocks-and-methods.ex.json"
         }
       ]
     }

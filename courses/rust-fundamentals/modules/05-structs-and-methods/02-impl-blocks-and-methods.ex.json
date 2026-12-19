@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-impl-blocks-and-methods",
+  "exercises": [
+    {
+      "id": "rs-05-02-q1",
+      "type": "quiz",
+      "title": "Choosing the right self receiver",
+      "instructions": "Select the method signature that allows reading a struct's fields multiple times without consuming it.",
+      "question": "Which `self` receiver should a read-only `len` method on a struct use so the caller can keep using the struct afterwards?",
+      "options": [
+        "`self`",
+        "`mut self`",
+        "`&mut self`",
+        "`&self`"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Read-only access only needs a shared borrow."
+      ]
+    },
+    {
+      "id": "rs-05-02-e1",
+      "type": "code_runner",
+      "title": "Add deposit and balance methods to Account",
+      "instructions": "Given `struct Account { balance: i64 }`, implement `impl Account` with:\n- `fn balance(&self) -> i64`\n- `fn deposit(&mut self, amount: i64)` (only adds `amount` if `amount > 0`)",
+      "starterCode": "struct Account {\n    balance: i64,\n}\n\nimpl Account {\n    fn balance(&self) -> i64 {\n        0\n    }\n\n    fn deposit(&mut self, amount: i64) {\n        // Add amount if positive\n    }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let mut acc = Account { balance: 100 };\n    acc.deposit(50);\n    acc.deposit(-20);\n    if acc.balance() != 150 { panic!(\"expected 150, got {}\", acc.balance()); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "In `deposit`, check `if amount > 0 { self.balance += amount; }`."
+      ]
+    },
+    {
+      "id": "rs-05-02-e2",
+      "type": "code_runner",
+      "title": "Implement a consuming into_label method",
+      "instructions": "Given `struct Badge { role: String, id: u32 }`, implement `fn into_label(self) -> String` that consumes `self` and returns `format!(\"{}#{}\", self.role, self.id)`.",
+      "starterCode": "struct Badge {\n    role: String,\n    id: u32,\n}\n\nimpl Badge {\n    fn into_label(self) -> String {\n        String::new()\n    }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let b = Badge { role: String::from(\"admin\"), id: 7 };\n    if b.into_label() != \"admin#7\" { panic!(\"mismatch\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Return `format!(\"{}#{}\", self.role, self.id)`."
+      ]
+    }
+  ]
+}
