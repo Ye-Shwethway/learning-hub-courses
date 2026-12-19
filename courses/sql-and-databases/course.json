@@ -149,6 +149,12 @@
           "title": "Table Aliases and Join Conditions",
           "theoryFile": "modules/06-joins/02-table-aliases-and-join-conditions.md",
           "exerciseFile": "modules/06-joins/02-table-aliases-and-join-conditions.ex.json"
+        },
+        {
+          "id": "03-left-join",
+          "title": "LEFT JOIN",
+          "theoryFile": "modules/06-joins/03-left-join.md",
+          "exerciseFile": "modules/06-joins/03-left-join.ex.json"
         }
       ]
     }
