@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-strings",
+  "exercises": [
+    {
+      "id": "py-str-1",
+      "title": "Clean and Format a Full Name",
+      "type": "code_runner",
+      "instructions": "Write `format_full_name(first, last)` that strips whitespace from both inputs, title-cases each, and returns `'<First> <Last>'` using an f-string.",
+      "starterCode": "def format_full_name(first, last):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.format_full_name('  ada ', ' lovelace\\n') == 'Ada Lovelace', 'strips and titles')\ncheck(solution.format_full_name('GRACE', 'hopper') == 'Grace Hopper', 'normalizes case')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `.strip().title()` on both `first` and `last`, then combine with `f'{...} {...}'`."
+      ]
+    },
+    {
+      "id": "py-str-2",
+      "title": "Strip URL Scheme and File Suffix",
+      "type": "code_runner",
+      "instructions": "Write `clean_resource_name(url)` that removes a leading `'https://'` prefix (if present) and a trailing `'.html'` suffix (if present) using `removeprefix` and `removesuffix`.",
+      "starterCode": "def clean_resource_name(url):\n    return url\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.clean_resource_name('https://docs.python.org/index.html') == 'docs.python.org/index', 'removes both')\ncheck(solution.clean_resource_name('example.org/home') == 'example.org/home', 'leaves unmatched alone')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Chain `url.removeprefix('https://').removesuffix('.html')`."
+      ]
+    },
+    {
+      "id": "py-str-3",
+      "title": "f-String Prefix",
+      "type": "fill_blank",
+      "instructions": "Fill in the single letter placed before an opening quote to create a formatted string literal.",
+      "promptText": "greeting = ____\"Hello, {name}!\"",
+      "expectedAnswer": "f",
+      "hints": [
+        "Short for formatted string."
+      ]
+    }
+  ]
+}
