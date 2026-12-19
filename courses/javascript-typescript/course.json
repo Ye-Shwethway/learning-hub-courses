@@ -213,6 +213,12 @@
           "title": "Generics: Reusable Type-Safe Helpers",
           "theoryFile": "modules/09-typescript-in-practice/01-generics.md",
           "exerciseFile": "modules/09-typescript-in-practice/01-generics.ex.json"
+        },
+        {
+          "id": "02-typing-arrays-objects-and-functions",
+          "title": "Typing Arrays, Records, and Callback Functions",
+          "theoryFile": "modules/09-typescript-in-practice/02-typing-arrays-objects-and-functions.md",
+          "exerciseFile": "modules/09-typescript-in-practice/02-typing-arrays-objects-and-functions.ex.json"
         }
       ]
     }
