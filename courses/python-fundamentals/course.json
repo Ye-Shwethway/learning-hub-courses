@@ -180,7 +180,7 @@
         },
         {
           "id": "02-while-loops",
-          "title": "while Loops, Flags, break & continue",
+          "title": "while Loops, break & continue",
           "theoryFile": "modules/07-input-and-while-loops/02-while-loops.md",
           "exerciseFile": "modules/07-input-and-while-loops/02-while-loops.ex.json"
         },

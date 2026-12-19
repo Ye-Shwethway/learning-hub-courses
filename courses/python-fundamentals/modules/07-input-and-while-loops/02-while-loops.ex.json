@@ -2,6 +2,17 @@
   "lessonId": "02-while-loops",
   "exercises": [
     {
+      "id": "py-whl-3",
+      "title": "Exit a Loop Immediately",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that exits the enclosing loop immediately.",
+      "promptText": "if cmd == 'quit':\n    ____",
+      "expectedAnswer": "break",
+      "hints": [
+        "Five-letter loop control keyword."
+      ]
+    },
+    {
       "id": "py-whl-1",
       "title": "Collect Entries Until Quit Sentinel",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Increment `current += 1` BEFORE checking `if current % 2 == 0: continue` so you don't create an infinite loop!"
-      ]
-    },
-    {
-      "id": "py-whl-3",
-      "title": "Exit a Loop Immediately",
-      "type": "fill_blank",
-      "instructions": "Fill in the keyword that exits the enclosing loop immediately.",
-      "promptText": "if cmd == 'quit':\n    ____",
-      "expectedAnswer": "break",
-      "hints": [
-        "Five-letter loop control keyword."
       ]
     }
   ]
