@@ -2,6 +2,17 @@
   "lessonId": "01-line-and-scatter",
   "exercises": [
     {
+      "id": "pfd-plt-3",
+      "title": "Headless Matplotlib Backend",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard non-interactive matplotlib backend name used when saving charts without opening a window.",
+      "promptText": "matplotlib.use('____')",
+      "expectedAnswer": "Agg",
+      "hints": [
+        "Three letters, short for Anti-Grain Geometry."
+      ]
+    },
+    {
       "id": "pfd-plt-1",
       "title": "Build a Line Plot From NumPy Arrays",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Call `ax.scatter(xs, ys)` on the axes returned by `plt.subplots()`."
-      ]
-    },
-    {
-      "id": "pfd-plt-3",
-      "title": "Headless Matplotlib Backend",
-      "type": "fill_blank",
-      "instructions": "Fill in the standard non-interactive matplotlib backend name used when saving charts without opening a window.",
-      "promptText": "matplotlib.use('____')",
-      "expectedAnswer": "Agg",
-      "hints": [
-        "Three letters, short for Anti-Grain Geometry."
       ]
     }
   ]
