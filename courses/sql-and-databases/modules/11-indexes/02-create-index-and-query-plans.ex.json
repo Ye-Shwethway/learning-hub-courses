@@ -2,6 +2,17 @@
   "lessonId": "02-create-index-and-query-plans",
   "exercises": [
     {
+      "id": "sql-11-02-3",
+      "title": "Inspecting How SQLite Runs a Query",
+      "type": "fill_blank",
+      "instructions": "Fill in the three-word SQLite command that prints whether a query uses `SCAN` or `SEARCH USING INDEX`.",
+      "promptText": "Prefix a `SELECT` with `____` to inspect SQLite's execution strategy.",
+      "expectedAnswer": "EXPLAIN QUERY PLAN",
+      "hints": [
+        "Three words: `EXPLAIN ____ ____`."
+      ]
+    },
+    {
       "id": "sql-11-02-1",
       "title": "Index sales(sold_on) and Verify the Query Plan",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `CREATE INDEX idx_items_dept ON items(department_id);`."
-      ]
-    },
-    {
-      "id": "sql-11-02-3",
-      "title": "Inspecting How SQLite Runs a Query",
-      "type": "fill_blank",
-      "instructions": "Fill in the three-word SQLite command that prints whether a query uses `SCAN` or `SEARCH USING INDEX`.",
-      "promptText": "Prefix a `SELECT` with `____` to inspect SQLite's execution strategy.",
-      "expectedAnswer": "EXPLAIN QUERY PLAN",
-      "hints": [
-        "Three words: `EXPLAIN ____ ____`."
       ]
     }
   ]
