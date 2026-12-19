@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-plan-a-small-app",
+  "exercises": [
+    {
+      "id": "ts-10-01-1",
+      "type": "quiz",
+      "title": "Compile-Time vs Runtime Validation",
+      "instructions": "Choose the best answer.",
+      "question": "TypeScript guarantees `item.price` is a `number`, yet why do we still write a runtime check `item.price > 0`?",
+      "options": [
+        "Because TypeScript forgets `number` inside functions.",
+        "Because `number` includes `0` and negative numbers like `-5`, so value-range business rules still need a runtime check.",
+        "Because `tsc` only checks strings.",
+        "Because `>` does not exist in TypeScript."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Types verify shapes (`number`); runtime checks enforce numeric ranges (`> 0`)."
+      ]
+    },
+    {
+      "id": "ts-10-01-2",
+      "type": "code_runner",
+      "title": "Define Domain Types and Validator",
+      "instructions": "Export `export type Department = \"First Aid\" | \"Diagnostics\" | \"Hygiene\";`, `export interface ClinicItem { readonly id: number; name: string; dept: Department; price: number; stock: number; }`, and `export function isValidItem(item: ClinicItem): boolean` (`name.trim().length > 0 && price > 0 && stock >= 0`).",
+      "starterCode": "export type Department = string;\nexport interface ClinicItem { id: number; name: string; dept: Department; price: number; stock: number; }\nexport function isValidItem(item: ClinicItem): boolean { return false; }\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { Department, ClinicItem, isValidItem } from \"./solution\"; const d: Department = \"Diagnostics\"; const it: ClinicItem = { id: 1, name: \"A\", dept: d, price: 2, stock: 0 }; const ok: boolean = isValidItem(it);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(mod.isValidItem({ id: 1, name: \"Gauze\", dept: \"First Aid\", price: 4.25, stock: 10 }) === true, \"valid\");\ncheck(mod.isValidItem({ id: 2, name: \"  \", dept: \"Hygiene\", price: 5, stock: 1 }) === false, \"blank name\");\ncheck(mod.isValidItem({ id: 3, name: \"Mask\", dept: \"Hygiene\", price: -1, stock: 5 }) === false, \"negative price\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `export type Department = \"First Aid\" | \"Diagnostics\" | \"Hygiene\";` and validate all 3 rules."
+      ]
+    },
+    {
+      "id": "ts-10-01-3",
+      "type": "code_runner",
+      "title": "Validate a Sale Record",
+      "instructions": "Export `export interface Sale { itemId: number; qty: number; }` and `export function canFulfill(stock: number, sale: Sale): boolean` returning `sale.qty > 0 && sale.qty <= stock`.",
+      "starterCode": "export interface Sale { itemId: number; qty: number; }\nexport function canFulfill(stock: number, sale: Sale): boolean { return false; }\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { Sale, canFulfill } from \"./solution\"; const b: boolean = canFulfill(5, { itemId: 1, qty: 2 });', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(mod.canFulfill(10, { itemId: 1, qty: 4 }) === true, \"4 <= 10\");\ncheck(mod.canFulfill(3, { itemId: 1, qty: 5 }) === false, \"5 > 3\");\ncheck(mod.canFulfill(10, { itemId: 1, qty: 0 }) === false, \"qty must be > 0\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `sale.qty > 0 && sale.qty <= stock;`."
+      ]
+    }
+  ]
+}

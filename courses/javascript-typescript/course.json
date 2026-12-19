@@ -227,6 +227,18 @@
           "exerciseFile": "modules/09-typescript-in-practice/03-migrating-a-js-program-to-ts.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-capstone",
+      "title": "Capstone: Typed Clinic Inventory App",
+      "lessons": [
+        {
+          "id": "01-plan-a-small-app",
+          "title": "Capstone Part 1: Domain Types & Validation",
+          "theoryFile": "modules/10-capstone/01-plan-a-small-app.md",
+          "exerciseFile": "modules/10-capstone/01-plan-a-small-app.ex.json"
+        }
+      ]
     }
   ]
 }
