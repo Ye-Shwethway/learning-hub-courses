@@ -1,0 +1,47 @@
+{
+  "lessonId": "01-regression-metrics",
+  "exercises": [
+    {
+      "id": "ml-04-1",
+      "title": "Compute MAE, MSE, RMSE and R²",
+      "type": "code_runner",
+      "instructions": "Write `regression_metrics(y_true, y_pred)` returning a dict `{'mae': ..., 'mse': ..., 'rmse': ..., 'r2': ...}` computed by hand with `math.sqrt`. Tolerance: `1e-4`.",
+      "starterCode": "import math\n\ndef regression_metrics(y_true, y_pred):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nm = solution.regression_metrics([3.0, 5.0, 7.0, 9.0], [2.5, 5.5, 7.0, 10.0])\n# diffs: -0.5, 0.5, 0.0, 1.0 -> abs sum=2.0 (mae=0.5), sq sum=1.5 (mse=0.375), rmse=0.6124, ss_tot=20, r2=0.925\ncheck(abs(m['mae'] - 0.5) < 1e-4, 'mae')\ncheck(abs(m['mse'] - 0.375) < 1e-4, 'mse')\ncheck(abs(m['rmse'] - 0.612372) < 1e-3, 'rmse')\ncheck(abs(m['r2'] - 0.925) < 1e-4, 'r2')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`ss_res = sum((t - p) ** 2 for t, p in zip(y_true, y_pred))` and `ss_tot = sum((t - mean_y) ** 2 for t in y_true)`."
+      ]
+    },
+    {
+      "id": "ml-04-2",
+      "title": "Interpreting R² = 0.0",
+      "type": "quiz",
+      "instructions": "Choose what an $R^2$ score of `0.0` means.",
+      "question": "What does an $R^2$ score of `0.0` tell you about a regression model?",
+      "options": [
+        "Every prediction is 100% exact.",
+        "The model's squared error is no better than simply predicting the mean of `y_true` for every row.",
+        "All weights are equal to 1.",
+        "The dataset has 0 rows."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "When `ss_res == ss_tot`, `1 - ss_res/ss_tot == 0.0`."
+      ]
+    },
+    {
+      "id": "ml-04-3",
+      "title": "Square Root of MSE",
+      "type": "fill_blank",
+      "instructions": "Fill in the four-letter acronym for the square root of Mean Squared Error.",
+      "promptText": "Taking math.sqrt(mse) produces the ____.",
+      "expectedAnswer": "RMSE",
+      "hints": [
+        "Root Mean Squared Error."
+      ]
+    }
+  ]
+}

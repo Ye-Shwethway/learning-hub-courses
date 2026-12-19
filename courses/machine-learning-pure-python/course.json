@@ -95,6 +95,18 @@
           "exerciseFile": "modules/03-linear-regression/04-overfitting-and-regularisation.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-evaluation-metrics",
+      "title": "Evaluation Metrics",
+      "lessons": [
+        {
+          "id": "01-regression-metrics",
+          "title": "MAE, MSE, RMSE & R² by Hand",
+          "theoryFile": "modules/04-evaluation-metrics/01-regression-metrics.md",
+          "exerciseFile": "modules/04-evaluation-metrics/01-regression-metrics.ex.json"
+        }
+      ]
     }
   ]
 }
