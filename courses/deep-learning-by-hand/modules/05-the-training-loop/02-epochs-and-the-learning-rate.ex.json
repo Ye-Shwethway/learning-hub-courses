@@ -2,6 +2,17 @@
   "lessonId": "02-epochs-and-the-learning-rate",
   "exercises": [
     {
+      "id": "dl-05-02-3",
+      "title": "One Full Pass Over the Dataset",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard term for one complete pass through all training examples.",
+      "promptText": "One complete pass over the entire training dataset is called an ____.",
+      "expectedAnswer": "epoch",
+      "hints": [
+        "5 letters, starts with 'e'."
+      ]
+    },
+    {
       "id": "dl-05-02-1",
       "title": "Train a 2-Layer MLP for Fixed Epochs",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Be sure to copy `W1`, `b1`, `W2`, `b2` before each run so the second run starts from the exact same weights."
-      ]
-    },
-    {
-      "id": "dl-05-02-3",
-      "title": "One Full Pass Over the Dataset",
-      "type": "fill_blank",
-      "instructions": "Fill in the standard term for one complete pass through all training examples.",
-      "promptText": "One complete pass over the entire training dataset is called an ____.",
-      "expectedAnswer": "epoch",
-      "hints": [
-        "5 letters, starts with 'e'."
       ]
     }
   ]
