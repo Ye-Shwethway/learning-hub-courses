@@ -155,6 +155,18 @@
           "exerciseFile": "modules/06-tls-and-encryption/03-what-https-does-and-does-not-protect.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-local-networks-and-wi-fi",
+      "title": "Local Networks & Wi-Fi",
+      "lessons": [
+        {
+          "id": "01-lans-switches-and-wifi-basics",
+          "title": "LANs, Switches, MAC Addresses, and Wi-Fi",
+          "theoryFile": "modules/07-local-networks-and-wi-fi/01-lans-switches-and-wifi-basics.md",
+          "exerciseFile": "modules/07-local-networks-and-wi-fi/01-lans-switches-and-wifi-basics.ex.json"
+        }
+      ]
     }
   ]
 }

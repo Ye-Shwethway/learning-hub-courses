@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-lans-switches-and-wifi-basics",
+  "exercises": [
+    {
+      "id": "ns-07-01-1",
+      "type": "quiz",
+      "title": "How Far Does a MAC Address Travel?",
+      "instructions": "Choose the best answer.",
+      "question": "When a nurse's laptop on the hospital LAN connects to your cloud VPS, what source MAC address does the cloud VPS see?",
+      "options": [
+        "The nurse's laptop MAC address.",
+        "No MAC address from the hospital LAN — MAC addresses are stripped and rewritten at every router hop, so the VPS sees only its own local gateway router's MAC.",
+        "The hospital's Wi-Fi password.",
+        "The laptop's IPv4 address encoded as hex."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Layer-2 MAC addresses never survive past the first router."
+      ]
+    },
+    {
+      "id": "ns-07-01-2",
+      "type": "code_runner",
+      "title": "Simulate a Learning Ethernet Switch",
+      "instructions": "Write `switch_step(mac_table, in_port, src_mac, dst_mac, all_ports)` that records `mac_table[src_mac] = in_port` and returns `[mac_table[dst_mac]]` if `dst_mac` is known (and `!= in_port`), `[]` if `dst_mac` is on `in_port`, or `[p for p in all_ports if p != in_port]` if unknown.",
+      "starterCode": "def switch_step(mac_table, in_port, src_mac, dst_mac, all_ports):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nt = {}\ncheck(solution.switch_step(t, 1, \"aa\", \"bb\", [1, 2, 3]) == [2, 3], \"unknown -> flood\")\ncheck(solution.switch_step(t, 2, \"bb\", \"aa\", [1, 2, 3]) == [1], \"known -> unicast port 1\")\ncheck(solution.switch_step(t, 1, \"aa\", \"aa\", [1, 2, 3]) == [], \"same port -> drop\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Update `mac_table[src_mac] = in_port` first, then check `dst_mac in mac_table`."
+      ]
+    },
+    {
+      "id": "ns-07-01-3",
+      "type": "code_runner",
+      "title": "Validate a MAC Address String",
+      "instructions": "Write `is_valid_mac(text)` returning `True` if `text` consists of 6 colon-separated 2-digit hex octets (e.g. `'aa:bb:cc:11:22:33'`, case-insensitive).",
+      "starterCode": "def is_valid_mac(text):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.is_valid_mac(\"AA:bb:01:23:45:ff\") is True, \"valid mac\")\ncheck(solution.is_valid_mac(\"aa:bb:cc:dd:ee\") is False, \"only 5 octets\")\ncheck(solution.is_valid_mac(\"zz:bb:cc:dd:ee:ff\") is False, \"invalid hex\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Split on `':'`, check length 6, and verify each part has length 2 and valid hex chars."
+      ]
+    }
+  ]
+}
