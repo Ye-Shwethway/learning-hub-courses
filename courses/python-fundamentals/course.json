@@ -291,6 +291,12 @@
           "title": "Unit Testing Functions with unittest",
           "theoryFile": "modules/11-testing-your-code/01-testing-functions.md",
           "exerciseFile": "modules/11-testing-your-code/01-testing-functions.ex.json"
+        },
+        {
+          "id": "02-testing-classes",
+          "title": "Testing Classes & Fixtures with setUp()",
+          "theoryFile": "modules/11-testing-your-code/02-testing-classes.md",
+          "exerciseFile": "modules/11-testing-your-code/02-testing-classes.ex.json"
         }
       ]
     }

@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-testing-classes",
+  "exercises": [
+    {
+      "id": "py-tst-4",
+      "title": "Employee Class with Default & Custom Raise",
+      "type": "code_runner",
+      "instructions": "Create `class Employee` with `__init__(self, first_name, last_name, annual_salary)` and `give_raise(self, amount=5000)` that adds `amount` to `self.annual_salary`.",
+      "starterCode": "class Employee:\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ne = solution.Employee('Ada', 'Lovelace', 60000)\ne.give_raise()\ncheck(e.annual_salary == 65000, 'default +5000')\ne.give_raise(10000)\ncheck(e.annual_salary == 75000, 'custom +10000')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Store `self.annual_salary = annual_salary` and add `self.annual_salary += amount`."
+      ]
+    },
+    {
+      "id": "py-tst-5",
+      "title": "Write a unittest.TestCase with setUp() Fixture",
+      "type": "code_runner",
+      "instructions": "Complete `class TestSurvey(unittest.TestCase)` using `setUp(self)` to create `self.survey = AnonymousSurvey('Favorite language?')`, plus at least two `test_*` methods testing storing a single response and storing multiple responses.",
+      "starterCode": "import unittest\n\nclass AnonymousSurvey:\n    def __init__(self, question):\n        self.question = question\n        self.responses = []\n\n    def store_response(self, response):\n        self.responses.append(response)\n\nclass TestSurvey(unittest.TestCase):\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport io\nimport unittest\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck('setUp' in solution.TestSurvey.__dict__, 'defines setUp fixture')\nsuite = unittest.TestLoader().loadTestsFromTestCase(solution.TestSurvey)\nres = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\ncheck(res.testsRun >= 2, 'at least 2 test_ methods')\ncheck(res.wasSuccessful(), 'all unittest methods pass')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Define `def setUp(self): self.survey = AnonymousSurvey('Favorite language?')` and test `self.assertIn('Python', self.survey.responses)`."
+      ]
+    },
+    {
+      "id": "py-tst-6",
+      "title": "When setUp() Runs in unittest",
+      "type": "quiz",
+      "instructions": "Pick how often `unittest.TestCase.setUp()` executes.",
+      "question": "If a `unittest.TestCase` class defines `setUp(self)` and has 4 `test_*` methods, how many times does `setUp()` run?",
+      "options": [
+        "Once before the entire test class.",
+        "4 times — once fresh before each `test_*` method.",
+        "Only when a test fails.",
+        "Only if you call `self.setUp()` manually."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Fixtures isolate each test method with fresh state."
+      ]
+    }
+  ]
+}
