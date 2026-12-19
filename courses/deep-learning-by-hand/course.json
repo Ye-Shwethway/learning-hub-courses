@@ -147,6 +147,12 @@
           "title": "A Hidden Layer Solves XOR",
           "theoryFile": "modules/06-xor-solved/02-a-hidden-layer-solves-xor.md",
           "exerciseFile": "modules/06-xor-solved/02-a-hidden-layer-solves-xor.ex.json"
+        },
+        {
+          "id": "03-reading-the-hidden-layer",
+          "title": "Reading the Hidden Layer",
+          "theoryFile": "modules/06-xor-solved/03-reading-the-hidden-layer.md",
+          "exerciseFile": "modules/06-xor-solved/03-reading-the-hidden-layer.ex.json"
         }
       ]
     }
