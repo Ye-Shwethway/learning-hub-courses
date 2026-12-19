@@ -2,6 +2,17 @@
   "lessonId": "01-layers-as-lists-of-neurons",
   "exercises": [
     {
+      "id": "dl-02-01-3",
+      "title": "Counting Parameters in a Dense Layer",
+      "type": "fill_blank",
+      "instructions": "Fill in the total number of trainable parameters (weights + biases) in a dense layer with 4 inputs and 3 neurons.",
+      "promptText": "A dense layer with 4 inputs and 3 neurons has 4 * 3 weights + 3 biases = ____ parameters.",
+      "expectedAnswer": "15",
+      "hints": [
+        "Multiply inputs by neurons for weights (12), then add one bias per neuron (3)."
+      ]
+    },
+    {
       "id": "dl-02-01-1",
       "title": "Write dense_layer_forward",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Both neurons have `z = 0.0`, and `sigmoid(0.0) = 0.5`, so formatted to 3 decimals both print `0.500`."
-      ]
-    },
-    {
-      "id": "dl-02-01-3",
-      "title": "Counting Parameters in a Dense Layer",
-      "type": "fill_blank",
-      "instructions": "Fill in the total number of trainable parameters (weights + biases) in a dense layer with 4 inputs and 3 neurons.",
-      "promptText": "A dense layer with 4 inputs and 3 neurons has 4 * 3 weights + 3 biases = ____ parameters.",
-      "expectedAnswer": "15",
-      "hints": [
-        "Multiply inputs by neurons for weights (12), then add one bias per neuron (3)."
       ]
     }
   ]
