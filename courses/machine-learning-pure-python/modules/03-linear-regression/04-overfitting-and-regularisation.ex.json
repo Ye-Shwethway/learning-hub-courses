@@ -2,6 +2,23 @@
   "lessonId": "04-overfitting-and-regularisation",
   "exercises": [
     {
+      "id": "ml-03-12",
+      "title": "Signature of Overfitting",
+      "type": "quiz",
+      "instructions": "Identify the classic symptom of an overfitting model.",
+      "question": "Which pattern signals that a model is overfitting?",
+      "options": [
+        "High error on both training and test data.",
+        "Very low error on training data, but much higher error on unseen test data.",
+        "Equal, low error on both training and test data.",
+        "Zero features in the dataset."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Memorizing training noise hurts unseen test performance."
+      ]
+    },
+    {
       "id": "ml-03-10",
       "title": "Build Polynomial Features by Hand",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `w[j] -= lr * ((2.0 / n) * grad_w[j] + 2.0 * alpha * w[j])` and leave `b` unpenalised."
-      ]
-    },
-    {
-      "id": "ml-03-12",
-      "title": "Signature of Overfitting",
-      "type": "quiz",
-      "instructions": "Identify the classic symptom of an overfitting model.",
-      "question": "Which pattern signals that a model is overfitting?",
-      "options": [
-        "High error on both training and test data.",
-        "Very low error on training data, but much higher error on unseen test data.",
-        "Equal, low error on both training and test data.",
-        "Zero features in the dataset."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Memorizing training noise hurts unseen test performance."
       ]
     }
   ]
