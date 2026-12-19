@@ -2,6 +2,23 @@
   "lessonId": "03-broadcasting",
   "exercises": [
     {
+      "id": "pfd-brd-3",
+      "title": "Broadcasting Compatibility",
+      "type": "quiz",
+      "instructions": "Choose which pair of shapes can be broadcast together without reshaping.",
+      "question": "Which pair of NumPy shapes is broadcast-compatible?",
+      "options": [
+        "`(3, 4)` and `(3,)`",
+        "`(3, 4)` and `(4,)`",
+        "`(3, 4)` and `(2, 4)`",
+        "`(3, 4)` and `(4, 3)`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Align trailing (rightmost) dimensions: `4` matches `4`."
+      ]
+    },
+    {
       "id": "pfd-brd-1",
       "title": "Center Each Column by Subtracting Column Means",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Return `matrix * row_weights.reshape(-1, 1)`."
-      ]
-    },
-    {
-      "id": "pfd-brd-3",
-      "title": "Broadcasting Compatibility",
-      "type": "quiz",
-      "instructions": "Choose which pair of shapes can be broadcast together without reshaping.",
-      "question": "Which pair of NumPy shapes is broadcast-compatible?",
-      "options": [
-        "`(3, 4)` and `(3,)`",
-        "`(3, 4)` and `(4,)`",
-        "`(3, 4)` and `(2, 4)`",
-        "`(3, 4)` and `(4, 3)`"
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Align trailing (rightmost) dimensions: `4` matches `4`."
       ]
     }
   ]
