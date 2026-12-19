@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-review-and-report",
+  "exercises": [
+    {
+      "id": "go-10-03-q1",
+      "type": "quiz",
+      "title": "Why deterministic reports sort map keys",
+      "instructions": "Select the reason `sort.Strings(keys)` is needed before printing a `map[string]int` report.",
+      "question": "Why does `writeReport` copy `counts` keys into a slice and call `sort.Strings(keys)` before printing?",
+      "options": [
+        "Go forbids ranging over a `map[string]int` inside a function returning `error`.",
+        "`sort.Strings` removes duplicate keys from the map.",
+        "Go intentionally randomizes map iteration order on every run, so sorting keys is required for deterministic output.",
+        "`fmt.Fprintf` only accepts sorted slices."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Map iteration order in Go is randomized by design."
+      ]
+    },
+    {
+      "id": "go-10-03-e1",
+      "type": "code_runner",
+      "title": "Count log levels into a deterministic summary string",
+      "instructions": "Implement `func levelSummary(raw string) string` that scans non-empty lines in `raw`, counts lines starting with `\"INFO|\"`, `\"WARN|\"`, `\"ERROR|\"`, and any other non-empty line as `OTHER`, returning `\"INFO=<n> WARN=<n> ERROR=<n> OTHER=<n>\"`.",
+      "starterCode": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc levelSummary(raw string) string {\n\t_, _ = fmt.Sprintf, strings.Split\n\treturn \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tlogs := \"INFO|a|1\\nWARN|b|2\\nERROR|c|3\\nINFO|d|4\\njunk\\n\\n\"\n\tgot := levelSummary(logs)\n\tif got != \"INFO=2 WARN=1 ERROR=1 OTHER=1\" { panic(got) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Use `strings.HasPrefix(line, \"INFO|\")` etc. after `strings.TrimSpace`."
+      ]
+    },
+    {
+      "id": "go-10-03-e2",
+      "type": "code_runner",
+      "title": "Write sorted word counts to an io.Writer",
+      "instructions": "Implement `func writeSortedCounts(w io.Writer, words []string) error` that counts each word in `words`, sorts the unique words alphabetically, and writes `\"<word>=<count>\\n\"` for each to `w`.",
+      "starterCode": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"sort\"\n)\n\nfunc writeSortedCounts(w io.Writer, words []string) error {\n\t_, _ = fmt.Fprintf, sort.Strings\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"bytes\"\n\t\"fmt\"\n)\nfunc main() {\n\tvar buf bytes.Buffer\n\terr := writeSortedCounts(&buf, []string{\"web\", \"db\", \"web\", \"auth\"})\n\tif err != nil || buf.String() != \"auth=1\\ndb=1\\nweb=2\\n\" { panic(buf.String()) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Count into `make(map[string]int)`, collect keys, `sort.Strings(keys)`, and `fmt.Fprintf(w, \"%s=%d\\n\", k, counts[k])`."
+      ]
+    }
+  ]
+}
