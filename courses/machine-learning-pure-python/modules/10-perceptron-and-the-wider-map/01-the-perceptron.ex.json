@@ -2,20 +2,6 @@
   "lessonId": "01-the-perceptron",
   "exercises": [
     {
-      "id": "ml-10-1",
-      "title": "Perceptron Predict & Single Update Step",
-      "type": "code_runner",
-      "instructions": "Write `perceptron_predict(x, weights, bias)` (`1` if `w·x + b >= 0` else `0`) and `perceptron_step(x, y, weights, bias, lr=0.1)` returning updated `(new_weights, new_bias)` after one perceptron update. Tolerance: `1e-4`.",
-      "starterCode": "def perceptron_predict(x, weights, bias):\n    return 0\n\ndef perceptron_step(x, y, weights, bias, lr=0.1):\n    return (list(weights), bias)\n",
-      "validation": {
-        "mode": "test_harness",
-        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.perceptron_predict([1.0, 1.0], [0.5, 0.5], -1.0) == 1, 'boundary >= 0 -> 1')\ncheck(solution.perceptron_predict([1.0, 0.0], [0.5, 0.5], -1.0) == 0, 'below 0 -> 0')\n# Predicted 0, actual 1 -> err=+1 -> w += 0.1 * x, b += 0.1\nw, b = solution.perceptron_step([2.0, 3.0], 1, [0.0, 0.0], -1.0, lr=0.1)\ncheck(abs(w[0] - 0.2) < 1e-4 and abs(w[1] - 0.3) < 1e-4 and abs(b - (-0.9)) < 1e-4, 'single update')\nprint('ALL_TESTS_PASSED')\n"
-      },
-      "hints": [
-        "`err = y - perceptron_predict(x, weights, bias)` and update `[wi + lr * err * xi ...]` and `bias + lr * err`."
-      ]
-    },
-    {
       "id": "ml-10-2",
       "title": "Perceptron Step Activation",
       "type": "quiz",
@@ -30,6 +16,20 @@
       "correctIndex": 0,
       "hints": [
         "Step function vs smooth sigmoid."
+      ]
+    },
+    {
+      "id": "ml-10-1",
+      "title": "Perceptron Predict & Single Update Step",
+      "type": "code_runner",
+      "instructions": "Write `perceptron_predict(x, weights, bias)` (`1` if `w·x + b >= 0` else `0`) and `perceptron_step(x, y, weights, bias, lr=0.1)` returning updated `(new_weights, new_bias)` after one perceptron update. Tolerance: `1e-4`.",
+      "starterCode": "def perceptron_predict(x, weights, bias):\n    return 0\n\ndef perceptron_step(x, y, weights, bias, lr=0.1):\n    return (list(weights), bias)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.perceptron_predict([1.0, 1.0], [0.5, 0.5], -1.0) == 1, 'boundary >= 0 -> 1')\ncheck(solution.perceptron_predict([1.0, 0.0], [0.5, 0.5], -1.0) == 0, 'below 0 -> 0')\n# Predicted 0, actual 1 -> err=+1 -> w += 0.1 * x, b += 0.1\nw, b = solution.perceptron_step([2.0, 3.0], 1, [0.0, 0.0], -1.0, lr=0.1)\ncheck(abs(w[0] - 0.2) < 1e-4 and abs(w[1] - 0.3) < 1e-4 and abs(b - (-0.9)) < 1e-4, 'single update')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`err = y - perceptron_predict(x, weights, bias)` and update `[wi + lr * err * xi ...]` and `bias + lr * err`."
       ]
     },
     {
