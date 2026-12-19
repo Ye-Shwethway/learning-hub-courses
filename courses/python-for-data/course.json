@@ -75,6 +75,12 @@
           "title": "Pandas Series, Labels & Alignment",
           "theoryFile": "modules/03-pandas-foundations/01-series-basics.md",
           "exerciseFile": "modules/03-pandas-foundations/01-series-basics.ex.json"
+        },
+        {
+          "id": "02-dataframe-basics",
+          "title": "Building & Inspecting DataFrames",
+          "theoryFile": "modules/03-pandas-foundations/02-dataframe-basics.md",
+          "exerciseFile": "modules/03-pandas-foundations/02-dataframe-basics.ex.json"
         }
       ]
     }

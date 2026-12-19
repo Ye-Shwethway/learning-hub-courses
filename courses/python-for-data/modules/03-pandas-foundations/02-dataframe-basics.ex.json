@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-dataframe-basics",
+  "exercises": [
+    {
+      "id": "pfd-df-1",
+      "title": "Build a DataFrame and Add a Computed Column",
+      "type": "code_runner",
+      "instructions": "Write `add_revenue(records)` that builds a `pd.DataFrame` from a list of dicts `[{'item': ..., 'units': ..., 'price': ...}]`, adds a `'revenue'` column equal to `units * price`, and returns `(df.shape, round(float(df['revenue'].sum()), 2))`.",
+      "starterCode": "import pandas as pd\n\ndef add_revenue(records):\n    return ((0, 0), 0.0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nrecs = [\n    {'item': 'Coffee', 'units': 10, 'price': 3.5},\n    {'item': 'Tea', 'units': 4, 'price': 2.25},\n]\nshape, total = solution.add_revenue(recs)\ncheck(shape == (2, 4), 'shape has 4 columns including revenue')\ncheck(total == 44.0, 'total revenue 35 + 9 = 44')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`df = pd.DataFrame(records)`, then `df['revenue'] = df['units'] * df['price']`."
+      ]
+    },
+    {
+      "id": "pfd-df-2",
+      "title": "Inspect Numeric Summary Statistics",
+      "type": "code_runner",
+      "instructions": "Write `column_stats(df, col)` returning `{'count': int(df[col].count()), 'min': round(float(df[col].min()), 2), 'max': round(float(df[col].max()), 2), 'mean': round(float(df[col].mean()), 2)}`.",
+      "starterCode": "import pandas as pd\n\ndef column_stats(df, col):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'score': [70, 85, 95]})\ncheck(solution.column_stats(df, 'score') == {'count': 3, 'min': 70.0, 'max': 95.0, 'mean': 83.33}, 'column stats')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `.count()`, `.min()`, `.max()`, and `.mean()` on `df[col]`."
+      ]
+    },
+    {
+      "id": "pfd-df-3",
+      "title": "Summary Statistics Method",
+      "type": "fill_blank",
+      "instructions": "Fill in the `DataFrame` method that computes count, mean, std, min, quartiles, and max for numeric columns.",
+      "promptText": "summary = df.____()",
+      "expectedAnswer": "describe",
+      "hints": [
+        "Eight-letter verb."
+      ]
+    }
+  ]
+}
