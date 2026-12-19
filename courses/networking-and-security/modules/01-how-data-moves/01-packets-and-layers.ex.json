@@ -4,12 +4,47 @@
     {
       "id": "ns-01-01-1",
       "type": "quiz",
-      "title": "Placeholder",
+      "title": "Which Layer Handles Routing Between Networks?",
       "instructions": "Choose the best answer.",
-      "question": "Placeholder?",
-      "options": ["Yes", "No"],
-      "correctIndex": 0,
-      "hints": ["Placeholder hint."]
+      "question": "In the 4-layer TCP/IP model, which layer is responsible for IP addresses and routing packets from your hospital LAN to a cloud VPS?",
+      "options": [
+        "Link layer",
+        "Internet layer (IPv4 / IPv6)",
+        "Application layer",
+        "Physical cable only"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "The Internet layer (IP) routes packets across separate networks."
+      ]
+    },
+    {
+      "id": "ns-01-01-2",
+      "type": "code_runner",
+      "title": "Slice a Payload into Packets",
+      "instructions": "Write `chunk_payload(data, max_payload=1460)` taking `bytes` `data` and returning a list of `bytes` chunks of at most `max_payload` bytes each (`[]` if empty).",
+      "starterCode": "def chunk_payload(data, max_payload=1460):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.chunk_payload(b\"abcdefg\", 3) == [b\"abc\", b\"def\", b\"g\"], \"7 bytes / 3 -> [3,3,1]\")\ncheck(solution.chunk_payload(b\"\", 3) == [], \"empty -> []\")\ncheck(len(solution.chunk_payload(b\"x\" * 4000, 1460)) == 3, \"4000 / 1460 -> 3 chunks\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Slice with `[data[i:i + max_payload] for i in range(0, len(data), max_payload)]`."
+      ]
+    },
+    {
+      "id": "ns-01-01-3",
+      "type": "code_runner",
+      "title": "Map Protocols to TCP/IP Layers",
+      "instructions": "Write `protocol_layer(proto)` returning `'application'` for `'http'/'dns'/'ssh'`, `'transport'` for `'tcp'/'udp'`, `'internet'` for `'ipv4'/'ipv6'`, `'link'` for `'ethernet'/'wifi'` (case-insensitive), else `'unknown'`.",
+      "starterCode": "def protocol_layer(proto):\n    return 'unknown'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.protocol_layer(\"HTTPS\".replace(\"S\", \"\")) == \"application\", \"http\")\ncheck(solution.protocol_layer(\"TCP\") == \"transport\" and solution.protocol_layer(\"udp\") == \"transport\", \"transport\")\ncheck(solution.protocol_layer(\"IPv4\") == \"internet\" and solution.protocol_layer(\"WiFi\") == \"link\", \"internet/link\")\ncheck(solution.protocol_layer(\"foo\") == \"unknown\", \"unknown\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Lowercase `proto` and look it up in a dict."
+      ]
     }
   ]
 }
