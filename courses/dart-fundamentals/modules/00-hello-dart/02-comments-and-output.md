@@ -1,45 +1,53 @@
 # Comments & Console Output
 
-Comments are notes for humans that the Dart compiler completely ignores. They
-help explain *why* a piece of code exists or let you temporarily disable a line
-while debugging.
+Comments are notes written for humans that the Dart compiler completely ignores. They help explain *why* a piece of code exists or let you temporarily silence a line while testing.
 
-## Single-line comments (`//`)
+## Single-Line Comments (`//`)
 
-Anything after `//` on the same line is ignored:
+Anything from `//` to the end of that line is ignored by Dart.
 
 ```dart
 void main() {
-  // This line will not run.
-  print('Active line'); // Trailing comment
+  // print('This line will NOT run');
+  print('System online');
 }
 ```
 
-## Multi-line comments (`/* ... */`)
+### Trace
 
-Wrap several lines between `/*` and `*/`:
+1. Line 2 starts with `//`, so Dart skips it completely.
+2. Line 3 runs and prints `System online`.
 
-```dart
-/*
-  This entire block is ignored
-  by the Dart compiler.
-*/
-```
+<!-- page -->
 
-## Documentation comments (`///`)
+## Block Comments (`/* ... */`) and Doc Comments (`///`)
 
-Triple-slash comments (`///`) attach structured documentation to functions and
-classes. Tools like `dart doc` and IDE hover tooltips read them directly:
+- Use `/* ... */` to comment out multiple lines at once.
+- Use `///` directly above a function or class to write **documentation comments** that Dart's doc tools can turn into API pages.
 
 ```dart
-/// Prints a short status banner to the console.
-void showBanner() {
-  print('--- Status: OK ---');
+/// Prints a short status greeting.
+void main() {
+  /*
+    These lines are ignored
+    across multiple lines.
+  */
+  print('Ready');
 }
 ```
 
-## Key points
+### Trace
 
-- Use `//` for short single-line notes.
-- Use `/* ... */` for multi-line block comments.
-- Use `///` for documentation comments on functions, variables, and classes.
+1. The `///` line documents `main` without changing runtime behaviour.
+2. The `/* ... */` block is skipped.
+3. Only `Ready` is printed.
+
+> **Watch out:** Commenting out a closing brace `}` inside `/* ... */` or `//` will break the surrounding function with a syntax error — always check that your braces still match.
+
+<!-- page -->
+
+## Key Points
+
+- `//` comments out the rest of a single line.
+- `/* ... */` comments out a block spanning multiple lines.
+- `///` writes Dart API documentation comments.

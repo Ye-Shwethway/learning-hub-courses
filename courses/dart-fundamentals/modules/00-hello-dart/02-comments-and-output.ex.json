@@ -2,6 +2,23 @@
   "lessonId": "02-comments-and-output",
   "exercises": [
     {
+      "id": "cmt-quiz-1",
+      "title": "Step 2: Documentation Comments",
+      "type": "quiz",
+      "instructions": "Identify the comment syntax used for Dart API documentation.",
+      "question": "Which comment prefix is standard for Dart documentation comments?",
+      "options": [
+        "//",
+        "#",
+        "--",
+        "///"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "It uses one extra slash compared to a regular single-line comment."
+      ]
+    },
+    {
       "id": "cmt-ex-1",
       "title": "Step 1: Silence Debug Lines",
       "type": "code_runner",
@@ -14,23 +31,6 @@
       "hints": [
         "Place // in front of the two print lines that contain DEBUG.",
         "Leave print('System ready'); uncommented."
-      ]
-    },
-    {
-      "id": "cmt-quiz-1",
-      "title": "Step 2: Documentation Comments",
-      "type": "quiz",
-      "instructions": "Identify the comment syntax used for Dart API documentation.",
-      "question": "Which comment prefix is standard for Dart documentation comments?",
-      "options": [
-        "//",
-        "///",
-        "#",
-        "--"
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "It uses one extra slash compared to a regular single-line comment."
       ]
     }
   ]
