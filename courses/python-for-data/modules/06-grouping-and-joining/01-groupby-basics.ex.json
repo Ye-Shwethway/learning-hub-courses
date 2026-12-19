@@ -2,6 +2,17 @@
   "lessonId": "01-groupby-basics",
   "exercises": [
     {
+      "id": "pfd-grp-3",
+      "title": "Grouping Method Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the pandas method that splits a DataFrame into groups by key column.",
+      "promptText": "by_store = sales.____('store')['revenue'].sum()",
+      "expectedAnswer": "groupby",
+      "hints": [
+        "Seven letters, no underscore."
+      ]
+    },
+    {
       "id": "pfd-grp-1",
       "title": "Total Revenue by Department",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Use `df.groupby('day')['visits'].mean()`."
-      ]
-    },
-    {
-      "id": "pfd-grp-3",
-      "title": "Grouping Method Name",
-      "type": "fill_blank",
-      "instructions": "Fill in the pandas method that splits a DataFrame into groups by key column.",
-      "promptText": "by_store = sales.____('store')['revenue'].sum()",
-      "expectedAnswer": "groupby",
-      "hints": [
-        "Seven letters, no underscore."
       ]
     }
   ]
