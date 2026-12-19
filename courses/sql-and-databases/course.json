@@ -23,6 +23,12 @@
           "title": "Tables, Rows, and Columns",
           "theoryFile": "modules/01-relational-basics/01-tables-rows-and-columns.md",
           "exerciseFile": "modules/01-relational-basics/01-tables-rows-and-columns.ex.json"
+        },
+        {
+          "id": "02-primary-and-foreign-keys",
+          "title": "Primary and Foreign Keys",
+          "theoryFile": "modules/01-relational-basics/02-primary-and-foreign-keys.md",
+          "exerciseFile": "modules/01-relational-basics/02-primary-and-foreign-keys.ex.json"
         }
       ]
     }
