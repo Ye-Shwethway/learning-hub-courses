@@ -2,6 +2,23 @@
   "lessonId": "04-tuples-and-style",
   "exercises": [
     {
+      "id": "py-tup-2",
+      "title": "Tuple Immutability",
+      "type": "quiz",
+      "instructions": "Choose what happens when you attempt to modify an element inside a tuple.",
+      "question": "What happens if you run `coords = (10, 20); coords[0] = 99`?",
+      "options": [
+        "`coords` becomes `(99, 20)`.",
+        "`coords` is automatically converted into a list.",
+        "Python silently ignores the assignment.",
+        "Python raises a `TypeError` because tuples are immutable."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Tuples do not support item assignment."
+      ]
+    },
+    {
       "id": "py-tup-1",
       "title": "Scale a Dimensions Tuple",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Unpack `w, h = dims` and return `(w * factor, h * factor)`."
-      ]
-    },
-    {
-      "id": "py-tup-2",
-      "title": "Tuple Immutability",
-      "type": "quiz",
-      "instructions": "Choose what happens when you attempt to modify an element inside a tuple.",
-      "question": "What happens if you run `coords = (10, 20); coords[0] = 99`?",
-      "options": [
-        "`coords` becomes `(99, 20)`.",
-        "Python raises a `TypeError` because tuples are immutable.",
-        "`coords` is automatically converted into a list.",
-        "Python silently ignores the assignment."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Tuples do not support item assignment."
       ]
     },
     {
