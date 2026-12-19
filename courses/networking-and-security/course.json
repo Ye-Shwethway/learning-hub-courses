@@ -107,6 +107,18 @@
           "exerciseFile": "modules/04-transport/03-udp-and-when-loss-is-fine.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-the-webs-protocol",
+      "title": "The Web's Protocol",
+      "lessons": [
+        {
+          "id": "01-http-requests-and-responses",
+          "title": "HTTP Requests and Responses",
+          "theoryFile": "modules/05-the-webs-protocol/01-http-requests-and-responses.md",
+          "exerciseFile": "modules/05-the-webs-protocol/01-http-requests-and-responses.ex.json"
+        }
+      ]
     }
   ]
 }

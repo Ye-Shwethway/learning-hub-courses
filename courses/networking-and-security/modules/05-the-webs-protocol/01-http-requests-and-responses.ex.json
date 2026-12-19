@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-http-requests-and-responses",
+  "exercises": [
+    {
+      "id": "ns-05-01-1",
+      "type": "quiz",
+      "title": "Why Never Log In Over Plain HTTP",
+      "instructions": "Choose the best answer.",
+      "question": "What happens when a staff member submits a login form over `http://` (not `https://`) on shared Wi-Fi?",
+      "options": [
+        "The browser encrypts the password automatically anyway.",
+        "HTTP refuses to send `POST` requests.",
+        "The username and password travel in plaintext and can be read by any passive observer on the network path.",
+        "The server automatically upgrades the port to 22."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Plain HTTP carries headers and bodies in cleartext."
+      ]
+    },
+    {
+      "id": "ns-05-01-2",
+      "type": "code_runner",
+      "title": "Parse a Raw HTTP/1.1 Request",
+      "instructions": "Write `parse_http_request(raw)` splitting on `'\\r\\n\\r\\n'` and returning `{'method': str, 'path': str, 'headers': dict_lowercase_keys, 'body': str}`.",
+      "starterCode": "def parse_http_request(raw):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nreq = \"POST /login HTTP/1.1\\r\\nHost: clinic.local\\r\\nContent-Type: text/plain\\r\\n\\r\\nuser=lin\"\nres = solution.parse_http_request(req)\ncheck(res == {\"method\": \"POST\", \"path\": \"/login\", \"headers\": {\"host\": \"clinic.local\", \"content-type\": \"text/plain\"}, \"body\": \"user=lin\"}, f\"got {res}\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Split on `'\\r\\n\\r\\n'`, split the first line on spaces, and lowercase every header name."
+      ]
+    },
+    {
+      "id": "ns-05-01-3",
+      "type": "code_runner",
+      "title": "Extract Query Parameters from a URL",
+      "instructions": "Write `query_params(url)` using `urllib.parse.urlsplit` and `parse_qs` returning a dict mapping each query key to its **first** value string.",
+      "starterCode": "from urllib.parse import parse_qs, urlsplit\n\ndef query_params(url):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.query_params(\"https://clinic.org/search?ward=ICU&page=2\") == {\"ward\": \"ICU\", \"page\": \"2\"}, \"query params\")\ncheck(solution.query_params(\"/home\") == {}, \"no query\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Return `{k: vals[0] for k, vals in parse_qs(urlsplit(url).query).items()}`."
+      ]
+    }
+  ]
+}
