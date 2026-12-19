@@ -2,6 +2,23 @@
   "lessonId": "01-insert",
   "exercises": [
     {
+      "id": "sql-08-01-3",
+      "title": "Why Name Columns in INSERT",
+      "type": "quiz",
+      "instructions": "Select why naming columns explicitly in `INSERT INTO table (col1, col2) VALUES (...)` is best practice.",
+      "question": "Why should an `INSERT` statement explicitly list its column names?",
+      "options": [
+        "SQLite refuses every `INSERT` that omits column names.",
+        "It stays clear and safe even if new columns are later added to the table or columns are reordered.",
+        "It makes integers automatically convert to text.",
+        "It skips primary key checks."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Explicit column lists protect your SQL against future schema changes."
+      ]
+    },
+    {
       "id": "sql-08-01-1",
       "title": "Insert One New Department",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Separate the two value tuples with a comma after `VALUES`."
-      ]
-    },
-    {
-      "id": "sql-08-01-3",
-      "title": "Why Name Columns in INSERT",
-      "type": "quiz",
-      "instructions": "Select why naming columns explicitly in `INSERT INTO table (col1, col2) VALUES (...)` is best practice.",
-      "question": "Why should an `INSERT` statement explicitly list its column names?",
-      "options": [
-        "It stays clear and safe even if new columns are later added to the table or columns are reordered.",
-        "SQLite refuses every `INSERT` that omits column names.",
-        "It makes integers automatically convert to text.",
-        "It skips primary key checks."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Explicit column lists protect your SQL against future schema changes."
       ]
     }
   ]
