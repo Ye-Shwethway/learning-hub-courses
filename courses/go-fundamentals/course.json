@@ -60,6 +60,18 @@
           "exerciseFile": "modules/02-control-flow/03-defer-and-cleanup.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-functions",
+      "title": "Functions",
+      "lessons": [
+        {
+          "id": "01-functions-and-multiple-returns",
+          "title": "Functions and Multiple Returns",
+          "theoryFile": "modules/03-functions/01-functions-and-multiple-returns.md",
+          "exerciseFile": "modules/03-functions/01-functions-and-multiple-returns.ex.json"
+        }
+      ]
     }
   ]
 }

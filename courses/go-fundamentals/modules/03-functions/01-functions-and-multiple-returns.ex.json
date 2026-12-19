@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-functions-and-multiple-returns",
+  "exercises": [
+    {
+      "id": "go-03-01-q1",
+      "type": "quiz",
+      "title": "Passing a slice to a variadic function",
+      "instructions": "Choose the valid Go syntax for unpacking a slice into a variadic parameter.",
+      "question": "Given `func sumAll(nums ...int) int` and `xs := []int{1, 2, 3}`, how do you pass `xs` to `sumAll`?",
+      "options": [
+        "`sumAll(xs)`",
+        "`sumAll(*xs)`",
+        "`sumAll(xs...)`",
+        "`sumAll(...xs)`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "In Go, the ellipsis `...` goes *after* the slice name at the call site."
+      ]
+    },
+    {
+      "id": "go-03-01-e1",
+      "type": "code_runner",
+      "title": "Return min and max of a slice",
+      "instructions": "Implement `func minMax(nums []int) (int, int)` returning `(min, max)` for any non-empty slice (return `(0, 0)` if `len(nums) == 0`).",
+      "starterCode": "package main\n\nfunc minMax(nums []int) (int, int) {\n\t// Return (min, max) or (0, 0) if empty\n\treturn 0, 0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tlo, hi := minMax([]int{7, 2, 9, 4})\n\tif lo != 2 || hi != 9 { panic(\"mismatch\") }\n\tlo0, hi0 := minMax(nil)\n\tif lo0 != 0 || hi0 != 0 { panic(\"empty\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Initialize `lo, hi := nums[0], nums[0]` and scan `nums[1:]`."
+      ]
+    },
+    {
+      "id": "go-03-01-e2",
+      "type": "code_runner",
+      "title": "Variadic average function",
+      "instructions": "Implement `func average(vals ...float64) float64` returning `0` if no arguments are passed, otherwise the arithmetic mean.",
+      "starterCode": "package main\n\nfunc average(vals ...float64) float64 {\n\t// Return average of vals or 0 if empty\n\treturn 0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif average() != 0 { panic(\"empty\") }\n\tif average(2, 4, 6) != 4.0 { panic(\"2,4,6\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Sum `vals` in a `range` loop and divide by `float64(len(vals))`."
+      ]
+    }
+  ]
+}
