@@ -2,6 +2,23 @@
   "lessonId": "03-the-normal-equation",
   "exercises": [
     {
+      "id": "ml-03-8",
+      "title": "Normal Equation vs Gradient Descent",
+      "type": "quiz",
+      "instructions": "Choose when gradient descent is preferred over the normal equation.",
+      "question": "Why do practitioners use gradient descent instead of the normal equation when a dataset has 50,000 features?",
+      "options": [
+        "Inverting a 50,000 × 50,000 matrix is computationally expensive, whereas gradient descent scales cleanly with feature count.",
+        "The normal equation cannot handle negative numbers.",
+        "Gradient descent always finds a strictly lower MSE than the normal equation.",
+        "The normal equation requires a learning rate."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Matrix inversion scales roughly cubically with the number of features."
+      ]
+    },
+    {
       "id": "ml-03-7",
       "title": "Closed-Form 1D Normal Equation",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Compute `mx = sum(xs)/len(xs)`, `my = sum(ys)/len(ys)`, `num = sum((x-mx)*(y-my)...)`, `den = sum((x-mx)**2...)`, `w = num / den`, `b = my - w * mx`."
-      ]
-    },
-    {
-      "id": "ml-03-8",
-      "title": "Normal Equation vs Gradient Descent",
-      "type": "quiz",
-      "instructions": "Choose when gradient descent is preferred over the normal equation.",
-      "question": "Why do practitioners use gradient descent instead of the normal equation when a dataset has 50,000 features?",
-      "options": [
-        "The normal equation cannot handle negative numbers.",
-        "Inverting a 50,000 × 50,000 matrix is computationally expensive, whereas gradient descent scales cleanly with feature count.",
-        "Gradient descent always finds a strictly lower MSE than the normal equation.",
-        "The normal equation requires a learning rate."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Matrix inversion scales roughly cubically with the number of features."
       ]
     },
     {
