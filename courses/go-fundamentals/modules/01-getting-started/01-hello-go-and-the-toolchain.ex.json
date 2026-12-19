@@ -4,12 +4,47 @@
     {
       "id": "go-01-01-q1",
       "type": "quiz",
-      "title": "Placeholder",
-      "instructions": "Placeholder",
-      "question": "Placeholder?",
-      "options": ["A", "B"],
-      "correctIndex": 0,
-      "hints": ["Placeholder"]
+      "title": "Unused variables in Go",
+      "instructions": "Select how the Go compiler handles an unused local variable.",
+      "question": "What happens when you compile a Go function that declares `x := 42` and never reads `x`?",
+      "options": [
+        "It compiles cleanly with no message.",
+        "Compilation fails with a `declared and not used` error.",
+        "It compiles with a warning and prints `x` automatically.",
+        "It panics at runtime when the function exits."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Go treats unused imports and local variables as compile errors, not warnings."
+      ]
+    },
+    {
+      "id": "go-01-01-e1",
+      "type": "code_runner",
+      "title": "Print a two-line Go greeting",
+      "instructions": "Write `package main` and `func main()` to print:\nLine 1: `Hello from Go!`\nLine 2: `Fast and simple.`",
+      "starterCode": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Print the two required lines\n\t_ = fmt.Println\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Hello from Go!\nFast and simple."
+      },
+      "hints": [
+        "Use two `fmt.Println(...)` calls inside `func main()`."
+      ]
+    },
+    {
+      "id": "go-01-01-e2",
+      "type": "code_runner",
+      "title": "Format a summary line with fmt.Printf",
+      "instructions": "Declare `course := \"Go\"` and `modules := 10`, then print:\n`Course: Go (10 modules)`",
+      "starterCode": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcourse := \"Go\"\n\tmodules := 10\n\t// Print the formatted line\n\t_, _ = course, modules\n\t_ = fmt.Printf\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Course: Go (10 modules)"
+      },
+      "hints": [
+        "Use `fmt.Printf(\"Course: %s (%d modules)\\n\", course, modules)`."
+      ]
     }
   ]
 }
