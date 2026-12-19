@@ -2,6 +2,17 @@
   "lessonId": "03-loops",
   "exercises": [
     {
+      "id": "loop-fill-1",
+      "title": "Step 3: Skip One Iteration",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that skips only the current loop iteration and moves on to the next one.",
+      "promptText": "if (i == 3) ____; // skip only this iteration",
+      "expectedAnswer": "continue",
+      "hints": [
+        "Unlike break, this keyword keeps the loop running for the remaining iterations."
+      ]
+    },
+    {
       "id": "loop-ex-1",
       "title": "Step 1: Countdown Loop",
       "type": "code_runner",
@@ -29,17 +40,6 @@
       "hints": [
         "Start total = 0 and loop for (var i = 2; i <= limit; i += 2) { total += i; }.",
         "Return total after the loop."
-      ]
-    },
-    {
-      "id": "loop-fill-1",
-      "title": "Step 3: Skip One Iteration",
-      "type": "fill_blank",
-      "instructions": "Fill in the keyword that skips only the current loop iteration and moves on to the next one.",
-      "promptText": "if (i == 3) ____; // skip only this iteration",
-      "expectedAnswer": "continue",
-      "hints": [
-        "Unlike break, this keyword keeps the loop running for the remaining iterations."
       ]
     }
   ]
