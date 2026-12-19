@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-thresholds-and-evaluation",
+  "exercises": [
+    {
+      "id": "ml-05-7",
+      "title": "Evaluate Probabilities Across Candidate Thresholds",
+      "type": "code_runner",
+      "instructions": "Write `best_f1_threshold(y_true, probs, thresholds)` that evaluates precision, recall, and F1 for each threshold `t` in `thresholds` (`pred = 1 if p >= t else 0`) and returns `(best_t, best_f1)` (ties keep the first threshold in `thresholds`). Tolerance: `1e-4`.",
+      "starterCode": "def best_f1_threshold(y_true, probs, thresholds):\n    return (0.0, 0.0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ny_t = [1, 1, 0, 0]\nprobs = [0.85, 0.40, 0.35, 0.10]\nbest_t, best_f1 = solution.best_f1_threshold(y_t, probs, [0.3, 0.4, 0.6])\n# At 0.4: preds=[1,1,0,0] -> F1=1.0!\ncheck(abs(best_t - 0.4) < 1e-4 and abs(best_f1 - 1.0) < 1e-4, 'picks threshold 0.4 with F1=1.0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop through `thresholds`, compute F1 for each, and update only when `f1 > best_f1`."
+      ]
+    },
+    {
+      "id": "ml-05-8",
+      "title": "Effect of Raising the Decision Threshold",
+      "type": "quiz",
+      "instructions": "Choose the typical effect of raising a classifier's threshold from `0.5` to `0.85`.",
+      "question": "When you raise the positive decision threshold from `0.5` to `0.85`, what usually happens?",
+      "options": [
+        "Recall increases while precision drops.",
+        "Fewer items are predicted positive, which generally increases precision and decreases recall.",
+        "The model's learned weights change automatically.",
+        "All probabilities become 1.0."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Stricter threshold = fewer false positives, but more false negatives."
+      ]
+    },
+    {
+      "id": "ml-05-9",
+      "title": "Probability Cutoff Term",
+      "type": "fill_blank",
+      "instructions": "Fill in the word for the probability cutoff (default 0.5) used to turn probabilities into 0/1 predictions.",
+      "promptText": "Changing the decision ____ trades off precision against recall.",
+      "expectedAnswer": "threshold",
+      "hints": [
+        "Nine letters, starts with `thresh`."
+      ]
+    }
+  ]
+}

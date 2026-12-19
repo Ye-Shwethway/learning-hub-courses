@@ -135,6 +135,12 @@
           "title": "Log Loss & Training Logistic Regression",
           "theoryFile": "modules/05-logistic-regression/02-training-with-gradient-descent.md",
           "exerciseFile": "modules/05-logistic-regression/02-training-with-gradient-descent.ex.json"
+        },
+        {
+          "id": "03-thresholds-and-evaluation",
+          "title": "Moving the Decision Threshold & Evaluating",
+          "theoryFile": "modules/05-logistic-regression/03-thresholds-and-evaluation.md",
+          "exerciseFile": "modules/05-logistic-regression/03-thresholds-and-evaluation.ex.json"
         }
       ]
     }
