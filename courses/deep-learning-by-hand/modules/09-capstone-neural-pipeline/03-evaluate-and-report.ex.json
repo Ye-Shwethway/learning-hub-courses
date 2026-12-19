@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-evaluate-and-report",
+  "exercises": [
+    {
+      "id": "dl-09-03-1",
+      "title": "Per-Class Recall",
+      "type": "code_runner",
+      "instructions": "Write `per_class_recall(preds, targets, num_classes)` returning a list of length `num_classes` where entry `c` is `tp_c / total_true_c` (or `0.0` if class `c` has no true examples).",
+      "starterCode": "def per_class_recall(preds, targets, num_classes):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nrec = solution.per_class_recall([0, 0, 1, 2, 2, 0], [0, 0, 1, 1, 2, 2], 3)\ncheck(len(rec) == 3, '3 classes')\ncheck(abs(rec[0] - 1.0) < 1e-9, 'class 0 recall 2/2')\ncheck(abs(rec[1] - 0.5) < 1e-9, 'class 1 recall 1/2')\ncheck(abs(rec[2] - 0.5) < 1e-9, 'class 2 recall 1/2')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "For each class `c`, count true positives (`y == c and p == c`) and divide by total true `y == c`."
+      ]
+    },
+    {
+      "id": "dl-09-03-2",
+      "title": "Build the Final Evaluation Report",
+      "type": "code_runner",
+      "instructions": "Write `evaluate_pipeline(preds, targets, num_classes)` returning a dict with keys `'accuracy'` (float), `'macro_recall'` (mean of per-class recalls), and `'confusion_matrix'` (`num_classes x num_classes` int grid).",
+      "starterCode": "def evaluate_pipeline(preds, targets, num_classes):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nrep = solution.evaluate_pipeline([0, 1, 2, 0, 1, 1], [0, 1, 2, 0, 1, 2], 3)\ncheck(abs(rep['accuracy'] - (5.0 / 6.0)) < 1e-9, 'accuracy 5/6')\ncheck(abs(rep['macro_recall'] - ((1.0 + 1.0 + 0.5) / 3.0)) < 1e-9, 'macro_recall')\ncheck(rep['confusion_matrix'] == [[2, 0, 0], [0, 2, 0], [0, 1, 1]], 'confusion matrix')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Combine accuracy, per-class recall average, and confusion matrix into one returned dictionary."
+      ]
+    },
+    {
+      "id": "dl-09-03-3",
+      "title": "Why Overall Accuracy Alone Is Not Enough",
+      "type": "quiz",
+      "instructions": "Pick why macro recall and a confusion matrix improve evaluation.",
+      "question": "Why is it helpful to report per-class recall and a confusion matrix alongside overall accuracy?",
+      "options": [
+        "They reveal if the model is failing completely on a rare or difficult class even when overall accuracy looks high.",
+        "They speed up backpropagation by 10x.",
+        "They automatically fix overfitting.",
+        "They replace the need for a validation split."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "High overall accuracy can mask poor performance on one specific class."
+      ]
+    }
+  ]
+}

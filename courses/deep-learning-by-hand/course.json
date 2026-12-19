@@ -219,6 +219,12 @@
           "title": "Train the Network",
           "theoryFile": "modules/09-capstone-neural-pipeline/02-train-the-network.md",
           "exerciseFile": "modules/09-capstone-neural-pipeline/02-train-the-network.ex.json"
+        },
+        {
+          "id": "03-evaluate-and-report",
+          "title": "Evaluate and Report",
+          "theoryFile": "modules/09-capstone-neural-pipeline/03-evaluate-and-report.md",
+          "exerciseFile": "modules/09-capstone-neural-pipeline/03-evaluate-and-report.ex.json"
         }
       ]
     }
