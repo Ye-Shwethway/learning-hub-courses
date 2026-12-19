@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-summary-reports",
+  "exercises": [
+    {
+      "id": "sql-12-03-1",
+      "title": "High-Revenue Departments Summary",
+      "type": "code_runner",
+      "instructions": "Join `sales AS s` -> `items AS i` -> `departments AS d`, group by `d.name`, and select `d.name`, `COUNT(s.id) AS sale_count`, and `SUM(s.qty * i.price) AS revenue` for departments with `SUM(s.qty * i.price) >= 50.00` (unordered, `revenue` rounded to 2 decimals). Expected 2 rows: `('Diagnostics', 4, 114.50)`, `('Hygiene', 3, 63.00)`.",
+      "starterCode": "-- Department revenue summary filtered with HAVING >= 50.00\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.mode csv\n.nullvalue __SQL_NULL__\n.output actual.csv\n.read solution.sql\n.output stdout\nCREATE TEMP TABLE _actual (c1 TEXT, c2 TEXT, c3 TEXT);\n.import actual.csv _actual\n.mode list\nCREATE TEMP TABLE _actual_norm AS\nSELECT COALESCE(c1, '__SQL_NULL__') AS c1, COALESCE(c2, '__SQL_NULL__') AS c2, CASE WHEN c3 = '__SQL_NULL__' OR c3 IS NULL THEN '__SQL_NULL__' ELSE printf('%.2f', CAST(c3 AS REAL)) END AS c3 FROM _actual;\nCREATE TEMP TABLE _expected (c1 TEXT, c2 TEXT, c3 TEXT);\nINSERT INTO _expected (c1, c2, c3) VALUES\n    ('Diagnostics', '4', '114.50'),\n    ('Hygiene', '3', '63.00');\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'row count mismatch' WHERE (SELECT COUNT(*) FROM _actual_norm) != (SELECT COUNT(*) FROM _expected)\nUNION ALL\nSELECT 'missing expected row' FROM (\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _expected GROUP BY c1, c2, c3\n    EXCEPT\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2, c3\n)\nUNION ALL\nSELECT 'unexpected extra row' FROM (\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2, c3\n    EXCEPT\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _expected GROUP BY c1, c2, c3\n);\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Group by `d.name` and add `HAVING SUM(s.qty * i.price) >= 50.00`."
+      ]
+    },
+    {
+      "id": "sql-12-03-2",
+      "title": "Above-Average Volume Items (Subquery Report)",
+      "type": "code_runner",
+      "instructions": "Select `i.name` and `t.total_qty` for every item whose total quantity sold (`SUM(qty)` in `sales`) is strictly greater than the average total quantity per sold item (which is `24 / 7 = 3.43`). Expected 4 rows (unordered): `('Adhesive Bandages', 5)`, `('Gauze Pads', 5)`, `('Hand Sanitiser', 5)`, `('Nitrile Gloves', 4)`.",
+      "starterCode": "-- Join items to a derived sales-totals table and filter above average total_qty\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.mode csv\n.nullvalue __SQL_NULL__\n.output actual.csv\n.read solution.sql\n.output stdout\nCREATE TEMP TABLE _actual (c1 TEXT, c2 TEXT);\n.import actual.csv _actual\n.mode list\nCREATE TEMP TABLE _actual_norm AS\nSELECT COALESCE(c1, '__SQL_NULL__') AS c1, COALESCE(c2, '__SQL_NULL__') AS c2 FROM _actual;\nCREATE TEMP TABLE _expected (c1 TEXT, c2 TEXT);\nINSERT INTO _expected (c1, c2) VALUES\n    ('Adhesive Bandages', '5'),\n    ('Gauze Pads', '5'),\n    ('Hand Sanitiser', '5'),\n    ('Nitrile Gloves', '4');\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'row count mismatch' WHERE (SELECT COUNT(*) FROM _actual_norm) != (SELECT COUNT(*) FROM _expected)\nUNION ALL\nSELECT 'missing expected row' FROM (\n    SELECT c1, c2, COUNT(*) AS _n FROM _expected GROUP BY c1, c2\n    EXCEPT\n    SELECT c1, c2, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2\n)\nUNION ALL\nSELECT 'unexpected extra row' FROM (\n    SELECT c1, c2, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2\n    EXCEPT\n    SELECT c1, c2, COUNT(*) AS _n FROM _expected GROUP BY c1, c2\n);\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Compute `(SELECT item_id, SUM(qty) AS total_qty FROM sales GROUP BY item_id)` as a derived table, join it to `items`, and compare `t.total_qty > (SELECT AVG(total_qty) FROM (SELECT SUM(qty) AS total_qty FROM sales GROUP BY item_id))`."
+      ]
+    },
+    {
+      "id": "sql-12-03-3",
+      "title": "Logical Clause Evaluation Order",
+      "type": "quiz",
+      "instructions": "Pick the true order in which SQL logically evaluates clauses in a summary query.",
+      "question": "In what logical order does SQL evaluate a query containing `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, and `ORDER BY`?",
+      "options": [
+        "`FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY`",
+        "`SELECT` -> `FROM` -> `ORDER BY` -> `WHERE` -> `GROUP BY` -> `HAVING`",
+        "`ORDER BY` -> `HAVING` -> `GROUP BY` -> `WHERE` -> `FROM` -> `SELECT`",
+        "`WHERE` -> `SELECT` -> `FROM` -> `HAVING` -> `GROUP BY` -> `ORDER BY`"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "First gather tables (`FROM`), filter rows (`WHERE`), group (`GROUP BY`), filter groups (`HAVING`), project columns (`SELECT`), and finally sort (`ORDER BY`)."
+      ]
+    }
+  ]
+}

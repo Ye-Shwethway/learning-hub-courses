@@ -287,6 +287,12 @@
           "title": "Everyday Register Queries",
           "theoryFile": "modules/12-capstone-clinic-shop-database/02-everyday-queries.md",
           "exerciseFile": "modules/12-capstone-clinic-shop-database/02-everyday-queries.ex.json"
+        },
+        {
+          "id": "03-summary-reports",
+          "title": "Month-End Summary Reports",
+          "theoryFile": "modules/12-capstone-clinic-shop-database/03-summary-reports.md",
+          "exerciseFile": "modules/12-capstone-clinic-shop-database/03-summary-reports.ex.json"
         }
       ]
     }
