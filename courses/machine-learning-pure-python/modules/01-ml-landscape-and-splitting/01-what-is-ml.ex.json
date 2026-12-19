@@ -3,16 +3,44 @@
   "exercises": [
     {
       "id": "ml-01-1",
-      "title": "Placeholder",
+      "title": "Compare a Hand-Written Rule vs a Fitted Slope",
       "type": "code_runner",
-      "instructions": "Placeholder",
-      "starterCode": "# TODO\n",
+      "instructions": "Write `predict_linear(x, slope, intercept)` returning `slope * x + intercept`, and `average_slope(xs, ys)` that estimates a simple slope from pairs `(x, y)` with `x != 0` as the mean of `y / x`.",
+      "starterCode": "def predict_linear(x, slope, intercept):\n    return 0.0\n\ndef average_slope(xs, ys):\n    return 0.0\n",
       "validation": {
-        "mode": "stdout_exact",
-        "expectedOutput": "OK"
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.predict_linear(4, 2.5, 1.0) - 11.0) < 0.001, 'predict_linear')\ncheck(abs(solution.average_slope([1, 2, 4], [3, 6, 12]) - 3.0) < 0.001, 'exact ratio 3.0')\ncheck(abs(solution.average_slope([2, 4], [5, 11]) - 2.625) < 0.001, 'mean of 2.5 and 2.75')\nprint('ALL_TESTS_PASSED')\n"
       },
       "hints": [
-        "Placeholder"
+        "Compute `[y / x for x, y in zip(xs, ys) if x != 0]` and divide its sum by its length."
+      ]
+    },
+    {
+      "id": "ml-01-2",
+      "title": "Supervised Regression vs Classification",
+      "type": "quiz",
+      "instructions": "Select which task is a supervised regression problem.",
+      "question": "Which of the following is a supervised **regression** task?",
+      "options": [
+        "Predicting tomorrow's electricity bill in dollars from past meter readings.",
+        "Labeling an email as spam or not spam.",
+        "Grouping unlabeled customers into three segments.",
+        "Sorting a list of names alphabetically."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Regression predicts a continuous numeric quantity using labeled examples."
+      ]
+    },
+    {
+      "id": "ml-01-3",
+      "title": "Learning Without Labels",
+      "type": "fill_blank",
+      "instructions": "Fill in the term for machine learning on data that has no target labels.",
+      "promptText": "Clustering unlabeled records into natural groups is an example of ____ learning.",
+      "expectedAnswer": "unsupervised",
+      "hints": [
+        "Opposite of supervised."
       ]
     }
   ]
