@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-pointers-vs-values",
+  "exercises": [
+    {
+      "id": "go-05-03-q1",
+      "type": "quiz",
+      "title": "Returning a pointer to a local struct",
+      "instructions": "Select how Go handles returning `&local` from a constructor function.",
+      "question": "In Go, what happens when `func newUser(name string) *User { u := User{Name: name}; return &u }` runs?",
+      "options": [
+        "Undefined behavior — the pointer dangles after `newUser` returns.",
+        "It is completely safe; Go's escape analysis allocates `u` on the heap automatically.",
+        "Compilation fails with a lifetime error.",
+        "It panics at runtime when the caller reads `u.Name`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Go's compiler automatically moves escaping locals to the heap."
+      ]
+    },
+    {
+      "id": "go-05-03-e1",
+      "type": "code_runner",
+      "title": "Swap two ints via pointers",
+      "instructions": "Implement `func swap(a, b *int)` that swaps `*a` and `*b` (doing nothing if either pointer is `nil`).",
+      "starterCode": "package main\n\nfunc swap(a, b *int) {\n\t// Safely swap *a and *b\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tx, y := 10, 20\n\tswap(&x, &y)\n\tif x != 20 || y != 10 { panic(\"not swapped\") }\n\tswap(&x, nil)\n\tif x != 20 { panic(\"nil mutated x\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`if a == nil || b == nil { return }; *a, *b = *b, *a`"
+      ]
+    },
+    {
+      "id": "go-05-03-e2",
+      "type": "code_runner",
+      "title": "Safe pointer dereference with fallback",
+      "instructions": "Implement `func derefOr(p *string, fallback string) string` returning `*p` if `p != nil`, else `fallback`.",
+      "starterCode": "package main\n\nfunc derefOr(p *string, fallback string) string {\n\t// Return *p if non-nil, else fallback\n\treturn \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\ts := \"clinic\"\n\tif derefOr(&s, \"none\") != \"clinic\" { panic(\"non-nil\") }\n\tif derefOr(nil, \"none\") != \"none\" { panic(\"nil\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`if p != nil { return *p }; return fallback`"
+      ]
+    }
+  ]
+}

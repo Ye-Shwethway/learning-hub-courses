@@ -124,6 +124,12 @@
           "title": "Methods and Receivers",
           "theoryFile": "modules/05-structs-and-methods/02-methods-and-receivers.md",
           "exerciseFile": "modules/05-structs-and-methods/02-methods-and-receivers.ex.json"
+        },
+        {
+          "id": "03-pointers-vs-values",
+          "title": "Pointers vs Values",
+          "theoryFile": "modules/05-structs-and-methods/03-pointers-vs-values.md",
+          "exerciseFile": "modules/05-structs-and-methods/03-pointers-vs-values.ex.json"
         }
       ]
     }
