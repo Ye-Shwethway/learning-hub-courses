@@ -1,0 +1,44 @@
+{
+  "lessonId": "04-reshaping-and-aggregation",
+  "exercises": [
+    {
+      "id": "pfd-agg-1",
+      "title": "Row Totals & Column Averages",
+      "type": "code_runner",
+      "instructions": "Write `table_summary(values_1d, rows, cols)` that reshapes `values_1d` to `(rows, cols)` and returns a dict `{'row_sums': [...], 'col_means': [...]}` with `row_sums` as ints and `col_means` rounded to 2 decimals.",
+      "starterCode": "import numpy as np\n\ndef table_summary(values_1d, rows, cols):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.table_summary(np.array([2, 4, 6, 8, 10, 12]), 2, 3)\ncheck(out == {'row_sums': [12, 30], 'col_means': [5.0, 7.0, 9.0]}, 'row sums & col means')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`m = values_1d.reshape(rows, cols)`, `m.sum(axis=1).tolist()`, and `[round(float(x), 2) for x in m.mean(axis=0)]`."
+      ]
+    },
+    {
+      "id": "pfd-agg-2",
+      "title": "Stack Two Feature Blocks Vertically",
+      "type": "code_runner",
+      "instructions": "Write `combine_batches(batch_a, batch_b)` that stacks two 2D NumPy arrays vertically using `np.vstack` and returns the combined array's transpose (`.T`).",
+      "starterCode": "import numpy as np\n\ndef combine_batches(batch_a, batch_b):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\na = np.array([[1, 2], [3, 4]])\nb = np.array([[5, 6]])\nout = solution.combine_batches(a, b)\ncheck(out.shape == (2, 3) and out.tolist() == [[1, 3, 5], [2, 4, 6]], 'vstack then transpose')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `np.vstack([batch_a, batch_b]).T`."
+      ]
+    },
+    {
+      "id": "pfd-agg-3",
+      "title": "Aggregating Across Each Row",
+      "type": "fill_blank",
+      "instructions": "Fill in the `axis` integer (0 or 1) that computes the sum of each row in a 2D array.",
+      "promptText": "row_totals = matrix.sum(axis=____)",
+      "expectedAnswer": "1",
+      "hints": [
+        "`axis=0` goes down columns; the other axis goes across rows."
+      ]
+    }
+  ]
+}
