@@ -213,6 +213,12 @@
           "title": "Password Hashing, Salting, and PBKDF2",
           "theoryFile": "modules/09-authentication-and-secrets/01-passwords-hashing-and-salting.md",
           "exerciseFile": "modules/09-authentication-and-secrets/01-passwords-hashing-and-salting.ex.json"
+        },
+        {
+          "id": "02-mfa-tokens-and-sessions",
+          "title": "MFA, Cryptographic Tokens, and Session Expiry",
+          "theoryFile": "modules/09-authentication-and-secrets/02-mfa-tokens-and-sessions.md",
+          "exerciseFile": "modules/09-authentication-and-secrets/02-mfa-tokens-and-sessions.ex.json"
         }
       ]
     }
