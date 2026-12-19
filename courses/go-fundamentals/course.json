@@ -76,6 +76,12 @@
           "title": "Errors as Values",
           "theoryFile": "modules/03-functions/02-errors-as-values.md",
           "exerciseFile": "modules/03-functions/02-errors-as-values.ex.json"
+        },
+        {
+          "id": "03-first-class-functions-and-closures",
+          "title": "First-Class Functions and Closures",
+          "theoryFile": "modules/03-functions/03-first-class-functions-and-closures.md",
+          "exerciseFile": "modules/03-functions/03-first-class-functions-and-closures.ex.json"
         }
       ]
     }

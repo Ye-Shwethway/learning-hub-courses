@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-first-class-functions-and-closures",
+  "exercises": [
+    {
+      "id": "go-03-03-q1",
+      "type": "quiz",
+      "title": "How closures capture outer variables",
+      "instructions": "Predict the behavior of a closure that reads a variable modified after the closure is defined.",
+      "question": "If `x := 5; f := func() int { return x }; x = 20`, what does `f()` return?",
+      "options": [
+        "`5` because closures snapshot values at definition time.",
+        "`0` because `x` was reassigned.",
+        "Compile error because `x` is mutated after capture.",
+        "`20` because the closure captures the variable `x` by reference."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Closures reference the live outer variable."
+      ]
+    },
+    {
+      "id": "go-03-03-e1",
+      "type": "code_runner",
+      "title": "Build a multiplier closure factory",
+      "instructions": "Implement `func makeMultiplier(factor int) func(int) int` returning a closure that multiplies its argument by `factor`.",
+      "starterCode": "package main\n\nfunc makeMultiplier(factor int) func(int) int {\n\t// Return a closure multiplying its input by factor\n\treturn func(n int) int { return 0 }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\ttriple := makeMultiplier(3)\n\tif triple(4) != 12 || triple(-2) != -6 { panic(\"triple\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`return func(n int) int { return n * factor }`"
+      ]
+    },
+    {
+      "id": "go-03-03-e2",
+      "type": "code_runner",
+      "title": "Apply a transform function to every slice element",
+      "instructions": "Implement `func mapInts(xs []int, fn func(int) int) []int` returning a new slice with `fn` applied to each element of `xs`.",
+      "starterCode": "package main\n\nfunc mapInts(xs []int, fn func(int) int) []int {\n\t// Return a new slice of fn(x) for each x in xs\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tgot := mapInts([]int{1, 2, 3}, func(n int) int { return n * n })\n\tif len(got) != 3 || got[0] != 1 || got[1] != 4 || got[2] != 9 { panic(\"mismatch\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Start with `out := []int{}` and append `fn(x)` for each `x` in `xs`."
+      ]
+    }
+  ]
+}
