@@ -1,20 +1,29 @@
-# Running Scripts & Reading Errors
+# Running Code & Reading Tracebacks
 
-When you run a script from a terminal (`python hello.py`), Python first checks your code's grammar (syntax) and then executes each statement.
+When Python cannot run your code, it prints a **traceback** — a short report naming the line number and the exact kind of error. Always read the **last line** of a traceback first!
 
-## Reading Tracebacks
+## The Three Beginner Errors
 
-Every programmer hits errors — Python's error messages are your fastest debugging tool:
-
-- **`SyntaxError`**: Python could not parse a line (for example, a missing closing quote or parenthesis).
-- **`NameError`**: You used a name Python has not defined yet (often a typo such as `prnt` instead of `print`).
+1. **`SyntaxError`** — Python cannot parse the structure of your line (for example a missing closing quote `"Set` or mismatched quotes `'Hi"`).
+2. **`NameError`** — Python sees a name it does not recognize (for example misspelling `print` as `prnt`).
+3. **`IndentationError`** — unexpected leading spaces at the start of a top-level line.
 
 ```python
-# SyntaxError: missing closing quote
-# print("Hello)
-
-# NameError: misspelled function name
-# prnt("Hello")
+prnt("Ready")   # NameError: name 'prnt' is not defined
+print("Set)     # SyntaxError: unterminated string literal
 ```
 
-Always read the **last line** of a traceback first to see the error type and message, then look at the line number right above it.
+### Trace
+
+1. Before running line 1, Python parses the whole file and flags `SyntaxError` on `print("Set)` because the closing `"` is missing.
+2. Once the quote is fixed, Python executes line 1, looks up `prnt`, fails to find it, and raises `NameError`.
+3. Fixing `prnt` to `print` lets both lines run cleanly.
+
+> **Watch out:** Opening a string with `'` and closing it with `"` (`'No errors!"`) is a `SyntaxError` — the opening and closing quotes must match.
+
+<!-- page -->
+
+## Key Points
+
+- Read the bottom line of a traceback first to see the error type and message.
+- `SyntaxError` means broken punctuation/quotes; `NameError` means a misspelled or undefined name; `IndentationError` means stray leading spaces.

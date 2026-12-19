@@ -24,7 +24,7 @@
         },
         {
           "id": "02-running-and-errors",
-          "title": "Running Scripts & Reading Errors",
+          "title": "Running Code & Reading Tracebacks",
           "theoryFile": "modules/01-getting-started/02-running-and-errors.md",
           "exerciseFile": "modules/01-getting-started/02-running-and-errors.ex.json"
         }

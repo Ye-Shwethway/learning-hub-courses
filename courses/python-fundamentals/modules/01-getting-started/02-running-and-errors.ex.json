@@ -2,6 +2,23 @@
   "lessonId": "02-running-and-errors",
   "exercises": [
     {
+      "id": "py-err-2",
+      "title": "Identify a NameError",
+      "type": "quiz",
+      "instructions": "Choose what kind of error Python raises for a misspelled function name.",
+      "question": "Which error does Python report when you run `prnt('Hi')`?",
+      "options": [
+        "SyntaxError",
+        "ValueError",
+        "IndentationError",
+        "NameError"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "The syntax is valid, but `prnt` is not a defined name."
+      ]
+    },
+    {
       "id": "py-err-1",
       "title": "Fix Two Broken Print Statements",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Change `prnt` to `print` and add the closing `\"` after `Set`."
-      ]
-    },
-    {
-      "id": "py-err-2",
-      "title": "Identify a NameError",
-      "type": "quiz",
-      "instructions": "Choose what kind of error Python raises for a misspelled function name.",
-      "question": "Which error does Python report when you run `prnt('Hi')`?",
-      "options": [
-        "SyntaxError",
-        "NameError",
-        "ValueError",
-        "IndentationError"
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "The syntax is valid, but `prnt` is not a defined name."
       ]
     },
     {
