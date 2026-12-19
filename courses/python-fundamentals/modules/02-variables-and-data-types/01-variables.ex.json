@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-variables",
+  "exercises": [
+    {
+      "id": "py-var-1",
+      "title": "Assign and Reassign a Message",
+      "type": "code_runner",
+      "instructions": "Store `'First message'` in a variable named `message`, print it, then reassign `message` to `'Updated message'` and print it again.",
+      "starterCode": "# Assign, print, reassign, and print again\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "First message\nUpdated message"
+      },
+      "hints": [
+        "Assign `message = 'First message'`, call `print(message)`, then reassign and call `print(message)` again."
+      ]
+    },
+    {
+      "id": "py-var-2",
+      "title": "Swap Two Variables",
+      "type": "code_runner",
+      "instructions": "Write a function `swap_values(a, b)` that returns a tuple `(b, a)` with the two values swapped.",
+      "starterCode": "def swap_values(a, b):\n    # Return (b, a)\n    return (a, b)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.swap_values(1, 2) == (2, 1), 'ints')\ncheck(solution.swap_values('x', 'y') == ('y', 'x'), 'strings')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "In Python you can simply `return (b, a)`."
+      ]
+    },
+    {
+      "id": "py-var-3",
+      "title": "Valid Python Variable Names",
+      "type": "quiz",
+      "instructions": "Pick the valid Python variable name.",
+      "question": "Which of the following is a valid Python variable name?",
+      "options": [
+        "1st_place",
+        "user-name",
+        "total_items_2",
+        "for"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Names cannot start with a digit, contain hyphens, or match a reserved keyword."
+      ]
+    }
+  ]
+}

@@ -29,6 +29,18 @@
           "exerciseFile": "modules/01-getting-started/02-running-and-errors.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-variables-and-data-types",
+      "title": "Variables and Simple Data Types",
+      "lessons": [
+        {
+          "id": "01-variables",
+          "title": "Variables & Naming Rules",
+          "theoryFile": "modules/02-variables-and-data-types/01-variables.md",
+          "exerciseFile": "modules/02-variables-and-data-types/01-variables.ex.json"
+        }
+      ]
     }
   ]
 }
