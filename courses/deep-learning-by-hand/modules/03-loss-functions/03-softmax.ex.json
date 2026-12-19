@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-softmax",
+  "exercises": [
+    {
+      "id": "dl-03-03-1",
+      "title": "Numerically Stable Softmax",
+      "type": "code_runner",
+      "instructions": "Write `softmax(logits)` using the max-shift trick so it returns a list of probabilities summing to `1.0` and never overflows on large logits like `[1000.0, 1001.0, 1002.0]`.",
+      "starterCode": "import math\n\ndef softmax(logits):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\np1 = solution.softmax([0.0, 0.0, 0.0])\ncheck(all(abs(v - 1.0/3.0) < 1e-9 for v in p1), 'equal logits -> uniform')\np2 = solution.softmax([1000.0, 1001.0, 1002.0])\np3 = solution.softmax([0.0, 1.0, 2.0])\ncheck(abs(sum(p2) - 1.0) < 1e-9, 'sums to 1')\ncheck(all(abs(a - b) < 1e-9 for a, b in zip(p2, p3)), 'shift invariance')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Subtract `m = max(logits)` from every logit before calling `math.exp`."
+      ]
+    },
+    {
+      "id": "dl-03-03-2",
+      "title": "Predict Class Index From Logits",
+      "type": "code_runner",
+      "instructions": "Write `predict_class(logits)` that computes softmax probabilities and returns `(class_index, confidence)` where `class_index` is the index of the highest probability and `confidence` is its probability value.",
+      "starterCode": "import math\n\ndef predict_class(logits):\n    return 0, 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nidx, conf = solution.predict_class([0.5, 2.5, 0.5])\ncheck(idx == 1, 'class 1 wins')\ncheck(conf > 0.75 and conf < 0.85, 'confidence ~0.787')\nidx2, conf2 = solution.predict_class([-1.0, -2.0, 3.0])\ncheck(idx2 == 2 and conf2 > 0.95, 'class 2 wins with high confidence')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `max(range(len(probs)), key=lambda i: probs[i])` to find the winning index."
+      ]
+    },
+    {
+      "id": "dl-03-03-3",
+      "title": "Why Subtract max(logits) in Softmax?",
+      "type": "quiz",
+      "instructions": "Pick the exact reason we subtract `max(logits)` before exponentiating.",
+      "question": "Why do we compute `math.exp(z - max(logits))` instead of `math.exp(z)`?",
+      "options": [
+        "It produces the exact same probabilities while preventing floating-point overflow on large logits.",
+        "It forces all logits to become positive.",
+        "It makes the probabilities sum to 0.",
+        "It turns softmax into ReLU."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Because `exp(z - m) = exp(z) / exp(m)`, the common `exp(m)` factor cancels out."
+      ]
+    }
+  ]
+}

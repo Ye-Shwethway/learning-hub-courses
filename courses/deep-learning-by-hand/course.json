@@ -75,6 +75,12 @@
           "title": "Cross-Entropy",
           "theoryFile": "modules/03-loss-functions/02-cross-entropy.md",
           "exerciseFile": "modules/03-loss-functions/02-cross-entropy.ex.json"
+        },
+        {
+          "id": "03-softmax",
+          "title": "Softmax",
+          "theoryFile": "modules/03-loss-functions/03-softmax.md",
+          "exerciseFile": "modules/03-loss-functions/03-softmax.ex.json"
         }
       ]
     }
