@@ -281,6 +281,18 @@
           "exerciseFile": "modules/10-files-and-exceptions/04-storing-data.ex.json"
         }
       ]
+    },
+    {
+      "id": "11-testing-your-code",
+      "title": "Testing Your Code",
+      "lessons": [
+        {
+          "id": "01-testing-functions",
+          "title": "Unit Testing Functions with unittest",
+          "theoryFile": "modules/11-testing-your-code/01-testing-functions.md",
+          "exerciseFile": "modules/11-testing-your-code/01-testing-functions.ex.json"
+        }
+      ]
     }
   ]
 }

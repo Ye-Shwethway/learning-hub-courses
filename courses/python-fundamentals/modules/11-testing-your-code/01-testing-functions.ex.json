@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-testing-functions",
+  "exercises": [
+    {
+      "id": "py-tst-1",
+      "title": "Format City & Optional Population",
+      "type": "code_runner",
+      "instructions": "Write `format_city(city, country, population=None)` returning `f'{city.title()}, {country.title()}'` when `population is None`, or `f'{city.title()}, {country.title()} - population {population}'` when provided.",
+      "starterCode": "def format_city(city, country, population=None):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.format_city('santiago', 'chile') == 'Santiago, Chile', 'without population')\ncheck(solution.format_city('yangon', 'myanmar', 5500000) == 'Yangon, Myanmar - population 5500000', 'with population')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if population is not None:` to append ` - population {population}`."
+      ]
+    },
+    {
+      "id": "py-tst-2",
+      "title": "Write a unittest.TestCase for a Function",
+      "type": "code_runner",
+      "instructions": "Given `def get_formatted_name(first, last, middle=''): ...` in the starter code, complete `class TestFormattedName(unittest.TestCase)` with at least two `test_*` methods using `self.assertEqual(...)` — one testing two names and one testing three names.",
+      "starterCode": "import unittest\n\ndef get_formatted_name(first, last, middle=''):\n    if middle:\n        return f'{first} {middle} {last}'.title()\n    return f'{first} {last}'.title()\n\nclass TestFormattedName(unittest.TestCase):\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport io\nimport unittest\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(issubclass(solution.TestFormattedName, unittest.TestCase), 'inherits TestCase')\nsuite = unittest.TestLoader().loadTestsFromTestCase(solution.TestFormattedName)\nres = unittest.TextTestRunner(stream=io.StringIO()).run(suite)\ncheck(res.testsRun >= 2, 'at least 2 test_ methods')\ncheck(res.wasSuccessful(), 'all unittest methods pass')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Add `def test_first_last(self):` and `def test_first_middle_last(self):` calling `self.assertEqual(...)`."
+      ]
+    },
+    {
+      "id": "py-tst-3",
+      "title": "unittest Method Naming Prefix",
+      "type": "fill_blank",
+      "instructions": "Fill in the prefix (including underscore) required on methods inside `unittest.TestCase` so the test runner discovers them.",
+      "promptText": "def ____city_country(self):",
+      "expectedAnswer": "test_",
+      "hints": [
+        "Four letters followed by an underscore."
+      ]
+    }
+  ]
+}
