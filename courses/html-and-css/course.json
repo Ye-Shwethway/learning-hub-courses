@@ -195,6 +195,12 @@
           "title": "The CSS Box Model and box-sizing",
           "theoryFile": "modules/08-styling-text-and-boxes/02-the-box-model.md",
           "exerciseFile": "modules/08-styling-text-and-boxes/02-the-box-model.ex.json"
+        },
+        {
+          "id": "03-borders-margin-and-padding",
+          "title": "Borders, Margin, Padding, and Centering",
+          "theoryFile": "modules/08-styling-text-and-boxes/03-borders-margin-and-padding.md",
+          "exerciseFile": "modules/08-styling-text-and-boxes/03-borders-margin-and-padding.ex.json"
         }
       ]
     }
