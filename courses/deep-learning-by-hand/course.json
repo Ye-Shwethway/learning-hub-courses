@@ -51,6 +51,12 @@
           "title": "Forward Pass by Hand",
           "theoryFile": "modules/02-the-forward-pass/02-forward-pass-by-hand.md",
           "exerciseFile": "modules/02-the-forward-pass/02-forward-pass-by-hand.ex.json"
+        },
+        {
+          "id": "03-forward-pass-in-code",
+          "title": "Forward Pass in Code",
+          "theoryFile": "modules/02-the-forward-pass/03-forward-pass-in-code.md",
+          "exerciseFile": "modules/02-the-forward-pass/03-forward-pass-in-code.ex.json"
         }
       ]
     }

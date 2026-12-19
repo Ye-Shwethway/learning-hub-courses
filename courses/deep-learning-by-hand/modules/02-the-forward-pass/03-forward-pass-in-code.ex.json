@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-forward-pass-in-code",
+  "exercises": [
+    {
+      "id": "dl-02-03-1",
+      "title": "General Multi-Layer Forward Pass",
+      "type": "code_runner",
+      "instructions": "Write `forward_network(x, layers)` where each element of `layers` is a dict `{'W': ..., 'b': ..., 'activation': ...}` (`'relu'`, `'sigmoid'`, `'tanh'`, or `'linear'`). Return the final layer's output list.",
+      "starterCode": "import math\n\ndef forward_network(x, layers):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nlayers = [\n    {'W': [[1.0, 0.0], [0.0, -1.0]], 'b': [0.0, 0.0], 'activation': 'relu'},\n    {'W': [[1.0, 1.0]], 'b': [-0.5], 'activation': 'linear'},\n    {'W': [[2.0]], 'b': [0.0], 'activation': 'sigmoid'},\n]\nout = solution.forward_network([1.0, 2.0], layers)\n# Layer 1 relu: [1.0, 0.0] -> Layer 2 linear: [0.5] -> Layer 3 sigmoid(1.0)\ncheck(len(out) == 1, 'final width 1')\ncheck(abs(out[0] - (1.0 / (1.0 + math.exp(-1.0)))) < 1e-9, '3-layer output')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Start with `a = list(x)` and update `a` through each layer in `layers`."
+      ]
+    },
+    {
+      "id": "dl-02-03-2",
+      "title": "Forward Pass With Activation Cache",
+      "type": "code_runner",
+      "instructions": "Write `forward_with_cache(x, layers)` that runs the same multi-layer forward pass and returns `(activations, zs)` where `activations[0]` is `list(x)`, `activations[i+1]` is layer `i`'s output, and `zs[i]` is layer `i`'s pre-activation list.",
+      "starterCode": "import math\n\ndef forward_with_cache(x, layers):\n    return [], []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nlayers = [\n    {'W': [[1.0, -2.0], [0.5, 0.5]], 'b': [0.0, 0.0], 'activation': 'relu'},\n    {'W': [[1.0, 1.0]], 'b': [0.0], 'activation': 'sigmoid'},\n]\nacts, zs = solution.forward_with_cache([1.0, 1.0], layers)\ncheck(len(acts) == 3 and len(zs) == 2, 'cache lengths')\ncheck(acts[0] == [1.0, 1.0], 'acts[0] is input')\ncheck(abs(zs[0][0] - (-1.0)) < 1e-9 and abs(acts[1][0] - 0.0) < 1e-9, 'relu zeroed negative z')\ncheck(abs(zs[1][0] - 1.0) < 1e-9 and abs(acts[2][0] - 1.0 / (1.0 + math.exp(-1.0))) < 1e-9, 'layer 2 cache')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Append `z_vec` to `zs` before applying the activation, and append `a_vec` to `activations` after."
+      ]
+    },
+    {
+      "id": "dl-02-03-3",
+      "title": "Length of the Activation Cache",
+      "type": "fill_blank",
+      "instructions": "Fill in how many entries `activations` holds for a network with 3 layers (including the raw input at index 0).",
+      "promptText": "For a 3-layer network, `activations` contains `[x, a1, a2, a3]`, which is ____ lists.",
+      "expectedAnswer": "4",
+      "hints": [
+        "Count the input vector plus one output list per layer."
+      ]
+    }
+  ]
+}
