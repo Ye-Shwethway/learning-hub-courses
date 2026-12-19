@@ -65,6 +65,18 @@
           "exerciseFile": "modules/02-preparing-data-by-hand/04-missing-values-and-leakage.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-linear-regression",
+      "title": "Linear Regression",
+      "lessons": [
+        {
+          "id": "01-the-model-and-its-cost",
+          "title": "Linear Model Prediction & MSE Cost Function",
+          "theoryFile": "modules/03-linear-regression/01-the-model-and-its-cost.md",
+          "exerciseFile": "modules/03-linear-regression/01-the-model-and-its-cost.ex.json"
+        }
+      ]
     }
   ]
 }

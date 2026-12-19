@@ -1,0 +1,47 @@
+{
+  "lessonId": "01-the-model-and-its-cost",
+  "exercises": [
+    {
+      "id": "ml-03-1",
+      "title": "Dot-Product Prediction & MSE Cost",
+      "type": "code_runner",
+      "instructions": "Write `predict_row(x, weights, bias)` returning `sum(xi * wi for xi, wi in zip(x, weights)) + bias`, and `mse_cost(X, y, weights, bias)` returning the Mean Squared Error across all rows. Tolerance: `1e-4`.",
+      "starterCode": "def predict_row(x, weights, bias):\n    return 0.0\n\ndef mse_cost(X, y, weights, bias):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.predict_row([2.0, 3.0], [1.5, 2.0], 1.0) - 10.0) < 1e-4, 'predict_row')\nX = [[1.0], [2.0], [3.0]]\ny = [3.0, 5.0, 7.0]\ncheck(abs(solution.mse_cost(X, y, [2.0], 1.0) - 0.0) < 1e-4, 'perfect fit has 0 MSE')\ncheck(abs(solution.mse_cost(X, y, [1.0], 0.0) - (4 + 9 + 16) / 3) < 1e-4, 'non-zero MSE')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "In `mse_cost`, average `(predict_row(row, weights, bias) - target) ** 2` over `zip(X, y)`."
+      ]
+    },
+    {
+      "id": "ml-03-2",
+      "title": "Why MSE Squares the Residuals",
+      "type": "quiz",
+      "instructions": "Select why MSE squares `(\\hat{y} - y)` instead of averaging raw `(\\hat{y} - y)`.",
+      "question": "Why does MSE square each prediction error `(\\hat{y}_i - y_i)`?",
+      "options": [
+        "So positive and negative errors do not cancel out, and larger errors are penalized more heavily.",
+        "Because Python cannot compute negative numbers.",
+        "To force all predictions to be integers.",
+        "So the cost is always between 0 and 1."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Squaring makes every error non-negative and smooth to differentiate."
+      ]
+    },
+    {
+      "id": "ml-03-3",
+      "title": "Intercept Term Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard ML name for the constant offset $b$ added to the weighted sum.",
+      "promptText": "In y_hat = w*x + b, the constant offset b is called the ____ term.",
+      "expectedAnswer": "bias",
+      "hints": [
+        "Four letters, starts with `b`."
+      ]
+    }
+  ]
+}
