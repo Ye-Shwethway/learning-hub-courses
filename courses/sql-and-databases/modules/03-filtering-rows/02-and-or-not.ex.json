@@ -2,6 +2,17 @@
   "lessonId": "02-and-or-not",
   "exercises": [
     {
+      "id": "sql-03-02-3",
+      "title": "Operator Precedence Between AND and OR",
+      "type": "fill_blank",
+      "instructions": "Fill in which boolean operator SQL evaluates first when there are no parentheses.",
+      "promptText": "Without parentheses, SQL evaluates ____ before `OR`.",
+      "expectedAnswer": "AND",
+      "hints": [
+        "Three letters."
+      ]
+    },
+    {
       "id": "sql-03-02-1",
       "title": "Mix OR and AND With Parentheses",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Combine `department_id = 3 AND NOT stock = 0` (or `stock > 0`)."
-      ]
-    },
-    {
-      "id": "sql-03-02-3",
-      "title": "Operator Precedence Between AND and OR",
-      "type": "fill_blank",
-      "instructions": "Fill in which boolean operator SQL evaluates first when there are no parentheses.",
-      "promptText": "Without parentheses, SQL evaluates ____ before `OR`.",
-      "expectedAnswer": "AND",
-      "hints": [
-        "Three letters."
       ]
     }
   ]
