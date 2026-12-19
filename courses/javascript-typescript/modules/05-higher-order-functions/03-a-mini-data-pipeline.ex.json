@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-a-mini-data-pipeline",
+  "exercises": [
+    {
+      "id": "js-05-03-1",
+      "type": "fill_blank",
+      "title": "Folding Grouped Totals",
+      "instructions": "Fill in the blank.",
+      "promptText": "To collapse an array of records into a single `{ department: total }` summary object, use the `.____()` array method.",
+      "expectedAnswer": "reduce",
+      "hints": [
+        "`.reduce((acc, row) => ..., {})` builds a grouped summary object."
+      ]
+    },
+    {
+      "id": "js-05-03-2",
+      "type": "code_runner",
+      "title": "Department Revenue Pipeline",
+      "instructions": "Export `revenueByDept(records)` that keeps records with `amount > 0`, normalizes `dept` with `.trim().toLowerCase()`, and returns `{ dept: totalAmount }` without mutating `records`.",
+      "starterCode": "function revenueByDept(records) {\n  return {};\n}\n\nmodule.exports = { revenueByDept };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst inp = [{ dept: \" Lab \", amount: 20 }, { dept: \"lab\", amount: 15 }, { dept: \"Lab\", amount: -3 }, { dept: \"Care\", amount: 10 }];\nconst out = mod.revenueByDept(inp);\ncheck(deepEqual(out, { lab: 35, care: 10 }), \"grouped totals\");\ncheck(inp[0].dept === \" Lab \", \"must not mutate input objects\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Chain `.filter((r) => r.amount > 0)` then `.reduce(...)` using `r.dept.trim().toLowerCase()`."
+      ]
+    },
+    {
+      "id": "js-05-03-3",
+      "type": "code_runner",
+      "title": "Top N Valid Scores",
+      "instructions": "Export `topValidScores(scores, n)` that keeps finite numbers in `[0, 100]`, sorts them descending without mutating `scores`, and returns the first `n`.",
+      "starterCode": "function topValidScores(scores, n) {\n  return [];\n}\n\nmodule.exports = { topValidScores };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst s = [85, 120, 92, -5, 78, 92];\ncheck(deepEqual(mod.topValidScores(s, 3), [92, 92, 85]), \"top 3 valid\");\ncheck(deepEqual(s, [85, 120, 92, -5, 78, 92]), \"input untouched\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Filter `typeof x === 'number' && x >= 0 && x <= 100`, sort `(a, b) => b - a`, and `.slice(0, n)`."
+      ]
+    }
+  ]
+}

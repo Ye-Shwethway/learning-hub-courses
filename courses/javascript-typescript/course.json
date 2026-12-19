@@ -123,6 +123,12 @@
           "title": "Composing Pipelines, find, some, and every",
           "theoryFile": "modules/05-higher-order-functions/02-composing-transformations.md",
           "exerciseFile": "modules/05-higher-order-functions/02-composing-transformations.ex.json"
+        },
+        {
+          "id": "03-a-mini-data-pipeline",
+          "title": "Mini-Pipeline: Clean, Filter, Group, and Summarize",
+          "theoryFile": "modules/05-higher-order-functions/03-a-mini-data-pipeline.md",
+          "exerciseFile": "modules/05-higher-order-functions/03-a-mini-data-pipeline.ex.json"
         }
       ]
     }
