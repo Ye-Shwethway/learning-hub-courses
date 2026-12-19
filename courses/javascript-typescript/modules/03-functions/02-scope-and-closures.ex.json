@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-scope-and-closures",
+  "exercises": [
+    {
+      "id": "js-03-02-1",
+      "type": "quiz",
+      "title": "Independent Closure State",
+      "instructions": "Choose the best answer.",
+      "question": "If you call `const a = makeCounter(0); const b = makeCounter(10);`, what do `a()` and `b()` return on their first calls?",
+      "options": [
+        "`1` and `2`",
+        "`11` and `11`",
+        "`1` and `11` (each call to `makeCounter` creates its own private `count`)",
+        "`undefined` and `undefined`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Every invocation of `makeCounter` creates a fresh lexical environment."
+      ]
+    },
+    {
+      "id": "js-03-02-2",
+      "type": "code_runner",
+      "title": "Multiplier Factory Closure",
+      "instructions": "Export `makeMultiplier(factor)` returning a function `(n) => n * factor`.",
+      "starterCode": "function makeMultiplier(factor) {\n  return (n) => 0;\n}\n\nmodule.exports = { makeMultiplier };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst triple = mod.makeMultiplier(3);\nconst half = mod.makeMultiplier(0.5);\ncheck(triple(4) === 12 && half(10) === 5, \"closure captures factor\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `(n) => n * factor;`."
+      ]
+    },
+    {
+      "id": "js-03-02-3",
+      "type": "code_runner",
+      "title": "Private Step Counter",
+      "instructions": "Export `makeStepper(start, step)` returning a function that adds `step` to its private value on each call and returns the new value.",
+      "starterCode": "function makeStepper(start, step) {\n  return () => 0;\n}\n\nmodule.exports = { makeStepper };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst s = mod.makeStepper(10, 5);\ncheck(s() === 15 && s() === 20 && s() === 25, \"10 -> 15 -> 20 -> 25\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Store `let cur = start;` inside `makeStepper` and update `cur += step; return cur;` in the returned function."
+      ]
+    }
+  ]
+}

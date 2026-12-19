@@ -69,6 +69,12 @@
           "title": "Defining Functions, Defaults, and Rest Parameters",
           "theoryFile": "modules/03-functions/01-defining-functions.md",
           "exerciseFile": "modules/03-functions/01-defining-functions.ex.json"
+        },
+        {
+          "id": "02-scope-and-closures",
+          "title": "Lexical Scope and Closures",
+          "theoryFile": "modules/03-functions/02-scope-and-closures.md",
+          "exerciseFile": "modules/03-functions/02-scope-and-closures.ex.json"
         }
       ]
     }
