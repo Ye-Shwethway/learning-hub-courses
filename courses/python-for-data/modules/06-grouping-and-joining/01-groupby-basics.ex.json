@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-groupby-basics",
+  "exercises": [
+    {
+      "id": "pfd-grp-1",
+      "title": "Total Revenue by Department",
+      "type": "code_runner",
+      "instructions": "Write `revenue_by_dept(df)` that groups by `'dept'`, sums `'fee'`, and returns `{dept: round(float(total), 2)}`.",
+      "starterCode": "import pandas as pd\n\ndef revenue_by_dept(df):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'dept': ['Lab', 'Clinic', 'Lab', 'Clinic'], 'fee': [30.0, 25.5, 45.0, 24.5]})\ncheck(solution.revenue_by_dept(df) == {'Clinic': 50.0, 'Lab': 75.0}, 'grouped totals')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `df.groupby('dept')['fee'].sum().items()`."
+      ]
+    },
+    {
+      "id": "pfd-grp-2",
+      "title": "Average Visits Per Day of Week",
+      "type": "code_runner",
+      "instructions": "Write `mean_visits_by_day(df)` grouping by `'day'`, computing the mean of `'visits'`, and returning `{day: round(float(val), 2)}`.",
+      "starterCode": "import pandas as pd\n\ndef mean_visits_by_day(df):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'day': ['Mon', 'Tue', 'Mon'], 'visits': [10, 15, 20]})\ncheck(solution.mean_visits_by_day(df) == {'Mon': 15.0, 'Tue': 15.0}, 'mean visits')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `df.groupby('day')['visits'].mean()`."
+      ]
+    },
+    {
+      "id": "pfd-grp-3",
+      "title": "Grouping Method Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the pandas method that splits a DataFrame into groups by key column.",
+      "promptText": "by_store = sales.____('store')['revenue'].sum()",
+      "expectedAnswer": "groupby",
+      "hints": [
+        "Seven letters, no underscore."
+      ]
+    }
+  ]
+}

@@ -137,6 +137,18 @@
           "exerciseFile": "modules/05-cleaning-data/03-duplicates-and-tidying.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-grouping-and-joining",
+      "title": "Grouping and Joining",
+      "lessons": [
+        {
+          "id": "01-groupby-basics",
+          "title": "Split-Apply-Combine with groupby()",
+          "theoryFile": "modules/06-grouping-and-joining/01-groupby-basics.md",
+          "exerciseFile": "modules/06-grouping-and-joining/01-groupby-basics.ex.json"
+        }
+      ]
     }
   ]
 }
