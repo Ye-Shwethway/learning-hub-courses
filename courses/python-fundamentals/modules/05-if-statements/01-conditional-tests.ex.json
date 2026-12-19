@@ -1,0 +1,47 @@
+{
+  "lessonId": "01-conditional-tests",
+  "exercises": [
+    {
+      "id": "py-if-1",
+      "title": "Range & Membership Eligibility Check",
+      "type": "code_runner",
+      "instructions": "Write `can_enter(age, name, banned)` that returns `True` only when `age >= 18` AND `name.lower()` is **not** in `[b.lower() for b in banned]`.",
+      "starterCode": "def can_enter(age, name, banned):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.can_enter(21, 'Ada', ['eve', 'mallory']) is True, 'allowed')\ncheck(solution.can_enter(17, 'Ada', []) is False, 'underage')\ncheck(solution.can_enter(25, 'Eve', ['eve']) is False, 'banned case-insensitive')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Lowercase `name` and all entries in `banned`, then combine `age >= 18` and `not in` with `and`."
+      ]
+    },
+    {
+      "id": "py-if-2",
+      "title": "Membership Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in the Python keyword that tests whether a value is present in a list.",
+      "promptText": "if 'mushrooms' ____ toppings:",
+      "expectedAnswer": "in",
+      "hints": [
+        "A two-letter keyword."
+      ]
+    },
+    {
+      "id": "py-if-3",
+      "title": "Equality vs Assignment",
+      "type": "quiz",
+      "instructions": "Select the operator used to test whether two values are equal in Python.",
+      "question": "Which operator tests equality in a conditional expression?",
+      "options": [
+        "=",
+        "==",
+        "===",
+        "is equal"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Single `=` assigns; double checks equality."
+      ]
+    }
+  ]
+}
