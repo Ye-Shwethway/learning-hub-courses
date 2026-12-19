@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-the-wider-map",
+  "exercises": [
+    {
+      "id": "ml-10-7",
+      "title": "Solving XOR with Neural Networks",
+      "type": "quiz",
+      "instructions": "Choose what enables a neural network to learn non-linear boundaries like XOR.",
+      "question": "What two ingredients allow a multilayer neural network to solve non-linear problems like XOR?",
+      "options": [
+        "At least one hidden layer and a non-linear activation function (e.g. ReLU or sigmoid).",
+        "A larger learning rate and zero bias.",
+        "Removing all weights and using `print()`.",
+        "Sorting the training rows alphabetically."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Without a non-linear activation, stacked linear layers collapse into one linear layer."
+      ]
+    },
+    {
+      "id": "ml-10-8",
+      "title": "Core Geometric Goal of a Linear SVM",
+      "type": "quiz",
+      "instructions": "Select what a linear Support Vector Machine optimizes.",
+      "question": "Among all hyperplanes that separate two classes, which one does a linear SVM choose?",
+      "options": [
+        "The hyperplane that maximizes the margin between the nearest points (support vectors) of each class.",
+        "The hyperplane passing through the origin `(0, 0)`.",
+        "The hyperplane with the smallest possible margin.",
+        "The average of all feature names."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Think of fitting the widest possible street between the two classes."
+      ]
+    },
+    {
+      "id": "ml-10-9",
+      "title": "Variance-Preserving Dimensionality Reduction",
+      "type": "fill_blank",
+      "instructions": "Fill in the three-letter acronym for Principal Component Analysis.",
+      "promptText": "____ reduces dimensionality by projecting data onto orthogonal axes that preserve the most variance.",
+      "expectedAnswer": "PCA",
+      "hints": [
+        "Principal Component Analysis."
+      ]
+    }
+  ]
+}

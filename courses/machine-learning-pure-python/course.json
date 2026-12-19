@@ -237,6 +237,12 @@
           "title": "Training a Perceptron: AND Works, XOR Fails",
           "theoryFile": "modules/10-perceptron-and-the-wider-map/02-training-the-perceptron.md",
           "exerciseFile": "modules/10-perceptron-and-the-wider-map/02-training-the-perceptron.ex.json"
+        },
+        {
+          "id": "03-the-wider-map",
+          "title": "Multilayer Networks, SVMs & PCA (Concept Map)",
+          "theoryFile": "modules/10-perceptron-and-the-wider-map/03-the-wider-map.md",
+          "exerciseFile": "modules/10-perceptron-and-the-wider-map/03-the-wider-map.ex.json"
         }
       ]
     }
