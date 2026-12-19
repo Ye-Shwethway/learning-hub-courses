@@ -2,6 +2,17 @@
   "lessonId": "01-dictionary-basics",
   "exercises": [
     {
+      "id": "py-dic-3",
+      "title": "Missing Dictionary Key Method",
+      "type": "fill_blank",
+      "instructions": "Fill in the dictionary method that returns a default value instead of raising `KeyError`.",
+      "promptText": "role = user.____('role', 'guest')",
+      "expectedAnswer": "get",
+      "hints": [
+        "Three-letter method name."
+      ]
+    },
+    {
       "id": "py-dic-1",
       "title": "Safe Lookup with Default",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Map speed strings to increments (1, 2, 3), update `alien['x'] += step`, and return `alien['x']`."
-      ]
-    },
-    {
-      "id": "py-dic-3",
-      "title": "Missing Dictionary Key Method",
-      "type": "fill_blank",
-      "instructions": "Fill in the dictionary method that returns a default value instead of raising `KeyError`.",
-      "promptText": "role = user.____('role', 'guest')",
-      "expectedAnswer": "get",
-      "hints": [
-        "Three-letter method name."
       ]
     }
   ]

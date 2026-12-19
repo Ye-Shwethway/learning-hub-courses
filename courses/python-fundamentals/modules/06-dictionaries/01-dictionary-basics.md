@@ -1,18 +1,41 @@
-# Working with Dictionaries & `get()`
+# Dictionary Basics & Safe Lookups
 
-A **dictionary** maps unique keys to values using curly braces `{key: value}`:
-
-```python
-alien = {"color": "green", "points": 5}
-alien["x_position"] = 0       # add new key-value pair
-alien["color"] = "yellow"     # update existing value
-del alien["points"]           # remove key-value pair
-```
-
-## Safe Lookups with `.get()`
-
-Indexing a missing key (`alien["speed"]`) raises `KeyError`. Use `.get(key, default)` to return a safe fallback instead:
+A **dictionary** (`dict`) stores **key-value pairs** inside `{key: value}` — ideal for structured records like settings or game objects:
 
 ```python
-speed = alien.get("speed", "medium")
+alien = {'x': 10, 'speed': 'fast'}
+alien['x'] = alien['x'] + 3
+print(alien['x'])
 ```
+
+### Trace
+
+1. `alien` maps `'x'` -> `10` and `'speed'` -> `'fast'`.
+2. `alien['x']` is updated from `10` to `13`.
+3. Prints `13`.
+
+<!-- page -->
+
+## Safe Lookups With `.get(key, default)`
+
+Reading a missing key with `config['theme']` crashes with a **`KeyError`**. Calling `config.get('theme', 'light')` safely returns `'light'` when `'theme'` is absent:
+
+```python
+config = {'lang': 'en'}
+print(config.get('lang', 'unset'))
+print(config.get('theme', 'unset'))
+```
+
+### Trace
+
+1. `'lang'` exists -> `config.get('lang', 'unset')` returns `'en'`.
+2. `'theme'` is missing -> `config.get('theme', 'unset')` returns `'unset'` without raising `KeyError`.
+
+> **Watch out:** Using `d[key]` on an uncertain key raises `KeyError`; prefer `d.get(key, fallback)` whenever a key might be missing.
+
+<!-- page -->
+
+## Key Points
+
+- Dictionaries map unique keys to values (`{'k': v}`) and can be updated via `d[k] = new_val` or removed with `del d[k]`.
+- Use `d.get(key, default)` for safe lookups that never raise `KeyError`.
