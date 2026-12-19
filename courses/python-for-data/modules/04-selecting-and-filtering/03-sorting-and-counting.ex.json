@@ -2,6 +2,17 @@
   "lessonId": "03-sorting-and-counting",
   "exercises": [
     {
+      "id": "pfd-srt-3",
+      "title": "Counting Frequency of Each Category",
+      "type": "fill_blank",
+      "instructions": "Fill in the `Series` method that returns frequency counts for every unique value.",
+      "promptText": "freq = df['department'].____()",
+      "expectedAnswer": "value_counts",
+      "hints": [
+        "Two words joined by an underscore."
+      ]
+    },
+    {
       "id": "pfd-srt-1",
       "title": "Top N Products by Revenue",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Call `df[col].nunique()` and `df[col].value_counts()`."
-      ]
-    },
-    {
-      "id": "pfd-srt-3",
-      "title": "Counting Frequency of Each Category",
-      "type": "fill_blank",
-      "instructions": "Fill in the `Series` method that returns frequency counts for every unique value.",
-      "promptText": "freq = df['department'].____()",
-      "expectedAnswer": "value_counts",
-      "hints": [
-        "Two words joined by an underscore."
       ]
     }
   ]
