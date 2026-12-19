@@ -245,6 +245,12 @@
           "title": "All or Nothing",
           "theoryFile": "modules/10-transactions/01-all-or-nothing.md",
           "exerciseFile": "modules/10-transactions/01-all-or-nothing.ex.json"
+        },
+        {
+          "id": "02-commit-and-rollback-in-practice",
+          "title": "COMMIT and ROLLBACK in Practice",
+          "theoryFile": "modules/10-transactions/02-commit-and-rollback-in-practice.md",
+          "exerciseFile": "modules/10-transactions/02-commit-and-rollback-in-practice.ex.json"
         }
       ]
     }
