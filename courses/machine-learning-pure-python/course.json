@@ -45,6 +45,12 @@
           "title": "Min-Max Scaling (0 to 1) by Hand",
           "theoryFile": "modules/02-preparing-data-by-hand/01-min-max-scaling.md",
           "exerciseFile": "modules/02-preparing-data-by-hand/01-min-max-scaling.ex.json"
+        },
+        {
+          "id": "02-standardisation",
+          "title": "Standardisation (z-Scores) by Hand",
+          "theoryFile": "modules/02-preparing-data-by-hand/02-standardisation.md",
+          "exerciseFile": "modules/02-preparing-data-by-hand/02-standardisation.ex.json"
         }
       ]
     }

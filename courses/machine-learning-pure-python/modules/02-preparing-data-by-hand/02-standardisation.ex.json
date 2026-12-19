@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-standardisation",
+  "exercises": [
+    {
+      "id": "ml-02-4",
+      "title": "Mean, Population Std & z-Scores by Hand",
+      "type": "code_runner",
+      "instructions": "Write `standardise(values)` using population standard deviation (`sum((x - mean)**2) / len(values)` and `math.sqrt`). If `std == 0`, return all `0.0`s. Tolerance: `1e-4`.",
+      "starterCode": "import math\n\ndef standardise(values):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.standardise([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])\n# mean=5.0, population std=2.0\ncheck(abs(out[0] - (-1.5)) < 1e-4 and abs(out[-1] - 2.0) < 1e-4, 'z-scores accurate')\ncheck(abs(sum(out)) < 1e-4, 'mean of z-scores is 0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `mean = sum(values) / len(values)` and `std = math.sqrt(sum((v - mean) ** 2 for v in values) / len(values))`."
+      ]
+    },
+    {
+      "id": "ml-02-5",
+      "title": "Fit & Transform Standard Scaler on a Matrix",
+      "type": "code_runner",
+      "instructions": "Write `fit_standard_scaler(X_train)` returning `[(mean_j, std_j), ...]` (population std) for each column, and `transform_standard_scaler(X, stats)` returning standardised rows.",
+      "starterCode": "import math\n\ndef fit_standard_scaler(X_train):\n    return []\n\ndef transform_standard_scaler(X, stats):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX_tr = [[10.0, 100.0], [20.0, 100.0], [30.0, 100.0]]\nstats = solution.fit_standard_scaler(X_tr)\ncheck(abs(stats[0][0] - 20.0) < 1e-4, 'col 0 mean 20')\ncheck(abs(stats[1][1] - 0.0) < 1e-4, 'col 1 constant std 0')\nX_te = [[20.0, 100.0]]\nout = solution.transform_standard_scaler(X_te, stats)\ncheck(abs(out[0][0] - 0.0) < 1e-4 and abs(out[0][1] - 0.0) < 1e-4, 'transformed cleanly')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Guard `0.0 if std == 0 else (val - mean) / std`."
+      ]
+    },
+    {
+      "id": "ml-02-6",
+      "title": "Why Standardisation Handles Outliers Better",
+      "type": "quiz",
+      "instructions": "Choose why standardisation is less distorted by a single extreme outlier than min-max scaling.",
+      "question": "If one training value is 1000x larger than all others, what happens under min-max scaling vs standardisation?",
+      "options": [
+        "Min-max compresses all normal values into a tiny sliver near `0`; standardisation is not hard-bounded to `[0, 1]`.",
+        "Min-max deletes the outlier automatically.",
+        "Standardisation always produces integers.",
+        "Both produce identical numbers."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Min-max divides by `max - min`, which explodes when one value is huge."
+      ]
+    }
+  ]
+}
