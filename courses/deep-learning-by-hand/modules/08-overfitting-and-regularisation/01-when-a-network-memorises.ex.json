@@ -2,6 +2,23 @@
   "lessonId": "01-when-a-network-memorises",
   "exercises": [
     {
+      "id": "dl-08-01-3",
+      "title": "Classic Signature of Overfitting",
+      "type": "quiz",
+      "instructions": "Pick the curve pattern that signals overfitting.",
+      "question": "Which pattern of training vs validation loss indicates that a network is overfitting?",
+      "options": [
+        "Training loss keeps decreasing while validation loss reaches a minimum and begins rising.",
+        "Both training loss and validation loss decrease steadily together.",
+        "Both training loss and validation loss stay flat from epoch 1.",
+        "Validation loss drops to 0 while training loss climbs."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Overfitting means memorising the training set at the expense of unseen validation examples."
+      ]
+    },
+    {
       "id": "dl-08-01-1",
       "title": "Track Generalisation Gap and Best Validation Epoch",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Check both conditions: training loss fell overall, and final validation loss is strictly higher than the best validation loss."
-      ]
-    },
-    {
-      "id": "dl-08-01-3",
-      "title": "Classic Signature of Overfitting",
-      "type": "quiz",
-      "instructions": "Pick the curve pattern that signals overfitting.",
-      "question": "Which pattern of training vs validation loss indicates that a network is overfitting?",
-      "options": [
-        "Training loss keeps decreasing while validation loss reaches a minimum and begins rising.",
-        "Both training loss and validation loss decrease steadily together.",
-        "Both training loss and validation loss stay flat from epoch 1.",
-        "Validation loss drops to 0 while training loss climbs."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Overfitting means memorising the training set at the expense of unseen validation examples."
       ]
     }
   ]
