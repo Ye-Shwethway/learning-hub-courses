@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-if-with-lists",
+  "exercises": [
+    {
+      "id": "py-if-7",
+      "title": "Check New Usernames Case-Insensitively",
+      "type": "code_runner",
+      "instructions": "Write `available_usernames(current_users, new_users)` returning a list of usernames from `new_users` that are **not** already taken in `current_users` (case-insensitive comparison, preserving original casing from `new_users`).",
+      "starterCode": "def available_usernames(current_users, new_users):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.available_usernames(['Admin', 'Ada', 'Bob'], ['ada', 'Cara', 'ADMIN', 'Dan'])\ncheck(out == ['Cara', 'Dan'], 'filters case-insensitively')\ncheck(solution.available_usernames([], ['Solo']) == ['Solo'], 'empty current')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Build `taken = {u.lower() for u in current_users}` (or a list) and keep `u` if `u.lower() not in taken`."
+      ]
+    },
+    {
+      "id": "py-if-8",
+      "title": "Ordinal Number Suffixes",
+      "type": "code_runner",
+      "instructions": "Write `format_ordinals(numbers)` for integers 1..9 returning strings like `['1st', '2nd', '3rd', '4th', ...]`.",
+      "starterCode": "def format_ordinals(numbers):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.format_ordinals([1, 2, 3, 4, 9]) == ['1st', '2nd', '3rd', '4th', '9th'], 'ordinals 1..9')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Handle `1 -> '1st'`, `2 -> '2nd'`, `3 -> '3rd'`, and all others -> `f'{n}th'`."
+      ]
+    },
+    {
+      "id": "py-if-9",
+      "title": "Truthiness of an Empty List",
+      "type": "quiz",
+      "instructions": "Select what `if items:` evaluates to when `items = []`.",
+      "question": "If `items = []`, which branch runs in `if items: ... else: ...`?",
+      "options": [
+        "The `if` branch runs because `items` is defined.",
+        "The `else` branch runs because an empty list is falsy in Python.",
+        "Python raises a `ValueError`.",
+        "Neither branch runs."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Empty collections evaluate to `False` in boolean contexts."
+      ]
+    }
+  ]
+}

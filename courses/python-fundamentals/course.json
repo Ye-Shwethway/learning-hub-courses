@@ -129,6 +129,12 @@
           "title": "if-elif-else Chains & Independent Checks",
           "theoryFile": "modules/05-if-statements/02-if-chains.md",
           "exerciseFile": "modules/05-if-statements/02-if-chains.ex.json"
+        },
+        {
+          "id": "03-if-with-lists",
+          "title": "Using if Statements with Lists",
+          "theoryFile": "modules/05-if-statements/03-if-with-lists.md",
+          "exerciseFile": "modules/05-if-statements/03-if-with-lists.ex.json"
         }
       ]
     }
