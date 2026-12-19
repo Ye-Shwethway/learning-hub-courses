@@ -28,6 +28,12 @@
           "title": "Variables, Types, and Zero Values",
           "theoryFile": "modules/01-getting-started/02-variables-types-and-zero-values.md",
           "exerciseFile": "modules/01-getting-started/02-variables-types-and-zero-values.ex.json"
+        },
+        {
+          "id": "03-constants-and-basic-io",
+          "title": "Constants and Basic I/O",
+          "theoryFile": "modules/01-getting-started/03-constants-and-basic-io.md",
+          "exerciseFile": "modules/01-getting-started/03-constants-and-basic-io.ex.json"
         }
       ]
     }

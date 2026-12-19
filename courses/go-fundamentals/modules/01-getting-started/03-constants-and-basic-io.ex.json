@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-constants-and-basic-io",
+  "exercises": [
+    {
+      "id": "go-01-03-fb1",
+      "type": "fill_blank",
+      "title": "Short variable declaration operator",
+      "instructions": "Fill in Go's two-character operator that declares and initializes a local variable with type inference.",
+      "promptText": "Inside a Go function, you can declare and initialize a variable with type inference using the ____ operator.",
+      "expectedAnswer": ":=",
+      "hints": [
+        "It is a colon followed by an equals sign."
+      ]
+    },
+    {
+      "id": "go-01-03-e1",
+      "type": "code_runner",
+      "title": "Format a server status string",
+      "instructions": "Implement `func formatEndpoint(host string, port int) string` using `fmt.Sprintf` to return `\"https://<host>:<port>\"`.",
+      "starterCode": "package main\n\nimport \"fmt\"\n\nfunc formatEndpoint(host string, port int) string {\n\t_ = fmt.Sprintf\n\treturn \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif formatEndpoint(\"clinic.local\", 443) != \"https://clinic.local:443\" {\n\t\tpanic(\"mismatch\")\n\t}\n\tif formatEndpoint(\"10.0.0.1\", 8443) != \"https://10.0.0.1:8443\" {\n\t\tpanic(\"mismatch 2\")\n\t}\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Return `fmt.Sprintf(\"https://%s:%d\", host, port)`."
+      ]
+    },
+    {
+      "id": "go-01-03-e2",
+      "type": "code_runner",
+      "title": "Print iota weekday constants",
+      "instructions": "Define a `const (...)` block using `iota` with `Mon`, `Tue`, `Wed` (`0`, `1`, `2`) and print:\n`Mon=0 Tue=1 Wed=2`",
+      "starterCode": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Define Mon, Tue, Wed with iota and print Mon=0 Tue=1 Wed=2\n\t_ = fmt.Printf\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Mon=0 Tue=1 Wed=2"
+      },
+      "hints": [
+        "`const ( Mon = iota; Tue; Wed )` and `fmt.Printf(\"Mon=%d Tue=%d Wed=%d\\n\", Mon, Tue, Wed)`."
+      ]
+    }
+  ]
+}
