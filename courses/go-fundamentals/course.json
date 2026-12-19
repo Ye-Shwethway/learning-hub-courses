@@ -22,6 +22,12 @@
           "title": "Hello Go and the Toolchain",
           "theoryFile": "modules/01-getting-started/01-hello-go-and-the-toolchain.md",
           "exerciseFile": "modules/01-getting-started/01-hello-go-and-the-toolchain.ex.json"
+        },
+        {
+          "id": "02-variables-types-and-zero-values",
+          "title": "Variables, Types, and Zero Values",
+          "theoryFile": "modules/01-getting-started/02-variables-types-and-zero-values.md",
+          "exerciseFile": "modules/01-getting-started/02-variables-types-and-zero-values.ex.json"
         }
       ]
     }

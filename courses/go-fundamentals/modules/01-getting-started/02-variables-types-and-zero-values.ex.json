@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-variables-types-and-zero-values",
+  "exercises": [
+    {
+      "id": "go-01-02-q1",
+      "type": "quiz",
+      "title": "Integer division truncation",
+      "instructions": "Evaluate the Go expression carefully.",
+      "question": "What is the value of `float64(9 / 2)` in Go?",
+      "options": [
+        "`4.5`",
+        "Compile error because `9` and `2` are untyped.",
+        "`4.0` (because `9 / 2` performs integer division first, yielding `4`, then converts to `float64`).",
+        "`5.0` (rounded up)."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Evaluate what is inside the parentheses `9 / 2` first."
+      ]
+    },
+    {
+      "id": "go-01-02-e1",
+      "type": "code_runner",
+      "title": "Print Go zero values",
+      "instructions": "Declare `var n int`, `var ready bool`, and `var tag string` without initializers and print:\n`n=0 ready=false tag=\"\"`",
+      "starterCode": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// Declare zero-valued n, ready, tag and print them\n\t_ = fmt.Printf\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "n=0 ready=false tag=\"\""
+      },
+      "hints": [
+        "Use `fmt.Printf(\"n=%d ready=%v tag=%q\\n\", n, ready, tag)`."
+      ]
+    },
+    {
+      "id": "go-01-02-e2",
+      "type": "code_runner",
+      "title": "Compute integer quotient, remainder, and float average",
+      "instructions": "Given `a := 11` and `b := 4`, print:\n`div=2 rem=3 avg=2.75`",
+      "starterCode": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := 11\n\tb := 4\n\t// Print div, rem, and float64 avg to 2 decimal places\n\t_, _ = a, b\n\t_ = fmt.Printf\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "div=2 rem=3 avg=2.75"
+      },
+      "hints": [
+        "Use `float64(a) / float64(b)` with `%.2f`."
+      ]
+    }
+  ]
+}
