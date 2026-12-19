@@ -197,6 +197,12 @@
           "title": "Iterators",
           "theoryFile": "modules/08-collections-and-iteration/02-iterators.md",
           "exerciseFile": "modules/08-collections-and-iteration/02-iterators.ex.json"
+        },
+        {
+          "id": "03-closures",
+          "title": "Closures",
+          "theoryFile": "modules/08-collections-and-iteration/03-closures.md",
+          "exerciseFile": "modules/08-collections-and-iteration/03-closures.ex.json"
         }
       ]
     }

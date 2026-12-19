@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-closures",
+  "exercises": [
+    {
+      "id": "rs-08-03-fb1",
+      "type": "fill_blank",
+      "title": "Forcing ownership capture in a closure",
+      "instructions": "Fill in the keyword placed before a closure's parameter list to force it to take ownership of captured variables.",
+      "promptText": "To force a closure to take ownership of the variables it captures from the surrounding scope, prefix it with the ____ keyword before `|x| ...`.",
+      "expectedAnswer": "move",
+      "hints": [
+        "It is the 4-letter keyword meaning transfer ownership."
+      ]
+    },
+    {
+      "id": "rs-08-03-e1",
+      "type": "code_runner",
+      "title": "Count elements matching a predicate closure",
+      "instructions": "Implement `fn count_where<F>(items: &[i32], pred: F) -> usize where F: Fn(i32) -> bool` returning how many elements satisfy `pred(n)`.",
+      "starterCode": "fn count_where<F>(items: &[i32], pred: F) -> usize\nwhere\n    F: Fn(i32) -> bool,\n{\n    // Count items where pred(*item) is true\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let threshold = 10;\n    let data = [5, 12, 8, 20, 10];\n    let c = count_where(&data, |x| x >= threshold);\n    if c != 3 { panic!(\"expected 3, got {}\", c); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `items.iter().filter(|&&x| pred(x)).count()`."
+      ]
+    },
+    {
+      "id": "rs-08-03-e2",
+      "type": "code_runner",
+      "title": "Apply a mutating closure to transform a Vec",
+      "instructions": "Implement `fn map_with_fnmut<F>(items: &[i32], mut f: F) -> Vec<i32> where F: FnMut(i32) -> i32` that calls `f(x)` on each element in order and collects the results.",
+      "starterCode": "fn map_with_fnmut<F>(items: &[i32], mut f: F) -> Vec<i32>\nwhere\n    F: FnMut(i32) -> i32,\n{\n    // Apply f to each element and return the new Vec\n    Vec::new()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let mut running = 0;\n    let out = map_with_fnmut(&[1, 2, 3], |x| { running += x; running });\n    if out != vec![1, 3, 6] { panic!(\"got {:?}\", out); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Loop `for &x in items { out.push(f(x)); }`."
+      ]
+    }
+  ]
+}
