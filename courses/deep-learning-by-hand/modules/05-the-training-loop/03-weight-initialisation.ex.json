@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-weight-initialisation",
+  "exercises": [
+    {
+      "id": "dl-05-03-1",
+      "title": "Glorot Uniform Weight Matrix",
+      "type": "code_runner",
+      "instructions": "Write `glorot_uniform(fan_in, fan_out, seed=42)` using `random.Random(seed)` to generate a `fan_out x fan_in` matrix of floats drawn from `rng.uniform(-limit, limit)` where `limit = math.sqrt(6.0 / (fan_in + fan_out))`.",
+      "starterCode": "import math\nimport random\n\ndef glorot_uniform(fan_in, fan_out, seed=42):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW = solution.glorot_uniform(4, 3, seed=42)\ncheck(len(W) == 3 and all(len(r) == 4 for r in W), 'shape 3x4')\nlimit = math.sqrt(6.0 / 7.0)\nflat = [v for r in W for v in r]\ncheck(all(-limit <= v <= limit for v in flat), 'within Glorot bounds')\ncheck(len(set(flat)) == 12, 'all distinct (symmetry broken)')\ncheck(W == solution.glorot_uniform(4, 3, seed=42), 'deterministic for same seed')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Create `rng = random.Random(seed)` and build `[[rng.uniform(-limit, limit) for _ in range(fan_in)] for _ in range(fan_out)]`."
+      ]
+    },
+    {
+      "id": "dl-05-03-2",
+      "title": "Observe Zero-Init Symmetry",
+      "type": "code_runner",
+      "instructions": "Write `hidden_rows_identical_after_step(W1_init)` that runs 1 batch step on `xs=[[0.0,1.0],[1.0,0.0]]`, `ys=[1.0,1.0]` with `b1=[0.0,0.0]`, `W2=[[0.5,0.5]]`, `b2=[0.0]`, `lr=0.5`, and returns `True` if the two updated hidden weight rows `W1[0]` and `W1[1]` are equal within `1e-12`.",
+      "starterCode": "import math\n\ndef hidden_rows_identical_after_step(W1_init):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.hidden_rows_identical_after_step([[0.0, 0.0], [0.0, 0.0]]) is True, 'zero init stays symmetric')\ncheck(solution.hidden_rows_identical_after_step([[0.3, -0.2], [-0.4, 0.5]]) is False, 'random init breaks symmetry')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Run one standard sigmoid 2-layer backprop step, then compare `all(abs(a - b) < 1e-12 for a, b in zip(nW1[0], nW1[1]))`."
+      ]
+    },
+    {
+      "id": "dl-05-03-3",
+      "title": "The Zero-Initialisation Trap",
+      "type": "quiz",
+      "instructions": "Select what happens when all weights in a hidden layer start at `0.0`.",
+      "question": "Why shouldn't you initialise all weights of a multi-neuron hidden layer to `0.0`?",
+      "options": [
+        "All hidden neurons get identical gradients and remain identical copies of each other.",
+        "Python raises a ZeroDivisionError during the forward pass.",
+        "Sigmoid cannot accept `z = 0`.",
+        "Biases become impossible to update."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Identical weights produce identical activations and identical gradients on every step."
+      ]
+    }
+  ]
+}

@@ -123,6 +123,12 @@
           "title": "Epochs and the Learning Rate",
           "theoryFile": "modules/05-the-training-loop/02-epochs-and-the-learning-rate.md",
           "exerciseFile": "modules/05-the-training-loop/02-epochs-and-the-learning-rate.ex.json"
+        },
+        {
+          "id": "03-weight-initialisation",
+          "title": "Weight Initialisation",
+          "theoryFile": "modules/05-the-training-loop/03-weight-initialisation.md",
+          "exerciseFile": "modules/05-the-training-loop/03-weight-initialisation.ex.json"
         }
       ]
     }
