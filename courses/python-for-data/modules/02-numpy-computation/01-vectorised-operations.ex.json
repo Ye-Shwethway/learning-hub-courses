@@ -2,6 +2,17 @@
   "lessonId": "01-vectorised-operations",
   "exercises": [
     {
+      "id": "pfd-vec-3",
+      "title": "Clamping Values to a Range",
+      "type": "fill_blank",
+      "instructions": "Fill in the NumPy function that limits array values between a minimum and maximum bound.",
+      "promptText": "bounded = np.____(scores, 0, 100)",
+      "expectedAnswer": "clip",
+      "hints": [
+        "Four-letter verb meaning to trim/bound values."
+      ]
+    },
+    {
       "id": "pfd-vec-1",
       "title": "Celsius to Fahrenheit Vectorised",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Subtract `a - b`, square with `** 2`, sum with `np.sum`, take `np.sqrt`, and round to 2 decimals."
-      ]
-    },
-    {
-      "id": "pfd-vec-3",
-      "title": "Clamping Values to a Range",
-      "type": "fill_blank",
-      "instructions": "Fill in the NumPy function that limits array values between a minimum and maximum bound.",
-      "promptText": "bounded = np.____(scores, 0, 100)",
-      "expectedAnswer": "clip",
-      "hints": [
-        "Four-letter verb meaning to trim/bound values."
       ]
     }
   ]
