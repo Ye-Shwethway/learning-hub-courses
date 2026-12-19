@@ -2,6 +2,17 @@
   "lessonId": "01-series-basics",
   "exercises": [
     {
+      "id": "pfd-ser-3",
+      "title": "Finding the Label of the Maximum Value",
+      "type": "fill_blank",
+      "instructions": "Fill in the `Series` method that returns the index label of the maximum value.",
+      "promptText": "top_day = sales_series.____()",
+      "expectedAnswer": "idxmax",
+      "hints": [
+        "Combines `idx` and `max`."
+      ]
+    },
+    {
       "id": "pfd-ser-1",
       "title": "Create a Labelled Sales Series & Compute Summary",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Use `.add(warehouse_b, fill_value=0)` so missing keys default to 0 instead of NaN."
-      ]
-    },
-    {
-      "id": "pfd-ser-3",
-      "title": "Finding the Label of the Maximum Value",
-      "type": "fill_blank",
-      "instructions": "Fill in the `Series` method that returns the index label of the maximum value.",
-      "promptText": "top_day = sales_series.____()",
-      "expectedAnswer": "idxmax",
-      "hints": [
-        "Combines `idx` and `max`."
       ]
     }
   ]
