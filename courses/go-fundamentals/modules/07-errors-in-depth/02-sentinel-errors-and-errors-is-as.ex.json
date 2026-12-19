@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-sentinel-errors-and-errors-is-as",
+  "exercises": [
+    {
+      "id": "go-07-02-q1",
+      "type": "quiz",
+      "title": "Checking wrapped sentinel errors",
+      "instructions": "Choose the reliable way to test if a wrapped error contains `ErrNotFound`.",
+      "question": "Why does `errors.Is(err, ErrNotFound)` succeed where `err == ErrNotFound` fails?",
+      "options": [
+        "`errors.Is` compares only the first word of the error message.",
+        "`errors.Is` walks the wrapped error chain (`%w`), whereas `==` only compares the outermost wrapper.",
+        "`==` cannot be used on `error` values in Go.",
+        "`errors.Is` mutates `err` to equal `ErrNotFound`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`errors.Is` repeatedly unwraps the error chain."
+      ]
+    },
+    {
+      "id": "go-07-02-e1",
+      "type": "code_runner",
+      "title": "Return wrapped ErrNotFound on missing key",
+      "instructions": "Given `var ErrNotFound = errors.New(\"not found\")`, implement `func fetchUser(users map[int]string, id int) (string, error)` returning `fmt.Errorf(\"user %d: %w\", id, ErrNotFound)` if `id` is missing.",
+      "starterCode": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nvar ErrNotFound = errors.New(\"not found\")\n\nfunc fetchUser(users map[int]string, id int) (string, error) {\n\t_ = fmt.Errorf\n\treturn \"\", nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\nfunc main() {\n\tu := map[int]string{1: \"Ada\"}\n\tname, err := fetchUser(u, 1)\n\tif err != nil || name != \"Ada\" { panic(\"found\") }\n\t_, err = fetchUser(u, 99)\n\tif !errors.Is(err, ErrNotFound) { panic(\"must wrap ErrNotFound\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`if name, ok := users[id]; ok { return name, nil }; return \"\", fmt.Errorf(\"user %d: %w\", id, ErrNotFound)`"
+      ]
+    },
+    {
+      "id": "go-07-02-e2",
+      "type": "code_runner",
+      "title": "Define a custom CodeError and check with errors.As",
+      "instructions": "Define `type CodeError struct { Code int; Msg string }` implementing `func (e *CodeError) Error() string` (`fmt.Sprintf(\"%d: %s\", e.Code, e.Msg)`) and implement `func checkStatus(code int) error` returning `nil` for `200..299` and a wrapped `&CodeError{Code: code, Msg: \"http failure\"}` otherwise.",
+      "starterCode": "package main\n\nimport \"fmt\"\n\ntype CodeError struct {\n\tCode int\n\tMsg  string\n}\n\n// Implement Error() string and checkStatus(code int) error\nfunc checkStatus(code int) error {\n\t_ = fmt.Sprintf\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\nfunc main() {\n\tif checkStatus(200) != nil { panic(\"200\") }\n\terr := checkStatus(503)\n\tvar ce *CodeError\n\tif !errors.As(err, &ce) || ce.Code != 503 { panic(\"503\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`return fmt.Errorf(\"request failed: %w\", &CodeError{Code: code, Msg: \"http failure\"})`"
+      ]
+    }
+  ]
+}
