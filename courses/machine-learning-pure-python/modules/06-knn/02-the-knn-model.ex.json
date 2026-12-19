@@ -2,6 +2,23 @@
   "lessonId": "02-the-knn-model",
   "exercises": [
     {
+      "id": "ml-06-6",
+      "title": "Choosing k in k-NN",
+      "type": "quiz",
+      "instructions": "Choose what happens when `k = 1` on noisy training data.",
+      "question": "Why does `k = 1` often overfit on noisy datasets?",
+      "options": [
+        "It memorizes every single noisy training point and creates jagged decision boundaries.",
+        "It ignores all training labels.",
+        "It always predicts the global average.",
+        "It cannot run on more than 10 rows."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "With 1 neighbour, a single mislabelled point flips the prediction around it."
+      ]
+    },
+    {
       "id": "ml-06-4",
       "title": "k-NN Classifier with Deterministic Tie-Break",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Average `[y_train[i] for i in nearest_indices]`."
-      ]
-    },
-    {
-      "id": "ml-06-6",
-      "title": "Choosing k in k-NN",
-      "type": "quiz",
-      "instructions": "Choose what happens when `k = 1` on noisy training data.",
-      "question": "Why does `k = 1` often overfit on noisy datasets?",
-      "options": [
-        "It memorizes every single noisy training point and creates jagged decision boundaries.",
-        "It ignores all training labels.",
-        "It always predicts the global average.",
-        "It cannot run on more than 10 rows."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "With 1 neighbour, a single mislabelled point flips the prediction around it."
       ]
     }
   ]
