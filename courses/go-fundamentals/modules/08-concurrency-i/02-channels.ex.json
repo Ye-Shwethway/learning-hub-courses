@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-channels",
+  "exercises": [
+    {
+      "id": "go-08-02-q1",
+      "type": "quiz",
+      "title": "Preventing a goroutine leak on a blocked send",
+      "instructions": "Identify why an unbuffered channel can leak a goroutine on early return.",
+      "question": "A goroutine computes a value and executes `ch <- val` on an unbuffered `ch := make(chan int)`, but the caller returns early without reading `ch`. What happens to that goroutine?",
+      "options": [
+        "The garbage collector immediately terminates the goroutine.",
+        "`ch <- val` drops `val` and the goroutine exits cleanly.",
+        "Go panics with a deadlock error even if other goroutines are running.",
+        "The goroutine blocks forever on `ch <- val`, leaking its stack and memory until the process exits."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "An unbuffered send cannot proceed without a matching receiver."
+      ]
+    },
+    {
+      "id": "go-08-02-e1",
+      "type": "code_runner",
+      "title": "Compute a value in a goroutine and return via channel",
+      "instructions": "Implement `func asyncDouble(n int) <-chan int` that creates a channel `ch := make(chan int, 1)`, launches a goroutine to send `n * 2` on `ch`, and returns `ch`.",
+      "starterCode": "package main\n\nfunc asyncDouble(n int) <-chan int {\n\t// Create channel, spawn goroutine sending n*2, return channel\n\tch := make(chan int, 1)\n\tch <- 0\n\treturn ch\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tch := asyncDouble(21)\n\tif got := <-ch; got != 42 { panic(fmt.Sprintf(\"got %d\", got)) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`ch := make(chan int, 1); go func() { ch <- n * 2 }(); return ch`"
+      ]
+    },
+    {
+      "id": "go-08-02-e2",
+      "type": "code_runner",
+      "title": "Split-sum a slice across two goroutines",
+      "instructions": "Implement `func splitSum(nums []int) int` that sums `nums[:mid]` and `nums[mid:]` in two goroutines sending to a channel and returns the combined sum.",
+      "starterCode": "package main\n\nfunc splitSum(nums []int) int {\n\t// Sum both halves concurrently using goroutines and a channel\n\treturn 0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif splitSum([]int{1, 2, 3, 4, 5, 6}) != 21 { panic(\"21\") }\n\tif splitSum([]int{10}) != 10 { panic(\"10\") }\n\tif splitSum(nil) != 0 { panic(\"nil\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Launch two goroutines sending their partial sums to `ch := make(chan int, 2)` and return `<-ch + <-ch`."
+      ]
+    }
+  ]
+}

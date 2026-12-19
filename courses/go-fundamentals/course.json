@@ -190,6 +190,12 @@
           "title": "Goroutines",
           "theoryFile": "modules/08-concurrency-i/01-goroutines.md",
           "exerciseFile": "modules/08-concurrency-i/01-goroutines.ex.json"
+        },
+        {
+          "id": "02-channels",
+          "title": "Channels",
+          "theoryFile": "modules/08-concurrency-i/02-channels.md",
+          "exerciseFile": "modules/08-concurrency-i/02-channels.ex.json"
         }
       ]
     }
