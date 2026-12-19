@@ -155,6 +155,12 @@
           "title": "LEFT JOIN",
           "theoryFile": "modules/06-joins/03-left-join.md",
           "exerciseFile": "modules/06-joins/03-left-join.ex.json"
+        },
+        {
+          "id": "04-joining-three-tables",
+          "title": "Joining Three Tables",
+          "theoryFile": "modules/06-joins/04-joining-three-tables.md",
+          "exerciseFile": "modules/06-joins/04-joining-three-tables.ex.json"
         }
       ]
     }
