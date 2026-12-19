@@ -2,6 +2,23 @@
   "lessonId": "01-create-table-and-types",
   "exercises": [
     {
+      "id": "sql-09-01-3",
+      "title": "SQLite Storage Classes",
+      "type": "quiz",
+      "instructions": "Select the three core column types we use in SQLite schemas.",
+      "question": "Which set of types maps cleanly onto SQLite's native numeric and text storage classes?",
+      "options": [
+        "`VARCHAR2`, `NUMBER`, and `CLOB`",
+        "`BOOL`, `CHAR(1)`, and `DATETIME` only",
+        "`LIST`, `DICT`, and `TUPLE`",
+        "`INTEGER`, `REAL`, and `TEXT`"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "SQLite stores values natively as `INTEGER`, `REAL`, `TEXT`, `BLOB`, or `NULL`."
+      ]
+    },
+    {
       "id": "sql-09-01-1",
       "title": "Create a Suppliers Table and Insert Two Rows",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `REAL` for floating-point percentages and `TEXT` for the discount code."
-      ]
-    },
-    {
-      "id": "sql-09-01-3",
-      "title": "SQLite Storage Classes",
-      "type": "quiz",
-      "instructions": "Select the three core column types we use in SQLite schemas.",
-      "question": "Which set of types maps cleanly onto SQLite's native numeric and text storage classes?",
-      "options": [
-        "`INTEGER`, `REAL`, and `TEXT`",
-        "`VARCHAR2`, `NUMBER`, and `CLOB`",
-        "`BOOL`, `CHAR(1)`, and `DATETIME` only",
-        "`LIST`, `DICT`, and `TUPLE`"
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "SQLite stores values natively as `INTEGER`, `REAL`, `TEXT`, `BLOB`, or `NULL`."
       ]
     }
   ]
