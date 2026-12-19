@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-secure-a-small-network-design",
+  "exercises": [
+    {
+      "id": "ns-10-02-1",
+      "type": "quiz",
+      "title": "Hardening a Hospital Router + VPS Deployment",
+      "instructions": "Choose the best answer.",
+      "question": "Which combination represents a properly hardened small hospital + VPS baseline?",
+      "options": [
+        "Plain HTTP login + port 5432 open to `0.0.0.0/0` + plain SHA-256 passwords.",
+        "Moving SSH to port 2222 with default password `admin`.",
+        "Putting Guest Wi-Fi and Clinical IoT on the same flat `/24` subnet.",
+        "HTTPS login + only port `443` public (SSH/DB via VPN or `127.0.0.1`) + distinct router admin & Wi-Fi passwords + salted PBKDF2 password hashes."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Defence in depth pairs HTTPS, minimal public ports, segmented zones, unique admin passwords, and slow salted password hashes."
+      ]
+    },
+    {
+      "id": "ns-10-02-2",
+      "type": "code_runner",
+      "title": "Full Deployment Hardening Checker",
+      "instructions": "Write `audit_deployment(cfg)` checking: `'plaintext_login'` (not `https://`), `'exposed_port'` (any rule in `cfg['firewall']` with `source=='0.0.0.0/0'` and `port not in (80, 443)`), `'weak_router_admin'` (`router_admin_pw == wifi_pw` or in `('admin','password','123456')`), `'weak_password_hash'` (not starting with `('pbkdf2_sha256$','scrypt$','argon2')`). Return the list of triggered issue codes in that order.",
+      "starterCode": "def audit_deployment(cfg):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ngood = {\"login_url\": \"https://c.org/login\", \"firewall\": [{\"port\": 443, \"source\": \"0.0.0.0/0\"}], \"router_admin_pw\": \"Adm!99\", \"wifi_pw\": \"Wifi!88\", \"pw_hash_sample\": \"pbkdf2_sha256$200000$aa$bb\"}\ncheck(solution.audit_deployment(good) == [], \"hardened passes cleanly\")\nbad = {\"login_url\": \"http://c.org/login\", \"firewall\": [{\"port\": 5432, \"source\": \"0.0.0.0/0\"}], \"router_admin_pw\": \"Wifi!88\", \"wifi_pw\": \"Wifi!88\", \"pw_hash_sample\": \"raw\"}\ncheck(solution.audit_deployment(bad) == [\"plaintext_login\", \"exposed_port\", \"weak_router_admin\", \"weak_password_hash\"], \"catches all 4\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Check each of the 4 conditions in order and append its code to `issues`."
+      ]
+    },
+    {
+      "id": "ns-10-02-3",
+      "type": "code_runner",
+      "title": "Verify Cookie & TLS Together",
+      "instructions": "Write `web_transport_ok(url, cookie_header, cert_valid)` returning `True` only when `url.startswith('https://')`, `cert_valid is True`, and `cookie_header` (parsed with `SimpleCookie`) has `httponly`, `secure`, and `samesite` set.",
+      "starterCode": "from http.cookies import SimpleCookie\n\ndef web_transport_ok(url, cookie_header, cert_valid):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.web_transport_ok(\"https://c.org\", \"sid=1; HttpOnly; Secure; SameSite=Lax\", True) is True, \"all ok\")\ncheck(solution.web_transport_ok(\"https://c.org\", \"sid=1; HttpOnly; Secure; SameSite=Lax\", False) is False, \"bad cert\")\ncheck(solution.web_transport_ok(\"https://c.org\", \"sid=1; Secure\", True) is False, \"missing flags\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Verify `url.startswith('https://')`, `cert_valid`, and all 3 `SimpleCookie` flags."
+      ]
+    }
+  ]
+}

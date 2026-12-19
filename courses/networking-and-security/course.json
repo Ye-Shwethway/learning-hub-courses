@@ -237,6 +237,12 @@
           "title": "Capstone Part 1: Reading a Hospital & VPS Topology",
           "theoryFile": "modules/10-capstone/01-read-a-network-scenario.md",
           "exerciseFile": "modules/10-capstone/01-read-a-network-scenario.ex.json"
+        },
+        {
+          "id": "02-secure-a-small-network-design",
+          "title": "Capstone Part 2: Auditing Controls & Hardening",
+          "theoryFile": "modules/10-capstone/02-secure-a-small-network-design.md",
+          "exerciseFile": "modules/10-capstone/02-secure-a-small-network-design.ex.json"
         }
       ]
     }
