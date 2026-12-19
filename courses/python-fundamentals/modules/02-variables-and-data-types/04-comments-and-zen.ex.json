@@ -2,6 +2,17 @@
   "lessonId": "04-comments-and-zen",
   "exercises": [
     {
+      "id": "py-zen-2",
+      "title": "Python Comment Symbol",
+      "type": "fill_blank",
+      "instructions": "Fill in the character that starts a comment in Python.",
+      "promptText": "____ Calculate the monthly average",
+      "expectedAnswer": "#",
+      "hints": [
+        "Unlike C or Dart's `//`, Python uses a single symbol."
+      ]
+    },
+    {
       "id": "py-zen-1",
       "title": "Silence Debug Lines with Comments",
       "type": "code_runner",
@@ -16,29 +27,18 @@
       ]
     },
     {
-      "id": "py-zen-2",
-      "title": "Python Comment Symbol",
-      "type": "fill_blank",
-      "instructions": "Fill in the character that starts a comment in Python.",
-      "promptText": "____ Calculate the monthly average",
-      "expectedAnswer": "#",
-      "hints": [
-        "Unlike C or Dart's `//`, Python uses a single symbol."
-      ]
-    },
-    {
       "id": "py-zen-3",
       "title": "Zen of Python Principle",
       "type": "quiz",
       "instructions": "Pick the guiding principle emphasized by the Zen of Python.",
       "question": "Which statement reflects Python's core design philosophy?",
       "options": [
-        "Clever one-liners are always better than readable code.",
         "Simple is better than complex, and readability counts.",
+        "Clever one-liners are always better than readable code.",
         "Comments should repeat every line of code verbatim.",
         "Constants must be declared with a `const` keyword."
       ],
-      "correctIndex": 1,
+      "correctIndex": 0,
       "hints": [
         "Python prizes clarity and simplicity."
       ]
