@@ -2,6 +2,23 @@
   "lessonId": "02-subqueries-in-from",
   "exercises": [
     {
+      "id": "sql-07-02-3",
+      "title": "When Derived Tables Are Essential",
+      "type": "quiz",
+      "instructions": "Pick the task that genuinely needs a derived table (or CTE).",
+      "question": "Why can't you write `SELECT MAX(AVG(price)) FROM items GROUP BY department_id;` directly?",
+      "options": [
+        "SQL does not allow nesting one aggregate function directly inside another; you compute the inner `AVG` in a derived table first, then take `MAX` in the outer query.",
+        "SQLite does not support `MAX` on floats.",
+        "`AVG` cannot be used with `GROUP BY`.",
+        "`MAX` only works on text columns."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Two-stage aggregation requires an inner grouped table and an outer aggregate."
+      ]
+    },
+    {
       "id": "sql-07-02-1",
       "title": "Filter a Derived Sales Summary Table",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Inner query: `SELECT department_id, AVG(price) AS avg_price FROM items WHERE department_id IS NOT NULL GROUP BY department_id`; outer query: `SELECT MAX(avg_price) FROM (...)`."
-      ]
-    },
-    {
-      "id": "sql-07-02-3",
-      "title": "When Derived Tables Are Essential",
-      "type": "quiz",
-      "instructions": "Pick the task that genuinely needs a derived table (or CTE).",
-      "question": "Why can't you write `SELECT MAX(AVG(price)) FROM items GROUP BY department_id;` directly?",
-      "options": [
-        "SQL does not allow nesting one aggregate function directly inside another; you compute the inner `AVG` in a derived table first, then take `MAX` in the outer query.",
-        "SQLite does not support `MAX` on floats.",
-        "`AVG` cannot be used with `GROUP BY`.",
-        "`MAX` only works on text columns."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Two-stage aggregation requires an inner grouped table and an outer aggregate."
       ]
     }
   ]
