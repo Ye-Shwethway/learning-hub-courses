@@ -227,6 +227,12 @@
           "title": "Constraints",
           "theoryFile": "modules/09-creating-tables/02-constraints.md",
           "exerciseFile": "modules/09-creating-tables/02-constraints.ex.json"
+        },
+        {
+          "id": "03-alter-and-drop",
+          "title": "ALTER TABLE and DROP TABLE",
+          "theoryFile": "modules/09-creating-tables/03-alter-and-drop.md",
+          "exerciseFile": "modules/09-creating-tables/03-alter-and-drop.ex.json"
         }
       ]
     }
