@@ -201,6 +201,12 @@
           "title": "Capstone Part 2: Filter, Group & Summarise",
           "theoryFile": "modules/08-capstone-data-project/02-summarise-the-records.md",
           "exerciseFile": "modules/08-capstone-data-project/02-summarise-the-records.ex.json"
+        },
+        {
+          "id": "03-chart-the-summary",
+          "title": "Capstone Part 3: Chart & Report the Summary",
+          "theoryFile": "modules/08-capstone-data-project/03-chart-the-summary.md",
+          "exerciseFile": "modules/08-capstone-data-project/03-chart-the-summary.ex.json"
         }
       ]
     }

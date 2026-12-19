@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-chart-the-summary",
+  "exercises": [
+    {
+      "id": "pfd-cap-7",
+      "title": "Plot Branch Revenue Summary Bar Chart",
+      "type": "code_runner",
+      "instructions": "Write `plot_branch_summary(summary_df, out_png)` that plots a bar chart (`ax.bar(summary_df['branch'], summary_df['total_revenue'])`), sets title `'Revenue by Branch'`, xlabel `'Branch'`, ylabel `'Revenue (USD)'`, saves to `out_png`, and returns `(fig, ax)`.",
+      "starterCode": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef plot_branch_summary(summary_df, out_png):\n    return (None, None)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfrom pathlib import Path\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ns = pd.DataFrame({'branch': ['North', 'South', 'East'], 'total_revenue': [120.0, 95.0, 60.0]})\nfig, ax = solution.plot_branch_summary(s, 'branch_rev.png')\ncheck(len(ax.patches) == 3, '3 bars')\ncheck([round(p.get_height(), 1) for p in ax.patches] == [120.0, 95.0, 60.0], 'heights match')\ncheck(ax.get_title() == 'Revenue by Branch', 'title set')\ncheck(Path('branch_rev.png').exists() and Path('branch_rev.png').stat().st_size > 0, 'png written')\nplt.close(fig)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Create `fig, ax = plt.subplots()`, plot `ax.bar(...)`, set title/xlabel/ylabel, call `fig.savefig(out_png)`."
+      ]
+    },
+    {
+      "id": "pfd-cap-8",
+      "title": "Print Executive One-Line Metrics",
+      "type": "code_runner",
+      "instructions": "Given the fictional branch totals `North: 150.5`, `South: 99.5`, compute total revenue and top branch using pandas and print exactly:\n`Top branch: North`\n`Total revenue: 250.00`",
+      "starterCode": "import pandas as pd\n\nsummary = pd.DataFrame({'branch': ['North', 'South'], 'total_revenue': [150.5, 99.5]})\n# Print Top branch and Total revenue formatted to 2 decimal places\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Top branch: North\nTotal revenue: 250.00"
+      },
+      "hints": [
+        "Use `top = summary.sort_values('total_revenue', ascending=False).iloc[0]['branch']` and `f\"{summary['total_revenue'].sum():.2f}\"`."
+      ]
+    },
+    {
+      "id": "pfd-cap-9",
+      "title": "End-to-End Data Pipeline Sequence",
+      "type": "quiz",
+      "instructions": "Select the standard order of stages in a reproducible data analysis script.",
+      "question": "What is the safest, most reproducible order of steps for analysing a raw CSV file?",
+      "options": [
+        "Plot first → group → drop missing values → load CSV",
+        "Load CSV → inspect & clean types/missing/duplicates → filter & group → plot & save",
+        "Edit the raw CSV by hand in Notepad every time",
+        "Call `plt.show()` before loading the data"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Clean data before aggregating, and aggregate before plotting."
+      ]
+    }
+  ]
+}
