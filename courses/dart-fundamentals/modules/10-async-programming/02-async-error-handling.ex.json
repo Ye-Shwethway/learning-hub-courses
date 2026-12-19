@@ -2,6 +2,23 @@
   "lessonId": "02-async-error-handling",
   "exercises": [
     {
+      "id": "aerr-quiz-1",
+      "title": "Step 3: Concurrency vs Parallelism in Dart",
+      "type": "quiz",
+      "instructions": "Recall how Dart's single-isolate event loop handles `Future`s.",
+      "question": "How does Dart schedule asynchronous `Future` tasks on the main isolate?",
+      "options": [
+        "Concurrently on a single thread using an event loop with microtask and event queues.",
+        "By spawning a new OS thread for every await call.",
+        "By blocking the thread until every network call completes.",
+        "By executing all futures in random order simultaneously."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Dart uses a single-threaded event loop per isolate for async concurrency."
+      ]
+    },
+    {
       "id": "aerr-ex-1",
       "title": "Step 1: Recover with Fallback",
       "type": "code_runner",
@@ -28,23 +45,6 @@
       "hints": [
         "final values = await Future.wait(tasks);",
         "return values.fold<int>(0, (acc, n) => acc + n);"
-      ]
-    },
-    {
-      "id": "aerr-quiz-1",
-      "title": "Step 3: Concurrency vs Parallelism in Dart",
-      "type": "quiz",
-      "instructions": "Recall how Dart's single-isolate event loop handles `Future`s.",
-      "question": "How does Dart schedule asynchronous `Future` tasks on the main isolate?",
-      "options": [
-        "By spawning a new OS thread for every await call.",
-        "Concurrently on a single thread using an event loop with microtask and event queues.",
-        "By blocking the thread until every network call completes.",
-        "By executing all futures in random order simultaneously."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Dart uses a single-threaded event loop per isolate for async concurrency."
       ]
     }
   ]
