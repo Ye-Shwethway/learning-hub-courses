@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-structs-and-construction",
+  "exercises": [
+    {
+      "id": "rs-05-01-q1",
+      "type": "quiz",
+      "title": "Struct update syntax and ownership",
+      "instructions": "Predict what happens when `..s1` pulls a `String` field from `s1`.",
+      "question": "If `User` has `name: String` and `age: u32`, and you write `let u2 = User { age: 30, ..u1 };`, what happens to `u1`?",
+      "options": [
+        "`u1.name` is moved into `u2`, so `u1` can no longer be used as a whole.",
+        "`u1.name` is automatically cloned so both `u1` and `u2` remain fully valid.",
+        "It fails to compile because structs cannot contain `String` fields.",
+        "`u2` borrows `u1.name` as a `&str`."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`String` is not `Copy`, so `..u1` moves it."
+      ]
+    },
+    {
+      "id": "rs-05-01-e1",
+      "type": "code_runner",
+      "title": "Define a Book struct and constructor function",
+      "instructions": "Define `#[derive(Debug, PartialEq)] struct Book { title: String, pages: u32 }` and implement `fn make_book(title: &str, pages: u32) -> Book`.",
+      "starterCode": "#[derive(Debug, PartialEq)]\nstruct Book {\n    title: String,\n    pages: u32,\n}\n\nfn make_book(title: &str, pages: u32) -> Book {\n    // Construct and return a Book\n    Book { title: String::new(), pages: 0 }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let b = make_book(\"The Rust Book\", 550);\n    if b.title != \"The Rust Book\" || b.pages != 550 { panic!(\"got {:?}\", b); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Convert `title` with `title.to_string()` inside `Book { title: title.to_string(), pages }`."
+      ]
+    },
+    {
+      "id": "rs-05-01-e2",
+      "type": "code_runner",
+      "title": "Compute distance with a Point struct",
+      "instructions": "Given `struct Point { x: f64, y: f64 }`, implement `fn dist_from_origin(p: &Point) -> f64` returning `(p.x * p.x + p.y * p.y).sqrt()`.",
+      "starterCode": "struct Point {\n    x: f64,\n    y: f64,\n}\n\nfn dist_from_origin(p: &Point) -> f64 {\n    // Return Euclidean distance from (0, 0)\n    0.0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let p = Point { x: 3.0, y: 4.0 };\n    let d = dist_from_origin(&p);\n    if (d - 5.0).abs() > 1e-9 { panic!(\"expected 5.0, got {}\", d); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Return `(p.x * p.x + p.y * p.y).sqrt()`."
+      ]
+    }
+  ]
+}

@@ -109,6 +109,18 @@
           "exerciseFile": "modules/04-ownership-ii/03-putting-ownership-together.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-structs-and-methods",
+      "title": "Structs & Methods",
+      "lessons": [
+        {
+          "id": "01-structs-and-construction",
+          "title": "Structs and Construction",
+          "theoryFile": "modules/05-structs-and-methods/01-structs-and-construction.md",
+          "exerciseFile": "modules/05-structs-and-methods/01-structs-and-construction.ex.json"
+        }
+      ]
     }
   ]
 }
