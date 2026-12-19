@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-clean-the-records",
+  "exercises": [
+    {
+      "id": "pfd-cap-1",
+      "title": "Clean Fictional Shop Ledger CSV",
+      "type": "code_runner",
+      "instructions": "Write `clean_shop_csv(csv_text)` that writes `csv_text` to `'raw_shop.csv'`, loads it with `pd.read_csv`, strips & title-cases `'branch'` and `'item'`, removes `'$'` from `'unit_price'` and coerces `'units'` and `'unit_price'` via `pd.to_numeric(..., errors='coerce')`, drops rows with missing `'branch'`, `'units'`, or `'unit_price'`, deduplicates by `'tx_id'` (`keep='first'`), resets index (`drop=True`), and returns the cleaned DataFrame.",
+      "starterCode": "from pathlib import Path\nimport pandas as pd\n\ndef clean_shop_csv(csv_text):\n    return pd.DataFrame()\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nraw = (\n    'tx_id,branch,item,units,unit_price\\n'\n    '1, north , pen ,4,$2.50\\n'\n    '2,SOUTH,notebook,2,$5.00\\n'\n    '1,north,pen,4,$2.50\\n'\n    '3,,pen,5,$2.50\\n'\n    '4,north,ink,bad,$3.00\\n'\n)\ndf = solution.clean_shop_csv(raw)\ncheck(len(df) == 2, 'kept 2 valid unique rows')\ncheck(df['branch'].tolist() == ['North', 'South'], 'cleaned branch strings')\ncheck([round(float(x), 2) for x in df['unit_price']] == [2.5, 5.0], 'parsed prices')\ncheck(list(df.index) == [0, 1], 'clean index')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Strip/title strings with `.str.strip().str.title()`, strip `'$'` with `.str.replace('$', '', regex=False)`, then `pd.to_numeric(..., errors='coerce')`, `dropna`, `drop_duplicates`, `reset_index(drop=True)`."
+      ]
+    },
+    {
+      "id": "pfd-cap-2",
+      "title": "Add Computed Revenue Column",
+      "type": "code_runner",
+      "instructions": "Write `add_line_revenue(df)` that returns a copy of `df` with a new `'revenue'` column equal to `(df['units'] * df['unit_price']).round(2)`.",
+      "starterCode": "import pandas as pd\n\ndef add_line_revenue(df):\n    return df\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'units': [4, 2], 'unit_price': [2.5, 5.0]})\nout = solution.add_line_revenue(df)\ncheck('revenue' in out.columns and out['revenue'].tolist() == [10.0, 10.0], 'revenue computed')\ncheck('revenue' not in df.columns, 'original untouched')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`out = df.copy(); out['revenue'] = (out['units'] * out['unit_price']).round(2)`."
+      ]
+    },
+    {
+      "id": "pfd-cap-3",
+      "title": "Order of Cleaning Operations",
+      "type": "quiz",
+      "instructions": "Pick why string normalization (`strip().title()`) should happen BEFORE `groupby('branch')`.",
+      "question": "Why should you run `.str.strip().str.title()` on a category column before calling `.groupby()`?",
+      "options": [
+        "Otherwise `' north '`, `'North'`, and `'NORTH'` will be split into three separate groups.",
+        "`groupby()` only accepts uppercase strings.",
+        "`.str.title()` sorts the DataFrame automatically.",
+        "It converts strings into integers."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Exact string equality determines which rows land in the same group."
+      ]
+    }
+  ]
+}

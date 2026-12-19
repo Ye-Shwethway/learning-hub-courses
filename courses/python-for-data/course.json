@@ -185,6 +185,18 @@
           "exerciseFile": "modules/07-matplotlib-basics/03-labels-and-saving.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-capstone-data-project",
+      "title": "Capstone Data Project",
+      "lessons": [
+        {
+          "id": "01-clean-the-records",
+          "title": "Capstone Part 1: Load & Clean a Messy Ledger",
+          "theoryFile": "modules/08-capstone-data-project/01-clean-the-records.md",
+          "exerciseFile": "modules/08-capstone-data-project/01-clean-the-records.ex.json"
+        }
+      ]
     }
   ]
 }
