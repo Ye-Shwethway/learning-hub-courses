@@ -185,6 +185,18 @@
           "exerciseFile": "modules/07-decision-trees/03-predicting-pruning-and-ensembles.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-naive-bayes",
+      "title": "Naive Bayes",
+      "lessons": [
+        {
+          "id": "01-probabilities-from-counts",
+          "title": "Priors, Conditionals & Laplace Smoothing",
+          "theoryFile": "modules/08-naive-bayes/01-probabilities-from-counts.md",
+          "exerciseFile": "modules/08-naive-bayes/01-probabilities-from-counts.ex.json"
+        }
+      ]
     }
   ]
 }
