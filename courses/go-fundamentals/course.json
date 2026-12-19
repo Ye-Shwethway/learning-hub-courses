@@ -36,6 +36,18 @@
           "exerciseFile": "modules/01-getting-started/03-constants-and-basic-io.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-control-flow",
+      "title": "Control Flow",
+      "lessons": [
+        {
+          "id": "01-if-and-switch",
+          "title": "if and switch",
+          "theoryFile": "modules/02-control-flow/01-if-and-switch.md",
+          "exerciseFile": "modules/02-control-flow/01-if-and-switch.ex.json"
+        }
+      ]
     }
   ]
 }

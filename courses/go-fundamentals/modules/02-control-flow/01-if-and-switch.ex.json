@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-if-and-switch",
+  "exercises": [
+    {
+      "id": "go-02-01-q1",
+      "type": "quiz",
+      "title": "How Go switch handles fallthrough",
+      "instructions": "Select the statement that accurately describes Go's `switch` behavior.",
+      "question": "In Go, what happens after the matching `case` block of a `switch` finishes executing (without a `break` statement)?",
+      "options": [
+        "The `switch` exits automatically; Go does not fall through to the next case unless you write `fallthrough`.",
+        "Execution falls through into the next `case` just like in C and JavaScript.",
+        "Compilation fails because every `case` requires an explicit `break`.",
+        "Execution jumps to `default` before exiting."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Go eliminated the forgotten-`break` bug by default."
+      ]
+    },
+    {
+      "id": "go-02-01-e1",
+      "type": "code_runner",
+      "title": "Classify HTTP status code with switch",
+      "instructions": "Implement `func statusBand(code int) string` using a tagless `switch`:\n- `200..299` -> `\"ok\"`\n- `400..499` -> `\"client_error\"`\n- `500..599` -> `\"server_error\"`\n- anything else -> `\"other\"`",
+      "starterCode": "package main\n\nfunc statusBand(code int) string {\n\t// Use switch to classify code\n\treturn \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif statusBand(200) != \"ok\" { panic(\"200\") }\n\tif statusBand(404) != \"client_error\" { panic(\"404\") }\n\tif statusBand(503) != \"server_error\" { panic(\"503\") }\n\tif statusBand(302) != \"other\" { panic(\"302\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Use `switch { case code >= 200 && code <= 299: return \"ok\" ... }`."
+      ]
+    },
+    {
+      "id": "go-02-01-e2",
+      "type": "code_runner",
+      "title": "Classify day type with multi-value switch",
+      "instructions": "Implement `func dayKind(day string) string` returning `\"weekend\"` for `\"Sat\"` or `\"Sun\"`, `\"weekday\"` for `\"Mon\"`–`\"Fri\"`, and `\"unknown\"` otherwise.",
+      "starterCode": "package main\n\nfunc dayKind(day string) string {\n\t// Use switch with multi-value cases\n\treturn \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif dayKind(\"Sat\") != \"weekend\" || dayKind(\"Sun\") != \"weekend\" { panic(\"weekend\") }\n\tif dayKind(\"Mon\") != \"weekday\" || dayKind(\"Fri\") != \"weekday\" { panic(\"weekday\") }\n\tif dayKind(\"Funday\") != \"unknown\" { panic(\"unknown\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`case \"Sat\", \"Sun\": return \"weekend\"`"
+      ]
+    }
+  ]
+}
