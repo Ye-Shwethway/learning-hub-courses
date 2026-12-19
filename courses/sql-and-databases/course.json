@@ -281,6 +281,12 @@
           "title": "Design and Build the Register",
           "theoryFile": "modules/12-capstone-clinic-shop-database/01-design-and-build.md",
           "exerciseFile": "modules/12-capstone-clinic-shop-database/01-design-and-build.ex.json"
+        },
+        {
+          "id": "02-everyday-queries",
+          "title": "Everyday Register Queries",
+          "theoryFile": "modules/12-capstone-clinic-shop-database/02-everyday-queries.md",
+          "exerciseFile": "modules/12-capstone-clinic-shop-database/02-everyday-queries.ex.json"
         }
       ]
     }
