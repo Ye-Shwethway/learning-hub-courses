@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-passing-arguments",
+  "exercises": [
+    {
+      "id": "py-fn-4",
+      "title": "T-Shirt Order with Defaults",
+      "type": "code_runner",
+      "instructions": "Write `make_shirt(size='large', text='I love Python')` returning `f'{size.upper()} shirt: {text}'`.",
+      "starterCode": "def make_shirt(size='large', text='I love Python'):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.make_shirt() == 'LARGE shirt: I love Python', 'all defaults')\ncheck(solution.make_shirt('medium') == 'MEDIUM shirt: I love Python', 'override size')\ncheck(solution.make_shirt(text='Ship it!', size='small') == 'SMALL shirt: Ship it!', 'keyword args')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `f'{size.upper()} shirt: {text}'`."
+      ]
+    },
+    {
+      "id": "py-fn-5",
+      "title": "City & Default Country",
+      "type": "code_runner",
+      "instructions": "Write `describe_city(city, country='myanmar')` returning `f'{city.title()} is in {country.title()}.'`.",
+      "starterCode": "def describe_city(city, country='myanmar'):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.describe_city('yangon') == 'Yangon is in Myanmar.', 'default country')\ncheck(solution.describe_city('reykjavik', 'iceland') == 'Reykjavik is in Iceland.', 'explicit country')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `.title()` on both `city` and `country`."
+      ]
+    },
+    {
+      "id": "py-fn-6",
+      "title": "Parameter Ordering Rule",
+      "type": "quiz",
+      "instructions": "Choose the valid function signature when mixing required and default parameters.",
+      "question": "Which Python function definition is valid?",
+      "options": [
+        "`def greet(prefix='Hi', name):`",
+        "`def greet(name, prefix='Hi'):`",
+        "`def greet(prefix='Hi', name, suffix='!'):`",
+        "Parameters cannot have default values in Python."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "All parameters without defaults must appear before parameters with defaults."
+      ]
+    }
+  ]
+}

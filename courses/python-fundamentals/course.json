@@ -195,6 +195,12 @@
           "title": "Defining Functions & Docstrings",
           "theoryFile": "modules/08-functions/01-defining-functions.md",
           "exerciseFile": "modules/08-functions/01-defining-functions.ex.json"
+        },
+        {
+          "id": "02-passing-arguments",
+          "title": "Positional, Keyword & Default Arguments",
+          "theoryFile": "modules/08-functions/02-passing-arguments.md",
+          "exerciseFile": "modules/08-functions/02-passing-arguments.ex.json"
         }
       ]
     }
