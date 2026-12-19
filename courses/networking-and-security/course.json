@@ -171,6 +171,12 @@
           "title": "Home & Hospital Network Segmentation",
           "theoryFile": "modules/07-local-networks-and-wi-fi/02-home-and-hospital-network-shapes.md",
           "exerciseFile": "modules/07-local-networks-and-wi-fi/02-home-and-hospital-network-shapes.ex.json"
+        },
+        {
+          "id": "03-vpns-and-remote-access",
+          "title": "VPNs and Safe Remote Access",
+          "theoryFile": "modules/07-local-networks-and-wi-fi/03-vpns-and-remote-access.md",
+          "exerciseFile": "modules/07-local-networks-and-wi-fi/03-vpns-and-remote-access.ex.json"
         }
       ]
     }
