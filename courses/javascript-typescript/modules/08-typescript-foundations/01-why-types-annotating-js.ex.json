@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-why-types-annotating-js",
+  "exercises": [
+    {
+      "id": "ts-08-01-1",
+      "type": "quiz",
+      "title": "The Danger of any",
+      "instructions": "Choose the best answer.",
+      "question": "What happens when you annotate a variable with `: any` in TypeScript?",
+      "options": [
+        "TypeScript automatically converts it to a `string`.",
+        "TypeScript disables type checking on that value, allowing runtime crashes to slip past `tsc`.",
+        "It makes the compiled JavaScript run twice as fast.",
+        "It forbids reassigning the variable."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`any` opts out of type checking completely."
+      ]
+    },
+    {
+      "id": "ts-08-01-2",
+      "type": "code_runner",
+      "title": "Annotate a Dose Calculator",
+      "instructions": "Export a strictly typed `export function totalDose(mgPerKg: number, weightKg: number): number` returning `mgPerKg * weightKg` (no `any`!).",
+      "starterCode": "export function totalDose(mgPerKg, weightKg) {\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { totalDose } from \"./solution\"; const r: number = totalDose(10, 60);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(!srcText.includes(\": any\"), \"Do not use any\");\ncheck(mod.totalDose(10, 60) === 600, \"10 * 60 = 600\");\ncheck(mod.totalDose(2.5, 40) === 100, \"2.5 * 40 = 100\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Add `: number` to both parameters and the return type."
+      ]
+    },
+    {
+      "id": "ts-08-01-3",
+      "type": "code_runner",
+      "title": "Typed Patient Label Function",
+      "instructions": "Export `export function patientLabel(name: string, age: number, active: boolean): string` returning `` `${name} (${age}) - ${active ? \"Active\" : \"Inactive\"}` ``.",
+      "starterCode": "export function patientLabel(name, age, active) {\n  return \"\";\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { patientLabel } from \"./solution\"; const s: string = patientLabel(\"Lin\", 34, true);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(!srcText.includes(\": any\"), \"Do not use any\");\ncheck(mod.patientLabel(\"Lin\", 34, true) === \"Lin (34) - Active\", \"active\");\ncheck(mod.patientLabel(\"Ko\", 50, false) === \"Ko (50) - Inactive\", \"inactive\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Annotate `(name: string, age: number, active: boolean): string`."
+      ]
+    }
+  ]
+}

@@ -179,6 +179,18 @@
           "exerciseFile": "modules/07-modules-and-the-browser/03-events-and-forms.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-typescript-foundations",
+      "title": "TypeScript Foundations",
+      "lessons": [
+        {
+          "id": "01-why-types-annotating-js",
+          "title": "Why Types: Annotating JavaScript with TypeScript",
+          "theoryFile": "modules/08-typescript-foundations/01-why-types-annotating-js.md",
+          "exerciseFile": "modules/08-typescript-foundations/01-why-types-annotating-js.ex.json"
+        }
+      ]
     }
   ]
 }
