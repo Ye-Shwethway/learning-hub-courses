@@ -2,6 +2,17 @@
   "lessonId": "03-backprop-through-a-hidden-layer",
   "exercises": [
     {
+      "id": "dl-04-03-3",
+      "title": "Multiplying Upstream Error by Output Weights",
+      "type": "fill_blank",
+      "instructions": "Fill in the name of the calculus rule that lets us propagate `delta_out` back into `delta_h`.",
+      "promptText": "Backpropagation computes hidden-layer gradients by repeatedly applying the ____ rule.",
+      "expectedAnswer": "chain",
+      "hints": [
+        "Two words in full, fill in the first word (5 letters): '____ rule'."
+      ]
+    },
+    {
       "id": "dl-04-03-1",
       "title": "Backprop Through a 2-Layer Sigmoid MLP",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Perturb each scalar in `W1`, `b1`, `W2`, `b2` by `+eps` and `-eps` on fresh copies, compare to your analytic gradient, and return `max(errors)`."
-      ]
-    },
-    {
-      "id": "dl-04-03-3",
-      "title": "Multiplying Upstream Error by Output Weights",
-      "type": "fill_blank",
-      "instructions": "Fill in the name of the calculus rule that lets us propagate `delta_out` back into `delta_h`.",
-      "promptText": "Backpropagation computes hidden-layer gradients by repeatedly applying the ____ rule.",
-      "expectedAnswer": "chain",
-      "hints": [
-        "Two words in full, fill in the first word (5 letters): '____ rule'."
       ]
     }
   ]
