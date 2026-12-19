@@ -129,6 +129,12 @@
           "title": "The Sigmoid Function & Probabilities",
           "theoryFile": "modules/05-logistic-regression/01-sigmoid-and-probabilities.md",
           "exerciseFile": "modules/05-logistic-regression/01-sigmoid-and-probabilities.ex.json"
+        },
+        {
+          "id": "02-training-with-gradient-descent",
+          "title": "Log Loss & Training Logistic Regression",
+          "theoryFile": "modules/05-logistic-regression/02-training-with-gradient-descent.md",
+          "exerciseFile": "modules/05-logistic-regression/02-training-with-gradient-descent.ex.json"
         }
       ]
     }
