@@ -1,61 +1,53 @@
 # Working with Strings
 
-A `String` is text: a sequence of characters. Strings are one of the most
-used types in real programs.
-
-## Creating strings
-
-Use single or double quotes (they behave the same):
+A `String` in Dart comes with built-in methods to inspect and transform text. Because strings are **immutable**, methods like `.toUpperCase()`, `.toLowerCase()`, and `.trim()` never mutate the original string — they return a **new** string.
 
 ```dart
-var a = 'Hello';
-var b = "World";
+void main() {
+  var raw = '  hello dart  ';
+  var clean = raw.trim().toUpperCase();
+  print(clean);
+  print(raw.length);
+}
 ```
 
-## String interpolation
+### Trace
 
-Put a variable's value inside a string with `$name`, or an expression
-with `${...}`:
+1. `raw` holds `'  hello dart  '` (14 characters including spaces).
+2. `raw.trim()` returns `'hello dart'` (leading and trailing spaces removed).
+3. `.toUpperCase()` converts that to `'HELLO DART'` and stores it in `clean`.
+4. Line 4 prints `HELLO DART`; line 5 prints `14` because `raw` itself was unchanged.
+
+<!-- page -->
+
+## Splitting Strings & Indexing Pieces (Collections Preview)
+
+Calling `.split(' ')` breaks a string wherever a space occurs and returns a **list** of pieces (we will cover lists in full in Module 02: Collections). Right now, you only need two list tools:
+
+- **`[0]`** picks the **first** piece (Dart counts from `0`, not `1`).
+- **`.length`** counts how many pieces are in the list.
 
 ```dart
-var name = 'Dart';
-print('Hello, $name!');        // Hello, Dart!
-print('Next year: ${2026 + 1}'); // Next year: 2027
+void main() {
+  var sentence = 'dart is really fun';
+  var words = sentence.split(' ');
+  print(words[0]);
+  print(words.length);
+}
 ```
 
-## Useful properties and methods
+### Trace
 
-```dart
-var s = 'flutter rocks';
-s.length;          // 13 — number of characters
-s.isEmpty;         // false
-s.toUpperCase();   // 'FLUTTER ROCKS'
-s.toLowerCase();   // 'flutter rocks'
-s.contains('rock'); // true
-s.split(' ');      // ['flutter', 'rocks'] — a List of words
-```
+1. `sentence.split(' ')` creates the list `['dart', 'is', 'really', 'fun']`.
+2. `words[0]` reads index `0` -> prints `dart`.
+3. `words.length` counts the 4 pieces -> prints `4`.
 
-Methods return **new** strings — the original never changes:
+> **Watch out:** Indexing starts at `0`, so the first word is `words[0]`, not `words[1]`. Calling `trim()` before `split(' ')` prevents leading spaces from creating an empty `''` at index `0`.
 
-```dart
-var shout = s.toUpperCase();
-print(s);      // still 'flutter rocks'
-print(shout);  // 'FLUTTER ROCKS'
-```
+<!-- page -->
 
-## Joining strings
+## Key Points
 
-Use `+` to concatenate, or interpolation (usually clearer):
-
-```dart
-var first = 'Dart';
-var second = 'Lang';
-print(first + ' ' + second);  // Dart Lang
-print('$first $second');      // Dart Lang
-```
-
-## Key points
-
-- Interpolate with `$variable` or `${expression}`.
-- Strings are immutable: methods like `toUpperCase()` return new strings.
-- `split(separator)` turns a string into a `List<String>`.
+- String methods (`.trim()`, `.toUpperCase()`, `.toLowerCase()`) return new strings without modifying the original.
+- `.split(' ')` breaks a sentence into a list of words.
+- Use `[0]` for the first word and `.length` for the word count.

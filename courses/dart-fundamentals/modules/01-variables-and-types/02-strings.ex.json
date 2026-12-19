@@ -1,1 +1,67 @@
-{"exercises":[{"hints":["Use the $ symbol inside a string to interpolate a variable.","Example: print('Hello, $name!');"],"id":"str-ex-1","instructions":"Create a variable `name` with value 'Dart' and print 'Hello, Dart!' using string interpolation.","starterCode":"void main() {\n  // Write your code here\n}\n","title":"Step 1: String Interpolation","type":"code_runner","validation":{"expectedOutput":"Hello, Dart!","mode":"stdout_exact"}},{"hints":["Use .split(' ') to break the string into a List.","Chain .first and .toUpperCase()."],"id":"str-ex-2","instructions":"Write a function `getFirstWord(String text)` that returns the first word of the text in uppercase. Do NOT write main() — the grader runs its own separate test file that imports your code.","starterCode":"String getFirstWord(String text) {\n  // Your code here\n  return '';\n}\n","title":"Step 2: String Splitting & Formatting","type":"code_runner","validation":{"mode":"test_harness","testCode":"import 'solution.dart';\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(getFirstWord('flutter rocks') == 'FLUTTER', 'case1');\n  check(getFirstWord('dart lang') == 'DART', 'case2');\n  check(getFirstWord('hello') == 'HELLO', 'case3');\n  print('ALL_TESTS_PASSED');\n}\n"}},{"hints":["text.split(' ') gives you a List of words.","A List's number of elements is its .length."],"id":"str-ex-3","instructions":"The starter code holds a sentence in `text`. Print how many words it contains. Expected output: 4","starterCode":"void main() {\n  var text = 'dart is really fun';\n  // Print the number of words in text.\n}\n","title":"Challenge: Count the Words","type":"code_runner","validation":{"expectedOutput":"4","mode":"stdout_exact"}}],"lessonId":"02-strings"}
+{
+  "exercises": [
+    {
+      "id": "str-check-1",
+      "title": "Concept Check: Splitting a Sentence",
+      "type": "quiz",
+      "instructions": "Select what `'dart is fun'.split(' ')[0]` evaluates to.",
+      "question": "What does `'dart is fun'.split(' ')[0]` return?",
+      "options": [
+        "'fun'",
+        "'dart'",
+        "'is'",
+        "'d'"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`split(' ')` produces `['dart', 'is', 'fun']`, and index `[0]` is the first element."
+      ]
+    },
+    {
+      "hints": [
+        "Use the $ symbol inside a string to interpolate a variable.",
+        "Example: print('Hello, $name!');"
+      ],
+      "id": "str-ex-1",
+      "instructions": "Create a variable `name` with value 'Dart' and print 'Hello, Dart!' using string interpolation.",
+      "starterCode": "void main() {\n  // Write your code here\n}\n",
+      "title": "Step 1: String Interpolation",
+      "type": "code_runner",
+      "validation": {
+        "expectedOutput": "Hello, Dart!",
+        "mode": "stdout_exact"
+      }
+    },
+    {
+      "hints": [
+        "Use .split(' ') to break the string into a List.",
+        "Chain .first and .toUpperCase()."
+      ],
+      "id": "str-ex-2",
+      "instructions": "Write a function `getFirstWord(String text)` that returns the first word of the text in uppercase. Do NOT write main() — the grader runs its own separate test file that imports your code.",
+      "starterCode": "String getFirstWord(String text) {\n  // Your code here\n  return '';\n}\n",
+      "title": "Step 2: String Splitting & Formatting",
+      "type": "code_runner",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(getFirstWord('flutter rocks') == 'FLUTTER', 'case1');\n  check(getFirstWord('dart lang') == 'DART', 'case2');\n  check(getFirstWord('hello') == 'HELLO', 'case3');\n  print('ALL_TESTS_PASSED');\n}\n"
+      }
+    },
+    {
+      "hints": [
+        "text.split(' ') gives you a List of words.",
+        "A List's number of elements is its .length."
+      ],
+      "id": "str-ex-3",
+      "instructions": "The starter code holds a sentence in `text`. Print how many words it contains. Expected output: 4",
+      "starterCode": "void main() {\n  var text = 'dart is really fun';\n  // Print the number of words in text.\n}\n",
+      "title": "Challenge: Count the Words",
+      "type": "code_runner",
+      "validation": {
+        "expectedOutput": "4",
+        "mode": "stdout_exact"
+      }
+    }
+  ],
+  "lessonId": "02-strings"
+}
