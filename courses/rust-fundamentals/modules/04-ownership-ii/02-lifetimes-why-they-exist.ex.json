@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-lifetimes-why-they-exist",
+  "exercises": [
+    {
+      "id": "rs-04-02-q1",
+      "type": "quiz",
+      "title": "What a lifetime annotation actually does",
+      "instructions": "Select the accurate description of `'a` in `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`.",
+      "question": "What does the lifetime parameter `'a` do in `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`?",
+      "options": [
+        "It extends the heap lifetime of `x` and `y` until the program exits.",
+        "It tells the compiler the returned `&str` is valid only while both `x` and `y` remain valid.",
+        "It clones whichever string is longer so the return value is owned.",
+        "It disables the borrow checker inside `longest`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Lifetimes describe constraints for the borrow checker; they do not alter runtime behavior."
+      ]
+    },
+    {
+      "id": "rs-04-02-e1",
+      "type": "code_runner",
+      "title": "Return the shorter of two string slices",
+      "instructions": "Implement `fn shorter<'a>(a: &'a str, b: &'a str) -> &'a str` returning `a` if `a.len() <= b.len()`, else `b`.",
+      "starterCode": "fn shorter<'a>(a: &'a str, b: &'a str) -> &'a str {\n    // Return the shorter slice\n    \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let s1 = String::from(\"rust\");\n    let s2 = String::from(\"ownership\");\n    if shorter(&s1, &s2) != \"rust\" { panic!(\"expected rust\"); }\n    if shorter(\"abc\", \"xy\") != \"xy\" { panic!(\"expected xy\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `if a.len() <= b.len() { a } else { b }`."
+      ]
+    },
+    {
+      "id": "rs-04-02-e2",
+      "type": "code_runner",
+      "title": "Pick first non-empty string slice",
+      "instructions": "Implement `fn first_non_empty<'a>(primary: &'a str, fallback: &'a str) -> &'a str` returning `primary` if `!primary.is_empty()`, otherwise `fallback`.",
+      "starterCode": "fn first_non_empty<'a>(primary: &'a str, fallback: &'a str) -> &'a str {\n    // Return primary if non-empty, else fallback\n    \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if first_non_empty(\"eth0\", \"lo\") != \"eth0\" { panic!(\"primary\"); }\n    if first_non_empty(\"\", \"lo\") != \"lo\" { panic!(\"fallback\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Write `if !primary.is_empty() { primary } else { fallback }`."
+      ]
+    }
+  ]
+}

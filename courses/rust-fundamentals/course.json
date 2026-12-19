@@ -95,6 +95,12 @@
           "title": "Slices and String vs &str",
           "theoryFile": "modules/04-ownership-ii/01-slices-and-string-vs-str.md",
           "exerciseFile": "modules/04-ownership-ii/01-slices-and-string-vs-str.ex.json"
+        },
+        {
+          "id": "02-lifetimes-why-they-exist",
+          "title": "Lifetimes: Why They Exist",
+          "theoryFile": "modules/04-ownership-ii/02-lifetimes-why-they-exist.md",
+          "exerciseFile": "modules/04-ownership-ii/02-lifetimes-why-they-exist.ex.json"
         }
       ]
     }
