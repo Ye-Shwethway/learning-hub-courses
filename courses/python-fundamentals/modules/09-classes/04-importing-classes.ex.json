@@ -1,0 +1,50 @@
+{
+  "lessonId": "04-importing-classes",
+  "exercises": [
+    {
+      "id": "py-cls-10",
+      "title": "Configurable Die Class Using random",
+      "type": "code_runner",
+      "instructions": "Import `random` and create `class Die` with `__init__(self, sides=6, seed=None)` storing `self.sides` and `self._rng = random.Random(seed)`, and `roll_many(self, count)` returning a list of `count` integers each between `1` and `self.sides` inclusive.",
+      "starterCode": "import random\n\nclass Die:\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nd = solution.Die(sides=6, seed=123)\nrolls = d.roll_many(20)\ncheck(len(rolls) == 20, '20 rolls')\ncheck(all(1 <= r <= 6 for r in rolls), 'all in 1..6')\nd2 = solution.Die(sides=6, seed=123)\ncheck(d2.roll_many(20) == rolls, 'deterministic with same seed')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `[self._rng.randint(1, self.sides) for _ in range(count)]`."
+      ]
+    },
+    {
+      "id": "py-cls-11",
+      "title": "Draw Unique Lottery Picks",
+      "type": "code_runner",
+      "instructions": "Write `draw_lottery(pool, k=4, seed=0)` using `random.Random(seed).sample(pool, k)` to return `k` unique picks from `pool`.",
+      "starterCode": "import random\n\ndef draw_lottery(pool, k=4, seed=0):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\npool = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'A', 'B', 'C', 'D']\npicks = solution.draw_lottery(pool, k=4, seed=7)\ncheck(len(picks) == 4 and len(set(picks)) == 4, '4 unique picks')\ncheck(all(p in pool for p in picks), 'all from pool')\ncheck(solution.draw_lottery(pool, k=4, seed=7) == picks, 'reproducible')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `random.Random(seed).sample(pool, k)`."
+      ]
+    },
+    {
+      "id": "py-cls-12",
+      "title": "Importing Multiple Classes From a Module",
+      "type": "quiz",
+      "instructions": "Choose the clean PEP 8 way to import two specific classes from `car.py`.",
+      "question": "Which import statement imports both `Car` and `ElectricCar` cleanly without polluting your namespace?",
+      "options": [
+        "`from car import *`",
+        "`from car import Car, ElectricCar`",
+        "`import Car, ElectricCar from car`",
+        "`include car.Car, car.ElectricCar`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Explicit named imports are preferred over wildcard `*` imports."
+      ]
+    }
+  ]
+}
