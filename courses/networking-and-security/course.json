@@ -179,6 +179,18 @@
           "exerciseFile": "modules/07-local-networks-and-wi-fi/03-vpns-and-remote-access.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-security-foundations",
+      "title": "Security Foundations",
+      "lessons": [
+        {
+          "id": "01-threat-models-and-the-cia-triad",
+          "title": "Threat Models and the CIA Triad",
+          "theoryFile": "modules/08-security-foundations/01-threat-models-and-the-cia-triad.md",
+          "exerciseFile": "modules/08-security-foundations/01-threat-models-and-the-cia-triad.ex.json"
+        }
+      ]
     }
   ]
 }
