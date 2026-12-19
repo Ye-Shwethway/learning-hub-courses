@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-how-exercises-work",
+  "exercises": [
+    {
+      "id": "primer-quiz-1",
+      "title": "Step 1: How Function Exercises Are Graded",
+      "type": "quiz",
+      "instructions": "Select what your code should do in a function exercise.",
+      "question": "In a function exercise whose starter gives `int doubleNumber(int n)`, how do you pass the grader?",
+      "options": [
+        "Add a second `void main()` that prints the answer.",
+        "Rename the function to `main`.",
+        "Compute the result inside the given function and hand it back with `return`, without writing `main()`.",
+        "Delete the parameter `int n`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "The grader has its own `main()` that calls your function and checks its return value."
+      ]
+    },
+    {
+      "id": "primer-ex-1",
+      "title": "Step 2: Write Your First Graded Function",
+      "type": "code_runner",
+      "instructions": "Complete `int triple(int n)` so it returns `n * 3`. Do NOT write `main()` — the grader calls `triple` directly.",
+      "starterCode": "int triple(int n) {\n  // Return n multiplied by 3.\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw StateError('FAILED: $name');\n}\n\nvoid main() {\n  check(triple(2) == 6, 'triple(2) == 6');\n  check(triple(0) == 0, 'triple(0) == 0');\n  check(triple(-4) == -12, 'triple(-4) == -12');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Replace `return 0;` with `return n * 3;`."
+      ]
+    },
+    {
+      "id": "primer-fill-1",
+      "title": "Step 3: Handing Back a Value",
+      "type": "fill_blank",
+      "instructions": "Fill in the Dart keyword that sends a value back from a function to its caller.",
+      "promptText": "Inside `int triple(int n)`, write `____ n * 3;` to send the result back.",
+      "expectedAnswer": "return",
+      "hints": [
+        "Six letters, starts with 'r'."
+      ]
+    }
+  ]
+}

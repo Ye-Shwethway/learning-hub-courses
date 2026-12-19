@@ -16,6 +16,12 @@
           "id": "02-comments-and-output",
           "theoryFile": "modules/00-hello-dart/02-comments-and-output.md",
           "title": "Comments & Console Output"
+        },
+        {
+          "id": "03-how-exercises-work",
+          "title": "How Exercises Work: Writing a Function",
+          "theoryFile": "modules/00-hello-dart/03-how-exercises-work.md",
+          "exerciseFile": "modules/00-hello-dart/03-how-exercises-work.ex.json"
         }
       ],
       "title": "Hello, Dart!"
