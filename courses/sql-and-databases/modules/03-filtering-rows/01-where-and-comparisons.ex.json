@@ -2,6 +2,23 @@
   "lessonId": "01-where-and-comparisons",
   "exercises": [
     {
+      "id": "sql-03-01-3",
+      "title": "Why ISO 'YYYY-MM-DD' Dates Compare Cleanly in SQLite",
+      "type": "quiz",
+      "instructions": "Select why `'2026-01-12'` is the preferred text format for dates in SQLite.",
+      "question": "Why does `sold_on >= '2026-01-12'` work accurately when dates are stored as `'YYYY-MM-DD'` text?",
+      "options": [
+        "SQLite automatically parses every English month name.",
+        "Alphabetical order matches chronological order when year, month, and day are zero-padded from largest unit to smallest.",
+        "Text comparisons ignore the year.",
+        "SQLite converts all strings to integers before comparing."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Zero-padded `YYYY-MM-DD` sorts identically as text and as calendar dates."
+      ]
+    },
+    {
       "id": "sql-03-01-1",
       "title": "Items Priced at Least 10.00",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Wrap the ISO date literal in single quotes: `WHERE sold_on >= '2026-01-12'`."
-      ]
-    },
-    {
-      "id": "sql-03-01-3",
-      "title": "Why ISO 'YYYY-MM-DD' Dates Compare Cleanly in SQLite",
-      "type": "quiz",
-      "instructions": "Select why `'2026-01-12'` is the preferred text format for dates in SQLite.",
-      "question": "Why does `sold_on >= '2026-01-12'` work accurately when dates are stored as `'YYYY-MM-DD'` text?",
-      "options": [
-        "Alphabetical order matches chronological order when year, month, and day are zero-padded from largest unit to smallest.",
-        "SQLite automatically parses every English month name.",
-        "Text comparisons ignore the year.",
-        "SQLite converts all strings to integers before comparing."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Zero-padded `YYYY-MM-DD` sorts identically as text and as calendar dates."
       ]
     }
   ]
