@@ -155,6 +155,18 @@
           "exerciseFile": "modules/06-xor-solved/03-reading-the-hidden-layer.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-multiclass-networks",
+      "title": "Multiclass Networks",
+      "lessons": [
+        {
+          "id": "01-one-hot-targets-and-the-data",
+          "title": "One-Hot Targets and the Data",
+          "theoryFile": "modules/07-multiclass-networks/01-one-hot-targets-and-the-data.md",
+          "exerciseFile": "modules/07-multiclass-networks/01-one-hot-targets-and-the-data.ex.json"
+        }
+      ]
     }
   ]
 }

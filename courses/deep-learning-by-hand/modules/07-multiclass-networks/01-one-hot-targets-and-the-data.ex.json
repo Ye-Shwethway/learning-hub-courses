@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-one-hot-targets-and-the-data",
+  "exercises": [
+    {
+      "id": "dl-07-01-1",
+      "title": "One-Hot Encode Labels",
+      "type": "code_runner",
+      "instructions": "Write `to_one_hot(label, num_classes)` returning a list of floats with `1.0` at `label` and `0.0` elsewhere, and `encode_dataset(labels, num_classes)` returning a list of one-hot vectors.",
+      "starterCode": "def to_one_hot(label, num_classes):\n    return []\n\ndef encode_dataset(labels, num_classes):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.to_one_hot(0, 3) == [1.0, 0.0, 0.0], 'class 0')\ncheck(solution.to_one_hot(2, 3) == [0.0, 0.0, 1.0], 'class 2')\nenc = solution.encode_dataset([0, 1, 2, 1], 3)\ncheck(len(enc) == 4 and enc[1] == [0.0, 1.0, 0.0] and enc[3] == [0.0, 1.0, 0.0], 'batch encode')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `[1.0 if i == label else 0.0 for i in range(num_classes)]`."
+      ]
+    },
+    {
+      "id": "dl-07-01-2",
+      "title": "Count Class Balance",
+      "type": "code_runner",
+      "instructions": "Write `class_counts(labels, num_classes)` returning a list of length `num_classes` where entry `c` is the number of times class `c` appears in `labels`.",
+      "starterCode": "def class_counts(labels, num_classes):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.class_counts([0, 0, 1, 1, 2, 2], 3) == [2, 2, 2], 'balanced 3-class')\ncheck(solution.class_counts([2, 2, 0], 3) == [1, 0, 2], 'imbalanced with zero count')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Initialise `counts = [0] * num_classes` and increment `counts[y] += 1`."
+      ]
+    },
+    {
+      "id": "dl-07-01-3",
+      "title": "Sum of a One-Hot Target Vector",
+      "type": "fill_blank",
+      "instructions": "Fill in the exact sum of all elements in any valid one-hot target vector.",
+      "promptText": "Every valid one-hot vector sums to ____.",
+      "expectedAnswer": "1",
+      "hints": [
+        "Exactly one entry is 1 and all other entries are 0."
+      ]
+    }
+  ]
+}
