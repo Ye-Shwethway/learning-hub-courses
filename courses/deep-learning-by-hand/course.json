@@ -213,6 +213,12 @@
           "title": "Prepare the Data",
           "theoryFile": "modules/09-capstone-neural-pipeline/01-prepare-the-data.md",
           "exerciseFile": "modules/09-capstone-neural-pipeline/01-prepare-the-data.ex.json"
+        },
+        {
+          "id": "02-train-the-network",
+          "title": "Train the Network",
+          "theoryFile": "modules/09-capstone-neural-pipeline/02-train-the-network.md",
+          "exerciseFile": "modules/09-capstone-neural-pipeline/02-train-the-network.ex.json"
         }
       ]
     }

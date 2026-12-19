@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-train-the-network",
+  "exercises": [
+    {
+      "id": "dl-09-02-1",
+      "title": "Train the Capstone Softmax MLP With Weight Decay",
+      "type": "code_runner",
+      "instructions": "Write `train_capstone_mlp(X_train, y_train, X_val, y_val, W1, b1, W2, b2, lr, epochs, weight_decay=0.0)` for a `2 -> 4 (sigmoid) -> 3 (softmax)` network. Apply L2 weight decay to `W1` and `W2` (not biases), record mean cross-entropy `train_losses` and `val_losses` after each epoch, and return `(W1, b1, W2, b2, train_losses, val_losses)`.",
+      "starterCode": "import math\n\ndef train_capstone_mlp(X_train, y_train, X_val, y_val, W1, b1, W2, b2, lr, epochs, weight_decay=0.0):\n    return W1, b1, W2, b2, [1.1] * epochs, [1.1] * epochs\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX_tr = [[-1.5, -1.1], [-1.2, -0.9], [-1.6, -1.3], [0.0, 1.5], [0.2, 1.3], [-0.2, 1.7], [1.4, -1.0], [1.6, -1.2], [1.2, -1.4]]\ny_tr = [0, 0, 0, 1, 1, 1, 2, 2, 2]\nX_va = [[-1.3, -1.0], [0.1, 1.4], [1.5, -1.1]]\ny_va = [0, 1, 2]\nW1 = [[0.3, -0.2], [-0.4, 0.5], [0.2, 0.4], [-0.5, -0.3]]\nb1 = [0.0, 0.0, 0.0, 0.0]\nW2 = [[0.2, -0.1, 0.3, -0.2], [-0.3, 0.2, -0.1, 0.4], [0.1, 0.3, -0.2, -0.1]]\nb2 = [0.0, 0.0, 0.0]\nnW1, nb1, nW2, nb2, tr_l, va_l = solution.train_capstone_mlp(X_tr, y_tr, X_va, y_va, W1, b1, W2, b2, 0.8, 250, weight_decay=0.001)\ncheck(len(tr_l) == 250 and len(va_l) == 250, 'history length 250')\ncheck(tr_l[-1] < 0.15 and va_l[-1] < 0.15, f'both losses converged: tr={tr_l[-1]}, va={va_l[-1]}')\ncheck(tr_l[-1] < tr_l[0] * 0.2, 'strong training loss drop')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Update weights with `w -= lr * (avg_grad + weight_decay * w)` and biases with `b -= lr * avg_grad`."
+      ]
+    },
+    {
+      "id": "dl-09-02-2",
+      "title": "Predict Classes With the Trained Capstone MLP",
+      "type": "code_runner",
+      "instructions": "Write `predict_classes(X, W1, b1, W2, b2)` that runs the sigmoid-hidden + linear-logit forward pass on each row of `X` and returns the list of predicted integer class indices.",
+      "starterCode": "import math\n\ndef predict_classes(X, W1, b1, W2, b2):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW1 = [[2.0, 0.0], [0.0, 2.0]]\nb1 = [0.0, 0.0]\nW2 = [[-2.0, -2.0], [0.0, 3.0], [3.0, 0.0]]\nb2 = [1.5, -1.5, -1.5]\npreds = solution.predict_classes([[-2.0, -2.0], [-2.0, 2.0], [2.0, -2.0]], W1, b1, W2, b2)\ncheck(preds == [0, 1, 2], f'expected [0, 1, 2], got {preds}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Because softmax is monotonic, `argmax(logits)` gives the exact same class index as `argmax(softmax(logits))`."
+      ]
+    },
+    {
+      "id": "dl-09-02-3",
+      "title": "Name of Squared-Weight Regularisation",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-character name of the weight regularisation that adds `0.5 * lambda * sum(w^2)` to the loss.",
+      "promptText": "Weight decay corresponds to ____ regularisation on the weights.",
+      "expectedAnswer": "L2",
+      "hints": [
+        "A letter followed by a digit (2 characters)."
+      ]
+    }
+  ]
+}
