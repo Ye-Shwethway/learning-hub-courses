@@ -84,7 +84,7 @@
         },
         {
           "id": "03-organizing-lists",
-          "title": "Organizing Lists & Length",
+          "title": "Organizing Lists & Joining Text",
           "theoryFile": "modules/03-introducing-lists/03-organizing-lists.md",
           "exerciseFile": "modules/03-introducing-lists/03-organizing-lists.ex.json"
         }
