@@ -2,6 +2,23 @@
   "lessonId": "03-indexing-and-slicing",
   "exercises": [
     {
+      "id": "pfd-np-9",
+      "title": "NumPy Slice Memory Behavior",
+      "type": "quiz",
+      "instructions": "Choose what happens when you modify a NumPy slice.",
+      "question": "If `sub = arr[1:4]` on a NumPy array `arr`, and you run `sub[0] = 999`, what happens to `arr`?",
+      "options": [
+        "`arr` is unchanged because slicing always copies data.",
+        "NumPy raises a `ValueError`.",
+        "`arr` is resized to length 3.",
+        "`arr[1]` also becomes `999` because basic slicing returns a view sharing memory."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "NumPy slices are zero-copy views unless you call `.copy()`."
+      ]
+    },
+    {
       "id": "pfd-np-7",
       "title": "Extract Submatrix Copy Safely",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `int(m[1, 1])` and `m[:, 1].tolist()`."
-      ]
-    },
-    {
-      "id": "pfd-np-9",
-      "title": "NumPy Slice Memory Behavior",
-      "type": "quiz",
-      "instructions": "Choose what happens when you modify a NumPy slice.",
-      "question": "If `sub = arr[1:4]` on a NumPy array `arr`, and you run `sub[0] = 999`, what happens to `arr`?",
-      "options": [
-        "`arr` is unchanged because slicing always copies data.",
-        "`arr[1]` also becomes `999` because basic slicing returns a view sharing memory.",
-        "NumPy raises a `ValueError`.",
-        "`arr` is resized to length 3."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "NumPy slices are zero-copy views unless you call `.copy()`."
       ]
     }
   ]
