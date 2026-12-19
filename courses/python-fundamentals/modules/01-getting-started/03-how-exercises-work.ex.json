@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-how-exercises-work",
+  "exercises": [
+    {
+      "id": "py-prm-1",
+      "title": "Concept Check: return vs print",
+      "type": "quiz",
+      "instructions": "Select how a graded function exercise hands its answer back to the test harness.",
+      "question": "In a function exercise with starter `def triple(n):`, why should you write `return n * 3` instead of `print(n * 3)`?",
+      "options": [
+        "`print()` cannot display numbers.",
+        "`return` sends the computed value back to the caller; `print()` only writes text and returns `None`.",
+        "`return` automatically prints twice.",
+        "Python forbids `print()` inside any function."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "The grader checks the value returned by calling your function."
+      ]
+    },
+    {
+      "id": "py-prm-2",
+      "title": "Return a Pair as a Tuple",
+      "type": "code_runner",
+      "instructions": "Complete `def number_and_double(n):` so it returns the 2-tuple `(n, n * 2)`.",
+      "starterCode": "def number_and_double(n):\n    return (0, 0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.number_and_double(4) == (4, 8), '4 -> (4, 8)')\ncheck(solution.number_and_double(-3) == (-3, -6), '-3 -> (-3, -6)')\ncheck(solution.number_and_double(0) == (0, 0), '0 -> (0, 0)')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Replace `return (0, 0)` with `return (n, n * 2)`."
+      ]
+    },
+    {
+      "id": "py-prm-3",
+      "title": "Handing a Result Back",
+      "type": "fill_blank",
+      "instructions": "Fill in the Python keyword that sends a value back from a function.",
+      "promptText": "def add_one(n):\n    ____ n + 1",
+      "expectedAnswer": "return",
+      "hints": [
+        "Six letters, starts with 'r'."
+      ]
+    }
+  ]
+}

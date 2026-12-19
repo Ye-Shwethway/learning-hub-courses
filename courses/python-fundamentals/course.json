@@ -27,6 +27,12 @@
           "title": "Running Code & Reading Tracebacks",
           "theoryFile": "modules/01-getting-started/02-running-and-errors.md",
           "exerciseFile": "modules/01-getting-started/02-running-and-errors.ex.json"
+        },
+        {
+          "id": "03-how-exercises-work",
+          "title": "How Exercises Work: Writing a Function",
+          "theoryFile": "modules/01-getting-started/03-how-exercises-work.md",
+          "exerciseFile": "modules/01-getting-started/03-how-exercises-work.ex.json"
         }
       ]
     },
