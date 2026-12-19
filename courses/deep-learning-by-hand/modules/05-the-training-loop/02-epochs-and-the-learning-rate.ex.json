@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-epochs-and-the-learning-rate",
+  "exercises": [
+    {
+      "id": "dl-05-02-1",
+      "title": "Train a 2-Layer MLP for Fixed Epochs",
+      "type": "code_runner",
+      "instructions": "Write `train_mlp(xs, ys, W1, b1, W2, b2, lr, epochs)` that runs `epochs` full-batch gradient descent steps and returns `(W1, b1, W2, b2, loss_history)` where `loss_history` has length `epochs` (loss measured after each step).",
+      "starterCode": "import math\n\ndef train_mlp(xs, ys, W1, b1, W2, b2, lr, epochs):\n    return W1, b1, W2, b2, [0.5] * epochs\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]\nys = [0.0, 1.0, 1.0, 1.0]\nW1 = [[0.5, -0.4], [-0.3, 0.6]]\nb1 = [0.0, 0.0]\nW2 = [[0.5, -0.5]]\nb2 = [0.0]\nnW1, nb1, nW2, nb2, hist = solution.train_mlp(xs, ys, W1, b1, W2, b2, 2.0, 600)\ncheck(len(hist) == 600, '600 loss entries')\ncheck(hist[-1] < hist[0] * 0.2, f'loss dropped sharply: {hist[0]} -> {hist[-1]}')\ncheck(hist[-1] < 0.02, f'converged below 0.02, got {hist[-1]}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call your batch gradient-descent step in a loop for `epochs` iterations and append the post-step batch loss each time."
+      ]
+    },
+    {
+      "id": "dl-05-02-2",
+      "title": "Compare Two Learning Rates",
+      "type": "code_runner",
+      "instructions": "Write `compare_learning_rates(xs, ys, W1, b1, W2, b2, lr_slow, lr_fast, epochs)` that trains fresh copies of the starting weights with `lr_slow` and `lr_fast` for `epochs` steps and returns `(final_loss_slow, final_loss_fast)`.",
+      "starterCode": "import math\n\ndef compare_learning_rates(xs, ys, W1, b1, W2, b2, lr_slow, lr_fast, epochs):\n    return 0.0, 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]\nys = [0.0, 1.0, 1.0, 1.0]\nW1 = [[0.5, -0.4], [-0.3, 0.6]]\nb1 = [0.0, 0.0]\nW2 = [[0.5, -0.5]]\nb2 = [0.0]\nls, lf = solution.compare_learning_rates(xs, ys, W1, b1, W2, b2, 0.05, 2.0, 300)\ncheck(lf < ls, f'lr=2.0 ({lf}) should beat lr=0.05 ({ls}) in 300 epochs')\ncheck(lf < 0.05 and ls > 0.07, f'clear gap between slow ({ls}) and fast ({lf}) lr')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Be sure to copy `W1`, `b1`, `W2`, `b2` before each run so the second run starts from the exact same weights."
+      ]
+    },
+    {
+      "id": "dl-05-02-3",
+      "title": "One Full Pass Over the Dataset",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard term for one complete pass through all training examples.",
+      "promptText": "One complete pass over the entire training dataset is called an ____.",
+      "expectedAnswer": "epoch",
+      "hints": [
+        "5 letters, starts with 'e'."
+      ]
+    }
+  ]
+}
