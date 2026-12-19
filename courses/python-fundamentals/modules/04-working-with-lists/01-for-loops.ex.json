@@ -2,6 +2,23 @@
   "lessonId": "01-for-loops",
   "exercises": [
     {
+      "id": "py-for-3",
+      "title": "Forgetting the Colon on a Loop",
+      "type": "quiz",
+      "instructions": "Select what happens if you omit `:` at the end of a `for` statement.",
+      "question": "What happens when Python encounters `for item in items` without a trailing colon `:`?",
+      "options": [
+        "Python runs the loop normally.",
+        "Python skips the loop silently.",
+        "Python raises a `SyntaxError`.",
+        "Python converts it into a `while` loop."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Every compound statement header in Python must end with `:`."
+      ]
+    },
+    {
       "id": "py-for-1",
       "title": "Format Every Item in a Loop",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Unindent the final `print('All pizzas listed.')` line so it sits outside the `for` block."
-      ]
-    },
-    {
-      "id": "py-for-3",
-      "title": "Forgetting the Colon on a Loop",
-      "type": "quiz",
-      "instructions": "Select what happens if you omit `:` at the end of a `for` statement.",
-      "question": "What happens when Python encounters `for item in items` without a trailing colon `:`?",
-      "options": [
-        "Python runs the loop normally.",
-        "Python raises a `SyntaxError`.",
-        "Python skips the loop silently.",
-        "Python converts it into a `while` loop."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Every compound statement header in Python must end with `:`."
       ]
     }
   ]

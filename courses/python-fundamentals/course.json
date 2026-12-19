@@ -96,7 +96,7 @@
       "lessons": [
         {
           "id": "01-for-loops",
-          "title": "Looping Through Lists & Indentation",
+          "title": "Looping With for & Indentation",
           "theoryFile": "modules/04-working-with-lists/01-for-loops.md",
           "exerciseFile": "modules/04-working-with-lists/01-for-loops.ex.json"
         },
