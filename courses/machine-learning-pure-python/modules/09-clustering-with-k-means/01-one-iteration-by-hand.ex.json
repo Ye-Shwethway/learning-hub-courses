@@ -2,6 +2,23 @@
   "lessonId": "01-one-iteration-by-hand",
   "exercises": [
     {
+      "id": "ml-09-2",
+      "title": "Unsupervised Nature of k-Means",
+      "type": "quiz",
+      "instructions": "Select what inputs k-Means requires.",
+      "question": "Does k-Means use target labels `y` during training?",
+      "options": [
+        "Yes, it minimizes MSE against `y`.",
+        "Yes, it needs binary `0/1` labels.",
+        "No — k-Means is unsupervised and uses only feature points `X`.",
+        "Only during the first iteration."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Clustering discovers groups without ground-truth labels."
+      ]
+    },
+    {
       "id": "ml-09-1",
       "title": "Assign Points & Recompute Centroids (One Step)",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Squared distance `sum((a - b) ** 2 for a, b in zip(p, c))` avoids calling `sqrt` and gives the exact same nearest centroid."
-      ]
-    },
-    {
-      "id": "ml-09-2",
-      "title": "Unsupervised Nature of k-Means",
-      "type": "quiz",
-      "instructions": "Select what inputs k-Means requires.",
-      "question": "Does k-Means use target labels `y` during training?",
-      "options": [
-        "Yes, it minimizes MSE against `y`.",
-        "No — k-Means is unsupervised and uses only feature points `X`.",
-        "Yes, it needs binary `0/1` labels.",
-        "Only during the first iteration."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Clustering discovers groups without ground-truth labels."
       ]
     },
     {
