@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-inheritance",
+  "exercises": [
+    {
+      "id": "py-cls-7",
+      "title": "IceCreamStand Subclass",
+      "type": "code_runner",
+      "instructions": "Define `class Restaurant(name, cuisine_type)` with `describe()` returning `f'{self.name} ({self.cuisine_type})'`, and `class IceCreamStand(Restaurant)` calling `super().__init__(name, 'ice cream')`, storing `self.flavors = list(flavors)`, and adding `list_flavors(self)` returning `', '.join(self.flavors)`.",
+      "starterCode": "class Restaurant:\n    pass\n\nclass IceCreamStand(Restaurant):\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ns = solution.IceCreamStand('Frosty', ['vanilla', 'mango'])\ncheck(isinstance(s, solution.Restaurant), 'is subclass')\ncheck(s.describe() == 'Frosty (ice cream)', 'inherited describe')\ncheck(s.list_flavors() == 'vanilla, mango', 'flavors')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `super().__init__(name, 'ice cream')` inside `IceCreamStand.__init__`."
+      ]
+    },
+    {
+      "id": "py-cls-8",
+      "title": "ElectricCar with Composed Battery",
+      "type": "code_runner",
+      "instructions": "Create `class Battery` with `size=40` and `get_range(self)` returning `150` when `size == 40` else `225`, plus `upgrade_battery(self)` setting `size = 65`. Create `class Vehicle(make, model)` and `class ElectricCar(Vehicle)` holding `self.battery = Battery()`.",
+      "starterCode": "class Battery:\n    pass\n\nclass Vehicle:\n    pass\n\nclass ElectricCar(Vehicle):\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nev = solution.ElectricCar('Nissan', 'Leaf')\ncheck(isinstance(ev, solution.Vehicle), 'inherits Vehicle')\ncheck(ev.battery.get_range() == 150, 'default 40kWh range')\nev.battery.upgrade_battery()\ncheck(ev.battery.size == 65 and ev.battery.get_range() == 225, 'upgraded range')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "In `ElectricCar.__init__(self, make, model)`, call `super().__init__(make, model)` and set `self.battery = Battery()`."
+      ]
+    },
+    {
+      "id": "py-cls-9",
+      "title": "Calling the Parent Class Initializer",
+      "type": "fill_blank",
+      "instructions": "Fill in the built-in function used in a subclass to call a method on its parent class.",
+      "promptText": "____().__init__(make, model)",
+      "expectedAnswer": "super",
+      "hints": [
+        "Five letters, referring to the superclass."
+      ]
+    }
+  ]
+}

@@ -237,6 +237,12 @@
           "title": "Working with Instances & Default Attributes",
           "theoryFile": "modules/09-classes/02-classes-and-instances.md",
           "exerciseFile": "modules/09-classes/02-classes-and-instances.ex.json"
+        },
+        {
+          "id": "03-inheritance",
+          "title": "Inheritance, super() & Composition",
+          "theoryFile": "modules/09-classes/03-inheritance.md",
+          "exerciseFile": "modules/09-classes/03-inheritance.ex.json"
         }
       ]
     }
