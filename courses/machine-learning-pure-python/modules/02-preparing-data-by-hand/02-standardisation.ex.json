@@ -2,6 +2,23 @@
   "lessonId": "02-standardisation",
   "exercises": [
     {
+      "id": "ml-02-6",
+      "title": "Why Standardisation Handles Outliers Better",
+      "type": "quiz",
+      "instructions": "Choose why standardisation is less distorted by a single extreme outlier than min-max scaling.",
+      "question": "If one training value is 1000x larger than all others, what happens under min-max scaling vs standardisation?",
+      "options": [
+        "Min-max compresses all normal values into a tiny sliver near `0`; standardisation is not hard-bounded to `[0, 1]`.",
+        "Min-max deletes the outlier automatically.",
+        "Standardisation always produces integers.",
+        "Both produce identical numbers."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Min-max divides by `max - min`, which explodes when one value is huge."
+      ]
+    },
+    {
       "id": "ml-02-4",
       "title": "Mean, Population Std & z-Scores by Hand",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Guard `0.0 if std == 0 else (val - mean) / std`."
-      ]
-    },
-    {
-      "id": "ml-02-6",
-      "title": "Why Standardisation Handles Outliers Better",
-      "type": "quiz",
-      "instructions": "Choose why standardisation is less distorted by a single extreme outlier than min-max scaling.",
-      "question": "If one training value is 1000x larger than all others, what happens under min-max scaling vs standardisation?",
-      "options": [
-        "Min-max compresses all normal values into a tiny sliver near `0`; standardisation is not hard-bounded to `[0, 1]`.",
-        "Min-max deletes the outlier automatically.",
-        "Standardisation always produces integers.",
-        "Both produce identical numbers."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Min-max divides by `max - min`, which explodes when one value is huge."
       ]
     }
   ]
