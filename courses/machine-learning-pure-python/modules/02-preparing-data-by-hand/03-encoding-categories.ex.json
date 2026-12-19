@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-encoding-categories",
+  "exercises": [
+    {
+      "id": "ml-02-7",
+      "title": "One-Hot Encode a Category Column",
+      "type": "code_runner",
+      "instructions": "Write `one_hot_encode(values, categories)` where `categories` is an ordered list of known category names. Return a list of `0/1` lists (one per item in `values`, length `len(categories)`, with `1` at the matching category index and `0` elsewhere; all `0`s if unseen).",
+      "starterCode": "def one_hot_encode(values, categories):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncats = ['North', 'South', 'East']\nout = solution.one_hot_encode(['South', 'North', 'West'], cats)\ncheck(out == [[0, 1, 0], [1, 0, 0], [0, 0, 0]], 'one-hot with unseen handling')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "For each `v` in `values`, build `[1 if c == v else 0 for c in categories]`."
+      ]
+    },
+    {
+      "id": "ml-02-8",
+      "title": "Label Encode Sorted Categories",
+      "type": "code_runner",
+      "instructions": "Write `label_encode(values)` returning `(mapping, encoded)` where `mapping` maps each unique value in **sorted** order to `0, 1, 2, ...` and `encoded` is `[mapping[v] for v in values]`.",
+      "starterCode": "def label_encode(values):\n    return ({}, [])\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nmapping, enc = solution.label_encode(['cat', 'dog', 'bird', 'cat'])\ncheck(mapping == {'bird': 0, 'cat': 1, 'dog': 2}, 'sorted mapping')\ncheck(enc == [1, 2, 0, 1], 'encoded indices')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`mapping = {v: i for i, v in enumerate(sorted(set(values)))}`."
+      ]
+    },
+    {
+      "id": "ml-02-9",
+      "title": "Avoiding Fake Ordering on Unordered Categories",
+      "type": "fill_blank",
+      "instructions": "Fill in the encoding technique that turns an unordered category into binary `0/1` indicator columns.",
+      "promptText": "To prevent a linear model from assuming 'red' < 'green' < 'blue', use ____ encoding.",
+      "expectedAnswer": "one-hot",
+      "hints": [
+        "Hyphenated two-word name: `one-...`."
+      ]
+    }
+  ]
+}
