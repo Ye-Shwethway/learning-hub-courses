@@ -1,0 +1,47 @@
+{
+  "lessonId": "01-distance-and-neighbours",
+  "exercises": [
+    {
+      "id": "ml-06-1",
+      "title": "Euclidean Distance & k-Nearest Indices",
+      "type": "code_runner",
+      "instructions": "Write `euclidean(a, b)` using `math.sqrt` and `k_nearest_indices(X_train, query, k)` returning the indices of the `k` closest rows sorted by `(distance, index)`.",
+      "starterCode": "import math\n\ndef euclidean(a, b):\n    return 0.0\n\ndef k_nearest_indices(X_train, query, k):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.euclidean([0, 0], [3, 4]) - 5.0) < 1e-4, '3-4-5')\nX = [[10, 10], [1, 0], [0, 1], [5, 5]]\n# Distances to [0, 0]: idx1=1.0, idx2=1.0 (tie -> idx1 first!), idx3=7.07, idx0=14.14\ncheck(solution.k_nearest_indices(X, [0, 0], 2) == [1, 2], 'deterministic tie-break')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sort `[(euclidean(row, query), i) for i, row in enumerate(X_train)]` and return `[i for _, i in pairs[:k]]`."
+      ]
+    },
+    {
+      "id": "ml-06-2",
+      "title": "Why Unscaled Features Break k-NN",
+      "type": "quiz",
+      "instructions": "Select what happens to Euclidean distance when one feature is in dollars (`0..100000`) and another is in years (`0..10`).",
+      "question": "Why should you scale features before running k-NN?",
+      "options": [
+        "Without scaling, the feature with the largest numeric range dominates Euclidean distance.",
+        "Python's `math.sqrt` cannot accept numbers above 100.",
+        "Scaling reduces `k` to 1 automatically.",
+        "k-NN only accepts negative numbers."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "A 1000-unit difference in income dwarfs a 2-unit difference in years."
+      ]
+    },
+    {
+      "id": "ml-06-3",
+      "title": "Straight-Line Distance Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the name of the straight-line distance formula $\\sqrt{\\sum (a_j - b_j)^2}$.",
+      "promptText": "The straight-line distance between two feature vectors is ____ distance.",
+      "expectedAnswer": "Euclidean",
+      "hints": [
+        "Named after the Greek mathematician Euclid."
+      ]
+    }
+  ]
+}

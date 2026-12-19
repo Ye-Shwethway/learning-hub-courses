@@ -143,6 +143,18 @@
           "exerciseFile": "modules/05-logistic-regression/03-thresholds-and-evaluation.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-knn",
+      "title": "k-Nearest Neighbours",
+      "lessons": [
+        {
+          "id": "01-distance-and-neighbours",
+          "title": "Euclidean Distance & Finding k Nearest Rows",
+          "theoryFile": "modules/06-knn/01-distance-and-neighbours.md",
+          "exerciseFile": "modules/06-knn/01-distance-and-neighbours.ex.json"
+        }
+      ]
     }
   ]
 }
