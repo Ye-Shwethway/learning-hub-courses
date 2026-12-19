@@ -89,6 +89,18 @@
           "exerciseFile": "modules/03-pandas-foundations/03-loading-csv.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-selecting-and-filtering",
+      "title": "Selecting and Filtering",
+      "lessons": [
+        {
+          "id": "01-columns-and-rows",
+          "title": "Selecting Columns, iloc & loc",
+          "theoryFile": "modules/04-selecting-and-filtering/01-columns-and-rows.md",
+          "exerciseFile": "modules/04-selecting-and-filtering/01-columns-and-rows.ex.json"
+        }
+      ]
     }
   ]
 }

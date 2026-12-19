@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-columns-and-rows",
+  "exercises": [
+    {
+      "id": "pfd-sel-1",
+      "title": "Select Cells with loc and iloc",
+      "type": "code_runner",
+      "instructions": "Write `pick_values(df)` given a DataFrame indexed by `['r1', 'r2', 'r3']` with columns `['item', 'price']`: return a tuple `(df.loc['r2', 'item'], int(df.iloc[-1, 1]))`.",
+      "starterCode": "import pandas as pd\n\ndef pick_values(df):\n    return ('', 0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'item': ['Tea', 'Coffee', 'Juice'], 'price': [3, 5, 4]}, index=['r1', 'r2', 'r3'])\ncheck(solution.pick_values(df) == ('Coffee', 4), 'loc and iloc')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`df.loc['r2', 'item']` uses labels; `df.iloc[-1, 1]` uses integer positions."
+      ]
+    },
+    {
+      "id": "pfd-sel-2",
+      "title": "Update a Column Safely with loc",
+      "type": "code_runner",
+      "instructions": "Write `apply_discount(df, target_item, factor)` that works on `out = df.copy()`, multiplies `'price'` by `factor` only for rows where `out['item'] == target_item` using `out.loc[...]`, and returns `out`.",
+      "starterCode": "import pandas as pd\n\ndef apply_discount(df, target_item, factor):\n    return df\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'item': ['Book', 'Pen', 'Book'], 'price': [20.0, 4.0, 10.0]})\nres = solution.apply_discount(df, 'Book', 0.5)\ncheck([round(float(x), 2) for x in res['price']] == [10.0, 4.0, 5.0], 'discounted Books only')\ncheck([round(float(x), 2) for x in df['price']] == [20.0, 4.0, 10.0], 'original untouched')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `mask = out['item'] == target_item` and `out.loc[mask, 'price'] = out.loc[mask, 'price'] * factor`."
+      ]
+    },
+    {
+      "id": "pfd-sel-3",
+      "title": "loc vs iloc Indexing",
+      "type": "quiz",
+      "instructions": "Select the accurate difference between `.loc` and `.iloc`.",
+      "question": "How does `df.loc[...]` differ from `df.iloc[...]`?",
+      "options": [
+        "`.loc` selects by label; `.iloc` selects by 0-based integer position.",
+        "`.loc` only works on columns; `.iloc` only works on rows.",
+        "`.iloc` modifies the DataFrame in place while `.loc` copies it.",
+        "They are identical aliases."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Think of the `i` in `iloc` as *integer*."
+      ]
+    }
+  ]
+}
