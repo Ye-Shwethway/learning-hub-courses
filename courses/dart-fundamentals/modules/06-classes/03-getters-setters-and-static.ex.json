@@ -2,6 +2,23 @@
   "lessonId": "03-getters-setters-and-static",
   "exercises": [
     {
+      "id": "prop-quiz-1",
+      "title": "Step 3: Library Privacy in Dart",
+      "type": "quiz",
+      "instructions": "Recall how Dart enforces visibility for underscore-prefixed members.",
+      "question": "What does prefixing a field with `_` (for example `_secret`) mean in Dart?",
+      "options": [
+        "It is private to the single class block only.",
+        "It is read-only everywhere.",
+        "It is private to the Dart library (file) where it is declared.",
+        "It is automatically static."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Dart scopes privacy at the library level rather than the class level."
+      ]
+    },
+    {
       "id": "prop-ex-1",
       "title": "Step 1: Computed Getter",
       "type": "code_runner",
@@ -29,23 +46,6 @@
       "hints": [
         "Write created++; inside the Ticket(this.label) constructor body.",
         "Write created = 0; inside reset()."
-      ]
-    },
-    {
-      "id": "prop-quiz-1",
-      "title": "Step 3: Library Privacy in Dart",
-      "type": "quiz",
-      "instructions": "Recall how Dart enforces visibility for underscore-prefixed members.",
-      "question": "What does prefixing a field with `_` (for example `_secret`) mean in Dart?",
-      "options": [
-        "It is private to the single class block only.",
-        "It is private to the Dart library (file) where it is declared.",
-        "It is read-only everywhere.",
-        "It is automatically static."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Dart scopes privacy at the library level rather than the class level."
       ]
     }
   ]
