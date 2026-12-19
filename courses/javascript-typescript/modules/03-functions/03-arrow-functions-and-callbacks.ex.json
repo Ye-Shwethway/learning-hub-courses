@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-arrow-functions-and-callbacks",
+  "exercises": [
+    {
+      "id": "js-03-03-1",
+      "type": "quiz",
+      "title": "Returning an Object from a Concise Arrow Function",
+      "instructions": "Choose the best answer.",
+      "question": "Why does `const make = (x) => { val: x };` return `undefined`?",
+      "options": [
+        "Arrow functions cannot return objects.",
+        "JavaScript forbids keys named `val`.",
+        "It needs the `var` keyword.",
+        "JavaScript parses `{ ... }` as a function body block instead of an object literal unless wrapped in `({ val: x })`."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Wrap the object literal in parentheses: `(x) => ({ val: x })`."
+      ]
+    },
+    {
+      "id": "js-03-03-2",
+      "type": "code_runner",
+      "title": "Custom Transform Callback",
+      "instructions": "Export `transformAll(arr, fn)` that builds and returns a new array containing `fn(item)` for each element in `arr`.",
+      "starterCode": "function transformAll(arr, fn) {\n  return [];\n}\n\nmodule.exports = { transformAll };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(deepEqual(mod.transformAll([1, 2, 3], (x) => x * 10), [10, 20, 30]), \"transformAll\");\ncheck(deepEqual(mod.transformAll([], (x) => x), []), \"empty array\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Loop over `arr` with `for (const item of arr)` and push `fn(item)` into a new array."
+      ]
+    },
+    {
+      "id": "js-03-03-3",
+      "type": "code_runner",
+      "title": "Arrow Function Returning an Object",
+      "instructions": "Export `makeTag` as an arrow function `(label) => ({ label, length: label.length })`.",
+      "starterCode": "const makeTag = (label) => { label, length: 0 };\n\nmodule.exports = { makeTag };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(deepEqual(mod.makeTag(\"urgent\"), { label: \"urgent\", length: 6 }), \"makeTag('urgent')\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Wrap the object literal in parentheses: `(label) => ({ label, length: label.length })`."
+      ]
+    }
+  ]
+}

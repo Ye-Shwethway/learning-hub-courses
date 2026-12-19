@@ -75,6 +75,12 @@
           "title": "Lexical Scope and Closures",
           "theoryFile": "modules/03-functions/02-scope-and-closures.md",
           "exerciseFile": "modules/03-functions/02-scope-and-closures.ex.json"
+        },
+        {
+          "id": "03-arrow-functions-and-callbacks",
+          "title": "Arrow Functions and Callbacks",
+          "theoryFile": "modules/03-functions/03-arrow-functions-and-callbacks.md",
+          "exerciseFile": "modules/03-functions/03-arrow-functions-and-callbacks.ex.json"
         }
       ]
     }
