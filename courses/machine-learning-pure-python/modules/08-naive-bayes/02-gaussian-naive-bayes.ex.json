@@ -1,0 +1,47 @@
+{
+  "lessonId": "02-gaussian-naive-bayes",
+  "exercises": [
+    {
+      "id": "ml-08-4",
+      "title": "Fit & Predict Gaussian Naive Bayes by Hand",
+      "type": "code_runner",
+      "instructions": "Write `fit_gnb(X, y)` computing per-class prior and per-feature `(mean, var + 1e-6)` (population variance + `1e-6` floor), and `predict_gnb(model, x)` returning the class with highest log-posterior (ties broken by smallest class label).",
+      "starterCode": "import math\n\ndef fit_gnb(X, y):\n    return {}\n\ndef predict_gnb(model, x):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[1.0, 2.0], [1.5, 1.8], [2.0, 2.2], [8.0, 9.0], [8.5, 8.8], [9.0, 9.2]]\ny = [0, 0, 0, 1, 1, 1]\nmodel = solution.fit_gnb(X, y)\ncheck(solution.predict_gnb(model, [1.2, 2.1]) == 0, 'predicts class 0')\ncheck(solution.predict_gnb(model, [8.7, 9.1]) == 1, 'predicts class 1')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Store `model[c] = {'prior': len(rows)/n, 'stats': [(mean_j, var_j + 1e-6), ...]}` and sum `math.log(prior)` + Gaussian log-PDFs."
+      ]
+    },
+    {
+      "id": "ml-08-5",
+      "title": "Why Gaussian NB Sums Log-Probabilities",
+      "type": "quiz",
+      "instructions": "Choose why summing `math.log(p)` is preferred over multiplying many tiny probabilities.",
+      "question": "Why do Naive Bayes implementations add log-probabilities instead of multiplying raw probabilities?",
+      "options": [
+        "Multiplying many small probabilities can underflow to `0.0` in floating-point arithmetic; logs turn products into numerically stable sums.",
+        "Python cannot multiply more than three floats.",
+        "Logs make every probability positive.",
+        "Log-probabilities remove the need for class priors."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`log(a * b) = log(a) + log(b)` keeps numbers well inside float range."
+      ]
+    },
+    {
+      "id": "ml-08-6",
+      "title": "The 'Naive' Assumption",
+      "type": "fill_blank",
+      "instructions": "Fill in the word describing what Naive Bayes assumes about features given the class.",
+      "promptText": "Naive Bayes assumes that features are conditionally ____ given the class label.",
+      "expectedAnswer": "independent",
+      "hints": [
+        "Starts with `indep...`."
+      ]
+    }
+  ]
+}

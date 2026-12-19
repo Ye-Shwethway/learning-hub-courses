@@ -195,6 +195,12 @@
           "title": "Priors, Conditionals & Laplace Smoothing",
           "theoryFile": "modules/08-naive-bayes/01-probabilities-from-counts.md",
           "exerciseFile": "modules/08-naive-bayes/01-probabilities-from-counts.ex.json"
+        },
+        {
+          "id": "02-gaussian-naive-bayes",
+          "title": "Gaussian Naive Bayes for Numeric Features",
+          "theoryFile": "modules/08-naive-bayes/02-gaussian-naive-bayes.md",
+          "exerciseFile": "modules/08-naive-bayes/02-gaussian-naive-bayes.ex.json"
         }
       ]
     }
