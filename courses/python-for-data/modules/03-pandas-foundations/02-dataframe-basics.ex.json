@@ -2,6 +2,17 @@
   "lessonId": "02-dataframe-basics",
   "exercises": [
     {
+      "id": "pfd-df-3",
+      "title": "Summary Statistics Method",
+      "type": "fill_blank",
+      "instructions": "Fill in the `DataFrame` method that computes count, mean, std, min, quartiles, and max for numeric columns.",
+      "promptText": "summary = df.____()",
+      "expectedAnswer": "describe",
+      "hints": [
+        "Eight-letter verb."
+      ]
+    },
+    {
       "id": "pfd-df-1",
       "title": "Build a DataFrame and Add a Computed Column",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Call `.count()`, `.min()`, `.max()`, and `.mean()` on `df[col]`."
-      ]
-    },
-    {
-      "id": "pfd-df-3",
-      "title": "Summary Statistics Method",
-      "type": "fill_blank",
-      "instructions": "Fill in the `DataFrame` method that computes count, mean, std, min, quartiles, and max for numeric columns.",
-      "promptText": "summary = df.____()",
-      "expectedAnswer": "describe",
-      "hints": [
-        "Eight-letter verb."
       ]
     }
   ]
