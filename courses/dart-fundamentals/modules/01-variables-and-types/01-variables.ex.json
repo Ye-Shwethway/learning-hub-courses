@@ -1,1 +1,67 @@
-{"exercises":[{"hints":["Use var language = 'Dart'; and var year = 2026;","Interpolate with $name inside a string: print('Learning $language in $year');"],"id":"var-ex-1","instructions":"Create a variable `language` with the value 'Dart' and a variable `year` with the value 2026. Then print exactly one line using interpolation: Learning Dart in 2026","starterCode":"void main() {\n  // Create your variables here, then print the line.\n}\n","title":"Step 1: Your First Variables","type":"code_runner","validation":{"expectedOutput":"Learning Dart in 2026","mode":"stdout_exact"}},{"hints":["const pi = 3.14; — pi is known at compile time, so const fits.","print(pi * radius * radius);"],"id":"var-ex-2","instructions":"Declare a const named `pi` with the value 3.14 and a final named `radius` with the value 2. Print the area of the circle, pi * radius * radius. It should print: 12.56","starterCode":"void main() {\n  // Declare pi (const) and radius (final), then print the area.\n}\n","title":"Step 2: A Constant Calculation","type":"code_runner","validation":{"expectedOutput":"12.56","mode":"stdout_exact"}},{"hints":["Build the result with interpolation: return '$name is $age years old';","The return type is String, so the function must return a String on every path."],"id":"var-ex-3","instructions":"Write a function `describe` that takes a String `name` and an int `age` and returns a String like 'Aung is 30 years old'. Do NOT write main() — the grader runs its own separate test file that imports your code.","starterCode":"String describe(String name, int age) {\n  // Return the description string here.\n  return '';\n}\n","title":"Challenge: Describe a Person","type":"code_runner","validation":{"mode":"test_harness","testCode":"import 'solution.dart';\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(describe('Aung', 30) == 'Aung is 30 years old', 'case1');\n  check(describe('May', 7) == 'May is 7 years old', 'case2');\n  print('ALL_TESTS_PASSED');\n}\n"}}],"lessonId":"01-variables"}
+{
+  "exercises": [
+    {
+      "id": "var-check-1",
+      "title": "Concept Check: const vs final",
+      "type": "quiz",
+      "instructions": "Pick the true difference between `const` and `final`.",
+      "question": "Which statement accurately describes `const` and `final` in Dart?",
+      "options": [
+        "`const` must be known at compile time; `final` can be set once at runtime and cannot be reassigned.",
+        "`final` can be reassigned as many times as you like.",
+        "`const` can hold values fetched from user input at runtime.",
+        "Neither `const` nor `final` can store numbers."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Both prevent reassignment, but `const` is stricter about when the value must be known."
+      ]
+    },
+    {
+      "hints": [
+        "Use var language = 'Dart'; and var year = 2026;",
+        "Interpolate with $name inside a string: print('Learning $language in $year');"
+      ],
+      "id": "var-ex-1",
+      "instructions": "Create a variable `language` with the value 'Dart' and a variable `year` with the value 2026. Then print exactly one line using interpolation: Learning Dart in 2026",
+      "starterCode": "void main() {\n  // Create your variables here, then print the line.\n}\n",
+      "title": "Step 1: Your First Variables",
+      "type": "code_runner",
+      "validation": {
+        "expectedOutput": "Learning Dart in 2026",
+        "mode": "stdout_exact"
+      }
+    },
+    {
+      "hints": [
+        "const pi = 3.14; — pi is known at compile time, so const fits.",
+        "print(pi * radius * radius);"
+      ],
+      "id": "var-ex-2",
+      "instructions": "Declare a const named `pi` with the value 3.14 and a final named `radius` with the value 2. Print the area of the circle, pi * radius * radius. It should print: 12.56",
+      "starterCode": "void main() {\n  // Declare pi (const) and radius (final), then print the area.\n}\n",
+      "title": "Step 2: A Constant Calculation",
+      "type": "code_runner",
+      "validation": {
+        "expectedOutput": "12.56",
+        "mode": "stdout_exact"
+      }
+    },
+    {
+      "hints": [
+        "Build the result with interpolation: return '$name is $age years old';",
+        "The return type is String, so the function must return a String on every path."
+      ],
+      "id": "var-ex-3",
+      "instructions": "Write a function `describe` that takes a String `name` and an int `age` and returns a String like 'Aung is 30 years old'. Do NOT write main() — the grader runs its own separate test file that imports your code.",
+      "starterCode": "String describe(String name, int age) {\n  // Return the description string here.\n  return '';\n}\n",
+      "title": "Challenge: Describe a Person",
+      "type": "code_runner",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(describe('Aung', 30) == 'Aung is 30 years old', 'case1');\n  check(describe('May', 7) == 'May is 7 years old', 'case2');\n  print('ALL_TESTS_PASSED');\n}\n"
+      }
+    }
+  ],
+  "lessonId": "01-variables"
+}

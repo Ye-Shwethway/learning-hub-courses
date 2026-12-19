@@ -1,61 +1,80 @@
 # Declaring Variables
 
-A **variable** is a named box that holds a value. In Dart you declare a
-variable, give it a value, and later read or change that value by name.
+A **variable** is a named box in memory that holds a value. Every value in Dart has a **type** — such as `int` (whole numbers), `double` (decimals), `String` (text), or `bool` (`true`/`false`).
 
-## `var` — let Dart infer the type
-
-```dart
-var name = 'Dart';   // Dart infers String
-var year = 2026;     // Dart infers int
-```
-
-Once inferred, the type is fixed: `year = 'hello'` is an error, because
-`year` is an `int`.
-
-## Explicit types
-
-You can also state the type yourself:
+You can either write the type explicitly or let Dart infer it with `var`:
 
 ```dart
-String city = 'Yangon';
-int age = 30;
-double price = 9.5;
-bool isOpen = true;
+void main() {
+  String city = 'Yangon';
+  var age = 28;
+  age = 29;
+  print(city);
+  print(age);
+}
 ```
 
-Common built-in types: `int` (whole numbers), `double` (decimals),
-`String` (text), `bool` (`true` / `false`).
+### Trace
 
-## `final` and `const`
+1. `city` is declared as a `String` holding `'Yangon'`.
+2. `var age = 28;` infers `int` from `28`.
+3. `age = 29;` updates `age` to `29`.
+4. The program prints `Yangon` on line 1 and `29` on line 2.
 
-- `final` — set once, never changed afterwards (the value may be computed
-  at run time).
-- `const` — a compile-time constant.
+> **Watch out:** Once `var age = 28;` infers `int`, you cannot later assign `age = 'twenty-nine';` — Dart is statically typed, so a variable's type is locked at declaration.
+
+<!-- page -->
+
+## Immutability: `final` and `const`
+
+When a value should **never be reassigned**, prefer `final` or `const` instead of `var`:
+
+- **`const`**: known at **compile time** before the program ever runs (for example `const pi = 3.14;`).
+- **`final`**: assigned **once at runtime**, then locked forever (for example a value computed from another variable or read when the program runs).
 
 ```dart
-final today = DateTime.now();  // fine: known at run time
-const pi = 3.14159;            // fine: known at compile time
+void main() {
+  const pi = 3.14;
+  final radius = 2;
+  final area = pi * radius * radius;
+  print(area);
+}
 ```
 
-Trying to reassign a `final` or `const` variable is a compile error.
+### Trace
 
-## Printing values
+1. `pi` is a compile-time constant `3.14`.
+2. `radius` is locked to `2`.
+3. `area` computes `3.14 * 2 * 2 = 12.56` and locks that result.
+4. `print(area)` outputs `12.56`.
 
-`print()` writes a line to the console — you will use it in almost every
-exercise:
+<!-- page -->
+
+## Putting Variables Inside Text: String Interpolation
+
+To insert a variable's value directly inside a string, put `$` in front of the variable name (`$name`). For an expression (like math or a method call), wrap it in `${...}`:
 
 ```dart
 void main() {
   var language = 'Dart';
-  print(language);   // Dart
+  var version = 3;
+  print('$language version $version');
+  print('Next: ${version + 1}');
 }
 ```
 
-Every Dart program starts running at `main()`.
+### Trace
 
-## Key points
+1. `language` holds `'Dart'` and `version` holds `3`.
+2. `'$language version $version'` replaces `$language` with `Dart` and `$version` with `3`, printing `Dart version 3`.
+3. `'Next: ${version + 1}'` evaluates `3 + 1` to `4` first, printing `Next: 4`.
 
-- `var` infers the type from the first value; the type then stays fixed.
-- Use explicit types when the intent is not obvious from the value.
-- `final` = assign once. `const` = compile-time constant.
+> **Watch out:** If you write `'$version + 1'` without braces, Dart prints `3 + 1` as literal text instead of `4`. Use `${...}` whenever you interpolate anything more than a single variable name.
+
+<!-- page -->
+
+## Key Points
+
+- Use `var` (or an explicit type like `int`, `double`, `String`) for values that change.
+- Use `const` for compile-time constants and `final` for values set once at runtime.
+- Use `$variable` or `${expression}` to embed values inside a string.
