@@ -2,6 +2,17 @@
   "lessonId": "02-limit-and-offset",
   "exercises": [
     {
+      "id": "sql-04-02-3",
+      "title": "Skipping Rows Before LIMIT",
+      "type": "fill_blank",
+      "instructions": "Fill in the SQL keyword that skips a given number of rows before returning `LIMIT` rows.",
+      "promptText": "To skip the first 10 rows and return the next 5, write `LIMIT 5 ____ 10`.",
+      "expectedAnswer": "OFFSET",
+      "hints": [
+        "Six letters, starts with 'O'."
+      ]
+    },
+    {
       "id": "sql-04-02-1",
       "title": "Top 3 Most Expensive Items",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `SELECT id, name FROM items ORDER BY id ASC LIMIT 3 OFFSET 3;`."
-      ]
-    },
-    {
-      "id": "sql-04-02-3",
-      "title": "Skipping Rows Before LIMIT",
-      "type": "fill_blank",
-      "instructions": "Fill in the SQL keyword that skips a given number of rows before returning `LIMIT` rows.",
-      "promptText": "To skip the first 10 rows and return the next 5, write `LIMIT 5 ____ 10`.",
-      "expectedAnswer": "OFFSET",
-      "hints": [
-        "Six letters, starts with 'O'."
       ]
     }
   ]
