@@ -1,41 +1,53 @@
 # Type Checking, `num`, `dynamic` & `Object`
 
-Dart's type hierarchy lets you write flexible code without giving up safety.
+Every non-null value in Dart is a subtype of `Object` (`int` and `double` also share the parent type `num`).
 
-## `num`: the parent of `int` and `double`
+## Runtime Type Checks With `is`
 
-Both `int` and `double` are subtypes of `num`. A `num` variable can hold
-either whole numbers or decimals, while still rejecting unrelated types like
-`String`:
+Use `value is Type` to test a value's runtime type safely:
 
 ```dart
-num measurement = 10;
-measurement = 10.5; // valid
-```
-
-## Runtime type checks with `is`
-
-Use `is` to inspect a value's runtime type. Inside an `if (value is int)`
-block, Dart automatically promotes `value` to `int`:
-
-```dart
-Object item = 42;
-if (item is int) {
-  print(item.isEven); // safe: Dart knows item is an int here
+String describe(Object value) {
+  if (value is int) return 'integer';
+  if (value is double) return 'decimal';
+  if (value is String) return 'text';
+  return 'other';
 }
 ```
 
-## `Object` vs `dynamic`
+### Trace
 
-- `Object` (or `Object?` when `null` is allowed) is the root of Dart's type
-  tree. The compiler forces you to check the type before calling type-specific
-  methods.
-- `dynamic` turns off static type checking for that variable — errors only
-  appear when the program crashes at run time. Avoid `dynamic` unless you have
-  a specific interoperability reason.
+1. `describe(7)` matches `value is int` -> returns `'integer'`.
+2. `describe(3.14)` skips `int`, matches `double` -> returns `'decimal'`.
+3. `describe(true)` matches none of the three -> returns `'other'`.
 
-## Key points
+<!-- page -->
 
-- `num` accepts both `int` and `double`, but not `String`.
-- Use `is` to check a value's type safely at run time.
-- Prefer `Object` + `is` checks over `dynamic` so the compiler keeps catching mistakes.
+## Casting With `as` and Avoiding `dynamic`
+
+- `value as String` tells Dart "treat this `Object` as a `String`" — it throws a `TypeError` at runtime if you guessed wrong.
+- `dynamic` disables compile-time type checking completely. Prefer `Object` + `is` checks over `dynamic` so the compiler keeps protecting you.
+
+```dart
+void main() {
+  Object raw = 'Dart';
+  if (raw is String) {
+    print(raw.length);
+  }
+}
+```
+
+### Trace
+
+1. `raw` is typed as `Object`, so `raw.length` is not allowed directly.
+2. Inside `if (raw is String)`, Dart automatically promotes `raw` to `String` and prints `4`.
+
+> **Watch out:** Unlike `dynamic`, `var x = 10;` locks `x` to `int` forever — reassigning `x = 'ten';` is a compile-time error.
+
+<!-- page -->
+
+## Key Points
+
+- Use `is` to check runtime types safely and unlock type promotion.
+- Use `as` only when you are certain of the runtime type.
+- Prefer `Object` over `dynamic` to keep static type safety.

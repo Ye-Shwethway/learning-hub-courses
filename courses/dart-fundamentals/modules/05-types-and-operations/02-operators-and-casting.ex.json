@@ -2,21 +2,6 @@
   "lessonId": "02-operators-and-casting",
   "exercises": [
     {
-      "id": "cast-ex-1",
-      "title": "Step 1: Runtime Type Classifier",
-      "type": "code_runner",
-      "instructions": "Write a function `describeType(Object value)` using `is` checks that returns `'integer'` for an `int`, `'decimal'` for a `double`, `'text'` for a `String`, and `'other'` for anything else. Do NOT write `main()`.",
-      "starterCode": "String describeType(Object value) {\n  // Check value with `is` and return the matching label.\n  return '';\n}\n",
-      "validation": {
-        "mode": "test_harness",
-        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(describeType(42) == 'integer', 'int');\n  check(describeType(3.14) == 'decimal', 'double');\n  check(describeType('hi') == 'text', 'string');\n  check(describeType(true) == 'other', 'bool');\n  print('ALL_TESTS_PASSED');\n}\n"
-      },
-      "hints": [
-        "Use if (value is int) return 'integer';",
-        "Chain else if (value is double), else if (value is String), and a final return 'other';"
-      ]
-    },
-    {
       "id": "cast-quiz-1",
       "title": "Step 2: `var` vs `dynamic`",
       "type": "quiz",
@@ -31,6 +16,21 @@
       "correctIndex": 2,
       "hints": [
         "var infers a fixed static type from the first assigned value."
+      ]
+    },
+    {
+      "id": "cast-ex-1",
+      "title": "Step 1: Runtime Type Classifier",
+      "type": "code_runner",
+      "instructions": "Write a function `describeType(Object value)` using `is` checks that returns `'integer'` for an `int`, `'decimal'` for a `double`, `'text'` for a `String`, and `'other'` for anything else. Do NOT write `main()`.",
+      "starterCode": "String describeType(Object value) {\n  // Check value with `is` and return the matching label.\n  return '';\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  check(describeType(42) == 'integer', 'int');\n  check(describeType(3.14) == 'decimal', 'double');\n  check(describeType('hi') == 'text', 'string');\n  check(describeType(true) == 'other', 'bool');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "Use if (value is int) return 'integer';",
+        "Chain else if (value is double), else if (value is String), and a final return 'other';"
       ]
     }
   ]
