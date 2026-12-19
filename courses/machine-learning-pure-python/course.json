@@ -177,6 +177,12 @@
           "title": "Building a Recursive Decision Tree",
           "theoryFile": "modules/07-decision-trees/02-building-a-small-tree.md",
           "exerciseFile": "modules/07-decision-trees/02-building-a-small-tree.ex.json"
+        },
+        {
+          "id": "03-predicting-pruning-and-ensembles",
+          "title": "Predicting with a Tree, Pruning & Ensembles",
+          "theoryFile": "modules/07-decision-trees/03-predicting-pruning-and-ensembles.md",
+          "exerciseFile": "modules/07-decision-trees/03-predicting-pruning-and-ensembles.ex.json"
         }
       ]
     }

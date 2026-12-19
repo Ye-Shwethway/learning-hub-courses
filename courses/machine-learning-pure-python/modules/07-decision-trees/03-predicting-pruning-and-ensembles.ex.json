@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-predicting-pruning-and-ensembles",
+  "exercises": [
+    {
+      "id": "ml-07-7",
+      "title": "Walk a Decision Tree to Predict Labels",
+      "type": "code_runner",
+      "instructions": "Write `predict_tree(tree, x)` that walks the dict tree (`left` if `x[feature] <= threshold` else `right`) and returns the leaf's `'label'`.",
+      "starterCode": "def predict_tree(tree, x):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ntree = {\n    'leaf': False, 'feature': 0, 'threshold': 5,\n    'left': {'leaf': True, 'label': 0},\n    'right': {\n        'leaf': False, 'feature': 1, 'threshold': 10,\n        'left': {'leaf': True, 'label': 1},\n        'right': {'leaf': True, 'label': 2},\n    },\n}\ncheck(solution.predict_tree(tree, [3, 99]) == 0, 'left branch')\ncheck(solution.predict_tree(tree, [7, 8]) == 1, 'right-left branch')\ncheck(solution.predict_tree(tree, [7, 15]) == 2, 'right-right branch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop `while not node['leaf']: node = node['left'] if x[node['feature']] <= node['threshold'] else node['right']`."
+      ]
+    },
+    {
+      "id": "ml-07-8",
+      "title": "What Random Forests Add Beyond Bagging",
+      "type": "quiz",
+      "instructions": "Select the extra source of randomness that distinguishes a Random Forest from plain bagging of decision trees.",
+      "question": "Besides training on bootstrap samples, what else does a Random Forest randomize?",
+      "options": [
+        "At each split, it considers only a random subset of features.",
+        "It randomly flips 50% of the labels.",
+        "It removes all leaf nodes.",
+        "It replaces Gini impurity with Euclidean distance."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Restricting candidate features per split decorrelates the trees."
+      ]
+    },
+    {
+      "id": "ml-07-9",
+      "title": "Regularising a Tree by Limiting Depth",
+      "type": "fill_blank",
+      "instructions": "Fill in the hyperparameter name commonly used to cap how deep a decision tree may grow.",
+      "promptText": "Setting ____ prevents a decision tree from growing too deep and memorizing noise.",
+      "expectedAnswer": "max_depth",
+      "hints": [
+        "Two words joined by an underscore."
+      ]
+    }
+  ]
+}
