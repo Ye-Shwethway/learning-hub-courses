@@ -177,6 +177,12 @@
           "title": "Bar Charts & Histograms",
           "theoryFile": "modules/07-matplotlib-basics/02-bar-and-histogram.md",
           "exerciseFile": "modules/07-matplotlib-basics/02-bar-and-histogram.ex.json"
+        },
+        {
+          "id": "03-labels-and-saving",
+          "title": "Titles, Axis Labels, Legends & savefig()",
+          "theoryFile": "modules/07-matplotlib-basics/03-labels-and-saving.md",
+          "exerciseFile": "modules/07-matplotlib-basics/03-labels-and-saving.ex.json"
         }
       ]
     }

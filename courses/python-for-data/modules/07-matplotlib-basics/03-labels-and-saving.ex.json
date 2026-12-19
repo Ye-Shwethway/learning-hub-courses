@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-labels-and-saving",
+  "exercises": [
+    {
+      "id": "pfd-plt-7",
+      "title": "Label and Save a Multi-Series Line Chart",
+      "type": "code_runner",
+      "instructions": "Write `save_labeled_chart(filename, days, series_a, series_b)` that plots `series_a` (`label='Online'`) and `series_b` (`label='In-Store'`) on `ax`, sets title `'Weekly Sales'`, xlabel `'Day'`, ylabel `'Orders'`, adds `ax.legend()`, saves to `filename` with `fig.savefig(filename)`, and returns `(fig, ax)`.",
+      "starterCode": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndef save_labeled_chart(filename, days, series_a, series_b):\n    return (None, None)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfrom pathlib import Path\nimport matplotlib.pyplot as plt\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nfig, ax = solution.save_labeled_chart('sales.png', ['Mon', 'Tue', 'Wed'], [10, 14, 12], [8, 9, 15])\ncheck(ax.get_title() == 'Weekly Sales', 'title')\ncheck(ax.get_xlabel() == 'Day' and ax.get_ylabel() == 'Orders', 'axis labels')\ncheck(ax.get_legend() is not None, 'legend present')\ncheck(Path('sales.png').exists() and Path('sales.png').stat().st_size > 0, 'png file saved')\nplt.close(fig)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Pass `label='Online'` and `label='In-Store'` to `ax.plot`, then call `ax.legend()` and `fig.savefig(filename)`."
+      ]
+    },
+    {
+      "id": "pfd-plt-8",
+      "title": "Method to Save a Matplotlib Figure",
+      "type": "fill_blank",
+      "instructions": "Fill in the `Figure` method that writes a chart image to a file.",
+      "promptText": "fig.____('output.png', bbox_inches='tight')",
+      "expectedAnswer": "savefig",
+      "hints": [
+        "Seven letters: `save` + `fig`."
+      ]
+    },
+    {
+      "id": "pfd-plt-9",
+      "title": "Why plt.close(fig) Matters in Loops",
+      "type": "quiz",
+      "instructions": "Choose why scripts generating many charts should call `plt.close(fig)` after saving.",
+      "question": "Why should you call `plt.close(fig)` after `fig.savefig(...)` when generating charts in a script?",
+      "options": [
+        "It deletes the saved PNG file.",
+        "It frees the figure's memory so matplotlib does not accumulate open figures.",
+        "It makes the saved image higher resolution.",
+        "`savefig()` will not write to disk until `plt.close()` is called."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Matplotlib keeps references to open figures until closed."
+      ]
+    }
+  ]
+}
