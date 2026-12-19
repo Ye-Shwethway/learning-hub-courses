@@ -227,6 +227,18 @@
           "exerciseFile": "modules/09-layout/03-grid.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-capstone",
+      "title": "Capstone: Clinic Micro-Site",
+      "lessons": [
+        {
+          "id": "01-plan-a-small-site",
+          "title": "Capstone Part 1: Plan a Small Site",
+          "theoryFile": "modules/10-capstone/01-plan-a-small-site.md",
+          "exerciseFile": "modules/10-capstone/01-plan-a-small-site.ex.json"
+        }
+      ]
     }
   ]
 }

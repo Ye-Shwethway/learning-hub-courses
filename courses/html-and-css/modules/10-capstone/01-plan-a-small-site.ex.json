@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-plan-a-small-site",
+  "exercises": [
+    {
+      "id": "html-10-01-1",
+      "type": "quiz",
+      "title": "Sharing Styles Across a Multi-Page Site",
+      "instructions": "Choose the best answer.",
+      "question": "What is the cleanest way for `index.html`, `services.html`, and `contact.html` to share the exact same visual styling?",
+      "options": [
+        "Copy-paste inline `style=\"...\"` attributes onto every tag on all three pages.",
+        "Link all three pages to one external `styles.css` file using `<link rel=\"stylesheet\" href=\"styles.css\">`.",
+        "Put CSS rules inside `<body>`.",
+        "Use `<table>` tags for layout on all three pages."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "One shared external stylesheet keeps every page consistent from a single source of truth."
+      ]
+    },
+    {
+      "id": "html-10-01-2",
+      "type": "code_runner",
+      "title": "Build the Shared Capstone Shell",
+      "instructions": "Complete `HTML_DOC` with `<!DOCTYPE html>`, `<html lang=\"en\">`, `<head>` (`<meta charset=\"UTF-8\">`, `<title>`, `<link rel=\"stylesheet\" href=\"styles.css\">`), `<header>` (`<h1>` + `<nav><ul>` linking to `index.html`, `services.html`, `contact.html`), `<main>`, and `<footer>`.",
+      "starterCode": "HTML_DOC = \"\"\"\n<!-- TODO: Complete shared clinic page shell -->\n\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, doctype = parse_html(solution.HTML_DOC)\ncheck(doctype == \"doctype html\", \"Missing <!DOCTYPE html>\")\ncheck(any(l.attrs.get(\"rel\") == \"stylesheet\" and l.attrs.get(\"href\") == \"styles.css\" for l in find_all(root, \"link\")), 'Missing <link rel=\"stylesheet\" href=\"styles.css\">')\nhdr = find_first(root, \"header\")\ncheck(hdr is not None and find_first(hdr, \"h1\") is not None, \"Need <header> with <h1>\")\nnav = find_first(hdr, \"nav\")\ncheck(nav is not None, \"Need <nav> inside <header>\")\nhrefs = [a.attrs.get(\"href\") for a in find_all(nav, \"a\") if has_ancestor(a, \"li\")]\ncheck(hrefs == [\"index.html\", \"services.html\", \"contact.html\"], \"Nav must link index.html, services.html, contact.html inside <li>\")\ncheck(len(find_all(root, \"main\")) == 1 and find_first(root, \"footer\") is not None, \"Need one <main> and one <footer>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Combine `<!DOCTYPE html>`, `<link rel=\"stylesheet\" href=\"styles.css\">`, `<header>` with `<nav><ul>`, `<main>`, and `<footer>`."
+      ]
+    },
+    {
+      "id": "html-10-01-3",
+      "type": "code_runner",
+      "title": "Add Hero Figure Inside <main>",
+      "instructions": "Complete `HTML_DOC` with a `<main>` containing a `<section>` with `<h2>`, `<p>`, and a `<figure>` containing an `<img>` (with `src` and descriptive `alt`) and `<figcaption>`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Home</title></head>\n<body>\n  <main>\n    <!-- TODO: section with h2, p, and figure (img + figcaption) -->\n  </main>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nsec = find_first(find_first(root, \"main\"), \"section\")\ncheck(sec is not None, \"Need <section> inside <main>\")\ncheck(find_first(sec, \"h2\") is not None and find_first(sec, \"p\") is not None, \"Need <h2> and <p> in <section>\")\nfig = find_first(sec, \"figure\")\ncheck(fig is not None, \"Need <figure> inside <section>\")\nimg = find_first(fig, \"img\")\ncap = find_first(fig, \"figcaption\")\ncheck(img is not None and img.attrs.get(\"src\") and len(img.attrs.get(\"alt\", \"\").strip()) >= 5, \"<img> needs src and descriptive alt\")\ncheck(cap is not None and len(cap.text()) > 0, \"Need non-empty <figcaption>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Place `<h2>`, `<p>`, and `<figure><img ...><figcaption>...</figcaption></figure>` inside `<main><section>`."
+      ]
+    }
+  ]
+}
