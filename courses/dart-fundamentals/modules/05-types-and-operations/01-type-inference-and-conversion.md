@@ -1,40 +1,51 @@
 # Type Inference & Conversion
 
-Dart is **statically typed**: every variable has a known type checked before
-your code runs. Even when you omit the type with `var`, Dart infers it once
-from the initial value and enforces it from then on.
+Dart does **not** implicitly convert between `int`, `double`, and `String`. You convert explicitly using clear, readable methods:
 
-## Explicit conversion between numbers and strings
+## Parsing Strings Into Numbers
 
-Dart does **not** silently convert a `double` into an `int` (which would lose
-the decimal part) or a `String` into a number. Instead, you convert explicitly:
+- `int.parse('42')` converts `'42'` into the integer `42`.
+- `double.parse('3.5')` converts `'3.5'` into the decimal `3.5`.
 
 ```dart
-var price = 19.99;
-var dollars = price.toInt();      // 19 (truncates fractional part)
-var asDecimal = dollars.toDouble(); // 19.0
-var label = dollars.toString();   // '19'
+void main() {
+  var count = int.parse('10');
+  var bonus = double.parse('2.5');
+  print(count + bonus);
+}
 ```
 
-To parse numeric text coming from user input or files, use `int.parse` or
-`double.parse`:
+### Trace
+
+1. `count` becomes `10` (`int`).
+2. `bonus` becomes `2.5` (`double`).
+3. Adding an `int` and a `double` produces `12.5` (`double`) -> prints `12.5`.
+
+<!-- page -->
+
+## Converting Between `double` and `int`
+
+Call `.toInt()` on a `double` to truncate (drop) the decimal part, or `.toDouble()` on an `int`:
 
 ```dart
-int count = int.parse('42');
-double rate = double.parse('3.5');
+void main() {
+  double price = 19.99;
+  print(price.toInt());
+  print(5.toDouble());
+}
 ```
 
-## Mixed-type arithmetic
+### Trace
 
-When an expression mixes an `int` and a `double` with `+`, `-`, `*`, or `/`,
-Dart promotes the result to `double`:
+1. `19.99.toInt()` drops `.99` (it truncates toward zero, it does **not** round!) -> prints `19`.
+2. `5.toDouble()` converts `5` to `5.0` -> prints `5.0`.
 
-```dart
-var total = 42 + 3.5; // double: 45.5
-```
+> **Watch out:** `.toInt()` truncates (`19.99.toInt() == 19`), whereas `.round()` rounds to the nearest integer (`20`). Also, `int.parse('abc')` throws a `FormatException` — use `int.tryParse(...)` when input might be invalid.
 
-## Key points
+<!-- page -->
 
-- Dart never silently truncates a `double` to an `int`; call `.toInt()` explicitly.
-- Use `int.parse()` and `double.parse()` to convert numeric strings into numbers.
-- Arithmetic mixing `int` and `double` produces a `double`.
+## Key Points
+
+- Use `int.parse(...)` and `double.parse(...)` to convert numeric text into numbers.
+- Use `.toInt()` to drop decimals and `.toDouble()` to widen an integer.
+- Dart never silently converts strings to numbers.

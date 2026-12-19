@@ -2,6 +2,17 @@
   "lessonId": "01-type-inference-and-conversion",
   "exercises": [
     {
+      "id": "type-fill-1",
+      "title": "Step 3: Parsing an Integer",
+      "type": "fill_blank",
+      "instructions": "Fill in the method name that converts a string of digits into an `int`.",
+      "promptText": "int count = int.____('128');",
+      "expectedAnswer": "parse",
+      "hints": [
+        "It is a five-letter static method on int and double."
+      ]
+    },
+    {
       "id": "type-ex-1",
       "title": "Step 1: Parse & Add",
       "type": "code_runner",
@@ -28,17 +39,6 @@
       },
       "hints": [
         "Call .toInt() on price."
-      ]
-    },
-    {
-      "id": "type-fill-1",
-      "title": "Step 3: Parsing an Integer",
-      "type": "fill_blank",
-      "instructions": "Fill in the method name that converts a string of digits into an `int`.",
-      "promptText": "int count = int.____('128');",
-      "expectedAnswer": "parse",
-      "hints": [
-        "It is a five-letter static method on int and double."
       ]
     }
   ]
