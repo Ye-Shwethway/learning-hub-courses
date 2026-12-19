@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-es-modules",
+  "exercises": [
+    {
+      "id": "js-07-01-1",
+      "type": "quiz",
+      "title": "Importing a Named Export",
+      "instructions": "Choose the best answer.",
+      "question": "A file `math.js` contains `export function add(a, b) { return a + b; }`. Which import statement imports `add` in an ES module?",
+      "options": [
+        "import add from \"./math.js\";",
+        "import [add] from \"./math.js\";",
+        "include \"./math.js\";",
+        "import { add } from \"./math.js\";"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Named exports are imported inside curly braces `{ add }`."
+      ]
+    },
+    {
+      "id": "js-07-01-2",
+      "type": "code_runner",
+      "title": "Export a Currency Formatter Module",
+      "instructions": "Export `TAX_RATE = 0.05` and `formatTotal(subtotal)` returning `` `$${(subtotal * (1 + TAX_RATE)).toFixed(2)}` ``.",
+      "starterCode": "const TAX_RATE = 0;\nfunction formatTotal(subtotal) {\n  return \"\";\n}\n\nmodule.exports = { TAX_RATE, formatTotal };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.TAX_RATE === 0.05, \"TAX_RATE must be 0.05\");\ncheck(mod.formatTotal(20) === \"$21.00\", \"20 * 1.05 -> $21.00\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Set `const TAX_RATE = 0.05;` and return `` `$${(subtotal * (1 + TAX_RATE)).toFixed(2)}` ``."
+      ]
+    },
+    {
+      "id": "js-07-01-3",
+      "type": "code_runner",
+      "title": "Export Multiple Pure Helpers",
+      "instructions": "Export `slugify(title)` (trims, lowercases, replaces spaces with `-`) and `isNonEmpty(s)` (`typeof s === \"string\" && s.trim().length > 0`).",
+      "starterCode": "function slugify(title) {\n  return \"\";\n}\nfunction isNonEmpty(s) {\n  return false;\n}\n\nmodule.exports = { slugify, isNonEmpty };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.slugify(\"  First Aid Kit  \") === \"first-aid-kit\", \"slugify\");\ncheck(mod.isNonEmpty(\"hi\") === true && mod.isNonEmpty(\"   \") === false, \"isNonEmpty\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `title.trim().toLowerCase().replace(/\\s+/g, '-')`."
+      ]
+    }
+  ]
+}

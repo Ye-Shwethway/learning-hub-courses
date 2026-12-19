@@ -155,6 +155,18 @@
           "exerciseFile": "modules/06-bugs-and-errors/03-testing-and-debugging.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-modules-and-the-browser",
+      "title": "Modules & the Browser",
+      "lessons": [
+        {
+          "id": "01-es-modules",
+          "title": "ES Modules: export and import",
+          "theoryFile": "modules/07-modules-and-the-browser/01-es-modules.md",
+          "exerciseFile": "modules/07-modules-and-the-browser/01-es-modules.ex.json"
+        }
+      ]
     }
   ]
 }
