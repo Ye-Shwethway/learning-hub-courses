@@ -2,6 +2,23 @@
   "lessonId": "03-evaluate-and-report",
   "exercises": [
     {
+      "id": "ml-11-9",
+      "title": "First Thing to Check When a Model Scores 100% Too Easily",
+      "type": "quiz",
+      "instructions": "Choose the healthiest engineering instinct when a model unexpectedly gets 100% on a messy dataset.",
+      "question": "If your pipeline unexpectedly reports 100% test accuracy on a noisy real-world problem, what should you check first?",
+      "options": [
+        "Deploy immediately without checking.",
+        "Delete the test set.",
+        "Check for data leakage (e.g. target column left in `X`, duplicate rows across train and test, or fitting preprocessing before splitting).",
+        "Increase `epochs` to 1,000,000."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Too-good-to-be-true test scores almost always point to leakage."
+      ]
+    },
+    {
       "id": "ml-11-7",
       "title": "Compare Two Models & Pick Winner by F1",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "`tp=2, fp=1, fn=0, tn=1` -> `acc = 3/4 = 0.75`, `prec = 2/3`, `rec = 1.0`, `f1 = 4/5 = 0.80`."
-      ]
-    },
-    {
-      "id": "ml-11-9",
-      "title": "First Thing to Check When a Model Scores 100% Too Easily",
-      "type": "quiz",
-      "instructions": "Choose the healthiest engineering instinct when a model unexpectedly gets 100% on a messy dataset.",
-      "question": "If your pipeline unexpectedly reports 100% test accuracy on a noisy real-world problem, what should you check first?",
-      "options": [
-        "Check for data leakage (e.g. target column left in `X`, duplicate rows across train and test, or fitting preprocessing before splitting).",
-        "Deploy immediately without checking.",
-        "Delete the test set.",
-        "Increase `epochs` to 1,000,000."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Too-good-to-be-true test scores almost always point to leakage."
       ]
     }
   ]
