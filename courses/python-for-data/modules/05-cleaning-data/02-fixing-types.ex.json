@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-fixing-types",
+  "exercises": [
+    {
+      "id": "pfd-typ-1",
+      "title": "Clean Currency Strings & Coerce Bad Numbers",
+      "type": "code_runner",
+      "instructions": "Write `parse_prices(df)` that strips `'$'` and whitespace from `df['raw_price']` using `.str`, converts with `pd.to_numeric(..., errors='coerce')`, and returns `{'valid_count': int(s.notna().sum()), 'total': round(float(s.sum()), 2)}`.",
+      "starterCode": "import pandas as pd\n\ndef parse_prices(df):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'raw_price': [' $12.50 ', '$7.50', 'N/A', ' 10 ']})\ncheck(solution.parse_prices(df) == {'valid_count': 3, 'total': 30.0}, 'cleaned currency + coerced N/A')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`cleaned = df['raw_price'].str.replace('$', '', regex=False).str.strip()` then `pd.to_numeric(cleaned, errors='coerce')`."
+      ]
+    },
+    {
+      "id": "pfd-typ-2",
+      "title": "Parse Dates & Count Rows Per Month",
+      "type": "code_runner",
+      "instructions": "Write `counts_by_month(df)` that parses `df['date']` with `pd.to_datetime` and returns `{int(month): int(count)}` using `.dt.month.value_counts()`.",
+      "starterCode": "import pandas as pd\n\ndef counts_by_month(df):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'date': ['2026-01-05', '2026-01-19', '2026-03-02']})\ncheck(solution.counts_by_month(df) == {1: 2, 3: 1}, 'month counts')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`months = pd.to_datetime(df['date']).dt.month`."
+      ]
+    },
+    {
+      "id": "pfd-typ-3",
+      "title": "Coercing Invalid Strings to NaN",
+      "type": "quiz",
+      "instructions": "Choose what `errors='coerce'` does in `pd.to_numeric(s, errors='coerce')`.",
+      "question": "What happens to the string `'unknown'` when passed to `pd.to_numeric(s, errors='coerce')`?",
+      "options": [
+        "It raises a `ValueError` immediately.",
+        "It is replaced with `NaN` so the rest of the column converts cleanly.",
+        "It is converted to `0`.",
+        "The entire column remains strings."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`coerce` turns unparseable entries into missing values (`NaN`)."
+      ]
+    }
+  ]
+}
