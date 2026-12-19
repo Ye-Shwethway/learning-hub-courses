@@ -1,0 +1,258 @@
+{
+  "id": "rust-fundamentals",
+  "title": "Rust Fundamentals",
+  "language": "rust",
+  "version": "1.0.0",
+  "runner": {
+    "command": "rustc",
+    "args": [
+      "--edition",
+      "2021",
+      "{file}"
+    ],
+    "fileExtension": ".rs",
+    "timeoutSeconds": 20
+  },
+  "modules": [
+    {
+      "id": "01-getting-started",
+      "title": "Getting Started",
+      "lessons": [
+        {
+          "id": "01-hello-rust-and-the-toolchain",
+          "title": "Hello Rust and the Toolchain",
+          "theoryFile": "modules/01-getting-started/01-hello-rust-and-the-toolchain.md",
+          "exerciseFile": "modules/01-getting-started/01-hello-rust-and-the-toolchain.ex.json"
+        },
+        {
+          "id": "02-variables-mutability-and-shadowing",
+          "title": "Variables, Mutability, and Shadowing",
+          "theoryFile": "modules/01-getting-started/02-variables-mutability-and-shadowing.md",
+          "exerciseFile": "modules/01-getting-started/02-variables-mutability-and-shadowing.ex.json"
+        },
+        {
+          "id": "03-scalar-types-and-operators",
+          "title": "Scalar Types and Operators",
+          "theoryFile": "modules/01-getting-started/03-scalar-types-and-operators.md",
+          "exerciseFile": "modules/01-getting-started/03-scalar-types-and-operators.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "02-flow-and-functions",
+      "title": "Flow & Functions",
+      "lessons": [
+        {
+          "id": "01-if-and-match-as-expressions",
+          "title": "if and match as Expressions",
+          "theoryFile": "modules/02-flow-and-functions/01-if-and-match-as-expressions.md",
+          "exerciseFile": "modules/02-flow-and-functions/01-if-and-match-as-expressions.ex.json"
+        },
+        {
+          "id": "02-loops-and-iteration",
+          "title": "Loops and Iteration",
+          "theoryFile": "modules/02-flow-and-functions/02-loops-and-iteration.md",
+          "exerciseFile": "modules/02-flow-and-functions/02-loops-and-iteration.ex.json"
+        },
+        {
+          "id": "03-functions-and-expressions-vs-statements",
+          "title": "Functions and Expressions vs Statements",
+          "theoryFile": "modules/02-flow-and-functions/03-functions-and-expressions-vs-statements.md",
+          "exerciseFile": "modules/02-flow-and-functions/03-functions-and-expressions-vs-statements.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "03-ownership-i",
+      "title": "Ownership I",
+      "lessons": [
+        {
+          "id": "01-what-ownership-is-and-move-semantics",
+          "title": "What Ownership Is and Move Semantics",
+          "theoryFile": "modules/03-ownership-i/01-what-ownership-is-and-move-semantics.md",
+          "exerciseFile": "modules/03-ownership-i/01-what-ownership-is-and-move-semantics.ex.json"
+        },
+        {
+          "id": "02-references-and-borrowing",
+          "title": "References and Borrowing",
+          "theoryFile": "modules/03-ownership-i/02-references-and-borrowing.md",
+          "exerciseFile": "modules/03-ownership-i/02-references-and-borrowing.ex.json"
+        },
+        {
+          "id": "03-mutable-vs-shared-borrows",
+          "title": "Mutable vs Shared Borrows",
+          "theoryFile": "modules/03-ownership-i/03-mutable-vs-shared-borrows.md",
+          "exerciseFile": "modules/03-ownership-i/03-mutable-vs-shared-borrows.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "04-ownership-ii",
+      "title": "Ownership II",
+      "lessons": [
+        {
+          "id": "01-slices-and-string-vs-str",
+          "title": "Slices and String vs &str",
+          "theoryFile": "modules/04-ownership-ii/01-slices-and-string-vs-str.md",
+          "exerciseFile": "modules/04-ownership-ii/01-slices-and-string-vs-str.ex.json"
+        },
+        {
+          "id": "02-lifetimes-why-they-exist",
+          "title": "Lifetimes: Why They Exist",
+          "theoryFile": "modules/04-ownership-ii/02-lifetimes-why-they-exist.md",
+          "exerciseFile": "modules/04-ownership-ii/02-lifetimes-why-they-exist.ex.json"
+        },
+        {
+          "id": "03-putting-ownership-together",
+          "title": "Putting Ownership Together",
+          "theoryFile": "modules/04-ownership-ii/03-putting-ownership-together.md",
+          "exerciseFile": "modules/04-ownership-ii/03-putting-ownership-together.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "05-structs-and-methods",
+      "title": "Structs & Methods",
+      "lessons": [
+        {
+          "id": "01-structs-and-construction",
+          "title": "Structs and Construction",
+          "theoryFile": "modules/05-structs-and-methods/01-structs-and-construction.md",
+          "exerciseFile": "modules/05-structs-and-methods/01-structs-and-construction.ex.json"
+        },
+        {
+          "id": "02-impl-blocks-and-methods",
+          "title": "impl Blocks and Methods",
+          "theoryFile": "modules/05-structs-and-methods/02-impl-blocks-and-methods.md",
+          "exerciseFile": "modules/05-structs-and-methods/02-impl-blocks-and-methods.ex.json"
+        },
+        {
+          "id": "03-associated-functions-and-builders",
+          "title": "Associated Functions and Builders",
+          "theoryFile": "modules/05-structs-and-methods/03-associated-functions-and-builders.md",
+          "exerciseFile": "modules/05-structs-and-methods/03-associated-functions-and-builders.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "06-enums-and-patterns",
+      "title": "Enums & Patterns",
+      "lessons": [
+        {
+          "id": "01-enums-and-option",
+          "title": "Enums and Option",
+          "theoryFile": "modules/06-enums-and-patterns/01-enums-and-option.md",
+          "exerciseFile": "modules/06-enums-and-patterns/01-enums-and-option.ex.json"
+        },
+        {
+          "id": "02-match-in-depth",
+          "title": "match in Depth",
+          "theoryFile": "modules/06-enums-and-patterns/02-match-in-depth.md",
+          "exerciseFile": "modules/06-enums-and-patterns/02-match-in-depth.ex.json"
+        },
+        {
+          "id": "03-if-let-and-while-let",
+          "title": "if let and while let",
+          "theoryFile": "modules/06-enums-and-patterns/03-if-let-and-while-let.md",
+          "exerciseFile": "modules/06-enums-and-patterns/03-if-let-and-while-let.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "07-errors",
+      "title": "Errors",
+      "lessons": [
+        {
+          "id": "01-result-and-the-question-mark-operator",
+          "title": "Result and the ? Operator",
+          "theoryFile": "modules/07-errors/01-result-and-the-question-mark-operator.md",
+          "exerciseFile": "modules/07-errors/01-result-and-the-question-mark-operator.ex.json"
+        },
+        {
+          "id": "02-panic-vs-result-when-each-is-right",
+          "title": "panic! vs Result: When Each Is Right",
+          "theoryFile": "modules/07-errors/02-panic-vs-result-when-each-is-right.md",
+          "exerciseFile": "modules/07-errors/02-panic-vs-result-when-each-is-right.ex.json"
+        },
+        {
+          "id": "03-custom-error-types",
+          "title": "Custom Error Types",
+          "theoryFile": "modules/07-errors/03-custom-error-types.md",
+          "exerciseFile": "modules/07-errors/03-custom-error-types.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "08-collections-and-iteration",
+      "title": "Collections & Iteration",
+      "lessons": [
+        {
+          "id": "01-vec-and-hashmap",
+          "title": "Vec and HashMap",
+          "theoryFile": "modules/08-collections-and-iteration/01-vec-and-hashmap.md",
+          "exerciseFile": "modules/08-collections-and-iteration/01-vec-and-hashmap.ex.json"
+        },
+        {
+          "id": "02-iterators",
+          "title": "Iterators",
+          "theoryFile": "modules/08-collections-and-iteration/02-iterators.md",
+          "exerciseFile": "modules/08-collections-and-iteration/02-iterators.ex.json"
+        },
+        {
+          "id": "03-closures",
+          "title": "Closures",
+          "theoryFile": "modules/08-collections-and-iteration/03-closures.md",
+          "exerciseFile": "modules/08-collections-and-iteration/03-closures.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "09-traits-and-generics",
+      "title": "Traits & Generics",
+      "lessons": [
+        {
+          "id": "01-generics-and-bounds",
+          "title": "Generics and Bounds",
+          "theoryFile": "modules/09-traits-and-generics/01-generics-and-bounds.md",
+          "exerciseFile": "modules/09-traits-and-generics/01-generics-and-bounds.ex.json"
+        },
+        {
+          "id": "02-traits-and-impl",
+          "title": "Traits and impl",
+          "theoryFile": "modules/09-traits-and-generics/02-traits-and-impl.md",
+          "exerciseFile": "modules/09-traits-and-generics/02-traits-and-impl.ex.json"
+        },
+        {
+          "id": "03-trait-objects-vs-generics",
+          "title": "Trait Objects vs Generics",
+          "theoryFile": "modules/09-traits-and-generics/03-trait-objects-vs-generics.md",
+          "exerciseFile": "modules/09-traits-and-generics/03-trait-objects-vs-generics.ex.json"
+        }
+      ]
+    },
+    {
+      "id": "10-capstone",
+      "title": "Capstone",
+      "lessons": [
+        {
+          "id": "01-plan-a-small-cli-tool",
+          "title": "Plan a Small CLI Tool",
+          "theoryFile": "modules/10-capstone/01-plan-a-small-cli-tool.md",
+          "exerciseFile": "modules/10-capstone/01-plan-a-small-cli-tool.ex.json"
+        },
+        {
+          "id": "02-build-it",
+          "title": "Build It",
+          "theoryFile": "modules/10-capstone/02-build-it.md",
+          "exerciseFile": "modules/10-capstone/02-build-it.ex.json"
+        },
+        {
+          "id": "03-review-and-report",
+          "title": "Review and Report",
+          "theoryFile": "modules/10-capstone/03-review-and-report.md",
+          "exerciseFile": "modules/10-capstone/03-review-and-report.ex.json"
+        }
+      ]
+    }
+  ]
+}
