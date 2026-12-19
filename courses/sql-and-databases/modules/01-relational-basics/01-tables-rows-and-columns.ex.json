@@ -2,18 +2,45 @@
   "lessonId": "01-tables-rows-and-columns",
   "exercises": [
     {
-      "id": "sql-01-01-placeholder",
+      "id": "sql-01-01-1",
+      "title": "Run Your First SQL Query",
+      "type": "code_runner",
+      "instructions": "Write a single SQL `SELECT` statement that returns two literal columns on one row: the text `'Clinic Shop'` and the integer `3` (SQLite prints `Clinic Shop|3`).",
+      "starterCode": "-- Write your SELECT statement below\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Clinic Shop|3"
+      },
+      "hints": [
+        "Use `SELECT 'Clinic Shop', 3;`."
+      ]
+    },
+    {
+      "id": "sql-01-01-2",
+      "title": "Rows vs Columns",
       "type": "quiz",
-      "title": "Skeleton Placeholder",
-      "instructions": "Select the right relational term.",
-      "question": "In a relational table, what does each horizontal row represent?",
+      "instructions": "Pick the right relational term.",
+      "question": "In a relational table `items(id, name, price, stock)`, what does a single horizontal row represent?",
       "options": [
-        "One individual record",
-        "One column data type"
+        "One individual item record with values for each column.",
+        "A list of all prices in the shop.",
+        "The name of the database.",
+        "A backup copy of the table."
       ],
       "correctIndex": 0,
       "hints": [
-        "Columns are attributes; rows are records."
+        "Columns are attributes; each row is one entity or record."
+      ]
+    },
+    {
+      "id": "sql-01-01-3",
+      "title": "Statement Terminator",
+      "type": "fill_blank",
+      "instructions": "Fill in the character that terminates a SQL statement.",
+      "promptText": "In SQL, each complete statement ends with a ____ (`;`).",
+      "expectedAnswer": "semicolon",
+      "hints": [
+        "Nine letters, starts with 's'."
       ]
     }
   ]
