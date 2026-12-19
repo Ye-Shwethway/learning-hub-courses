@@ -2,6 +2,23 @@
   "lessonId": "02-the-full-algorithm",
   "exercises": [
     {
+      "id": "ml-09-5",
+      "title": "Why You Cannot Just Pick k with Minimum Inertia",
+      "type": "quiz",
+      "instructions": "Choose why minimizing inertia alone would pick a useless `k`.",
+      "question": "If you always picked the value of `k` that gives the smallest possible inertia, what `k` would win?",
+      "options": [
+        "`k = 1`",
+        "`k = 2` always.",
+        "Inertia increases as `k` grows.",
+        "`k = n` (one cluster per point, giving inertia = 0 with zero grouping)."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "When every point is its own centroid, every distance is 0."
+      ]
+    },
+    {
       "id": "ml-09-4",
       "title": "Run Full k-Means & Compute Inertia",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Stop early when `new_asgn == prev_asgn` and compute `inertia` after the loop."
-      ]
-    },
-    {
-      "id": "ml-09-5",
-      "title": "Why You Cannot Just Pick k with Minimum Inertia",
-      "type": "quiz",
-      "instructions": "Choose why minimizing inertia alone would pick a useless `k`.",
-      "question": "If you always picked the value of `k` that gives the smallest possible inertia, what `k` would win?",
-      "options": [
-        "`k = 1`",
-        "`k = n` (one cluster per point, giving inertia = 0 with zero grouping).",
-        "`k = 2` always.",
-        "Inertia increases as `k` grows."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "When every point is its own centroid, every distance is 0."
       ]
     },
     {
