@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-what-ownership-is-and-move-semantics",
+  "exercises": [
+    {
+      "id": "rs-03-01-q1",
+      "type": "quiz",
+      "title": "Move vs Copy semantics",
+      "instructions": "Predict which variable remains usable after assignment.",
+      "question": "After `let a = 42; let b = a;` and `let s1 = String::from(\"hi\"); let s2 = s1;`, which variables are still valid?",
+      "options": [
+        "Only `b` and `s2` are valid.",
+        "All four (`a`, `b`, `s1`, `s2`) are valid.",
+        "`a`, `b`, and `s2` are valid; `s1` was moved and cannot be used.",
+        "`a` and `s1` are valid; `b` and `s2` are references."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "`i32` is `Copy`; `String` is heap-allocated and moves."
+      ]
+    },
+    {
+      "id": "rs-03-01-e1",
+      "type": "code_runner",
+      "title": "Take and return ownership with a suffix",
+      "instructions": "Implement `fn append_ok(mut s: String) -> String` that takes ownership of `s`, appends `\" [OK]\"` using `s.push_str(\" [OK]\")`, and returns `s`.",
+      "starterCode": "fn append_ok(mut s: String) -> String {\n    // Append \" [OK]\" and return ownership of s\n    String::new()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let msg = String::from(\"backup\");\n    let out = append_ok(msg);\n    if out != \"backup [OK]\" { panic!(\"got {}\", out); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Call `s.push_str(\" [OK]\");` and return `s` as the final expression."
+      ]
+    },
+    {
+      "id": "rs-03-01-e2",
+      "type": "code_runner",
+      "title": "Duplicate a String into a tuple",
+      "instructions": "Implement `fn duplicate_pair(s: String) -> (String, String)` that returns two independent `String` values equal to `s` (use `.clone()`).",
+      "starterCode": "fn duplicate_pair(s: String) -> (String, String) {\n    // Return (s, copy_of_s)\n    (String::new(), String::new())\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let (a, b) = duplicate_pair(String::from(\"node\"));\n    if a != \"node\" || b != \"node\" { panic!(\"mismatch\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Create `let copy = s.clone();` before returning `(s, copy)`."
+      ]
+    }
+  ]
+}

@@ -61,6 +61,18 @@
           "exerciseFile": "modules/02-flow-and-functions/03-functions-and-expressions-vs-statements.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-ownership-i",
+      "title": "Ownership I",
+      "lessons": [
+        {
+          "id": "01-what-ownership-is-and-move-semantics",
+          "title": "What Ownership Is and Move Semantics",
+          "theoryFile": "modules/03-ownership-i/01-what-ownership-is-and-move-semantics.md",
+          "exerciseFile": "modules/03-ownership-i/01-what-ownership-is-and-move-semantics.ex.json"
+        }
+      ]
     }
   ]
 }
