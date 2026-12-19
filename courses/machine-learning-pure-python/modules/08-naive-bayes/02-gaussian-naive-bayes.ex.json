@@ -2,6 +2,23 @@
   "lessonId": "02-gaussian-naive-bayes",
   "exercises": [
     {
+      "id": "ml-08-5",
+      "title": "Why Gaussian NB Sums Log-Probabilities",
+      "type": "quiz",
+      "instructions": "Choose why summing `math.log(p)` is preferred over multiplying many tiny probabilities.",
+      "question": "Why do Naive Bayes implementations add log-probabilities instead of multiplying raw probabilities?",
+      "options": [
+        "Python cannot multiply more than three floats.",
+        "Multiplying many small probabilities can underflow to `0.0` in floating-point arithmetic; logs turn products into numerically stable sums.",
+        "Logs make every probability positive.",
+        "Log-probabilities remove the need for class priors."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`log(a * b) = log(a) + log(b)` keeps numbers well inside float range."
+      ]
+    },
+    {
       "id": "ml-08-4",
       "title": "Fit & Predict Gaussian Naive Bayes by Hand",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Store `model[c] = {'prior': len(rows)/n, 'stats': [(mean_j, var_j + 1e-6), ...]}` and sum `math.log(prior)` + Gaussian log-PDFs."
-      ]
-    },
-    {
-      "id": "ml-08-5",
-      "title": "Why Gaussian NB Sums Log-Probabilities",
-      "type": "quiz",
-      "instructions": "Choose why summing `math.log(p)` is preferred over multiplying many tiny probabilities.",
-      "question": "Why do Naive Bayes implementations add log-probabilities instead of multiplying raw probabilities?",
-      "options": [
-        "Multiplying many small probabilities can underflow to `0.0` in floating-point arithmetic; logs turn products into numerically stable sums.",
-        "Python cannot multiply more than three floats.",
-        "Logs make every probability positive.",
-        "Log-probabilities remove the need for class priors."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "`log(a * b) = log(a) + log(b)` keeps numbers well inside float range."
       ]
     },
     {
