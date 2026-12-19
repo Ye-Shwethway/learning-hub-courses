@@ -100,6 +100,12 @@
           "title": "Slice Internals, append, and Aliasing",
           "theoryFile": "modules/04-collections/02-slice-internals-append-and-aliasing.md",
           "exerciseFile": "modules/04-collections/02-slice-internals-append-and-aliasing.ex.json"
+        },
+        {
+          "id": "03-maps",
+          "title": "Maps",
+          "theoryFile": "modules/04-collections/03-maps.md",
+          "exerciseFile": "modules/04-collections/03-maps.ex.json"
         }
       ]
     }

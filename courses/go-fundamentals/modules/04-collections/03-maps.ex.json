@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-maps",
+  "exercises": [
+    {
+      "id": "go-04-03-q1",
+      "type": "quiz",
+      "title": "Writing to a nil map",
+      "instructions": "Predict what happens when you assign to a declared-but-uninitialized map.",
+      "question": "What happens when Go executes `var m map[string]int; m[\"hits\"] = 1`?",
+      "options": [
+        "Go automatically allocates the map on the first write.",
+        "The write is silently ignored and `len(m)` stays `0`.",
+        "The program panics at runtime with `assignment to entry in nil map`.",
+        "Compilation fails because `var m map[string]int` is illegal."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "A `nil` map can be read, never written to."
+      ]
+    },
+    {
+      "id": "go-04-03-e1",
+      "type": "code_runner",
+      "title": "Count word frequencies in a map",
+      "instructions": "Implement `func wordFreq(words []string) map[string]int` that initializes a map with `make` and returns the count of each word.",
+      "starterCode": "package main\n\nfunc wordFreq(words []string) map[string]int {\n\t// Return map of word -> count\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tm := wordFreq([]string{\"a\", \"b\", \"a\", \"c\", \"a\"})\n\tif m[\"a\"] != 3 || m[\"b\"] != 1 || m[\"c\"] != 1 { panic(\"counts\") }\n\tif len(wordFreq(nil)) != 0 { panic(\"empty\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`counts := make(map[string]int); for _, w := range words { counts[w]++ }; return counts`"
+      ]
+    },
+    {
+      "id": "go-04-03-e2",
+      "type": "code_runner",
+      "title": "Lookup with default using comma-ok",
+      "instructions": "Implement `func lookupOrDefault(m map[string]int, key string, fallback int) int` that returns `m[key]` if `key` is present (even if its value is `0`!), or `fallback` if `key` is absent.",
+      "starterCode": "package main\n\nfunc lookupOrDefault(m map[string]int, key string, fallback int) int {\n\t// Use v, ok := m[key]\n\treturn fallback\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tm := map[string]int{\"zero\": 0, \"five\": 5}\n\tif lookupOrDefault(m, \"zero\", 99) != 0 { panic(\"zero should return 0, not fallback\") }\n\tif lookupOrDefault(m, \"five\", 99) != 5 { panic(\"five\") }\n\tif lookupOrDefault(m, \"missing\", 99) != 99 { panic(\"missing\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`if v, ok := m[key]; ok { return v }; return fallback`"
+      ]
+    }
+  ]
+}
