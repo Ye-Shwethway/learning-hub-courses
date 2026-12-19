@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-result-and-the-question-mark-operator",
+  "exercises": [
+    {
+      "id": "rs-07-01-q1",
+      "type": "quiz",
+      "title": "What the ? operator does on Err",
+      "instructions": "Select the exact runtime behavior of `expr?` when `expr` evaluates to `Err(e)`.",
+      "question": "Inside `fn load() -> Result<i32, ParseIntError>`, what happens when `let n: i32 = text.parse()?;` encounters an `Err(e)`?",
+      "options": [
+        "It panics and aborts the process immediately.",
+        "It substitutes `0` as a default value for `n`.",
+        "It silently skips the rest of the current loop iteration.",
+        "It returns `Err(e)` early from `load` to the caller."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`?` is shorthand for an early-return `match` on `Result`."
+      ]
+    },
+    {
+      "id": "rs-07-01-e1",
+      "type": "code_runner",
+      "title": "Parse a port number and validate non-zero",
+      "instructions": "Implement `fn parse_port(s: &str) -> Result<u16, String>` that parses `s.trim()` as `u16` (returning `Err(String::from(\"invalid number\"))` on parse failure) and returns `Err(String::from(\"port zero\"))` if the parsed value is `0`.",
+      "starterCode": "fn parse_port(s: &str) -> Result<u16, String> {\n    // Parse u16 and reject 0\n    Err(String::from(\"todo\"))\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if parse_port(\"443\") != Ok(443) { panic!(\"443\"); }\n    if parse_port(\" 8080 \") != Ok(8080) { panic!(\"8080\"); }\n    if parse_port(\"0\") != Err(String::from(\"port zero\")) { panic!(\"0\"); }\n    if parse_port(\"abc\") != Err(String::from(\"invalid number\")) { panic!(\"abc\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `let p: u16 = s.trim().parse().map_err(|_| String::from(\"invalid number\"))?;` then check `if p == 0`."
+      ]
+    },
+    {
+      "id": "rs-07-01-e2",
+      "type": "code_runner",
+      "title": "Sum a comma-separated list of integers",
+      "instructions": "Implement `fn sum_csv(line: &str) -> Result<i32, std::num::ParseIntError>` that splits `line` on `','`, parses each trimmed piece with `?`, and returns `Ok(total)`. Return `Ok(0)` if `line.trim().is_empty()`.",
+      "starterCode": "use std::num::ParseIntError;\n\nfn sum_csv(line: &str) -> Result<i32, ParseIntError> {\n    // Parse each comma-separated number with ? and sum them\n    Ok(0)\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if sum_csv(\"10, 20, 30\") != Ok(60) { panic!(\"60\"); }\n    if sum_csv(\"   \") != Ok(0) { panic!(\"empty\"); }\n    if !sum_csv(\"10, bad, 30\").is_err() { panic!(\"bad should err\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Loop `for part in line.split(',') { total += part.trim().parse::<i32>()?; }` after checking `line.trim().is_empty()`."
+      ]
+    }
+  ]
+}

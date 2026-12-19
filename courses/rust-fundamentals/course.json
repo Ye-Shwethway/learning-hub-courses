@@ -157,6 +157,18 @@
           "exerciseFile": "modules/06-enums-and-patterns/03-if-let-and-while-let.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-errors",
+      "title": "Errors",
+      "lessons": [
+        {
+          "id": "01-result-and-the-question-mark-operator",
+          "title": "Result and the ? Operator",
+          "theoryFile": "modules/07-errors/01-result-and-the-question-mark-operator.md",
+          "exerciseFile": "modules/07-errors/01-result-and-the-question-mark-operator.ex.json"
+        }
+      ]
     }
   ]
 }
