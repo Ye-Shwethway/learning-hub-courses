@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-build-it-in-typescript",
+  "exercises": [
+    {
+      "id": "ts-10-02-1",
+      "type": "quiz",
+      "title": "Preventing Accidental Input Mutation",
+      "instructions": "Choose the best answer.",
+      "question": "How do you update one item's `stock` inside `items.map(...)` without mutating the original `items` array or its objects?",
+      "options": [
+        "Write `item.stock -= qty; return item;`.",
+        "Use `items.push(...)`.",
+        "Return a new object copy `{ ...item, stock: item.stock - qty }` for the matching item.",
+        "Cast `items as any`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Object spread `{ ...item, stock: ... }` creates a fresh copy while leaving the original untouched."
+      ]
+    },
+    {
+      "id": "ts-10-02-2",
+      "type": "code_runner",
+      "title": "Pure applySale Function",
+      "instructions": "Export `ClinicItem`, `Sale`, and `export function applySale(items: readonly ClinicItem[], sale: Sale): ClinicItem[]` that returns a new array with matching item's `stock` reduced by `sale.qty` (do not mutate inputs; throw `new Error(\"Insufficient stock\")` if `sale.qty > item.stock`).",
+      "starterCode": "export interface ClinicItem { readonly id: number; name: string; dept: string; price: number; stock: number; }\nexport interface Sale { itemId: number; qty: number; }\nexport function applySale(items: readonly ClinicItem[], sale: Sale): ClinicItem[] {\n  return [];\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { ClinicItem, Sale, applySale } from \"./solution\"; const res: ClinicItem[] = applySale([], { itemId: 1, qty: 1 });', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst orig = [{ id: 1, name: \"Gauze\", dept: \"First Aid\", price: 4, stock: 10 }];\nconst next = mod.applySale(orig, { itemId: 1, qty: 3 });\ncheck(next[0].stock === 7 && orig[0].stock === 10, \"updates copy without mutating original\");\nlet threw = false;\ntry { mod.applySale(orig, { itemId: 1, qty: 20 }); } catch (e) { threw = e instanceof Error; }\ncheck(threw, \"must throw Error when qty > stock\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Map over `items`; when `i.id === sale.itemId`, check `sale.qty > i.stock` and return `{ ...i, stock: i.stock - sale.qty }`."
+      ]
+    },
+    {
+      "id": "ts-10-02-3",
+      "type": "code_runner",
+      "title": "Typed Department Revenue Aggregation",
+      "instructions": "Export `ClinicItem`, `Sale`, and `export function revenueByDept(items: readonly ClinicItem[], sales: readonly Sale[]): Record<string, number>` summing `item.price * sale.qty` per `item.dept`.",
+      "starterCode": "export interface ClinicItem { readonly id: number; name: string; dept: string; price: number; stock: number; }\nexport interface Sale { itemId: number; qty: number; }\nexport function revenueByDept(items: readonly ClinicItem[], sales: readonly Sale[]): Record<string, number> {\n  return {};\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { revenueByDept } from \"./solution\"; const r: Record<string, number> = revenueByDept([], []);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst items = [\n  { id: 1, name: \"Gauze\", dept: \"First Aid\", price: 4, stock: 10 },\n  { id: 2, name: \"Gloves\", dept: \"Hygiene\", price: 10, stock: 10 },\n];\nconst sales = [{ itemId: 1, qty: 3 }, { itemId: 2, qty: 2 }, { itemId: 1, qty: 2 }];\ncheck(deepEqual(mod.revenueByDept(items, sales), { \"First Aid\": 20, Hygiene: 20 }), \"revenueByDept\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "For each sale, find its item with `items.find((i) => i.id === s.itemId)` and accumulate into `Record<string, number>`."
+      ]
+    }
+  ]
+}

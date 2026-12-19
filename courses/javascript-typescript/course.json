@@ -237,6 +237,12 @@
           "title": "Capstone Part 1: Domain Types & Validation",
           "theoryFile": "modules/10-capstone/01-plan-a-small-app.md",
           "exerciseFile": "modules/10-capstone/01-plan-a-small-app.ex.json"
+        },
+        {
+          "id": "02-build-it-in-typescript",
+          "title": "Capstone Part 2: Pure Inventory & Sales Operations",
+          "theoryFile": "modules/10-capstone/02-build-it-in-typescript.md",
+          "exerciseFile": "modules/10-capstone/02-build-it-in-typescript.ex.json"
         }
       ]
     }
