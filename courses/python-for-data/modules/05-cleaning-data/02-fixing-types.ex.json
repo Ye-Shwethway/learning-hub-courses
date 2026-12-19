@@ -2,6 +2,23 @@
   "lessonId": "02-fixing-types",
   "exercises": [
     {
+      "id": "pfd-typ-3",
+      "title": "Coercing Invalid Strings to NaN",
+      "type": "quiz",
+      "instructions": "Choose what `errors='coerce'` does in `pd.to_numeric(s, errors='coerce')`.",
+      "question": "What happens to the string `'unknown'` when passed to `pd.to_numeric(s, errors='coerce')`?",
+      "options": [
+        "It is replaced with `NaN` so the rest of the column converts cleanly.",
+        "It raises a `ValueError` immediately.",
+        "It is converted to `0`.",
+        "The entire column remains strings."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`coerce` turns unparseable entries into missing values (`NaN`)."
+      ]
+    },
+    {
       "id": "pfd-typ-1",
       "title": "Clean Currency Strings & Coerce Bad Numbers",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "`months = pd.to_datetime(df['date']).dt.month`."
-      ]
-    },
-    {
-      "id": "pfd-typ-3",
-      "title": "Coercing Invalid Strings to NaN",
-      "type": "quiz",
-      "instructions": "Choose what `errors='coerce'` does in `pd.to_numeric(s, errors='coerce')`.",
-      "question": "What happens to the string `'unknown'` when passed to `pd.to_numeric(s, errors='coerce')`?",
-      "options": [
-        "It raises a `ValueError` immediately.",
-        "It is replaced with `NaN` so the rest of the column converts cleanly.",
-        "It is converted to `0`.",
-        "The entire column remains strings."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "`coerce` turns unparseable entries into missing values (`NaN`)."
       ]
     }
   ]
