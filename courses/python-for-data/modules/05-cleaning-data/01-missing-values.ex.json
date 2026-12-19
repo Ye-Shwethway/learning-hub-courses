@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-missing-values",
+  "exercises": [
+    {
+      "id": "pfd-cln-1",
+      "title": "Count Missing Values Per Column",
+      "type": "code_runner",
+      "instructions": "Write `missing_report(df)` returning a dict `{col: int(count)}` for only columns that have at least 1 missing value (`df.isna().sum()`).",
+      "starterCode": "import pandas as pd\n\ndef missing_report(df):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'a': [1, 2, 3], 'b': [1.0, np.nan, 3.0], 'c': [np.nan, np.nan, 'ok']})\ncheck(solution.missing_report(df) == {'b': 1, 'c': 2}, 'only columns with missing')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Iterate `df.isna().sum().items()` and keep entries where `count > 0`."
+      ]
+    },
+    {
+      "id": "pfd-cln-2",
+      "title": "Drop Missing Key Rows & Impute Numeric Column",
+      "type": "code_runner",
+      "instructions": "Write `clean_ledger(df)` that drops rows where `'dept'` is missing (`dropna(subset=['dept'])`), fills missing `'fee'` values with the median of the remaining `'fee'` column, and returns `(len(out), round(float(out['fee'].sum()), 2))`.",
+      "starterCode": "import pandas as pd\n\ndef clean_ledger(df):\n    return (0, 0.0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({\n    'dept': ['Clinic', None, 'Lab', 'Clinic'],\n    'fee': [20.0, 99.0, np.nan, 40.0],\n})\n# After dropping None dept: fees are [20, NaN, 40] -> median 30 -> sum 90\ncheck(solution.clean_ledger(df) == (3, 90.0), 'dropped dept NaN and imputed median')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "First `out = df.dropna(subset=['dept']).copy()`, then `med = out['fee'].median()`, then `out['fee'] = out['fee'].fillna(med)`."
+      ]
+    },
+    {
+      "id": "pfd-cln-3",
+      "title": "Filling Missing Values",
+      "type": "fill_blank",
+      "instructions": "Fill in the pandas method that replaces missing `NaN` values with a specified fallback.",
+      "promptText": "cleaned = df.____({'fee': 0.0})",
+      "expectedAnswer": "fillna",
+      "hints": [
+        "Six letters: `fill` + `na`."
+      ]
+    }
+  ]
+}

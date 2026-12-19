@@ -113,6 +113,18 @@
           "exerciseFile": "modules/04-selecting-and-filtering/03-sorting-and-counting.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-cleaning-data",
+      "title": "Cleaning Data",
+      "lessons": [
+        {
+          "id": "01-missing-values",
+          "title": "Spotting & Handling Missing Values (NaN)",
+          "theoryFile": "modules/05-cleaning-data/01-missing-values.md",
+          "exerciseFile": "modules/05-cleaning-data/01-missing-values.ex.json"
+        }
+      ]
     }
   ]
 }
