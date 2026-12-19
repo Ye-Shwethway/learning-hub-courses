@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-numbers",
+  "exercises": [
+    {
+      "id": "py-num-1",
+      "title": "Compute Total with Tax",
+      "type": "code_runner",
+      "instructions": "Write `total_with_tax(price, tax_rate)` returning `round(price * (1 + tax_rate), 2)`.",
+      "starterCode": "def total_with_tax(price, tax_rate):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.total_with_tax(100, 0.07) == 107.0, '100 + 7%')\ncheck(solution.total_with_tax(19.99, 0.08) == 21.59, 'rounded to 2 decimals')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Multiply `price * (1 + tax_rate)` and wrap in `round(..., 2)`."
+      ]
+    },
+    {
+      "id": "py-num-2",
+      "title": "Split Minutes into Hours and Remainder",
+      "type": "code_runner",
+      "instructions": "Write `split_minutes(total_minutes)` returning a tuple `(hours, minutes)` using floor division (`//`) and modulo (`%`).",
+      "starterCode": "def split_minutes(total_minutes):\n    return (0, 0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.split_minutes(135) == (2, 15), '135 min = 2h 15m')\ncheck(solution.split_minutes(60) == (1, 0), '60 min = 1h 0m')\ncheck(solution.split_minutes(45) == (0, 45), '45 min = 0h 45m')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`hours = total_minutes // 60` and `minutes = total_minutes % 60`."
+      ]
+    },
+    {
+      "id": "py-num-3",
+      "title": "Exponentiation Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in the Python operator that raises a number to a power.",
+      "promptText": "cube = 3 ____ 3  # equals 27",
+      "expectedAnswer": "**",
+      "hints": [
+        "Two asterisks side by side."
+      ]
+    }
+  ]
+}

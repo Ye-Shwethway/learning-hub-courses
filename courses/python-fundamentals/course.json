@@ -45,6 +45,12 @@
           "title": "Working with Strings & f-Strings",
           "theoryFile": "modules/02-variables-and-data-types/02-strings.md",
           "exerciseFile": "modules/02-variables-and-data-types/02-strings.ex.json"
+        },
+        {
+          "id": "03-numbers",
+          "title": "Integers, Floats & Constants",
+          "theoryFile": "modules/02-variables-and-data-types/03-numbers.md",
+          "exerciseFile": "modules/02-variables-and-data-types/03-numbers.ex.json"
         }
       ]
     }
