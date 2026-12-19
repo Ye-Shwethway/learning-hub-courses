@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-links-and-navigation/03-a-navigation-bar.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-images-and-media",
+      "title": "Images & Media",
+      "lessons": [
+        {
+          "id": "01-images-and-alt-text",
+          "title": "Images and Accessible Alt Text",
+          "theoryFile": "modules/04-images-and-media/01-images-and-alt-text.md",
+          "exerciseFile": "modules/04-images-and-media/01-images-and-alt-text.ex.json"
+        }
+      ]
     }
   ]
 }

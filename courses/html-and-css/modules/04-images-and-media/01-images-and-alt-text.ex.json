@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-images-and-alt-text",
+  "exercises": [
+    {
+      "id": "html-04-01-1",
+      "type": "quiz",
+      "title": "Purely Decorative Images",
+      "instructions": "Choose the best answer.",
+      "question": "What `alt` attribute should you put on a purely decorative divider graphic that adds no information?",
+      "options": [
+        "Omit the `alt` attribute completely.",
+        "alt=\"divider image picture\"",
+        "alt=\"decorative.png\"",
+        "alt=\"\" (empty string so screen readers skip it cleanly)."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "An empty `alt=\"\"` tells assistive technology to ignore the decorative graphic."
+      ]
+    },
+    {
+      "id": "html-04-01-2",
+      "type": "code_runner",
+      "title": "Embed a Content Image with Dimensions",
+      "instructions": "Complete `HTML_DOC` with an `<img>` inside `<body>` having `src=\"images/waiting-room.jpg\"`, a non-empty descriptive `alt`, `width=\"480\"`, and `height=\"320\"`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Clinic</title></head>\n<body>\n  <!-- TODO: img with src, alt, width, height -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nimg = find_first(root, \"img\")\ncheck(img is not None and has_ancestor(img, \"body\"), \"Missing <img> inside <body>\")\ncheck(img.attrs.get(\"src\") == \"images/waiting-room.jpg\", 'src must be \"images/waiting-room.jpg\"')\ncheck(len(img.attrs.get(\"alt\", \"\").strip()) >= 5, \"alt must be a meaningful description\")\ncheck(img.attrs.get(\"width\") == \"480\" and img.attrs.get(\"height\") == \"320\", 'Need width=\"480\" and height=\"320\"')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Write `<img src=\"images/waiting-room.jpg\" alt=\"Bright clinic waiting room\" width=\"480\" height=\"320\">`."
+      ]
+    },
+    {
+      "id": "html-04-01-3",
+      "type": "code_runner",
+      "title": "Decorative Icon with Empty Alt",
+      "instructions": "Complete `HTML_DOC` with a decorative `<img src=\"icons/star.svg\" alt=\"\">` inside `<body>` followed by a `<p>` element.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Badge</title></head>\n<body>\n  <!-- TODO: decorative img with empty alt=\"\" and a paragraph -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nimg = find_first(root, \"img\")\ncheck(img is not None, \"Missing <img>\")\ncheck(img.attrs.get(\"src\") == \"icons/star.svg\", 'src must be \"icons/star.svg\"')\ncheck(\"alt\" in img.attrs and img.attrs[\"alt\"] == \"\", 'Decorative image must explicitly include alt=\"\"')\ncheck(find_first(root, \"p\") is not None, \"Missing <p> element\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Include `alt=\"\"` explicitly on `<img src=\"icons/star.svg\" alt=\"\">`."
+      ]
+    }
+  ]
+}
