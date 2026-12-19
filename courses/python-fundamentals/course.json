@@ -162,7 +162,7 @@
         },
         {
           "id": "03-nesting",
-          "title": "Nesting Lists & Dictionaries",
+          "title": "Nesting Lists and Dictionaries",
           "theoryFile": "modules/06-dictionaries/03-nesting.md",
           "exerciseFile": "modules/06-dictionaries/03-nesting.ex.json"
         }

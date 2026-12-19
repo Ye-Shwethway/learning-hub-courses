@@ -2,6 +2,23 @@
   "lessonId": "03-nesting",
   "exercises": [
     {
+      "id": "py-dic-9",
+      "title": "Choosing Nested Structures",
+      "type": "quiz",
+      "instructions": "Pick the best data structure for storing multiple favorite programming languages per user.",
+      "question": "Which structure best models a poll where each user can list several favorite languages?",
+      "options": [
+        "A single flat list of usernames and languages mixed together.",
+        "A dictionary mapping each username to a list of languages.",
+        "A tuple of integers.",
+        "A string separated by spaces."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Keys identify each user; a list holds that user's multiple answers."
+      ]
+    },
+    {
       "id": "py-dic-7",
       "title": "Total Points Across a Fleet of Aliens",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Loop `for uname, info in users.items():` and format `f\"{info['first'].title()} {info['last'].title()} ({info['city'].title()})\"`."
-      ]
-    },
-    {
-      "id": "py-dic-9",
-      "title": "Choosing Nested Structures",
-      "type": "quiz",
-      "instructions": "Pick the best data structure for storing multiple favorite programming languages per user.",
-      "question": "Which structure best models a poll where each user can list several favorite languages?",
-      "options": [
-        "A dictionary mapping each username to a list of languages.",
-        "A single flat list of usernames and languages mixed together.",
-        "A tuple of integers.",
-        "A string separated by spaces."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Keys identify each user; a list holds that user's multiple answers."
       ]
     }
   ]
