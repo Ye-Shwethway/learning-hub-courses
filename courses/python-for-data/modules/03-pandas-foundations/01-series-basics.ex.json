@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-series-basics",
+  "exercises": [
+    {
+      "id": "pfd-ser-1",
+      "title": "Create a Labelled Sales Series & Compute Summary",
+      "type": "code_runner",
+      "instructions": "Write `sales_metrics(daily_dict)` that creates a `pd.Series` from `daily_dict` (`{day: amount}`) and returns `{'best_day': str(s.idxmax()), 'total': int(s.sum()), 'avg': round(float(s.mean()), 2)}`.",
+      "starterCode": "import pandas as pd\n\ndef sales_metrics(daily_dict):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.sales_metrics({'Mon': 120, 'Tue': 250, 'Wed': 180})\ncheck(out == {'best_day': 'Tue', 'total': 550, 'avg': 183.33}, 'series metrics')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`s = pd.Series(daily_dict)` and use `s.idxmax()`, `s.sum()`, `s.mean()`."
+      ]
+    },
+    {
+      "id": "pfd-ser-2",
+      "title": "Align Two Series by Label",
+      "type": "code_runner",
+      "instructions": "Write `combine_inventories(warehouse_a, warehouse_b)` taking two `pd.Series` with overlapping item labels and returning `warehouse_a.add(warehouse_b, fill_value=0).astype(int).to_dict()`.",
+      "starterCode": "import pandas as pd\n\ndef combine_inventories(warehouse_a, warehouse_b):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\na = pd.Series({'pen': 10, 'pad': 5})\nb = pd.Series({'pad': 3, 'ink': 7})\ncheck(solution.combine_inventories(a, b) == {'ink': 7, 'pad': 8, 'pen': 10}, 'label-aligned sum')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `.add(warehouse_b, fill_value=0)` so missing keys default to 0 instead of NaN."
+      ]
+    },
+    {
+      "id": "pfd-ser-3",
+      "title": "Finding the Label of the Maximum Value",
+      "type": "fill_blank",
+      "instructions": "Fill in the `Series` method that returns the index label of the maximum value.",
+      "promptText": "top_day = sales_series.____()",
+      "expectedAnswer": "idxmax",
+      "hints": [
+        "Combines `idx` and `max`."
+      ]
+    }
+  ]
+}

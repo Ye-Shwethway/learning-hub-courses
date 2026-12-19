@@ -65,6 +65,18 @@
           "exerciseFile": "modules/02-numpy-computation/04-reshaping-and-aggregation.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-pandas-foundations",
+      "title": "Pandas Foundations",
+      "lessons": [
+        {
+          "id": "01-series-basics",
+          "title": "Pandas Series, Labels & Alignment",
+          "theoryFile": "modules/03-pandas-foundations/01-series-basics.md",
+          "exerciseFile": "modules/03-pandas-foundations/01-series-basics.ex.json"
+        }
+      ]
     }
   ]
 }
