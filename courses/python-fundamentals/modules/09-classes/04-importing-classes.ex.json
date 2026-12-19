@@ -2,6 +2,23 @@
   "lessonId": "04-importing-classes",
   "exercises": [
     {
+      "id": "py-cls-12",
+      "title": "Importing Multiple Classes From a Module",
+      "type": "quiz",
+      "instructions": "Choose the clean PEP 8 way to import two specific classes from `car.py`.",
+      "question": "Which import statement imports both `Car` and `ElectricCar` cleanly without polluting your namespace?",
+      "options": [
+        "`from car import *`",
+        "`import Car, ElectricCar from car`",
+        "`from car import Car, ElectricCar`",
+        "`include car.Car, car.ElectricCar`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Explicit named imports are preferred over wildcard `*` imports."
+      ]
+    },
+    {
       "id": "py-cls-10",
       "title": "Configurable Die Class Using random",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Return `random.Random(seed).sample(pool, k)`."
-      ]
-    },
-    {
-      "id": "py-cls-12",
-      "title": "Importing Multiple Classes From a Module",
-      "type": "quiz",
-      "instructions": "Choose the clean PEP 8 way to import two specific classes from `car.py`.",
-      "question": "Which import statement imports both `Car` and `ElectricCar` cleanly without polluting your namespace?",
-      "options": [
-        "`from car import *`",
-        "`from car import Car, ElectricCar`",
-        "`import Car, ElectricCar from car`",
-        "`include car.Car, car.ElectricCar`"
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Explicit named imports are preferred over wildcard `*` imports."
       ]
     }
   ]

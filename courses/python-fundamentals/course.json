@@ -258,7 +258,7 @@
         },
         {
           "id": "04-importing-classes",
-          "title": "Importing Classes & the Standard Library",
+          "title": "Importing Classes & The random Module",
           "theoryFile": "modules/09-classes/04-importing-classes.md",
           "exerciseFile": "modules/09-classes/04-importing-classes.ex.json"
         }
