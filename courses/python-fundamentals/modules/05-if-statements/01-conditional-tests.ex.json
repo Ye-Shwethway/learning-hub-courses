@@ -2,6 +2,17 @@
   "lessonId": "01-conditional-tests",
   "exercises": [
     {
+      "id": "py-if-2",
+      "title": "Membership Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in the Python keyword that tests whether a value is present in a list.",
+      "promptText": "if 'mushrooms' ____ toppings:",
+      "expectedAnswer": "in",
+      "hints": [
+        "A two-letter keyword."
+      ]
+    },
+    {
       "id": "py-if-1",
       "title": "Range & Membership Eligibility Check",
       "type": "code_runner",
@@ -16,17 +27,6 @@
       ]
     },
     {
-      "id": "py-if-2",
-      "title": "Membership Operator",
-      "type": "fill_blank",
-      "instructions": "Fill in the Python keyword that tests whether a value is present in a list.",
-      "promptText": "if 'mushrooms' ____ toppings:",
-      "expectedAnswer": "in",
-      "hints": [
-        "A two-letter keyword."
-      ]
-    },
-    {
       "id": "py-if-3",
       "title": "Equality vs Assignment",
       "type": "quiz",
@@ -34,11 +34,11 @@
       "question": "Which operator tests equality in a conditional expression?",
       "options": [
         "=",
-        "==",
         "===",
+        "==",
         "is equal"
       ],
-      "correctIndex": 1,
+      "correctIndex": 2,
       "hints": [
         "Single `=` assigns; double checks equality."
       ]
