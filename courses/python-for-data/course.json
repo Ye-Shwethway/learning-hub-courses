@@ -105,6 +105,12 @@
           "title": "Filtering Rows with Conditions, isin & between",
           "theoryFile": "modules/04-selecting-and-filtering/02-filtering-rows.md",
           "exerciseFile": "modules/04-selecting-and-filtering/02-filtering-rows.ex.json"
+        },
+        {
+          "id": "03-sorting-and-counting",
+          "title": "Sorting, value_counts & Distinct Values",
+          "theoryFile": "modules/04-selecting-and-filtering/03-sorting-and-counting.md",
+          "exerciseFile": "modules/04-selecting-and-filtering/03-sorting-and-counting.ex.json"
         }
       ]
     }

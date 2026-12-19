@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-sorting-and-counting",
+  "exercises": [
+    {
+      "id": "pfd-srt-1",
+      "title": "Top N Products by Revenue",
+      "type": "code_runner",
+      "instructions": "Write `top_products(df, n=2)` that sorts `df` by `'revenue'` descending (breaking ties by `'product'` ascending) and returns the first `n` values of `'product'` as a Python list.",
+      "starterCode": "import pandas as pd\n\ndef top_products(df, n=2):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'product': ['Tea', 'Coffee', 'Cake', 'Juice'], 'revenue': [80, 120, 120, 50]})\ncheck(solution.top_products(df, 2) == ['Cake', 'Coffee'], 'tie-broken top 2')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `df.sort_values(by=['revenue', 'product'], ascending=[False, True])['product'].head(n).tolist()`."
+      ]
+    },
+    {
+      "id": "pfd-srt-2",
+      "title": "Category Frequency & Distinct Count",
+      "type": "code_runner",
+      "instructions": "Write `category_counts(df, col)` returning `{'unique_count': int(df[col].nunique()), 'counts': {k: int(v) for k, v in df[col].value_counts().items()}}`.",
+      "starterCode": "import pandas as pd\n\ndef category_counts(df, col):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'dept': ['Lab', 'Clinic', 'Lab', 'Dental', 'Lab']})\nout = solution.category_counts(df, 'dept')\ncheck(out == {'unique_count': 3, 'counts': {'Lab': 3, 'Clinic': 1, 'Dental': 1}}, 'nunique and value_counts')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `df[col].nunique()` and `df[col].value_counts()`."
+      ]
+    },
+    {
+      "id": "pfd-srt-3",
+      "title": "Counting Frequency of Each Category",
+      "type": "fill_blank",
+      "instructions": "Fill in the `Series` method that returns frequency counts for every unique value.",
+      "promptText": "freq = df['department'].____()",
+      "expectedAnswer": "value_counts",
+      "hints": [
+        "Two words joined by an underscore."
+      ]
+    }
+  ]
+}
