@@ -1,13 +1,6 @@
 # Your First Dart Program
 
-Dart is a compiled, type-safe language built for fast apps across desktop,
-mobile, and the web. When you run a `.dart` file during development, the
-**Dart SDK** executes it on the **Dart Virtual Machine (VM)** so you get quick
-feedback while you learn.
-
-## Every program starts at `main()`
-
-A runnable Dart program needs a top-level function named `main`:
+Every Dart program begins running at one special function named **`main()`**. When you click **Run**, the Dart virtual machine looks for `void main() { ... }` and executes the statements inside its curly braces from top to bottom.
 
 ```dart
 void main() {
@@ -15,27 +8,41 @@ void main() {
 }
 ```
 
-Here is what each piece does:
+### Trace
 
-- `void` means the function does not return a value.
-- `main()` is the entry point the Dart VM looks for first.
-- `{ ... }` encloses the block of statements that belong to `main`.
-- `print(...)` writes a line of text to the output console.
-- `;` ends every statement in Dart.
+1. Dart locates `void main()` and enters the opening brace `{`.
+2. It runs `print('Hello, Dart!');`, sending the text `Hello, Dart!` to the console followed by a newline.
+3. It reaches the closing brace `}` and the program exits cleanly.
 
-## Running multiple statements
+<!-- page -->
 
-Statements inside `main()` execute in order from top to bottom:
+## Printing Multiple Lines and Semicolons
+
+Each call to `print(...)` writes one line to the console. Text values — called **string literals** — are wrapped in single quotes (`'...'`) or double quotes (`"..."`). Every statement in Dart ends with a **semicolon** (`;`).
 
 ```dart
 void main() {
-  print('Step 1: Write code');
-  print('Step 2: Run it');
+  print('First line');
+  print('Second line');
 }
 ```
 
-## Key points
+### Trace
 
-- Every executable Dart program starts running in `void main()`.
-- Statements end with a semicolon (`;`).
-- `print()` outputs one line of text to the console.
+1. Line 2 prints `First line` and moves the console cursor to a new line.
+2. Line 3 prints `Second line` on the next line.
+3. Exact console output:
+   ```text
+   First line
+   Second line
+   ```
+
+> **Watch out:** Forgetting a semicolon `;` at the end of a `print(...)` call stops your program from compiling. Also make sure your opening and closing quotes match (`'...'` or `"..."`).
+
+<!-- page -->
+
+## Key Points
+
+- Every standalone Dart program starts in `void main() { ... }`.
+- `print(...)` writes one line of output to the console.
+- Wrap text in single or double quotes, and end every statement with `;`.
