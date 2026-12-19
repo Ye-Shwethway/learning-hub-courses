@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-filtering-rows",
+  "exercises": [
+    {
+      "id": "pfd-flt-1",
+      "title": "Filter by Allowed Departments & Fee Range",
+      "type": "code_runner",
+      "instructions": "Write `filter_visits(df, depts, min_fee, max_fee)` returning a list of `'id'` values for rows where `df['dept'].isin(depts)` AND `df['fee'].between(min_fee, max_fee)`.",
+      "starterCode": "import pandas as pd\n\ndef filter_visits(df, depts, min_fee, max_fee):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({\n    'id': [1, 2, 3, 4],\n    'dept': ['Clinic', 'Lab', 'Dental', 'Lab'],\n    'fee': [25, 40, 35, 90],\n})\ncheck(solution.filter_visits(df, ['Clinic', 'Lab'], 20, 50) == [1, 2], 'filtered ids')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Combine `df['dept'].isin(depts)` and `df['fee'].between(min_fee, max_fee)` with `&`."
+      ]
+    },
+    {
+      "id": "pfd-flt-2",
+      "title": "Count Matching Rows with OR Condition",
+      "type": "code_runner",
+      "instructions": "Write `count_flagged(df)` returning the integer count of rows where `df['urgent'] == True` OR `df['wait_mins'] >= 45`.",
+      "starterCode": "import pandas as pd\n\ndef count_flagged(df):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'urgent': [True, False, False, False], 'wait_mins': [10, 50, 45, 20]})\ncheck(solution.count_flagged(df) == 3, '3 flagged rows')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`int(((df['urgent']) | (df['wait_mins'] >= 45)).sum())`."
+      ]
+    },
+    {
+      "id": "pfd-flt-3",
+      "title": "Membership Filter Method",
+      "type": "fill_blank",
+      "instructions": "Fill in the pandas `Series` method that tests whether each value is in a list of allowed values.",
+      "promptText": "mask = df['category'].____(['Books', 'Music'])",
+      "expectedAnswer": "isin",
+      "hints": [
+        "Four letters: `is` + `in`."
+      ]
+    }
+  ]
+}

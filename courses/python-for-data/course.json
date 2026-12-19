@@ -99,6 +99,12 @@
           "title": "Selecting Columns, iloc & loc",
           "theoryFile": "modules/04-selecting-and-filtering/01-columns-and-rows.md",
           "exerciseFile": "modules/04-selecting-and-filtering/01-columns-and-rows.ex.json"
+        },
+        {
+          "id": "02-filtering-rows",
+          "title": "Filtering Rows with Conditions, isin & between",
+          "theoryFile": "modules/04-selecting-and-filtering/02-filtering-rows.md",
+          "exerciseFile": "modules/04-selecting-and-filtering/02-filtering-rows.ex.json"
         }
       ]
     }
