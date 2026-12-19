@@ -2,6 +2,17 @@
   "lessonId": "01-one-hot-targets-and-the-data",
   "exercises": [
     {
+      "id": "dl-07-01-3",
+      "title": "Sum of a One-Hot Target Vector",
+      "type": "fill_blank",
+      "instructions": "Fill in the exact sum of all elements in any valid one-hot target vector.",
+      "promptText": "Every valid one-hot vector sums to ____.",
+      "expectedAnswer": "1",
+      "hints": [
+        "Exactly one entry is 1 and all other entries are 0."
+      ]
+    },
+    {
       "id": "dl-07-01-1",
       "title": "One-Hot Encode Labels",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Initialise `counts = [0] * num_classes` and increment `counts[y] += 1`."
-      ]
-    },
-    {
-      "id": "dl-07-01-3",
-      "title": "Sum of a One-Hot Target Vector",
-      "type": "fill_blank",
-      "instructions": "Fill in the exact sum of all elements in any valid one-hot target vector.",
-      "promptText": "Every valid one-hot vector sums to ____.",
-      "expectedAnswer": "1",
-      "hints": [
-        "Exactly one entry is 1 and all other entries are 0."
       ]
     }
   ]
