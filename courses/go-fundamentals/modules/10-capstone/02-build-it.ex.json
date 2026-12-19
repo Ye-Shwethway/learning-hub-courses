@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-build-it",
+  "exercises": [
+    {
+      "id": "go-10-02-q1",
+      "type": "quiz",
+      "title": "Checking bufio.Scanner errors",
+      "instructions": "Select what you must do right after a `for sc.Scan() { ... }` loop finishes.",
+      "question": "Why should you always check `sc.Err()` after a `for sc.Scan()` loop ends?",
+      "options": [
+        "`sc.Scan()` panics if you don't call `sc.Err()`.",
+        "`sc.Scan()` returns `false` on both normal EOF and I/O errors, so checking `sc.Err()` is the only way to detect a read failure.",
+        "`sc.Err()` closes the underlying `io.Reader`.",
+        "`sc.Err()` resets the scanner to line 1."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`Scan()` returns a `bool`, not `(bool, error)`."
+      ]
+    },
+    {
+      "id": "go-10-02-e1",
+      "type": "code_runner",
+      "title": "Parse a pipe-delimited log line into a struct",
+      "instructions": "Given `type Entry struct { Level, Service, Msg string }`, implement `func parseEntry(line string) (Entry, error)` using `strings.SplitN(strings.TrimSpace(line), \"|\", 3)`, returning an error if `len(parts) != 3` or `Level`/`Service` is empty.",
+      "starterCode": "package main\n\nimport (\n\t\"errors\"\n\t\"strings\"\n)\n\ntype Entry struct {\n\tLevel   string\n\tService string\n\tMsg     string\n}\n\nfunc parseEntry(line string) (Entry, error) {\n\t_, _ = errors.New, strings.SplitN\n\treturn Entry{}, errors.New(\"todo\")\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\te, err := parseEntry(\"WARN|vpn|retry|2\")\n\tif err != nil || e.Level != \"WARN\" || e.Service != \"vpn\" || e.Msg != \"retry|2\" { panic(\"valid\") }\n\tif _, err := parseEntry(\"broken\"); err == nil { panic(\"broken\") }\n\tif _, err := parseEntry(\"|vpn|ok\"); err == nil { panic(\"empty level\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Split with `parts := strings.SplitN(strings.TrimSpace(line), \"|\", 3)` and validate `len(parts) == 3 && parts[0] != \"\" && parts[1] != \"\"`."
+      ]
+    },
+    {
+      "id": "go-10-02-e2",
+      "type": "code_runner",
+      "title": "Filter log stream by service and query",
+      "instructions": "Implement `func matchLogs(r io.Reader, service, query string) ([]string, error)` returning all lines whose second `|`-field equals `service` AND whose third field contains `query`.",
+      "starterCode": "package main\n\nimport (\n\t\"bufio\"\n\t\"io\"\n\t\"strings\"\n)\n\nfunc matchLogs(r io.Reader, service, query string) ([]string, error) {\n\t_, _ = bufio.NewScanner, strings.SplitN\n\treturn nil, nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\nfunc main() {\n\traw := \"INFO|db|ok\\nERROR|db|timeout on read\\nERROR|web|timeout\\n\"\n\tgot, err := matchLogs(strings.NewReader(raw), \"db\", \"timeout\")\n\tif err != nil || len(got) != 1 || got[0] != \"ERROR|db|timeout on read\" { panic(\"match\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Scan lines with `bufio.NewScanner(r)`, split with `strings.SplitN(line, \"|\", 3)`, and check `parts[1] == service && strings.Contains(parts[2], query)`."
+      ]
+    }
+  ]
+}
