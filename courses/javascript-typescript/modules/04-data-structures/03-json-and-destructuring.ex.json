@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-json-and-destructuring",
+  "exercises": [
+    {
+      "id": "js-04-03-1",
+      "type": "fill_blank",
+      "title": "Parsing JSON Text",
+      "instructions": "Fill in the blank.",
+      "promptText": "To convert a JSON string into a JavaScript object, call `JSON.____(text)`.",
+      "expectedAnswer": "parse",
+      "hints": [
+        "`JSON.parse` reads text into JS; `JSON.stringify` converts JS into text."
+      ]
+    },
+    {
+      "id": "js-04-03-2",
+      "type": "code_runner",
+      "title": "Parse and Destructure a Record",
+      "instructions": "Export `summarizeJson(jsonStr)` that parses `jsonStr`, destructures `{ name, qty = 1 }`, and returns `` `${name} x${qty}` ``.",
+      "starterCode": "function summarizeJson(jsonStr) {\n  return \"\";\n}\n\nmodule.exports = { summarizeJson };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.summarizeJson('{\"name\":\"Gauze\",\"qty\":3}') === \"Gauze x3\", \"explicit qty\");\ncheck(mod.summarizeJson('{\"name\":\"Mask\"}') === \"Mask x1\", \"default qty = 1\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Parse with `JSON.parse(jsonStr)` then destructure `const { name, qty = 1 } = ...;`."
+      ]
+    },
+    {
+      "id": "js-04-03-3",
+      "type": "code_runner",
+      "title": "Swap Pair with Array Destructuring",
+      "instructions": "Export `swapPair([a, b])` returning `[b, a]`.",
+      "starterCode": "function swapPair(pair) {\n  return pair;\n}\n\nmodule.exports = { swapPair };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(deepEqual(mod.swapPair([1, 2]), [2, 1]), \"swap [1,2]\");\ncheck(deepEqual(mod.swapPair([\"x\", \"y\"]), [\"y\", \"x\"]), \"swap ['x','y']\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Destructure `[a, b]` in the parameter list and return `[b, a]`."
+      ]
+    }
+  ]
+}

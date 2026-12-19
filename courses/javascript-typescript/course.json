@@ -99,6 +99,12 @@
           "title": "Objects, Methods, and this",
           "theoryFile": "modules/04-data-structures/02-objects.md",
           "exerciseFile": "modules/04-data-structures/02-objects.ex.json"
+        },
+        {
+          "id": "03-json-and-destructuring",
+          "title": "JSON and Destructuring",
+          "theoryFile": "modules/04-data-structures/03-json-and-destructuring.md",
+          "exerciseFile": "modules/04-data-structures/03-json-and-destructuring.ex.json"
         }
       ]
     }
