@@ -2,6 +2,23 @@
   "lessonId": "02-backprop-through-one-neuron",
   "exercises": [
     {
+      "id": "dl-04-02-3",
+      "title": "Why a Layer Computes dx",
+      "type": "quiz",
+      "instructions": "Select why backpropagation computes the gradient with respect to a layer's inputs `dx`.",
+      "question": "Why does a layer compute `dL/dx` during backpropagation even though inputs `x` are not trainable weights?",
+      "options": [
+        "Because gradient descent overwrites the training data `x`.",
+        "Because `dx` replaces the bias vector.",
+        "Because `x` is the output of the previous layer, so `dL/dx` becomes the upstream gradient for that earlier layer.",
+        "Because `dx` is required to compute the learning rate."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "In a multi-layer network, layer L's input is layer L-1's activation."
+      ]
+    },
+    {
       "id": "dl-04-02-1",
       "title": "Single-Neuron Backward Pass",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Collect `abs(analytic - numeric)` for each weight and for `b`, then return `max(diffs)`."
-      ]
-    },
-    {
-      "id": "dl-04-02-3",
-      "title": "Why a Layer Computes dx",
-      "type": "quiz",
-      "instructions": "Select why backpropagation computes the gradient with respect to a layer's inputs `dx`.",
-      "question": "Why does a layer compute `dL/dx` during backpropagation even though inputs `x` are not trainable weights?",
-      "options": [
-        "Because `x` is the output of the previous layer, so `dL/dx` becomes the upstream gradient for that earlier layer.",
-        "Because gradient descent overwrites the training data `x`.",
-        "Because `dx` replaces the bias vector.",
-        "Because `dx` is required to compute the learning rate."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "In a multi-layer network, layer L's input is layer L-1's activation."
       ]
     }
   ]
