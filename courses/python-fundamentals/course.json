@@ -222,7 +222,7 @@
         },
         {
           "id": "05-flexible-arguments-and-modules",
-          "title": "*args, **kwargs & Organizing Modules",
+          "title": "Arbitrary Arguments: *args and **kwargs",
           "theoryFile": "modules/08-functions/05-flexible-arguments-and-modules.md",
           "exerciseFile": "modules/08-functions/05-flexible-arguments-and-modules.ex.json"
         }

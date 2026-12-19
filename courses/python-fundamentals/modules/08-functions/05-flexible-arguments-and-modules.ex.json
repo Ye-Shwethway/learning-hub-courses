@@ -2,6 +2,23 @@
   "lessonId": "05-flexible-arguments-and-modules",
   "exercises": [
     {
+      "id": "py-fn-13b",
+      "title": "Concept Check: *args vs **kwargs Types",
+      "type": "quiz",
+      "instructions": "Select the container types produced by `*args` and `**kwargs`.",
+      "question": "Inside `def log(*args, **kwargs):`, what types do `args` and `kwargs` have?",
+      "options": [
+        "`args` is a `list` and `kwargs` is a `set`.",
+        "`args` is a `dict` and `kwargs` is a `tuple`.",
+        "`args` is a `tuple` and `kwargs` is a `dict`.",
+        "Both are strings."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Single `*` packs positional arguments into a tuple; double `**` packs keyword pairs into a dict."
+      ]
+    },
+    {
       "id": "py-fn-13",
       "title": "Build a Sandwich Summary with *args",
       "type": "code_runner",
@@ -27,17 +44,6 @@
       },
       "hints": [
         "Return `{'manufacturer': manufacturer, 'model': model, **options}`."
-      ]
-    },
-    {
-      "id": "py-fn-15",
-      "title": "Import Alias Keyword",
-      "type": "fill_blank",
-      "instructions": "Fill in the keyword used to give an imported function or module a shorter alias.",
-      "promptText": "from math import sqrt ____ s",
-      "expectedAnswer": "as",
-      "hints": [
-        "Two letters."
       ]
     }
   ]
