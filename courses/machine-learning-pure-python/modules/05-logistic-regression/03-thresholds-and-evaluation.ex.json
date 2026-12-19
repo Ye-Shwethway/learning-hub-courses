@@ -2,6 +2,23 @@
   "lessonId": "03-thresholds-and-evaluation",
   "exercises": [
     {
+      "id": "ml-05-8",
+      "title": "Effect of Raising the Decision Threshold",
+      "type": "quiz",
+      "instructions": "Choose the typical effect of raising a classifier's threshold from `0.5` to `0.85`.",
+      "question": "When you raise the positive decision threshold from `0.5` to `0.85`, what usually happens?",
+      "options": [
+        "Recall increases while precision drops.",
+        "The model's learned weights change automatically.",
+        "Fewer items are predicted positive, which generally increases precision and decreases recall.",
+        "All probabilities become 1.0."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Stricter threshold = fewer false positives, but more false negatives."
+      ]
+    },
+    {
       "id": "ml-05-7",
       "title": "Evaluate Probabilities Across Candidate Thresholds",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Loop through `thresholds`, compute F1 for each, and update only when `f1 > best_f1`."
-      ]
-    },
-    {
-      "id": "ml-05-8",
-      "title": "Effect of Raising the Decision Threshold",
-      "type": "quiz",
-      "instructions": "Choose the typical effect of raising a classifier's threshold from `0.5` to `0.85`.",
-      "question": "When you raise the positive decision threshold from `0.5` to `0.85`, what usually happens?",
-      "options": [
-        "Recall increases while precision drops.",
-        "Fewer items are predicted positive, which generally increases precision and decreases recall.",
-        "The model's learned weights change automatically.",
-        "All probabilities become 1.0."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Stricter threshold = fewer false positives, but more false negatives."
       ]
     },
     {
