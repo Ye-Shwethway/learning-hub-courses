@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-forward-pass-by-hand",
+  "exercises": [
+    {
+      "id": "dl-02-02-1",
+      "title": "Trace a 2-2-1 Network Forward Pass",
+      "type": "code_runner",
+      "instructions": "Write `forward_2_2_1(x, W1, b1, W2, b2)` using sigmoid on both the hidden layer (`W1`, `b1`) and the output layer (`W2`, `b2`). Return `(hidden_list, output_float)`.",
+      "starterCode": "import math\n\ndef forward_2_2_1(x, W1, b1, W2, b2):\n    return [0.0, 0.0], 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nsig = lambda z: 1.0 / (1.0 + math.exp(-z))\nW1 = [[1.0, -1.0], [0.5, 0.5]]\nb1 = [0.0, -0.5]\nW2 = [[1.0, -1.0]]\nb2 = [0.0]\nh, out = solution.forward_2_2_1([1.0, 1.0], W1, b1, W2, b2)\nexp_h0 = sig(0.0)\nexp_h1 = sig(0.5)\nexp_out = sig(exp_h0 - exp_h1)\ncheck(abs(h[0] - exp_h0) < 1e-9, 'h0')\ncheck(abs(h[1] - exp_h1) < 1e-9, 'h1')\ncheck(abs(out - exp_out) < 1e-9, 'output')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `h` from `(x, W1, b1)` with sigmoid, then compute `out` from `(h, W2[0], b2[0])` with sigmoid."
+      ]
+    },
+    {
+      "id": "dl-02-02-2",
+      "title": "Batch Prediction for a 2-2-1 Network",
+      "type": "code_runner",
+      "instructions": "Write `predict_batch_2_2_1(xs, W1, b1, W2, b2)` that runs the sigmoid 2-2-1 forward pass on every input row in `xs` and returns a list of output floats.",
+      "starterCode": "import math\n\ndef predict_batch_2_2_1(xs, W1, b1, W2, b2):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW1 = [[20.0, 20.0], [-20.0, -20.0]]\nb1 = [-10.0, 30.0]\nW2 = [[20.0, 20.0]]\nb2 = [-30.0]\nxs = [[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]]\npreds = solution.predict_batch_2_2_1(xs, W1, b1, W2, b2)\ncheck(len(preds) == 4, '4 predictions')\ncheck(preds[0] < 0.05 and preds[3] < 0.05, 'XOR 0,0 and 1,1 near 0')\ncheck(preds[1] > 0.95 and preds[2] > 0.95, 'XOR 0,1 and 1,0 near 1')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Notice those hand-crafted weights already compute XOR! Apply the 2-2-1 forward pass to each `x` in `xs`."
+      ]
+    },
+    {
+      "id": "dl-02-02-3",
+      "title": "What the Hidden Layer Produces",
+      "type": "quiz",
+      "instructions": "Select the best description of a hidden layer's role.",
+      "question": "In a 2-2-1 network, what does the hidden layer feed into the output neuron?",
+      "options": [
+        "A transformed representation (two new features) computed from the raw inputs.",
+        "The original raw input vector unchanged.",
+        "The target label `y`.",
+        "The learning rate."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Each layer's outputs become the next layer's inputs."
+      ]
+    }
+  ]
+}

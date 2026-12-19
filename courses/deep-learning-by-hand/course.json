@@ -45,6 +45,12 @@
           "title": "Layers as Lists of Neurons",
           "theoryFile": "modules/02-the-forward-pass/01-layers-as-lists-of-neurons.md",
           "exerciseFile": "modules/02-the-forward-pass/01-layers-as-lists-of-neurons.ex.json"
+        },
+        {
+          "id": "02-forward-pass-by-hand",
+          "title": "Forward Pass by Hand",
+          "theoryFile": "modules/02-the-forward-pass/02-forward-pass-by-hand.md",
+          "exerciseFile": "modules/02-the-forward-pass/02-forward-pass-by-hand.ex.json"
         }
       ]
     }
