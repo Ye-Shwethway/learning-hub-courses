@@ -2,6 +2,23 @@
   "lessonId": "04-naming-and-mutation",
   "exercises": [
     {
+      "id": "mut-quiz-1",
+      "title": "Step 2: Compile-Time vs Runtime",
+      "type": "quiz",
+      "instructions": "Identify why `const now = DateTime.now();` fails to compile in Dart.",
+      "question": "Why is `const now = DateTime.now();` a compile-time error?",
+      "options": [
+        "DateTime.now() returns a String instead of an int.",
+        "const variables cannot store objects of any kind.",
+        "The variable name now is a reserved keyword in Dart.",
+        "const requires a value known at compile time, while DateTime.now() is computed at run time."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Think about when DateTime.now() actually knows the current clock time."
+      ]
+    },
+    {
       "id": "mut-ex-1",
       "title": "Step 1: Compound Updates",
       "type": "code_runner",
@@ -14,23 +31,6 @@
       "hints": [
         "counter += 5; counter -= 3; counter++;",
         "Finish with print(counter);"
-      ]
-    },
-    {
-      "id": "mut-quiz-1",
-      "title": "Step 2: Compile-Time vs Runtime",
-      "type": "quiz",
-      "instructions": "Identify why `const now = DateTime.now();` fails to compile in Dart.",
-      "question": "Why is `const now = DateTime.now();` a compile-time error?",
-      "options": [
-        "DateTime.now() returns a String instead of an int.",
-        "const requires a value known at compile time, while DateTime.now() is computed at run time.",
-        "const variables cannot store objects of any kind.",
-        "The variable name now is a reserved keyword in Dart."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Think about when DateTime.now() actually knows the current clock time."
       ]
     },
     {
