@@ -1,58 +1,74 @@
 # Lists & Maps
 
-Programs rarely work with one value at a time. **Collections** hold many
-values together. The two you will use constantly are `List` and `Map`.
-
-## Lists — ordered values
-
-A list keeps values in order, starting at index **0**:
+A **`List`** holds an ordered sequence of items inside square brackets `[...]`. Useful properties include `.first`, `.last`, `.length`, and zero-based indexing `list[0]`:
 
 ```dart
-var fruits = ['apple', 'banana', 'cherry'];
-fruits[0];        // 'apple'
-fruits[1];        // 'banana'
-fruits.length;    // 3
-fruits.first;     // 'apple'
-fruits.last;      // 'cherry'
-```
-
-Lists can change:
-
-```dart
-fruits.add('date');      // ['apple', 'banana', 'cherry', 'date']
-fruits.remove('banana'); // ['apple', 'cherry', 'date']
-```
-
-Loop over a list with `for-in`:
-
-```dart
-for (var fruit in fruits) {
-  print(fruit);
+void main() {
+  var fruits = ['apple', 'banana', 'cherry'];
+  print(fruits.first);
+  print(fruits.last);
+  print(fruits.length);
 }
 ```
 
-## Maps — key/value pairs
+### Trace
 
-A map connects **keys** to **values**, like a dictionary:
+1. `fruits` stores three strings in order at indices `0`, `1`, and `2`.
+2. `fruits.first` prints `apple`.
+3. `fruits.last` prints `cherry`.
+4. `fruits.length` prints `3`.
+
+> **Watch out:** Calling `.first` or `.last` on an **empty** list `[]` throws a runtime `StateError`. Always check `.isEmpty` when a list might be empty.
+
+<!-- page -->
+
+## Maps (`Map<K, V>`)
+
+A **`Map`** stores **key-value pairs** inside curly braces `{key: value}` — ideal for looking up values by name, like item prices:
 
 ```dart
-var scores = {'Aung': 90, 'May': 85};
-scores['Aung'];     // 90
-scores['May'] = 88; // update a value
-scores['Zaw'] = 70; // add a new pair
-scores.containsKey('May'); // true
-scores.keys;        // (Aung, May, Zaw)
-scores.values;      // (90, 88, 70)
+void main() {
+  var prices = {'tea': 3, 'cake': 5};
+  print(prices['tea']);
+  print(prices.values);
+}
 ```
 
-Looking up a missing key gives `null` — it does not crash:
+### Trace
+
+1. `prices` maps `'tea'` to `3` and `'cake'` to `5`.
+2. `prices['tea']` looks up `'tea'` and prints `3`.
+3. `prices.values` yields `(3, 5)` — all the stored values.
+
+<!-- page -->
+
+## Stepping Through a Collection: `for-in` Preview
+
+To add up every number in a list or every value in `prices.values`, use a `for (var item in collection)` loop (we will study all loop forms in detail in Module 04):
 
 ```dart
-print(scores['Nobody']); // null
+void main() {
+  var nums = [2, 4, 6];
+  var sum = 0;
+  for (var n in nums) {
+    sum += n;
+  }
+  print(sum);
+}
 ```
 
-## Key points
+### Trace
 
-- List indexes start at 0. `first` and `last` are shortcuts.
-- A map lookup returns the value for a key, or `null` if absent.
-- `for (var item in list)` visits every element in order.
+1. `sum` starts at `0`.
+2. Iteration 1: `n = 2`, `sum` becomes `2`.
+3. Iteration 2: `n = 4`, `sum` becomes `6`.
+4. Iteration 3: `n = 6`, `sum` becomes `12`.
+5. Loop finishes and prints `12`.
+
+<!-- page -->
+
+## Key Points
+
+- `List<T>` stores ordered items (`[a, b]`) with `.first`, `.last`, `.length`, and `[index]`.
+- `Map<K, V>` stores key-value pairs (`{'k': v}`) with `.keys` and `.values`.
+- `for (var x in collection)` visits each element in turn.
