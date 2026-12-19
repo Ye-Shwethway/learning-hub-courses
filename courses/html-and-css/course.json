@@ -147,6 +147,12 @@
           "title": "Text Inputs, Radios, Checkboxes, and Selects",
           "theoryFile": "modules/06-forms/02-text-inputs-and-choices.md",
           "exerciseFile": "modules/06-forms/02-text-inputs-and-choices.ex.json"
+        },
+        {
+          "id": "03-labels-fieldsets-and-validation-attributes",
+          "title": "Labels, Fieldsets, and Built-In Validation",
+          "theoryFile": "modules/06-forms/03-labels-fieldsets-and-validation-attributes.md",
+          "exerciseFile": "modules/06-forms/03-labels-fieldsets-and-validation-attributes.ex.json"
         }
       ]
     }

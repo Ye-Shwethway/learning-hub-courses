@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-labels-fieldsets-and-validation-attributes",
+  "exercises": [
+    {
+      "id": "html-06-03-1",
+      "type": "quiz",
+      "title": "Connecting a Label to an Input",
+      "instructions": "Choose the best answer.",
+      "question": "Which attribute on `<label>` must match the `id` attribute of its `<input>`?",
+      "options": [
+        "for",
+        "name",
+        "href",
+        "src"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`<label for=\"age\">` connects to `<input id=\"age\">`."
+      ]
+    },
+    {
+      "id": "html-06-03-2",
+      "type": "code_runner",
+      "title": "Accessible Fieldset with Linked Labels",
+      "instructions": "Complete `HTML_DOC` with a `<form>` containing `<fieldset>` with `<legend>`, a `<label for=\"pname\">` linked to `<input id=\"pname\" name=\"pname\" type=\"text\" required>`, and a submit button.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Register</title></head>\n<body>\n  <form action=\"/register\" method=\"post\">\n    <!-- TODO: fieldset > legend + label/input with matching id/for + required -->\n  </form>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nfs = find_first(root, \"fieldset\")\ncheck(fs is not None and has_ancestor(fs, \"form\"), \"Need <fieldset> inside <form>\")\nleg = find_first(fs, \"legend\")\ncheck(leg is not None and len(leg.text()) > 0, \"Need non-empty <legend> inside <fieldset>\")\nlbl = find_first(fs, \"label\")\ninp = find_first(fs, \"input\")\ncheck(lbl is not None and lbl.attrs.get(\"for\") == \"pname\", 'Need <label for=\"pname\">')\ncheck(inp is not None and inp.attrs.get(\"id\") == \"pname\" and inp.attrs.get(\"name\") == \"pname\" and \"required\" in inp.attrs, 'Need <input id=\"pname\" name=\"pname\" required>')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Match `for=\"pname\"` on `<label>` with `id=\"pname\"` on `<input>` and add `required`."
+      ]
+    },
+    {
+      "id": "html-06-03-3",
+      "type": "code_runner",
+      "title": "Validated Number Input",
+      "instructions": "Complete `HTML_DOC` with a `<form>` containing `<label for=\"qty\">` linked to `<input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required>`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Order</title></head>\n<body>\n  <form action=\"/order\" method=\"post\">\n    <!-- TODO: label + number input with min=\"1\" max=\"10\" required -->\n  </form>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nlbl = find_first(root, \"label\")\ninp = find_first(root, \"input\")\ncheck(lbl is not None and lbl.attrs.get(\"for\") == \"qty\", 'Need <label for=\"qty\">')\ncheck(inp is not None and inp.attrs.get(\"id\") == \"qty\" and inp.attrs.get(\"type\", \"\").lower() == \"number\", 'Need <input id=\"qty\" type=\"number\">')\ncheck(inp.attrs.get(\"min\") == \"1\" and inp.attrs.get(\"max\") == \"10\" and \"required\" in inp.attrs, 'Need min=\"1\" max=\"10\" required')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `type=\"number\" min=\"1\" max=\"10\" required` on `<input id=\"qty\" name=\"qty\">`."
+      ]
+    }
+  ]
+}
