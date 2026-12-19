@@ -2,6 +2,23 @@
   "lessonId": "03-weight-initialisation",
   "exercises": [
     {
+      "id": "dl-05-03-3",
+      "title": "The Zero-Initialisation Trap",
+      "type": "quiz",
+      "instructions": "Select what happens when all weights in a hidden layer start at `0.0`.",
+      "question": "Why shouldn't you initialise all weights of a multi-neuron hidden layer to `0.0`?",
+      "options": [
+        "All hidden neurons get identical gradients and remain identical copies of each other.",
+        "Python raises a ZeroDivisionError during the forward pass.",
+        "Sigmoid cannot accept `z = 0`.",
+        "Biases become impossible to update."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Identical weights produce identical activations and identical gradients on every step."
+      ]
+    },
+    {
       "id": "dl-05-03-1",
       "title": "Glorot Uniform Weight Matrix",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Run one standard sigmoid 2-layer backprop step, then compare `all(abs(a - b) < 1e-12 for a, b in zip(nW1[0], nW1[1]))`."
-      ]
-    },
-    {
-      "id": "dl-05-03-3",
-      "title": "The Zero-Initialisation Trap",
-      "type": "quiz",
-      "instructions": "Select what happens when all weights in a hidden layer start at `0.0`.",
-      "question": "Why shouldn't you initialise all weights of a multi-neuron hidden layer to `0.0`?",
-      "options": [
-        "All hidden neurons get identical gradients and remain identical copies of each other.",
-        "Python raises a ZeroDivisionError during the forward pass.",
-        "Sigmoid cannot accept `z = 0`.",
-        "Biases become impossible to update."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Identical weights produce identical activations and identical gradients on every step."
       ]
     }
   ]
