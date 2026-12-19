@@ -203,6 +203,18 @@
           "exerciseFile": "modules/08-overfitting-and-regularisation/03-dropout-and-weight-decay.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-capstone-neural-pipeline",
+      "title": "Capstone Neural Pipeline",
+      "lessons": [
+        {
+          "id": "01-prepare-the-data",
+          "title": "Prepare the Data",
+          "theoryFile": "modules/09-capstone-neural-pipeline/01-prepare-the-data.md",
+          "exerciseFile": "modules/09-capstone-neural-pipeline/01-prepare-the-data.ex.json"
+        }
+      ]
     }
   ]
 }

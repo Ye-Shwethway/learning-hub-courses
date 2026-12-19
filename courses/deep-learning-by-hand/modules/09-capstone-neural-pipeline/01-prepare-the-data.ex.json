@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-prepare-the-data",
+  "exercises": [
+    {
+      "id": "dl-09-01-1",
+      "title": "Leak-Free Split and Standardisation",
+      "type": "code_runner",
+      "instructions": "Write `split_and_standardise(xs, ys, val_count, seed=42)` that shuffles `list(range(len(xs)))` using `random.Random(seed).shuffle(idx)`, puts the last `val_count` indices into validation and the rest into train, computes per-feature population mean and std (`sqrt(sum((v-m)^2)/n)`) on `X_train` ONLY, and returns `(X_train_s, y_train, X_val_s, y_val)`.",
+      "starterCode": "import math\nimport random\n\ndef split_and_standardise(xs, ys, val_count, seed=42):\n    return [], [], [], []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [[10.0, 100.0], [12.0, 110.0], [14.0, 120.0], [20.0, 200.0], [22.0, 210.0], [24.0, 220.0], [30.0, 300.0], [32.0, 310.0]]\nys = [0, 0, 0, 1, 1, 1, 2, 2]\nXtr, ytr, Xva, yva = solution.split_and_standardise(xs, ys, val_count=2, seed=42)\ncheck(len(Xtr) == 6 and len(Xva) == 2 and len(ytr) == 6 and len(yva) == 2, 'split sizes')\nfor col in range(2):\n    vals = [r[col] for r in Xtr]\n    mean = sum(vals) / len(vals)\n    std = math.sqrt(sum((v - mean)**2 for v in vals) / len(vals))\n    check(abs(mean) < 1e-6, f'train col {col} mean ~ 0')\n    check(abs(std - 1.0) < 1e-6, f'train col {col} std ~ 1')\ncheck((Xtr, ytr, Xva, yva) == solution.split_and_standardise(xs, ys, val_count=2, seed=42), 'deterministic')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Fit `means` and `stds` on `X_train` only, then apply `(row[c] - means[c]) / stds[c]` to both `X_train` and `X_val`."
+      ]
+    },
+    {
+      "id": "dl-09-01-2",
+      "title": "Verify Zero-Mean Unit-Variance Training Features",
+      "type": "code_runner",
+      "instructions": "Write `is_standardised(X, tol=1e-6)` that checks every feature column of `X` has mean within `tol` of `0.0` and population std within `tol` of `1.0`, returning `True` or `False`.",
+      "starterCode": "import math\n\ndef is_standardised(X, tol=1e-6):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.is_standardised([[-1.0, 1.0], [1.0, -1.0]]) is True, 'exact mean 0 std 1')\ncheck(solution.is_standardised([[10.0, 1.0], [20.0, -1.0]]) is False, 'unscaled col 0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "For each column `c`, compute `mean` and `std = sqrt(sum((v - mean)**2) / len(X))` and verify both tolerances."
+      ]
+    },
+    {
+      "id": "dl-09-01-3",
+      "title": "Avoiding Data Leakage During Scaling",
+      "type": "quiz",
+      "instructions": "Pick the right order of operations for splitting and feature scaling.",
+      "question": "Why must feature means and standard deviations be computed only on `X_train` after splitting?",
+      "options": [
+        "Using validation rows to compute scaling statistics leaks unseen information into training.",
+        "Validation rows cannot be subtracted from a float.",
+        "Standardisation only works on even-length lists.",
+        "It makes the learning rate larger."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "The validation split must remain completely unseen during every fitting step, including preprocessing."
+      ]
+    }
+  ]
+}
