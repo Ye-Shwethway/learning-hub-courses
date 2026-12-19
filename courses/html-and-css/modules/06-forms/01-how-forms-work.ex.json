@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-how-forms-work",
+  "exercises": [
+    {
+      "id": "html-06-01-1",
+      "type": "quiz",
+      "title": "Why Was the Field Missing on Submit?",
+      "instructions": "Choose the best answer.",
+      "question": "A user types into `<input type=\"text\" id=\"patient\">` and clicks Submit, yet the server receives no value for that field. Why?",
+      "options": [
+        "HTML forms only work with `method=\"get\"`.",
+        "Text inputs cannot be submitted by `<button type=\"submit\">`.",
+        "The `<input>` is missing a `name` attribute, which is required for submission.",
+        "The `<input>` needs a closing `</input>` tag."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Browsers serialize `name=value` pairs — fields without `name` are omitted."
+      ]
+    },
+    {
+      "id": "html-06-01-2",
+      "type": "code_runner",
+      "title": "Build a GET Search Form",
+      "instructions": "Complete `HTML_DOC` with `<form action=\"/search\" method=\"get\">` containing `<input type=\"text\" name=\"q\">` and `<button type=\"submit\">Search</button>`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Search</title></head>\n<body>\n  <!-- TODO: form action=\"/search\" method=\"get\" with input and submit button -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nform = find_first(root, \"form\")\ncheck(form is not None, \"Missing <form>\")\ncheck(form.attrs.get(\"action\") == \"/search\" and form.attrs.get(\"method\", \"\").lower() == \"get\", 'Need action=\"/search\" and method=\"get\"')\ninp = find_first(form, \"input\")\ncheck(inp is not None and inp.attrs.get(\"type\", \"\").lower() == \"text\" and inp.attrs.get(\"name\") == \"q\", 'Need <input type=\"text\" name=\"q\">')\nbtn = find_first(form, \"button\")\ncheck(btn is not None and btn.attrs.get(\"type\", \"\").lower() == \"submit\" and len(btn.text()) > 0, 'Need <button type=\"submit\">')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Place `<input type=\"text\" name=\"q\">` and `<button type=\"submit\">Search</button>` inside `<form action=\"/search\" method=\"get\">`."
+      ]
+    },
+    {
+      "id": "html-06-01-3",
+      "type": "code_runner",
+      "title": "Build a POST Feedback Form",
+      "instructions": "Complete `HTML_DOC` with `<form action=\"/feedback\" method=\"post\">` containing `<input type=\"text\" name=\"topic\">` and a submit button.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Feedback</title></head>\n<body>\n  <!-- TODO: POST form to /feedback -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nform = find_first(root, \"form\")\ncheck(form is not None and form.attrs.get(\"action\") == \"/feedback\" and form.attrs.get(\"method\", \"\").lower() == \"post\", 'Need action=\"/feedback\" method=\"post\"')\ninp = find_first(form, \"input\")\ncheck(inp is not None and inp.attrs.get(\"name\") == \"topic\", 'Need <input name=\"topic\">')\nbtn = find_first(form, \"button\")\ncheck(btn is not None and btn.attrs.get(\"type\", \"\").lower() == \"submit\", 'Need <button type=\"submit\">')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Set `action=\"/feedback\"` and `method=\"post\"` on `<form>`."
+      ]
+    }
+  ]
+}

@@ -131,6 +131,18 @@
           "exerciseFile": "modules/05-tables/03-styling-friendly-tables.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-forms",
+      "title": "Forms",
+      "lessons": [
+        {
+          "id": "01-how-forms-work",
+          "title": "How HTML Forms Work",
+          "theoryFile": "modules/06-forms/01-how-forms-work.md",
+          "exerciseFile": "modules/06-forms/01-how-forms-work.ex.json"
+        }
+      ]
     }
   ]
 }
