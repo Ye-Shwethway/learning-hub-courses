@@ -2,6 +2,23 @@
   "lessonId": "03-while-with-lists-and-dicts",
   "exercises": [
     {
+      "id": "py-whl-6",
+      "title": "Removing All Occurrences From a List",
+      "type": "quiz",
+      "instructions": "Choose why a `while` loop is used with `list.remove(val)`.",
+      "question": "Why does `while 'cat' in pets: pets.remove('cat')` need a loop?",
+      "options": [
+        "`remove()` only works inside `while` loops.",
+        "`remove()` deletes elements from the end of the list only.",
+        "`remove()` deletes only the first matching occurrence each time it is called.",
+        "`remove()` raises `IndexError` on the first call."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "`list.remove(x)` stops after removing the first `x` it finds."
+      ]
+    },
+    {
       "id": "py-whl-4",
       "title": "Remove All Pastrami Orders & Fulfill Rest",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Loop with an index `i = 0` over `responses` and assign `results[name] = dest`."
-      ]
-    },
-    {
-      "id": "py-whl-6",
-      "title": "Removing All Occurrences From a List",
-      "type": "quiz",
-      "instructions": "Choose why a `while` loop is used with `list.remove(val)`.",
-      "question": "Why does `while 'cat' in pets: pets.remove('cat')` need a loop?",
-      "options": [
-        "`remove()` deletes only the first matching occurrence each time it is called.",
-        "`remove()` only works inside `while` loops.",
-        "`remove()` deletes elements from the end of the list only.",
-        "`remove()` raises `IndexError` on the first call."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "`list.remove(x)` stops after removing the first `x` it finds."
       ]
     }
   ]

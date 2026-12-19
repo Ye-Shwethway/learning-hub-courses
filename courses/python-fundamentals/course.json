@@ -186,7 +186,7 @@
         },
         {
           "id": "03-while-with-lists-and-dicts",
-          "title": "Using while Loops with Lists & Dictionaries",
+          "title": "Using while Loops With Lists & Dicts",
           "theoryFile": "modules/07-input-and-while-loops/03-while-with-lists-and-dicts.md",
           "exerciseFile": "modules/07-input-and-while-loops/03-while-with-lists-and-dicts.ex.json"
         }
