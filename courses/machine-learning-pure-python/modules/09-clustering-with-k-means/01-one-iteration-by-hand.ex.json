@@ -1,0 +1,47 @@
+{
+  "lessonId": "01-one-iteration-by-hand",
+  "exercises": [
+    {
+      "id": "ml-09-1",
+      "title": "Assign Points & Recompute Centroids (One Step)",
+      "type": "code_runner",
+      "instructions": "Write `assign_clusters(points, centroids)` returning a list of nearest centroid indices (tie-break: smallest index), and `recompute_centroids(points, assignments, centroids)` returning the updated centroid coordinates (keeping the old centroid if a cluster is empty). Tolerance: `1e-4`.",
+      "starterCode": "def assign_clusters(points, centroids):\n    return []\n\ndef recompute_centroids(points, assignments, centroids):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\npts = [[0.0, 0.0], [2.0, 0.0], [10.0, 10.0], [12.0, 10.0]]\ninit_c = [[0.0, 1.0], [10.0, 9.0]]\nasgn = solution.assign_clusters(pts, init_c)\ncheck(asgn == [0, 0, 1, 1], 'assignments')\nnew_c = solution.recompute_centroids(pts, asgn, init_c)\ncheck(abs(new_c[0][0] - 1.0) < 1e-4 and abs(new_c[0][1] - 0.0) < 1e-4, 'centroid 0 -> [1, 0]')\ncheck(abs(new_c[1][0] - 11.0) < 1e-4 and abs(new_c[1][1] - 10.0) < 1e-4, 'centroid 1 -> [11, 10]')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Squared distance `sum((a - b) ** 2 for a, b in zip(p, c))` avoids calling `sqrt` and gives the exact same nearest centroid."
+      ]
+    },
+    {
+      "id": "ml-09-2",
+      "title": "Unsupervised Nature of k-Means",
+      "type": "quiz",
+      "instructions": "Select what inputs k-Means requires.",
+      "question": "Does k-Means use target labels `y` during training?",
+      "options": [
+        "Yes, it minimizes MSE against `y`.",
+        "No — k-Means is unsupervised and uses only feature points `X`.",
+        "Yes, it needs binary `0/1` labels.",
+        "Only during the first iteration."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Clustering discovers groups without ground-truth labels."
+      ]
+    },
+    {
+      "id": "ml-09-3",
+      "title": "Cluster Center Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the name for the mean point representing the center of each k-Means cluster.",
+      "promptText": "Each k-Means cluster is represented by its mean point, called a ____.",
+      "expectedAnswer": "centroid",
+      "hints": [
+        "Eight letters, starts with `centr`."
+      ]
+    }
+  ]
+}
