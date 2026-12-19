@@ -143,6 +143,12 @@
           "title": "INNER JOIN",
           "theoryFile": "modules/06-joins/01-inner-join.md",
           "exerciseFile": "modules/06-joins/01-inner-join.ex.json"
+        },
+        {
+          "id": "02-table-aliases-and-join-conditions",
+          "title": "Table Aliases and Join Conditions",
+          "theoryFile": "modules/06-joins/02-table-aliases-and-join-conditions.md",
+          "exerciseFile": "modules/06-joins/02-table-aliases-and-join-conditions.ex.json"
         }
       ]
     }
