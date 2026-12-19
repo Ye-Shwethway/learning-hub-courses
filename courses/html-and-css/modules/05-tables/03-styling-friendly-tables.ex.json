@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-styling-friendly-tables",
+  "exercises": [
+    {
+      "id": "html-05-03-1",
+      "type": "fill_blank",
+      "title": "Table Title Element",
+      "instructions": "Fill in the blank.",
+      "promptText": "The semantic title placed as the very first child inside `<table>` is the ____ element.",
+      "expectedAnswer": "caption",
+      "hints": [
+        "`<caption>...</caption>` labels the table for both sighted and screen-reader users."
+      ]
+    },
+    {
+      "id": "html-05-03-2",
+      "type": "code_runner",
+      "title": "Structured Table with Caption, thead, and tbody",
+      "instructions": "Complete `HTML_DOC` with a `<table>` whose first child is `<caption>`, followed by `<thead>` (1 `<tr>` with 2 `<th>`) and `<tbody>` (2 `<tr>` rows with 2 `<td>` each).",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Inventory</title></head>\n<body>\n  <table>\n    <!-- TODO: caption, thead, tbody -->\n  </table>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\ntbl = find_first(root, \"table\")\ncheck(tbl is not None and len(tbl.children) >= 3, \"Missing <table> with caption, thead, tbody\")\ncheck(tbl.children[0].tag == \"caption\" and len(tbl.children[0].text()) > 0, \"First child of <table> must be non-empty <caption>\")\nthead = find_first(tbl, \"thead\")\ntbody = find_first(tbl, \"tbody\")\ncheck(thead is not None and len(find_all(thead, \"th\")) == 2, \"<thead> needs 2 <th> cells\")\ncheck(tbody is not None and len(find_all(tbody, \"tr\")) == 2, \"<tbody> needs 2 <tr> rows\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Order children inside `<table>` as `<caption>`, `<thead>`, then `<tbody>`."
+      ]
+    },
+    {
+      "id": "html-05-03-3",
+      "type": "code_runner",
+      "title": "Add a Summary tfoot Section",
+      "instructions": "Complete `HTML_DOC` with a `<table>` containing `<thead>`, `<tbody>`, and `<tfoot>` (with a `<tr>` showing a total).",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Totals</title></head>\n<body>\n  <table>\n    <!-- TODO: thead, tbody, and tfoot -->\n  </table>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\ntbl = find_first(root, \"table\")\ncheck(tbl is not None, \"Missing <table>\")\nfor sec in (\"thead\", \"tbody\", \"<tfoot>\".strip(\"<>\")):\n    el = find_first(tbl, sec)\n    check(el is not None and find_first(el, \"tr\") is not None, f\"Missing <{sec}> with a <tr>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Include `<thead>`, `<tbody>`, and `<tfoot>` inside `<table>`, each with at least one `<tr>`."
+      ]
+    }
+  ]
+}
