@@ -2,6 +2,23 @@
   "lessonId": "03-higher-order-collection-methods",
   "exercises": [
     {
+      "id": "ho-quiz-1",
+      "title": "Step 3: `fold` vs `reduce` on Empty Lists",
+      "type": "quiz",
+      "instructions": "Compare how `fold` and `reduce` behave when called on an empty list.",
+      "question": "Why is `fold` safer than `reduce` when a list might be empty?",
+      "options": [
+        "fold automatically skips null values.",
+        "reduce only works on Sets, not Lists.",
+        "fold takes an explicit initial value, whereas reduce throws a StateError on an empty collection.",
+        "fold runs in parallel on multiple threads."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "reduce has no initial accumulator to return when there is no first element."
+      ]
+    },
+    {
       "id": "ho-ex-1",
       "title": "Step 1: Filter & Transform Pipeline",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "return nums.fold(1, (acc, n) => acc * n);"
-      ]
-    },
-    {
-      "id": "ho-quiz-1",
-      "title": "Step 3: `fold` vs `reduce` on Empty Lists",
-      "type": "quiz",
-      "instructions": "Compare how `fold` and `reduce` behave when called on an empty list.",
-      "question": "Why is `fold` safer than `reduce` when a list might be empty?",
-      "options": [
-        "fold automatically skips null values.",
-        "fold takes an explicit initial value, whereas reduce throws a StateError on an empty collection.",
-        "reduce only works on Sets, not Lists.",
-        "fold runs in parallel on multiple threads."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "reduce has no initial accumulator to return when there is no first element."
       ]
     }
   ]
