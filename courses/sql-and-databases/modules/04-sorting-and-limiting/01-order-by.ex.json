@@ -2,6 +2,23 @@
   "lessonId": "01-order-by",
   "exercises": [
     {
+      "id": "sql-04-01-3",
+      "title": "Default Sort Direction",
+      "type": "quiz",
+      "instructions": "Pick the default sort direction when `ASC` or `DESC` is omitted.",
+      "question": "If you write `ORDER BY price` without specifying `ASC` or `DESC`, how does SQL sort?",
+      "options": [
+        "Descending (`DESC`) — highest price first.",
+        "Random order.",
+        "It raises a syntax error.",
+        "Ascending (`ASC`) — lowest price first."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`ASC` is always the default in SQL."
+      ]
+    },
+    {
       "id": "sql-04-01-1",
       "title": "Sort Items by Price Descending",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Notice `id = 1` and `id = 10` tie on `qty = 3`, so `id ASC` puts `1` before `10`."
-      ]
-    },
-    {
-      "id": "sql-04-01-3",
-      "title": "Default Sort Direction",
-      "type": "quiz",
-      "instructions": "Pick the default sort direction when `ASC` or `DESC` is omitted.",
-      "question": "If you write `ORDER BY price` without specifying `ASC` or `DESC`, how does SQL sort?",
-      "options": [
-        "Ascending (`ASC`) — lowest price first.",
-        "Descending (`DESC`) — highest price first.",
-        "Random order.",
-        "It raises a syntax error."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "`ASC` is always the default in SQL."
       ]
     }
   ]
