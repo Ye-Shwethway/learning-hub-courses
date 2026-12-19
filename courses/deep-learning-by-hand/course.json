@@ -131,6 +131,18 @@
           "exerciseFile": "modules/05-the-training-loop/03-weight-initialisation.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-xor-solved",
+      "title": "XOR Solved",
+      "lessons": [
+        {
+          "id": "01-why-one-layer-fails",
+          "title": "Why One Layer Fails",
+          "theoryFile": "modules/06-xor-solved/01-why-one-layer-fails.md",
+          "exerciseFile": "modules/06-xor-solved/01-why-one-layer-fails.ex.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-why-one-layer-fails",
+  "exercises": [
+    {
+      "id": "dl-06-01-1",
+      "title": "Watch One Neuron Stall on XOR",
+      "type": "code_runner",
+      "instructions": "Write `train_single_neuron_xor(lr, epochs)` that trains one sigmoid neuron starting from `w=[0.2, -0.2], b=0.0` on the 4 XOR rows for `epochs` full-batch squared-error steps, and returns `(preds, accuracy)` where accuracy counts `(p >= 0.5) == y`.",
+      "starterCode": "import math\n\ndef train_single_neuron_xor(lr, epochs):\n    return [], 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\npreds, acc = solution.train_single_neuron_xor(1.0, 400)\ncheck(len(preds) == 4, '4 predictions')\ncheck(all(0.35 < p < 0.65 for p in preds), f'single neuron hovers near 0.5, got {preds}')\ncheck(acc <= 0.75, f'single neuron cannot exceed 0.75 on XOR, got {acc}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Even after 400 epochs, the single neuron settles near 0.5 on every XOR input."
+      ]
+    },
+    {
+      "id": "dl-06-01-2",
+      "title": "Test Linear Separability Over a Grid",
+      "type": "code_runner",
+      "instructions": "Write `is_linearly_separable(xs, ys)` that searches integer weights `w0, w1 in range(-2, 3)` and `b in range(-3, 4)` and returns `True` if any `(w0, w1, b)` achieves 100% accuracy using `(w0*x0 + w1*x1 + b >= 0) == (y == 1)`, else `False`.",
+      "starterCode": "def is_linearly_separable(xs, ys):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [[0, 0], [0, 1], [1, 0], [1, 1]]\ncheck(solution.is_linearly_separable(xs, [0, 0, 0, 1]) is True, 'AND is separable')\ncheck(solution.is_linearly_separable(xs, [0, 1, 1, 1]) is True, 'OR is separable')\ncheck(solution.is_linearly_separable(xs, [0, 1, 1, 0]) is False, 'XOR is NOT separable')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Try all triples `(w0, w1, b)` and return `True` as soon as one matches all 4 labels."
+      ]
+    },
+    {
+      "id": "dl-06-01-3",
+      "title": "Why One Neuron Cannot Solve XOR",
+      "type": "quiz",
+      "instructions": "Select the geometric reason a single neuron fails on XOR.",
+      "question": "Why can no single neuron (with sigmoid or step activation) ever achieve 100% accuracy on XOR?",
+      "options": [
+        "A single neuron can only draw one straight line, and the XOR classes sit on opposite diagonals.",
+        "XOR has too many training examples for one neuron.",
+        "Sigmoid outputs can never be smaller than 0.5.",
+        "Gradient descent cannot update two weights at once."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Think of the 2D unit square with `(0,1)` and `(1,0)` labeled 1."
+      ]
+    }
+  ]
+}
