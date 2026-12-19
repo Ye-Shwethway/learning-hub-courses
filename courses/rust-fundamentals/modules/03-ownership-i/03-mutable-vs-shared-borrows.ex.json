@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-mutable-vs-shared-borrows",
+  "exercises": [
+    {
+      "id": "rs-03-03-q1",
+      "type": "quiz",
+      "title": "The borrow checker's exclusivity rule",
+      "instructions": "Choose the borrow combination that Rust allows to be active simultaneously.",
+      "question": "Which combination of active borrows to the same `String` is allowed at the same time in Rust?",
+      "options": [
+        "Two `&mut String` references",
+        "One `&String` reference and one `&mut String` reference",
+        "One `&mut String` reference plus reading the owner directly",
+        "Three `&String` shared references"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Multiple readers are safe; any writer must be exclusive."
+      ]
+    },
+    {
+      "id": "rs-03-03-e1",
+      "type": "code_runner",
+      "title": "Increment a counter in place",
+      "instructions": "Implement `fn add_in_place(target: &mut i32, delta: i32)` that adds `delta` to `*target`.",
+      "starterCode": "fn add_in_place(target: &mut i32, delta: i32) {\n    // Dereference target and add delta\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let mut n = 10;\n    add_in_place(&mut n, 5);\n    add_in_place(&mut n, -3);\n    if n != 12 { panic!(\"expected 12, got {}\", n); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `*target += delta;` to modify the value behind the mutable reference."
+      ]
+    },
+    {
+      "id": "rs-03-03-e2",
+      "type": "code_runner",
+      "title": "Normalize a String tag in place",
+      "instructions": "Implement `fn tag_prefix(s: &mut String)` that turns `s` into `\"[TAG] \"` followed by its original content (e.g. `\"db\"` -> `\"[TAG] db\"`).",
+      "starterCode": "fn tag_prefix(s: &mut String) {\n    // Prepend \"[TAG] \" to s in place\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let mut label = String::from(\"db\");\n    tag_prefix(&mut label);\n    if label != \"[TAG] db\" { panic!(\"got {}\", label); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`String` has `s.insert_str(0, \"[TAG] \");`."
+      ]
+    }
+  ]
+}

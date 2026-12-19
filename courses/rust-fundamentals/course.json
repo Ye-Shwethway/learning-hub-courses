@@ -77,6 +77,12 @@
           "title": "References and Borrowing",
           "theoryFile": "modules/03-ownership-i/02-references-and-borrowing.md",
           "exerciseFile": "modules/03-ownership-i/02-references-and-borrowing.ex.json"
+        },
+        {
+          "id": "03-mutable-vs-shared-borrows",
+          "title": "Mutable vs Shared Borrows",
+          "theoryFile": "modules/03-ownership-i/03-mutable-vs-shared-borrows.md",
+          "exerciseFile": "modules/03-ownership-i/03-mutable-vs-shared-borrows.ex.json"
         }
       ]
     }
