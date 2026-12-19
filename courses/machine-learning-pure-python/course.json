@@ -81,6 +81,12 @@
           "title": "Batch Gradient Descent by Hand",
           "theoryFile": "modules/03-linear-regression/02-gradient-descent.md",
           "exerciseFile": "modules/03-linear-regression/02-gradient-descent.ex.json"
+        },
+        {
+          "id": "03-the-normal-equation",
+          "title": "The Closed-Form Normal Equation (1D)",
+          "theoryFile": "modules/03-linear-regression/03-the-normal-equation.md",
+          "exerciseFile": "modules/03-linear-regression/03-the-normal-equation.ex.json"
         }
       ]
     }

@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-the-normal-equation",
+  "exercises": [
+    {
+      "id": "ml-03-7",
+      "title": "Closed-Form 1D Normal Equation",
+      "type": "code_runner",
+      "instructions": "Write `fit_normal_1d(xs, ys)` returning `(slope, intercept)` using the closed-form 1D normal equation. Tolerance: `1e-4`.",
+      "starterCode": "def fit_normal_1d(xs, ys):\n    return (0.0, 0.0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [1.0, 2.0, 3.0, 4.0, 5.0]\nys = [3.1, 4.9, 7.2, 8.8, 11.0]\nw, b = solution.fit_normal_1d(xs, ys)\n# Exact OLS: w = 1.97, b = 1.09\ncheck(abs(w - 1.97) < 0.01, f'slope near 1.97, got {w}')\ncheck(abs(b - 1.09) < 0.01, f'intercept near 1.09, got {b}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `mx = sum(xs)/len(xs)`, `my = sum(ys)/len(ys)`, `num = sum((x-mx)*(y-my)...)`, `den = sum((x-mx)**2...)`, `w = num / den`, `b = my - w * mx`."
+      ]
+    },
+    {
+      "id": "ml-03-8",
+      "title": "Normal Equation vs Gradient Descent",
+      "type": "quiz",
+      "instructions": "Choose when gradient descent is preferred over the normal equation.",
+      "question": "Why do practitioners use gradient descent instead of the normal equation when a dataset has 50,000 features?",
+      "options": [
+        "The normal equation cannot handle negative numbers.",
+        "Inverting a 50,000 × 50,000 matrix is computationally expensive, whereas gradient descent scales cleanly with feature count.",
+        "Gradient descent always finds a strictly lower MSE than the normal equation.",
+        "The normal equation requires a learning rate."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Matrix inversion scales roughly cubically with the number of features."
+      ]
+    },
+    {
+      "id": "ml-03-9",
+      "title": "Exact One-Shot Linear Regression Formula",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-word name of the closed-form solution for linear regression.",
+      "promptText": "Solving for optimal linear weights directly without iteration uses the ____.",
+      "expectedAnswer": "normal equation",
+      "hints": [
+        "Two words: `normal ...`."
+      ]
+    }
+  ]
+}
