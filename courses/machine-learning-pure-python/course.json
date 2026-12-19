@@ -221,6 +221,18 @@
           "exerciseFile": "modules/09-clustering-with-k-means/02-the-full-algorithm.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-perceptron-and-the-wider-map",
+      "title": "Perceptron & the Wider Map",
+      "lessons": [
+        {
+          "id": "01-the-perceptron",
+          "title": "The Perceptron & Its Learning Rule",
+          "theoryFile": "modules/10-perceptron-and-the-wider-map/01-the-perceptron.md",
+          "exerciseFile": "modules/10-perceptron-and-the-wider-map/01-the-perceptron.ex.json"
+        }
+      ]
     }
   ]
 }
