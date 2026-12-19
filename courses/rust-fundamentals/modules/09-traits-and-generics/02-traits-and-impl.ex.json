@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-traits-and-impl",
+  "exercises": [
+    {
+      "id": "rs-09-02-q1",
+      "type": "quiz",
+      "title": "Understanding the orphan rule",
+      "instructions": "Select the trait implementation that Rust's orphan rule forbids.",
+      "question": "Which of the following `impl` blocks is rejected by Rust's orphan rule in your own crate?",
+      "options": [
+        "Implementing your own `Summarize` trait for `std::string::String`",
+        "Implementing `std::fmt::Display` for your own `struct Invoice`",
+        "Implementing `std::fmt::Display` for `std::vec::Vec<i32>`",
+        "Implementing your own `Summarize` trait for your own `struct Note`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Either the trait or the type must be defined in your crate."
+      ]
+    },
+    {
+      "id": "rs-09-02-e1",
+      "type": "code_runner",
+      "title": "Implement a Measurable trait with a default method",
+      "instructions": "Given `trait Measurable { fn bytes(&self) -> usize; fn is_empty(&self) -> bool { self.bytes() == 0 } }`, implement `Measurable` for `struct Packet { payload: Vec<u8> }` and implement `fn total_bytes(a: &impl Measurable, b: &impl Measurable) -> usize`.",
+      "starterCode": "trait Measurable {\n    fn bytes(&self) -> usize;\n    fn is_empty(&self) -> bool {\n        self.bytes() == 0\n    }\n}\n\nstruct Packet {\n    payload: Vec<u8>,\n}\n\n// Implement Measurable for Packet and total_bytes\nfn total_bytes(a: &impl Measurable, b: &impl Measurable) -> usize {\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let p1 = Packet { payload: vec![1, 2, 3] };\n    let p2 = Packet { payload: vec![] };\n    if p1.is_empty() || !p2.is_empty() { panic!(\"is_empty\"); }\n    if total_bytes(&p1, &p2) != 3 { panic!(\"total_bytes\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`impl Measurable for Packet { fn bytes(&self) -> usize { self.payload.len() } }` and return `a.bytes() + b.bytes()`."
+      ]
+    },
+    {
+      "id": "rs-09-02-e2",
+      "type": "code_runner",
+      "title": "Implement Display for a Version struct",
+      "instructions": "Given `struct Version { major: u32, minor: u32, patch: u32 }`, implement `std::fmt::Display` so `format!(\"{}\", v)` produces `\"v1.2.3\"`.",
+      "starterCode": "use std::fmt;\n\nstruct Version {\n    major: u32,\n    minor: u32,\n    patch: u32,\n}\n\nimpl fmt::Display for Version {\n    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {\n        write!(f, \"todo\")\n    }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let v = Version { major: 1, minor: 2, patch: 3 };\n    if format!(\"{}\", v) != \"v1.2.3\" { panic!(\"got {}\", v); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`write!(f, \"v{}.{}.{}\", self.major, self.minor, self.patch)`"
+      ]
+    }
+  ]
+}

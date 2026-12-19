@@ -215,6 +215,12 @@
           "title": "Generics and Bounds",
           "theoryFile": "modules/09-traits-and-generics/01-generics-and-bounds.md",
           "exerciseFile": "modules/09-traits-and-generics/01-generics-and-bounds.ex.json"
+        },
+        {
+          "id": "02-traits-and-impl",
+          "title": "Traits and impl",
+          "theoryFile": "modules/09-traits-and-generics/02-traits-and-impl.md",
+          "exerciseFile": "modules/09-traits-and-generics/02-traits-and-impl.ex.json"
         }
       ]
     }
