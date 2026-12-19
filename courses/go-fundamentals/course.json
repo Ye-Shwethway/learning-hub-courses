@@ -70,6 +70,12 @@
           "title": "Functions and Multiple Returns",
           "theoryFile": "modules/03-functions/01-functions-and-multiple-returns.md",
           "exerciseFile": "modules/03-functions/01-functions-and-multiple-returns.ex.json"
+        },
+        {
+          "id": "02-errors-as-values",
+          "title": "Errors as Values",
+          "theoryFile": "modules/03-functions/02-errors-as-values.md",
+          "exerciseFile": "modules/03-functions/02-errors-as-values.ex.json"
         }
       ]
     }

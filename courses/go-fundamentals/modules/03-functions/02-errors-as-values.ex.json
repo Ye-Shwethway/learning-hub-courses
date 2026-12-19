@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-errors-as-values",
+  "exercises": [
+    {
+      "id": "go-03-02-q1",
+      "type": "quiz",
+      "title": "Spotting a shadowed err variable",
+      "instructions": "Identify the bug caused by re-declaring `err` with `:=` inside an `if` block.",
+      "question": "If an outer function has a named return `(err error)` and an inner `if` block runs `v, err := parse()`, why is returning bare `err` after the `if` dangerous?",
+      "options": [
+        "The inner `:=` creates a new local `err` that shadows the outer one, leaving the outer `err` equal to `nil`.",
+        "Go forbids calling `parse()` inside an `if` block.",
+        "The inner `err` overwrites all previous errors globally.",
+        "The function will panic when `err` is `nil`."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`:=` inside a nested block creates a new variable scoped only to that block."
+      ]
+    },
+    {
+      "id": "go-03-02-e1",
+      "type": "code_runner",
+      "title": "Parse and validate a port number",
+      "instructions": "Implement `func parsePort(s string) (int, error)` using `strconv.Atoi(s)` that returns an error if `s` is not an integer OR if the parsed port is outside `1..65535`.",
+      "starterCode": "package main\n\nimport (\n\t\"errors\"\n\t\"strconv\"\n)\n\nfunc parsePort(s string) (int, error) {\n\t_, _ = errors.New, strconv.Atoi\n\treturn 0, errors.New(\"todo\")\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tp, err := parsePort(\"443\")\n\tif err != nil || p != 443 { panic(\"443\") }\n\tif _, err := parsePort(\"0\"); err == nil { panic(\"0 should err\") }\n\tif _, err := parsePort(\"70000\"); err == nil { panic(\"70000 should err\") }\n\tif _, err := parsePort(\"abc\"); err == nil { panic(\"abc should err\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Call `p, err := strconv.Atoi(s)`, check `if err != nil`, then check `if p < 1 || p > 65535`."
+      ]
+    },
+    {
+      "id": "go-03-02-e2",
+      "type": "code_runner",
+      "title": "Safe slice lookup returning (int, error)",
+      "instructions": "Implement `func getAt(xs []int, idx int) (int, error)` returning an error if `idx < 0 || idx >= len(xs)`, otherwise `(xs[idx], nil)`.",
+      "starterCode": "package main\n\nimport \"errors\"\n\nfunc getAt(xs []int, idx int) (int, error) {\n\treturn 0, errors.New(\"todo\")\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tv, err := getAt([]int{10, 20, 30}, 1)\n\tif err != nil || v != 20 { panic(\"idx 1\") }\n\tif _, err := getAt([]int{10, 20}, -1); err == nil { panic(\"-1\") }\n\tif _, err := getAt([]int{10, 20}, 2); err == nil { panic(\"2\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Check `if idx < 0 || idx >= len(xs) { return 0, errors.New(\"out of bounds\") }`."
+      ]
+    }
+  ]
+}
