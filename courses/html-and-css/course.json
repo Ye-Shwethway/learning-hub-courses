@@ -155,6 +155,18 @@
           "exerciseFile": "modules/06-forms/03-labels-fieldsets-and-validation-attributes.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-css-foundations",
+      "title": "CSS Foundations",
+      "lessons": [
+        {
+          "id": "01-how-css-works",
+          "title": "How CSS Works: Rules, Selectors, and Linking",
+          "theoryFile": "modules/07-css-foundations/01-how-css-works.md",
+          "exerciseFile": "modules/07-css-foundations/01-how-css-works.ex.json"
+        }
+      ]
     }
   ]
 }
