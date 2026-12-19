@@ -1,0 +1,28 @@
+{
+  "id": "html-and-css",
+  "title": "HTML & CSS: Design and Build Websites",
+  "language": "html",
+  "version": "1.0.0",
+  "runner": {
+    "command": "python",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".py",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-first-pages",
+      "title": "First Pages",
+      "lessons": [
+        {
+          "id": "01-anatomy-of-a-page",
+          "title": "Anatomy of a Web Page",
+          "theoryFile": "modules/01-first-pages/01-anatomy-of-a-page.md",
+          "exerciseFile": "modules/01-first-pages/01-anatomy-of-a-page.ex.json"
+        }
+      ]
+    }
+  ]
+}
