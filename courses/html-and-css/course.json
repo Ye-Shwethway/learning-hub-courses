@@ -243,6 +243,12 @@
           "title": "Capstone Part 2: Build Services & Contact Content",
           "theoryFile": "modules/10-capstone/02-build-the-pages.md",
           "exerciseFile": "modules/10-capstone/02-build-the-pages.ex.json"
+        },
+        {
+          "id": "03-style-and-review",
+          "title": "Capstone Part 3: Style and Review",
+          "theoryFile": "modules/10-capstone/03-style-and-review.md",
+          "exerciseFile": "modules/10-capstone/03-style-and-review.ex.json"
         }
       ]
     }
