@@ -57,6 +57,12 @@
           "title": "Label Encoding & One-Hot Encoding by Hand",
           "theoryFile": "modules/02-preparing-data-by-hand/03-encoding-categories.md",
           "exerciseFile": "modules/02-preparing-data-by-hand/03-encoding-categories.ex.json"
+        },
+        {
+          "id": "04-missing-values-and-leakage",
+          "title": "Imputing Missing Values & Preventing Data Leakage",
+          "theoryFile": "modules/02-preparing-data-by-hand/04-missing-values-and-leakage.md",
+          "exerciseFile": "modules/02-preparing-data-by-hand/04-missing-values-and-leakage.ex.json"
         }
       ]
     }

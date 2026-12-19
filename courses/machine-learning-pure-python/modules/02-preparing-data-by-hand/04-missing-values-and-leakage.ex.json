@@ -1,0 +1,47 @@
+{
+  "lessonId": "04-missing-values-and-leakage",
+  "exercises": [
+    {
+      "id": "ml-02-10",
+      "title": "Leak-Free Mean Imputer (Fit on Train, Apply to Test)",
+      "type": "code_runner",
+      "instructions": "Write `fit_mean_imputer(X_train)` returning a list of column means computed from non-`None` values in `X_train`, and `apply_imputer(X, means)` returning a new list of rows with every `None` replaced by its column's fitted mean.",
+      "starterCode": "def fit_mean_imputer(X_train):\n    return []\n\ndef apply_imputer(X, means):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX_tr = [[10.0, None], [20.0, 4.0], [None, 8.0]]\nmeans = solution.fit_mean_imputer(X_tr)\ncheck(abs(means[0] - 15.0) < 1e-4 and abs(means[1] - 6.0) < 1e-4, 'train means only')\nX_te = [[None, 100.0], [50.0, None]]\nimp = solution.apply_imputer(X_te, means)\n# Test row 0 col 0 must get 15.0 (train mean), NOT influenced by test 50.0!\ncheck(abs(imp[0][0] - 15.0) < 1e-4 and abs(imp[1][1] - 6.0) < 1e-4, 'no leakage from test')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "For each column `j`, filter `vals = [row[j] for row in X_train if row[j] is not None]`."
+      ]
+    },
+    {
+      "id": "ml-02-11",
+      "title": "Spot Data Leakage",
+      "type": "quiz",
+      "instructions": "Select which pipeline causes data leakage.",
+      "question": "Which preprocessing sequence introduces data leakage?",
+      "options": [
+        "Split into train and test → fit scaler on train → transform train and test.",
+        "Fit scaler on the entire dataset → split into train and test → train model.",
+        "Drop duplicate rows before splitting.",
+        "Use a fixed seed `random.Random(42)` for splitting."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Fitting scaling statistics before splitting lets test-set values influence training."
+      ]
+    },
+    {
+      "id": "ml-02-12",
+      "title": "Name of the Test-to-Train Contamination Bug",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard ML term for test-set information accidentally influencing training or preprocessing.",
+      "promptText": "Computing the scaler mean on train + test combined is a classic example of data ____.",
+      "expectedAnswer": "leakage",
+      "hints": [
+        "Seven letters, like water escaping a pipe."
+      ]
+    }
+  ]
+}
