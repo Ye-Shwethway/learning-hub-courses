@@ -46,6 +46,12 @@
           "title": "if and switch",
           "theoryFile": "modules/02-control-flow/01-if-and-switch.md",
           "exerciseFile": "modules/02-control-flow/01-if-and-switch.ex.json"
+        },
+        {
+          "id": "02-for-the-only-loop",
+          "title": "for: The Only Loop",
+          "theoryFile": "modules/02-control-flow/02-for-the-only-loop.md",
+          "exerciseFile": "modules/02-control-flow/02-for-the-only-loop.ex.json"
         }
       ]
     }
