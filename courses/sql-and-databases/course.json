@@ -53,6 +53,12 @@
           "title": "Aliases, Expressions, and DISTINCT",
           "theoryFile": "modules/02-select-basics/02-aliases-expressions-and-distinct.md",
           "exerciseFile": "modules/02-select-basics/02-aliases-expressions-and-distinct.ex.json"
+        },
+        {
+          "id": "03-literals-and-quoting",
+          "title": "Literals and Quoting",
+          "theoryFile": "modules/02-select-basics/03-literals-and-quoting.md",
+          "exerciseFile": "modules/02-select-basics/03-literals-and-quoting.ex.json"
         }
       ]
     }
