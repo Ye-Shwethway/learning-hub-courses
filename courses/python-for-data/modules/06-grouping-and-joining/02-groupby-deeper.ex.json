@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-groupby-deeper",
+  "exercises": [
+    {
+      "id": "pfd-grp-4",
+      "title": "Multi-Metric Department Summary Table",
+      "type": "code_runner",
+      "instructions": "Write `dept_summary(df)` that groups by `'dept'` (`as_index=False`), computes named aggregations `total_fee=('fee', 'sum')` and `visit_count=('fee', 'count')`, sorts by `'total_fee'` descending, and returns the resulting `DataFrame` with reset index.",
+      "starterCode": "import pandas as pd\n\ndef dept_summary(df):\n    return pd.DataFrame()\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({'dept': ['Lab', 'Clinic', 'Lab', 'Dental'], 'fee': [40, 30, 50, 100]})\nout = solution.dept_summary(df)\ncheck(list(out.columns) == ['dept', 'total_fee', 'visit_count'], 'named columns')\ncheck(out['dept'].tolist() == ['Dental', 'Lab', 'Clinic'], 'sorted desc by total_fee')\ncheck(out['visit_count'].tolist() == [1, 2, 1], 'visit counts')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `.groupby('dept', as_index=False).agg(total_fee=('fee', 'sum'), visit_count=('fee', 'count')).sort_values('total_fee', ascending=False).reset_index(drop=True)`."
+      ]
+    },
+    {
+      "id": "pfd-grp-5",
+      "title": "Group by Two Keys (Branch & Category)",
+      "type": "code_runner",
+      "instructions": "Write `branch_category_totals(df)` grouping by `['branch', 'category']`, summing `'sales'`, and returning a dict `{(branch, category): int(total)}`.",
+      "starterCode": "import pandas as pd\n\ndef branch_category_totals(df):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({\n    'branch': ['North', 'North', 'South'],\n    'category': ['Books', 'Books', 'Books'],\n    'sales': [10, 15, 30],\n})\ncheck(solution.branch_category_totals(df) == {('North', 'Books'): 25, ('South', 'Books'): 30}, 'two-key groupby')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`df.groupby(['branch', 'category'])['sales'].sum().items()` yields `((branch, category), total)` pairs."
+      ]
+    },
+    {
+      "id": "pfd-grp-6",
+      "title": "Computing Multiple Aggregations at Once",
+      "type": "fill_blank",
+      "instructions": "Fill in the method called on a `DataFrameGroupBy` object to compute several named aggregations in one call.",
+      "promptText": "summary = df.groupby('dept').____(total=('fee', 'sum'), avg=('fee', 'mean'))",
+      "expectedAnswer": "agg",
+      "hints": [
+        "Three-letter abbreviation of aggregate."
+      ]
+    }
+  ]
+}

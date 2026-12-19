@@ -147,6 +147,12 @@
           "title": "Split-Apply-Combine with groupby()",
           "theoryFile": "modules/06-grouping-and-joining/01-groupby-basics.md",
           "exerciseFile": "modules/06-grouping-and-joining/01-groupby-basics.ex.json"
+        },
+        {
+          "id": "02-groupby-deeper",
+          "title": "Named Aggregations & Multi-Key Groupby",
+          "theoryFile": "modules/06-grouping-and-joining/02-groupby-deeper.md",
+          "exerciseFile": "modules/06-grouping-and-joining/02-groupby-deeper.ex.json"
         }
       ]
     }
