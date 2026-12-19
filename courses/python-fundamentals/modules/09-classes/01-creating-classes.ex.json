@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-creating-classes",
+  "exercises": [
+    {
+      "id": "py-cls-1",
+      "title": "Restaurant Class",
+      "type": "code_runner",
+      "instructions": "Create `class Restaurant` with `__init__(self, name, cuisine_type)` storing `self.name` and `self.cuisine_type`, plus `describe(self)` returning `f'{self.name} serves {self.cuisine_type}.'` and `open_restaurant(self)` returning `f'{self.name} is open.'`.",
+      "starterCode": "class Restaurant:\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nr = solution.Restaurant('Shan Kitchen', 'noodles')\ncheck(r.name == 'Shan Kitchen' and r.cuisine_type == 'noodles', 'attributes')\ncheck(r.describe() == 'Shan Kitchen serves noodles.', 'describe')\ncheck(r.open_restaurant() == 'Shan Kitchen is open.', 'open_restaurant')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Define `__init__(self, name, cuisine_type)` and assign both to `self`."
+      ]
+    },
+    {
+      "id": "py-cls-2",
+      "title": "User Profile Class",
+      "type": "code_runner",
+      "instructions": "Create `class User` with `__init__(self, first_name, last_name)` and methods `full_name(self)` (title-cased `'<First> <Last>'`) and `greet(self)` returning `f'Welcome back, {self.full_name()}!'`.",
+      "starterCode": "class User:\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nu = solution.User('ada', 'lovelace')\ncheck(u.full_name() == 'Ada Lovelace', 'full_name')\ncheck(u.greet() == 'Welcome back, Ada Lovelace!', 'greet')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `self.full_name()` inside `greet(self)`."
+      ]
+    },
+    {
+      "id": "py-cls-3",
+      "title": "Python Constructor Method Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the special method name Python calls automatically when initializing a new instance.",
+      "promptText": "def ____(self, name):\n    self.name = name",
+      "expectedAnswer": "__init__",
+      "hints": [
+        "Double underscores before and after `init`."
+      ]
+    }
+  ]
+}

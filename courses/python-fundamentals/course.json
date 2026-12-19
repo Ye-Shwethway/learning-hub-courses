@@ -221,6 +221,18 @@
           "exerciseFile": "modules/08-functions/05-flexible-arguments-and-modules.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-classes",
+      "title": "Classes",
+      "lessons": [
+        {
+          "id": "01-creating-classes",
+          "title": "Creating & Using Classes",
+          "theoryFile": "modules/09-classes/01-creating-classes.md",
+          "exerciseFile": "modules/09-classes/01-creating-classes.ex.json"
+        }
+      ]
     }
   ]
 }
