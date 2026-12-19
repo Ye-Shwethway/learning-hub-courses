@@ -91,6 +91,18 @@
           "exerciseFile": "modules/03-filtering-rows/04-like-and-null.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-sorting-and-limiting",
+      "title": "Sorting and Limiting",
+      "lessons": [
+        {
+          "id": "01-order-by",
+          "title": "ORDER BY",
+          "theoryFile": "modules/04-sorting-and-limiting/01-order-by.md",
+          "exerciseFile": "modules/04-sorting-and-limiting/01-order-by.ex.json"
+        }
+      ]
     }
   ]
 }
