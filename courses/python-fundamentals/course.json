@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-introducing-lists/03-organizing-lists.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-working-with-lists",
+      "title": "Working with Lists",
+      "lessons": [
+        {
+          "id": "01-for-loops",
+          "title": "Looping Through Lists & Indentation",
+          "theoryFile": "modules/04-working-with-lists/01-for-loops.md",
+          "exerciseFile": "modules/04-working-with-lists/01-for-loops.ex.json"
+        }
+      ]
     }
   ]
 }

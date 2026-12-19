@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-for-loops",
+  "exercises": [
+    {
+      "id": "py-for-1",
+      "title": "Format Every Item in a Loop",
+      "type": "code_runner",
+      "instructions": "Write `announce_players(players)` that returns a list of strings `f'Player: {name.title()}'` built with a `for` loop.",
+      "starterCode": "def announce_players(players):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.announce_players(['ada', 'lin']) == ['Player: Ada', 'Player: Lin'], 'formats all')\ncheck(solution.announce_players([]) == [], 'empty')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Create `out = []`, loop `for name in players:`, and `out.append(f'Player: {name.title()}')`."
+      ]
+    },
+    {
+      "id": "py-for-2",
+      "title": "Print Loop Body and One Summary Line",
+      "type": "code_runner",
+      "instructions": "Fix the indentation so each pizza prints inside the loop and `'All pizzas listed.'` prints **only once** after the loop finishes.",
+      "starterCode": "pizzas = ['margherita', 'pepperoni']\nfor pizza in pizzas:\n    print(f'I like {pizza}.')\n    print('All pizzas listed.')\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "I like margherita.\nI like pepperoni.\nAll pizzas listed."
+      },
+      "hints": [
+        "Unindent the final `print('All pizzas listed.')` line so it sits outside the `for` block."
+      ]
+    },
+    {
+      "id": "py-for-3",
+      "title": "Forgetting the Colon on a Loop",
+      "type": "quiz",
+      "instructions": "Select what happens if you omit `:` at the end of a `for` statement.",
+      "question": "What happens when Python encounters `for item in items` without a trailing colon `:`?",
+      "options": [
+        "Python runs the loop normally.",
+        "Python raises a `SyntaxError`.",
+        "Python skips the loop silently.",
+        "Python converts it into a `while` loop."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Every compound statement header in Python must end with `:`."
+      ]
+    }
+  ]
+}
