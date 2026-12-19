@@ -2,6 +2,23 @@
   "lessonId": "03-dropout-and-weight-decay",
   "exercises": [
     {
+      "id": "dl-08-03-3",
+      "title": "Dropout at Evaluation Time",
+      "type": "quiz",
+      "instructions": "Select how inverted dropout behaves when predicting on test data.",
+      "question": "What should happen to inverted dropout when evaluating a trained network on validation or test inputs?",
+      "options": [
+        "Keep dropping 50% of neurons randomly on every prediction.",
+        "Turn dropout off completely and pass all activations through unchanged.",
+        "Double the drop rate to 100%.",
+        "Zero out all biases."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Because inverted dropout already scaled surviving activations during training, test-time needs no scaling or dropping."
+      ]
+    },
+    {
       "id": "dl-08-03-1",
       "title": "Seeded Inverted Dropout",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Each weight gets both its data gradient `dW[j][i]` and the decay term `weight_decay * W[j][i]`."
-      ]
-    },
-    {
-      "id": "dl-08-03-3",
-      "title": "Dropout at Evaluation Time",
-      "type": "quiz",
-      "instructions": "Select how inverted dropout behaves when predicting on test data.",
-      "question": "What should happen to inverted dropout when evaluating a trained network on validation or test inputs?",
-      "options": [
-        "Turn dropout off completely and pass all activations through unchanged.",
-        "Keep dropping 50% of neurons randomly on every prediction.",
-        "Double the drop rate to 100%.",
-        "Zero out all biases."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Because inverted dropout already scaled surviving activations during training, test-time needs no scaling or dropping."
       ]
     }
   ]
