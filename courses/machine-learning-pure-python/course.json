@@ -87,6 +87,12 @@
           "title": "The Closed-Form Normal Equation (1D)",
           "theoryFile": "modules/03-linear-regression/03-the-normal-equation.md",
           "exerciseFile": "modules/03-linear-regression/03-the-normal-equation.ex.json"
+        },
+        {
+          "id": "04-overfitting-and-regularisation",
+          "title": "Polynomial Features, Overfitting & Ridge Penalty",
+          "theoryFile": "modules/03-linear-regression/04-overfitting-and-regularisation.md",
+          "exerciseFile": "modules/03-linear-regression/04-overfitting-and-regularisation.ex.json"
         }
       ]
     }
