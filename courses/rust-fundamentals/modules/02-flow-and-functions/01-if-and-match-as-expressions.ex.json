@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-if-and-match-as-expressions",
+  "exercises": [
+    {
+      "id": "rs-02-01-q1",
+      "type": "quiz",
+      "title": "Why does Rust reject an incomplete match?",
+      "instructions": "Select the best explanation of Rust's `match` rule.",
+      "question": "What happens if a `match` expression on an `i32` only has arms for `1` and `2` without a `_` arm?",
+      "options": [
+        "Compilation fails with a non-exhaustive patterns error because other `i32` values are unhandled.",
+        "It compiles and returns `()` for any number other than `1` or `2`.",
+        "It compiles and panics at runtime only if a number other than `1` or `2` is passed.",
+        "It automatically treats the last arm (`2`) as the default fallback."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Rust enforces exhaustiveness at compile time (`E0004`)."
+      ]
+    },
+    {
+      "id": "rs-02-01-e1",
+      "type": "code_runner",
+      "title": "Classify HTTP status with match",
+      "instructions": "Implement `fn status_band(code: u16) -> &'static str` using `match`:\n- `200..=299` -> `\"ok\"`\n- `400..=499` -> `\"client_error\"`\n- `500..=599` -> `\"server_error\"`\n- anything else -> `\"other\"`",
+      "starterCode": "fn status_band(code: u16) -> &'static str {\n    // Use match with inclusive ranges and a wildcard arm\n    \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if status_band(200) != \"ok\" { panic!(\"200\"); }\n    if status_band(299) != \"ok\" { panic!(\"299\"); }\n    if status_band(404) != \"client_error\" { panic!(\"404\"); }\n    if status_band(503) != \"server_error\" { panic!(\"503\"); }\n    if status_band(301) != \"other\" { panic!(\"301\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use inclusive range patterns like `200..=299 => \"ok\",` and end with `_ => \"other\"`."
+      ]
+    },
+    {
+      "id": "rs-02-01-e2",
+      "type": "code_runner",
+      "title": "Absolute value with an if expression",
+      "instructions": "Implement `fn abs_i32(n: i32) -> i32` using an `if` expression (no `mut` needed).",
+      "starterCode": "fn abs_i32(n: i32) -> i32 {\n    // Return |n| using an if expression\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if abs_i32(-7) != 7 { panic!(\"-7\"); }\n    if abs_i32(0) != 0 { panic!(\"0\"); }\n    if abs_i32(12) != 12 { panic!(\"12\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Write `if n < 0 { -n } else { n }` without a trailing semicolon."
+      ]
+    }
+  ]
+}

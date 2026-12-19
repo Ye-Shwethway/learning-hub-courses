@@ -37,6 +37,18 @@
           "exerciseFile": "modules/01-getting-started/03-scalar-types-and-operators.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-flow-and-functions",
+      "title": "Flow & Functions",
+      "lessons": [
+        {
+          "id": "01-if-and-match-as-expressions",
+          "title": "if and match as Expressions",
+          "theoryFile": "modules/02-flow-and-functions/01-if-and-match-as-expressions.md",
+          "exerciseFile": "modules/02-flow-and-functions/01-if-and-match-as-expressions.ex.json"
+        }
+      ]
     }
   ]
 }
