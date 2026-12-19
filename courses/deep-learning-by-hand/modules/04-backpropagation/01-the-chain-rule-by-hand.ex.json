@@ -2,6 +2,17 @@
   "lessonId": "01-the-chain-rule-by-hand",
   "exercises": [
     {
+      "id": "dl-04-01-3",
+      "title": "Derivative of Sigmoid in Terms of Itself",
+      "type": "fill_blank",
+      "instructions": "Fill in the missing factor in the sigmoid derivative `sigmoid'(z) = a * (____)` where `a = sigmoid(z)`.",
+      "promptText": "When `a = sigmoid(z)`, the derivative is `a * (____)`.",
+      "expectedAnswer": "1 - a",
+      "hints": [
+        "It vanishes near 0 and near 1, and peaks at 0.25 when `a = 0.5`."
+      ]
+    },
+    {
       "id": "dl-04-01-1",
       "title": "Analytic Chain Rule for One Scalar Neuron",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Call `fn(v + eps)` and `fn(v - eps)`, subtract them, and divide by `2.0 * eps`."
-      ]
-    },
-    {
-      "id": "dl-04-01-3",
-      "title": "Derivative of Sigmoid in Terms of Itself",
-      "type": "fill_blank",
-      "instructions": "Fill in the missing factor in the sigmoid derivative `sigmoid'(z) = a * (____)` where `a = sigmoid(z)`.",
-      "promptText": "When `a = sigmoid(z)`, the derivative is `a * (____)`.",
-      "expectedAnswer": "1 - a",
-      "hints": [
-        "It vanishes near 0 and near 1, and peaks at 0.25 when `a = 0.5`."
       ]
     }
   ]
