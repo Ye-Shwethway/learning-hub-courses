@@ -1,0 +1,28 @@
+{
+  "id": "deep-learning-by-hand",
+  "title": "Deep Learning — Neural Networks by Hand",
+  "language": "python",
+  "version": "1.0.0",
+  "runner": {
+    "command": "python",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".py",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-from-perceptron-to-neuron",
+      "title": "From Perceptron to Neuron",
+      "lessons": [
+        {
+          "id": "01-the-perceptron-recap",
+          "title": "The Perceptron Recap",
+          "theoryFile": "modules/01-from-perceptron-to-neuron/01-the-perceptron-recap.md",
+          "exerciseFile": "modules/01-from-perceptron-to-neuron/01-the-perceptron-recap.ex.json"
+        }
+      ]
+    }
+  ]
+}

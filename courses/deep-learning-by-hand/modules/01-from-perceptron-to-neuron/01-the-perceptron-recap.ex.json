@@ -1,0 +1,20 @@
+{
+  "lessonId": "01-the-perceptron-recap",
+  "exercises": [
+    {
+      "id": "dl-01-01-placeholder",
+      "type": "quiz",
+      "title": "Skeleton Placeholder",
+      "instructions": "Choose the best answer.",
+      "question": "What does a single perceptron compute before its step threshold?",
+      "options": [
+        "A weighted sum of inputs plus a bias",
+        "A random shuffle of inputs"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Think of z = sum(w_i * x_i) + b."
+      ]
+    }
+  ]
+}
