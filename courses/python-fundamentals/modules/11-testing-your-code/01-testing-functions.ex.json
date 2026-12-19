@@ -2,6 +2,17 @@
   "lessonId": "01-testing-functions",
   "exercises": [
     {
+      "id": "py-tst-3",
+      "title": "unittest Method Naming Prefix",
+      "type": "fill_blank",
+      "instructions": "Fill in the prefix (including underscore) required on methods inside `unittest.TestCase` so the test runner discovers them.",
+      "promptText": "def ____city_country(self):",
+      "expectedAnswer": "test_",
+      "hints": [
+        "Four letters followed by an underscore."
+      ]
+    },
+    {
       "id": "py-tst-1",
       "title": "Format City & Optional Population",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Add `def test_first_last(self):` and `def test_first_middle_last(self):` calling `self.assertEqual(...)`."
-      ]
-    },
-    {
-      "id": "py-tst-3",
-      "title": "unittest Method Naming Prefix",
-      "type": "fill_blank",
-      "instructions": "Fill in the prefix (including underscore) required on methods inside `unittest.TestCase` so the test runner discovers them.",
-      "promptText": "def ____city_country(self):",
-      "expectedAnswer": "test_",
-      "hints": [
-        "Four letters followed by an underscore."
       ]
     }
   ]

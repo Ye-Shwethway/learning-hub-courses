@@ -1,21 +1,40 @@
-# Unit Testing Functions with `unittest`
+# Testing Functions With `unittest`
 
-Automated unit tests verify that a function works for normal inputs and edge cases — and keep proving it still works every time you refactor.
+Writing automated tests proves your functions work today — and immediately alerts you if a future edit breaks them. (While *Python Crash Course* uses `pytest`, this standard-library pack uses Python's built-in **`unittest`** module, which works everywhere with zero extra installs.)
 
-While many professional Python teams install third-party `pytest`, Python's built-in **`unittest`** module needs zero installation and teaches the exact same core concepts:
+## Structure of a `unittest.TestCase`
+
+1. Subclass `unittest.TestCase`.
+2. Name every test method starting with **`test_`** — `unittest` automatically discovers and runs only methods whose names begin with `test_`.
+3. Verify outcomes with **`self.assertEqual(actual, expected)`**.
 
 ```python
 import unittest
 
-def format_city(city, country, population=None):
-    base = f"{city.title()}, {country.title()}"
-    if population is not None:
-        return f"{base} - population {population}"
-    return base
+def get_formatted_name(first, last, middle=''):
+    if middle:
+        return f'{first} {middle} {last}'.title()
+    return f'{first} {last}'.title()
 
-class TestFormatCity(unittest.TestCase):
-    def test_city_country(self):
-        self.assertEqual(format_city("santiago", "chile"), "Santiago, Chile")
+class TestFormattedName(unittest.TestCase):
+    def test_first_last(self):
+        self.assertEqual(get_formatted_name('ada', 'lovelace'), 'Ada Lovelace')
+
+    def test_first_middle_last(self):
+        self.assertEqual(get_formatted_name('wolfgang', 'mozart', 'amadeus'), 'Wolfgang Amadeus Mozart')
 ```
 
-Every test method inside a `unittest.TestCase` subclass must begin with `test_`.
+### Trace
+
+1. `unittest` finds both methods (`test_first_last` and `test_first_middle_last`) because both start with `test_`.
+2. Each calls `get_formatted_name(...)` and checks the exact returned string with `self.assertEqual(...)`.
+3. If both match, the test suite reports `OK`.
+
+> **Watch out:** Naming a test method `check_name(self)` (without the `test_` prefix) means `unittest` will **silently skip it**! Always start test method names with `test_`.
+
+<!-- page -->
+
+## Key Points
+
+- Subclass `unittest.TestCase` and prefix every test method with `test_`.
+- Use `self.assertEqual(actual, expected)` to check return values.

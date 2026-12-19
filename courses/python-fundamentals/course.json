@@ -300,7 +300,7 @@
       "lessons": [
         {
           "id": "01-testing-functions",
-          "title": "Unit Testing Functions with unittest",
+          "title": "Testing Functions With unittest",
           "theoryFile": "modules/11-testing-your-code/01-testing-functions.md",
           "exerciseFile": "modules/11-testing-your-code/01-testing-functions.ex.json"
         },
