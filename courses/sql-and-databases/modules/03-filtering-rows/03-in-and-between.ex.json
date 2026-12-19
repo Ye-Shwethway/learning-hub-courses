@@ -2,6 +2,23 @@
   "lessonId": "03-in-and-between",
   "exercises": [
     {
+      "id": "sql-03-03-3",
+      "title": "Are BETWEEN Endpoints Included?",
+      "type": "quiz",
+      "instructions": "Pick whether `BETWEEN` includes its boundary values.",
+      "question": "Does `price BETWEEN 5.00 AND 10.00` include an item priced at exactly `5.00` or `10.00`?",
+      "options": [
+        "No — it excludes both endpoints.",
+        "Only the lower endpoint `5.00` is included.",
+        "Yes — both endpoints are included (`price >= 5.00 AND price <= 10.00`).",
+        "Only the upper endpoint `10.00` is included."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "SQL `BETWEEN` is always inclusive on both ends."
+      ]
+    },
+    {
       "id": "sql-03-03-1",
       "title": "Combine IN and BETWEEN on Items",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `WHERE sold_on BETWEEN '2026-01-06' AND '2026-01-11'`."
-      ]
-    },
-    {
-      "id": "sql-03-03-3",
-      "title": "Are BETWEEN Endpoints Included?",
-      "type": "quiz",
-      "instructions": "Pick whether `BETWEEN` includes its boundary values.",
-      "question": "Does `price BETWEEN 5.00 AND 10.00` include an item priced at exactly `5.00` or `10.00`?",
-      "options": [
-        "Yes — both endpoints are included (`price >= 5.00 AND price <= 10.00`).",
-        "No — it excludes both endpoints.",
-        "Only the lower endpoint `5.00` is included.",
-        "Only the upper endpoint `10.00` is included."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "SQL `BETWEEN` is always inclusive on both ends."
       ]
     }
   ]
