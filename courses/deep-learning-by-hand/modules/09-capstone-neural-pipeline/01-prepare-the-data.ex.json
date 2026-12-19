@@ -2,6 +2,23 @@
   "lessonId": "01-prepare-the-data",
   "exercises": [
     {
+      "id": "dl-09-01-3",
+      "title": "Avoiding Data Leakage During Scaling",
+      "type": "quiz",
+      "instructions": "Pick the right order of operations for splitting and feature scaling.",
+      "question": "Why must feature means and standard deviations be computed only on `X_train` after splitting?",
+      "options": [
+        "Validation rows cannot be subtracted from a float.",
+        "Standardisation only works on even-length lists.",
+        "Using validation rows to compute scaling statistics leaks unseen information into training.",
+        "It makes the learning rate larger."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "The validation split must remain completely unseen during every fitting step, including preprocessing."
+      ]
+    },
+    {
       "id": "dl-09-01-1",
       "title": "Leak-Free Split and Standardisation",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "For each column `c`, compute `mean` and `std = sqrt(sum((v - mean)**2) / len(X))` and verify both tolerances."
-      ]
-    },
-    {
-      "id": "dl-09-01-3",
-      "title": "Avoiding Data Leakage During Scaling",
-      "type": "quiz",
-      "instructions": "Pick the right order of operations for splitting and feature scaling.",
-      "question": "Why must feature means and standard deviations be computed only on `X_train` after splitting?",
-      "options": [
-        "Using validation rows to compute scaling statistics leaks unseen information into training.",
-        "Validation rows cannot be subtracted from a float.",
-        "Standardisation only works on even-length lists.",
-        "It makes the learning rate larger."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "The validation split must remain completely unseen during every fitting step, including preprocessing."
       ]
     }
   ]
