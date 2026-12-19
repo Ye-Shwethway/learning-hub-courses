@@ -61,6 +61,18 @@
           "exerciseFile": "modules/02-select-basics/03-literals-and-quoting.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-filtering-rows",
+      "title": "Filtering Rows",
+      "lessons": [
+        {
+          "id": "01-where-and-comparisons",
+          "title": "WHERE and Comparisons",
+          "theoryFile": "modules/03-filtering-rows/01-where-and-comparisons.md",
+          "exerciseFile": "modules/03-filtering-rows/01-where-and-comparisons.ex.json"
+        }
+      ]
     }
   ]
 }

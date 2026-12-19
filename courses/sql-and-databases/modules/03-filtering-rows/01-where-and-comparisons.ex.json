@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-where-and-comparisons",
+  "exercises": [
+    {
+      "id": "sql-03-01-1",
+      "title": "Items Priced at Least 10.00",
+      "type": "code_runner",
+      "instructions": "Select `name` and `price` from `items` where `price >= 10.00`. Expected 3 rows (unordered): `('Digital Thermometer', 14.50)`, `('Pulse Oximeter', 29.00)`, `('Blood Pressure Cuff', 42.00)`.",
+      "starterCode": "-- Filter items with price >= 10.00\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.mode csv\n.nullvalue __SQL_NULL__\n.output actual.csv\n.read solution.sql\n.output stdout\nCREATE TEMP TABLE _actual (c1 TEXT, c2 TEXT);\n.import actual.csv _actual\n.mode list\nCREATE TEMP TABLE _actual_norm AS\nSELECT COALESCE(c1, '__SQL_NULL__') AS c1, CASE WHEN c2 = '__SQL_NULL__' OR c2 IS NULL THEN '__SQL_NULL__' ELSE printf('%.2f', CAST(c2 AS REAL)) END AS c2 FROM _actual;\nCREATE TEMP TABLE _expected (c1 TEXT, c2 TEXT);\nINSERT INTO _expected (c1, c2) VALUES\n    ('Digital Thermometer', '14.50'),\n    ('Pulse Oximeter', '29.00'),\n    ('Blood Pressure Cuff', '42.00');\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'row count mismatch' WHERE (SELECT COUNT(*) FROM _actual_norm) != (SELECT COUNT(*) FROM _expected)\nUNION ALL\nSELECT 'missing expected row' FROM (\n    SELECT c1, c2, COUNT(*) AS _n FROM _expected GROUP BY c1, c2\n    EXCEPT\n    SELECT c1, c2, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2\n)\nUNION ALL\nSELECT 'unexpected extra row' FROM (\n    SELECT c1, c2, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2\n    EXCEPT\n    SELECT c1, c2, COUNT(*) AS _n FROM _expected GROUP BY c1, c2\n);\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Add `WHERE price >= 10.00` after `FROM items`."
+      ]
+    },
+    {
+      "id": "sql-03-01-2",
+      "title": "Sales On or After 2026-01-12",
+      "type": "code_runner",
+      "instructions": "Select `id`, `item_id`, and `sold_on` from `sales` where `sold_on >= '2026-01-12'`. Expected 4 rows (unordered): ids `7, 8, 9, 10`.",
+      "starterCode": "-- Filter sales on or after 2026-01-12\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.mode csv\n.nullvalue __SQL_NULL__\n.output actual.csv\n.read solution.sql\n.output stdout\nCREATE TEMP TABLE _actual (c1 TEXT, c2 TEXT, c3 TEXT);\n.import actual.csv _actual\n.mode list\nCREATE TEMP TABLE _actual_norm AS\nSELECT COALESCE(c1, '__SQL_NULL__') AS c1, COALESCE(c2, '__SQL_NULL__') AS c2, COALESCE(c3, '__SQL_NULL__') AS c3 FROM _actual;\nCREATE TEMP TABLE _expected (c1 TEXT, c2 TEXT, c3 TEXT);\nINSERT INTO _expected (c1, c2, c3) VALUES\n    ('7', '2', '2026-01-12'),\n    ('8', '6', '2026-01-15'),\n    ('9', '4', '2026-01-18'),\n    ('10', '7', '2026-01-20');\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'row count mismatch' WHERE (SELECT COUNT(*) FROM _actual_norm) != (SELECT COUNT(*) FROM _expected)\nUNION ALL\nSELECT 'missing expected row' FROM (\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _expected GROUP BY c1, c2, c3\n    EXCEPT\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2, c3\n)\nUNION ALL\nSELECT 'unexpected extra row' FROM (\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2, c3\n    EXCEPT\n    SELECT c1, c2, c3, COUNT(*) AS _n FROM _expected GROUP BY c1, c2, c3\n);\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Wrap the ISO date literal in single quotes: `WHERE sold_on >= '2026-01-12'`."
+      ]
+    },
+    {
+      "id": "sql-03-01-3",
+      "title": "Why ISO 'YYYY-MM-DD' Dates Compare Cleanly in SQLite",
+      "type": "quiz",
+      "instructions": "Select why `'2026-01-12'` is the preferred text format for dates in SQLite.",
+      "question": "Why does `sold_on >= '2026-01-12'` work accurately when dates are stored as `'YYYY-MM-DD'` text?",
+      "options": [
+        "Alphabetical order matches chronological order when year, month, and day are zero-padded from largest unit to smallest.",
+        "SQLite automatically parses every English month name.",
+        "Text comparisons ignore the year.",
+        "SQLite converts all strings to integers before comparing."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Zero-padded `YYYY-MM-DD` sorts identically as text and as calendar dates."
+      ]
+    }
+  ]
+}
