@@ -2,6 +2,23 @@
   "lessonId": "02-confusion-matrix-and-accuracy",
   "exercises": [
     {
+      "id": "ml-04-5",
+      "title": "Accuracy Trap on Skewed Classes",
+      "type": "quiz",
+      "instructions": "Choose why 99% accuracy can still mean a useless classifier.",
+      "question": "A rare-defect detector predicts `'no defect'` for every single item on a dataset where 1% of items are defective. What is its accuracy?",
+      "options": [
+        "0%",
+        "50%",
+        "1%",
+        "99% — even though it missed 100% of actual defects."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "99 out of 100 items truly have no defect, so predicting 0 always gets 99/100 right."
+      ]
+    },
+    {
       "id": "ml-04-4",
       "title": "Count Confusion Matrix Cells & Accuracy",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Loop `for t, p in zip(y_true, y_pred):` and increment `tp`, `fp`, `fn`, or `tn`."
-      ]
-    },
-    {
-      "id": "ml-04-5",
-      "title": "Accuracy Trap on Skewed Classes",
-      "type": "quiz",
-      "instructions": "Choose why 99% accuracy can still mean a useless classifier.",
-      "question": "A rare-defect detector predicts `'no defect'` for every single item on a dataset where 1% of items are defective. What is its accuracy?",
-      "options": [
-        "0%",
-        "50%",
-        "99% — even though it missed 100% of actual defects.",
-        "1%"
-      ],
-      "correctIndex": 2,
-      "hints": [
-        "99 out of 100 items truly have no defect, so predicting 0 always gets 99/100 right."
       ]
     },
     {
