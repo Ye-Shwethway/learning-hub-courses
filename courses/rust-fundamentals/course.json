@@ -221,6 +221,12 @@
           "title": "Traits and impl",
           "theoryFile": "modules/09-traits-and-generics/02-traits-and-impl.md",
           "exerciseFile": "modules/09-traits-and-generics/02-traits-and-impl.ex.json"
+        },
+        {
+          "id": "03-trait-objects-vs-generics",
+          "title": "Trait Objects vs Generics",
+          "theoryFile": "modules/09-traits-and-generics/03-trait-objects-vs-generics.md",
+          "exerciseFile": "modules/09-traits-and-generics/03-trait-objects-vs-generics.ex.json"
         }
       ]
     }

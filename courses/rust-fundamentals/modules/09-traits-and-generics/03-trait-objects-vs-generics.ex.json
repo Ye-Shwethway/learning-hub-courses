@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-trait-objects-vs-generics",
+  "exercises": [
+    {
+      "id": "rs-09-03-q1",
+      "type": "quiz",
+      "title": "When to use Box<dyn Trait> instead of generics",
+      "instructions": "Select the case that specifically requires a trait object (`Box<dyn Trait>`).",
+      "question": "You want one `Vec` that stores both `PingCheck` and `DiskCheck` (two distinct structs implementing `HealthCheck`) plus any future check types added later. Which type should the `Vec` hold?",
+      "options": [
+        "`Vec<Box<dyn HealthCheck>>`",
+        "`Vec<T>` where `T: HealthCheck`",
+        "`Vec<impl HealthCheck>`",
+        "`Vec<HealthCheck>` (unsized bare trait)"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "A trait object behind a pointer (`Box<dyn ...>`) has a known fixed size and allows mixed concrete types."
+      ]
+    },
+    {
+      "id": "rs-09-03-e1",
+      "type": "code_runner",
+      "title": "Sum costs across heterogeneous trait objects",
+      "instructions": "Given `trait Priced { fn cents(&self) -> u32; }` and structs `Item { price: u32 }` and `Service { hours: u32, rate: u32 }`, implement `Priced` for both (`Item` returns `self.price`, `Service` returns `self.hours * self.rate`) and `fn total_cents(list: &[Box<dyn Priced>]) -> u32`.",
+      "starterCode": "trait Priced {\n    fn cents(&self) -> u32;\n}\n\nstruct Item { price: u32 }\nstruct Service { hours: u32, rate: u32 }\n\n// Implement Priced for Item and Service, plus total_cents\nfn total_cents(list: &[Box<dyn Priced>]) -> u32 {\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let cart: Vec<Box<dyn Priced>> = vec![\n        Box::new(Item { price: 500 }),\n        Box::new(Service { hours: 2, rate: 1200 }),\n    ];\n    if total_cents(&cart) != 2900 { panic!(\"expected 2900\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`list.iter().map(|p| p.cents()).sum()`"
+      ]
+    },
+    {
+      "id": "rs-09-03-e2",
+      "type": "code_runner",
+      "title": "Format a borrowed trait object &dyn Label",
+      "instructions": "Given `trait Label { fn label(&self) -> &str; }`, implement `fn bracketed(x: &dyn Label) -> String` returning `format!(\"[{}]\", x.label())`.",
+      "starterCode": "trait Label {\n    fn label(&self) -> &str;\n}\n\nfn bracketed(x: &dyn Label) -> String {\n    String::new()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nstruct Tag(&'static str);\nimpl Label for Tag { fn label(&self) -> &str { self.0 } }\nfn main() {\n    let t = Tag(\"prod\");\n    if bracketed(&t) != \"[prod]\" { panic!(\"mismatch\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Return `format!(\"[{}]\", x.label())`."
+      ]
+    }
+  ]
+}
