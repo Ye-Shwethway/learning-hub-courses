@@ -2,6 +2,17 @@
   "lessonId": "01-sigmoid-and-probabilities",
   "exercises": [
     {
+      "id": "ml-05-3",
+      "title": "Sigmoid Output at z = 0",
+      "type": "fill_blank",
+      "instructions": "Fill in the decimal value of `sigmoid(0.0)`.",
+      "promptText": "At the decision boundary z = 0, sigmoid(0) equals ____.",
+      "expectedAnswer": "0.5",
+      "hints": [
+        "`1 / (1 + e^0) = 1 / 2`."
+      ]
+    },
+    {
       "id": "ml-05-1",
       "title": "Implement Sigmoid & Probability Prediction",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Compute `p = 1.0 / (1.0 + math.exp(-(sum(...) + bias)))` and return `1 if p >= threshold else 0`."
-      ]
-    },
-    {
-      "id": "ml-05-3",
-      "title": "Sigmoid Output at z = 0",
-      "type": "fill_blank",
-      "instructions": "Fill in the decimal value of `sigmoid(0.0)`.",
-      "promptText": "At the decision boundary z = 0, sigmoid(0) equals ____.",
-      "expectedAnswer": "0.5",
-      "hints": [
-        "`1 / (1 + e^0) = 1 / 2`."
       ]
     }
   ]
