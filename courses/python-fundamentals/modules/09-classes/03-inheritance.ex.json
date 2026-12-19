@@ -2,6 +2,17 @@
   "lessonId": "03-inheritance",
   "exercises": [
     {
+      "id": "py-cls-9",
+      "title": "Calling the Parent Class Initializer",
+      "type": "fill_blank",
+      "instructions": "Fill in the built-in function used in a subclass to call a method on its parent class.",
+      "promptText": "____().__init__(make, model)",
+      "expectedAnswer": "super",
+      "hints": [
+        "Five letters, referring to the superclass."
+      ]
+    },
+    {
       "id": "py-cls-7",
       "title": "IceCreamStand Subclass",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "In `ElectricCar.__init__(self, make, model)`, call `super().__init__(make, model)` and set `self.battery = Battery()`."
-      ]
-    },
-    {
-      "id": "py-cls-9",
-      "title": "Calling the Parent Class Initializer",
-      "type": "fill_blank",
-      "instructions": "Fill in the built-in function used in a subclass to call a method on its parent class.",
-      "promptText": "____().__init__(make, model)",
-      "expectedAnswer": "super",
-      "hints": [
-        "Five letters, referring to the superclass."
       ]
     }
   ]
