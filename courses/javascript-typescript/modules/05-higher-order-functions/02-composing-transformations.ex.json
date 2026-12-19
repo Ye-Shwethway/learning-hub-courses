@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-composing-transformations",
+  "exercises": [
+    {
+      "id": "js-05-02-1",
+      "type": "quiz",
+      "title": "Checking If At Least One Item Matches",
+      "instructions": "Choose the best answer.",
+      "question": "Which array method returns `true` as soon as it finds a single element satisfying a condition?",
+      "options": [
+        ".map()",
+        ".every()",
+        ".reduce()",
+        ".some()"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`.some()` short-circuits and returns `true` on the first match."
+      ]
+    },
+    {
+      "id": "js-05-02-2",
+      "type": "code_runner",
+      "title": "Find Item Price Safely",
+      "instructions": "Export `priceOf(items, targetName)` using `.find()` to return the matching item's `price`, or `null` if not found.",
+      "starterCode": "function priceOf(items, targetName) {\n  return null;\n}\n\nmodule.exports = { priceOf };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst catalog = [{ name: \"Gauze\", price: 4.25 }, { name: \"Gloves\", price: 9.5 }];\ncheck(mod.priceOf(catalog, \"Gloves\") === 9.5, \"found Gloves\");\ncheck(mod.priceOf(catalog, \"Missing\") === null, \"missing -> null\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `const hit = items.find((i) => i.name === targetName); return hit ? hit.price : null;`."
+      ]
+    },
+    {
+      "id": "js-05-02-3",
+      "type": "code_runner",
+      "title": "Check All In Stock",
+      "instructions": "Export `allInStock(items)` returning `true` if every item has `stock > 0`, else `false`.",
+      "starterCode": "function allInStock(items) {\n  return false;\n}\n\nmodule.exports = { allInStock };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.allInStock([{ stock: 5 }, { stock: 1 }]) === true, \"all > 0\");\ncheck(mod.allInStock([{ stock: 5 }, { stock: 0 }]) === false, \"one is 0\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `items.every((i) => i.stock > 0);`."
+      ]
+    }
+  ]
+}

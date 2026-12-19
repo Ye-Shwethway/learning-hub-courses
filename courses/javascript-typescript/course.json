@@ -117,6 +117,12 @@
           "title": "Transforming Arrays with map, filter, and reduce",
           "theoryFile": "modules/05-higher-order-functions/01-map-filter-reduce.md",
           "exerciseFile": "modules/05-higher-order-functions/01-map-filter-reduce.ex.json"
+        },
+        {
+          "id": "02-composing-transformations",
+          "title": "Composing Pipelines, find, some, and every",
+          "theoryFile": "modules/05-higher-order-functions/02-composing-transformations.md",
+          "exerciseFile": "modules/05-higher-order-functions/02-composing-transformations.ex.json"
         }
       ]
     }
