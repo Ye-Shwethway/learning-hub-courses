@@ -2,6 +2,23 @@
   "lessonId": "01-columns-and-rows",
   "exercises": [
     {
+      "id": "pfd-sel-3",
+      "title": "loc vs iloc Indexing",
+      "type": "quiz",
+      "instructions": "Select the accurate difference between `.loc` and `.iloc`.",
+      "question": "How does `df.loc[...]` differ from `df.iloc[...]`?",
+      "options": [
+        "`.loc` only works on columns; `.iloc` only works on rows.",
+        "`.iloc` modifies the DataFrame in place while `.loc` copies it.",
+        "`.loc` selects by label; `.iloc` selects by 0-based integer position.",
+        "They are identical aliases."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Think of the `i` in `iloc` as *integer*."
+      ]
+    },
+    {
       "id": "pfd-sel-1",
       "title": "Select Cells with loc and iloc",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `mask = out['item'] == target_item` and `out.loc[mask, 'price'] = out.loc[mask, 'price'] * factor`."
-      ]
-    },
-    {
-      "id": "pfd-sel-3",
-      "title": "loc vs iloc Indexing",
-      "type": "quiz",
-      "instructions": "Select the accurate difference between `.loc` and `.iloc`.",
-      "question": "How does `df.loc[...]` differ from `df.iloc[...]`?",
-      "options": [
-        "`.loc` selects by label; `.iloc` selects by 0-based integer position.",
-        "`.loc` only works on columns; `.iloc` only works on rows.",
-        "`.iloc` modifies the DataFrame in place while `.loc` copies it.",
-        "They are identical aliases."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Think of the `i` in `iloc` as *integer*."
       ]
     }
   ]
