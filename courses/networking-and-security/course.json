@@ -227,6 +227,18 @@
           "exerciseFile": "modules/09-authentication-and-secrets/03-api-keys-and-secret-hygiene.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-capstone",
+      "title": "Capstone: Hospital & VPS Security Audit",
+      "lessons": [
+        {
+          "id": "01-read-a-network-scenario",
+          "title": "Capstone Part 1: Reading a Hospital & VPS Topology",
+          "theoryFile": "modules/10-capstone/01-read-a-network-scenario.md",
+          "exerciseFile": "modules/10-capstone/01-read-a-network-scenario.ex.json"
+        }
+      ]
     }
   ]
 }
