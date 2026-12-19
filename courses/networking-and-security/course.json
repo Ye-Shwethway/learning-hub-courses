@@ -131,6 +131,18 @@
           "exerciseFile": "modules/05-the-webs-protocol/03-cookies-sessions-and-state.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-tls-and-encryption",
+      "title": "TLS & Encryption",
+      "lessons": [
+        {
+          "id": "01-symmetric-and-asymmetric-encryption",
+          "title": "Symmetric vs Asymmetric Crypto and HMAC Integrity",
+          "theoryFile": "modules/06-tls-and-encryption/01-symmetric-and-asymmetric-encryption.md",
+          "exerciseFile": "modules/06-tls-and-encryption/01-symmetric-and-asymmetric-encryption.ex.json"
+        }
+      ]
     }
   ]
 }

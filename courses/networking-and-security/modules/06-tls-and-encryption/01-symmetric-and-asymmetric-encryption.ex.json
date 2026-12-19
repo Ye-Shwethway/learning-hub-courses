@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-symmetric-and-asymmetric-encryption",
+  "exercises": [
+    {
+      "id": "ns-06-01-1",
+      "type": "quiz",
+      "title": "Why TLS Combines Asymmetric and Symmetric Crypto",
+      "instructions": "Choose the best answer.",
+      "question": "Why does HTTPS/TLS use asymmetric cryptography during the handshake and symmetric cryptography for the actual HTTP traffic?",
+      "options": [
+        "Asymmetric crypto solves key agreement/authentication between strangers, while symmetric crypto is vastly faster for bulk data transfer.",
+        "Symmetric crypto cannot encrypt text.",
+        "Asymmetric crypto requires no keys.",
+        "Symmetric crypto only works on localhost."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Asymmetric establishes trust & a shared session key; symmetric encrypts all bulk data efficiently."
+      ]
+    },
+    {
+      "id": "ns-06-01-2",
+      "type": "code_runner",
+      "title": "Sign and Verify an HMAC-SHA256 Tag",
+      "instructions": "Write `sign_message(key, message)` returning the hex HMAC-SHA256 digest (`bytes` inputs), and `verify_message(key, message, expected_hex)` returning `bool` using `hmac.compare_digest`.",
+      "starterCode": "import hashlib\nimport hmac\n\ndef sign_message(key, message):\n    return ''\n\ndef verify_message(key, message, expected_hex):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ntag = solution.sign_message(b\"k\", b\"hello\")\ncheck(len(tag) == 64, \"SHA-256 hex digest is 64 chars\")\ncheck(solution.verify_message(b\"k\", b\"hello\", tag) is True, \"valid tag passes\")\ncheck(solution.verify_message(b\"k\", b\"hello!\", tag) is False, \"tampered message fails\")\ncheck(solution.verify_message(b\"wrong\", b\"hello\", tag) is False, \"wrong key fails\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `hmac.new(key, message, hashlib.sha256).hexdigest()` and `hmac.compare_digest`."
+      ]
+    },
+    {
+      "id": "ns-06-01-3",
+      "type": "code_runner",
+      "title": "Compute a SHA-256 File Digest",
+      "instructions": "Write `sha256_hex(data)` returning the lowercase hex SHA-256 digest of `bytes` `data`.",
+      "starterCode": "import hashlib\n\ndef sha256_hex(data):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.sha256_hex(b\"abc\") == \"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\", \"NIST SHA-256('abc')\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Return `hashlib.sha256(data).hexdigest()`."
+      ]
+    }
+  ]
+}
