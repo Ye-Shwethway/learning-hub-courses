@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-variables-mutability-and-shadowing",
+  "exercises": [
+    {
+      "id": "rs-01-02-q1",
+      "type": "quiz",
+      "title": "Distinguish mutability from shadowing",
+      "instructions": "Select the option that is true in Rust.",
+      "question": "Which difference between `let mut` and shadowing (`let` again) is accurate?",
+      "options": [
+        "A `let mut` variable can change its type on reassignment, while shadowing cannot.",
+        "Shadowing mutates the original memory slot in place without creating a new binding.",
+        "Shadowing creates a new binding that may have a different type, while `let mut` must keep the same type.",
+        "Constants declared with `const` can be made mutable by adding `mut`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Recall the `spaces = \"   \"` -> `let spaces = spaces.len()` example."
+      ]
+    },
+    {
+      "id": "rs-01-02-e1",
+      "type": "code_runner",
+      "title": "Update a mutable counter",
+      "instructions": "Create a mutable variable `count` starting at `1`, add `4` to it, multiply it by `3`, and print `count=15`.",
+      "starterCode": "fn main() {\n    let count = 1;\n    // Make count mutable, add 4, multiply by 3, then print count=15\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "count=15"
+      },
+      "hints": [
+        "Use `let mut count = 1;`, then `count += 4;` and `count *= 3;`."
+      ]
+    },
+    {
+      "id": "rs-01-02-e2",
+      "type": "code_runner",
+      "title": "Shadow a string binding with its length",
+      "instructions": "Bind `tag` to `\"rust-lang\"`, shadow `tag` with its length (`tag.len()`), and print `len=9`.",
+      "starterCode": "fn main() {\n    let tag = \"rust-lang\";\n    // Shadow tag with its length and print len=9\n}\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "len=9"
+      },
+      "hints": [
+        "Write `let tag = tag.len();` and `println!(\"len={}\", tag);`."
+      ]
+    }
+  ]
+}

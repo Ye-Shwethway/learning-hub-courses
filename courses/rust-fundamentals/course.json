@@ -23,6 +23,12 @@
           "title": "Hello Rust and the Toolchain",
           "theoryFile": "modules/01-getting-started/01-hello-rust-and-the-toolchain.md",
           "exerciseFile": "modules/01-getting-started/01-hello-rust-and-the-toolchain.ex.json"
+        },
+        {
+          "id": "02-variables-mutability-and-shadowing",
+          "title": "Variables, Mutability, and Shadowing",
+          "theoryFile": "modules/01-getting-started/02-variables-mutability-and-shadowing.md",
+          "exerciseFile": "modules/01-getting-started/02-variables-mutability-and-shadowing.ex.json"
         }
       ]
     }
