@@ -2,6 +2,23 @@
   "lessonId": "03-duplicates-and-tidying",
   "exercises": [
     {
+      "id": "pfd-tdy-2",
+      "title": "Why reset_index(drop=True) Uses drop=True",
+      "type": "quiz",
+      "instructions": "Choose what happens if you call `df.reset_index()` without `drop=True`.",
+      "question": "After filtering a DataFrame, what does `df.reset_index()` (without `drop=True`) do?",
+      "options": [
+        "It deletes all rows with missing values.",
+        "It sorts the DataFrame alphabetically.",
+        "It raises a `KeyError`.",
+        "It inserts the old index as a new column named `'index'`."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`drop=True` tells pandas to discard the old index instead of keeping it as a column."
+      ]
+    },
+    {
       "id": "pfd-tdy-1",
       "title": "Tidy a Messy Orders Table",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Chain `.drop_duplicates(subset=['order_id'], keep='first').rename(columns={'amt': 'amount'}).drop(columns=['debug']).reset_index(drop=True)`."
-      ]
-    },
-    {
-      "id": "pfd-tdy-2",
-      "title": "Why reset_index(drop=True) Uses drop=True",
-      "type": "quiz",
-      "instructions": "Choose what happens if you call `df.reset_index()` without `drop=True`.",
-      "question": "After filtering a DataFrame, what does `df.reset_index()` (without `drop=True`) do?",
-      "options": [
-        "It deletes all rows with missing values.",
-        "It inserts the old index as a new column named `'index'`.",
-        "It sorts the DataFrame alphabetically.",
-        "It raises a `KeyError`."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "`drop=True` tells pandas to discard the old index instead of keeping it as a column."
       ]
     },
     {
