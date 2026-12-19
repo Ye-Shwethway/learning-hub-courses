@@ -2,6 +2,23 @@
   "lessonId": "02-null-aware-operators",
   "exercises": [
     {
+      "id": "nullop-quiz-1",
+      "title": "Step 3: Risk of the Bang Operator (`!`)",
+      "type": "quiz",
+      "instructions": "Recall what happens when `!` is applied to a variable that turns out to be `null` at run time.",
+      "question": "What happens if you evaluate `username!` when `username` is `null`?",
+      "options": [
+        "It throws a runtime error (Null check operator used on a null value).",
+        "It returns an empty string ''.",
+        "It safely evaluates to null.",
+        "The compiler silently converts it to ??."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "! bypasses compile-time safety and turns a null into an immediate crash."
+      ]
+    },
+    {
       "id": "nullop-ex-1",
       "title": "Step 1: Fallback Greeting",
       "type": "code_runner",
@@ -29,23 +46,6 @@
       "hints": [
         "theme ??= 'dark'; lang ??= 'Python';",
         "Because lang already has a value, ??= leaves it as 'Dart'."
-      ]
-    },
-    {
-      "id": "nullop-quiz-1",
-      "title": "Step 3: Risk of the Bang Operator (`!`)",
-      "type": "quiz",
-      "instructions": "Recall what happens when `!` is applied to a variable that turns out to be `null` at run time.",
-      "question": "What happens if you evaluate `username!` when `username` is `null`?",
-      "options": [
-        "It returns an empty string ''.",
-        "It safely evaluates to null.",
-        "It throws a runtime error (Null check operator used on a null value).",
-        "The compiler silently converts it to ??."
-      ],
-      "correctIndex": 2,
-      "hints": [
-        "! bypasses compile-time safety and turns a null into an immediate crash."
       ]
     }
   ]
