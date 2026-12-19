@@ -2,6 +2,17 @@
   "lessonId": "02-group-by",
   "exercises": [
     {
+      "id": "sql-05-02-3",
+      "title": "Clause That Creates Summary Buckets",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-word SQL clause that groups rows sharing a key for aggregation.",
+      "promptText": "To compute one summary row per department, add `____ department_id`.",
+      "expectedAnswer": "GROUP BY",
+      "hints": [
+        "Two words."
+      ]
+    },
+    {
       "id": "sql-05-02-1",
       "title": "Item Count and Stock Per Department",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `SELECT item_id, SUM(qty) FROM sales GROUP BY item_id;`."
-      ]
-    },
-    {
-      "id": "sql-05-02-3",
-      "title": "Clause That Creates Summary Buckets",
-      "type": "fill_blank",
-      "instructions": "Fill in the two-word SQL clause that groups rows sharing a key for aggregation.",
-      "promptText": "To compute one summary row per department, add `____ department_id`.",
-      "expectedAnswer": "GROUP BY",
-      "hints": [
-        "Two words."
       ]
     }
   ]
