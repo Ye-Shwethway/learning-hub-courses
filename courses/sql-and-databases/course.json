@@ -77,6 +77,12 @@
           "title": "AND, OR, and NOT",
           "theoryFile": "modules/03-filtering-rows/02-and-or-not.md",
           "exerciseFile": "modules/03-filtering-rows/02-and-or-not.ex.json"
+        },
+        {
+          "id": "03-in-and-between",
+          "title": "IN and BETWEEN",
+          "theoryFile": "modules/03-filtering-rows/03-in-and-between.md",
+          "exerciseFile": "modules/03-filtering-rows/03-in-and-between.ex.json"
         }
       ]
     }
