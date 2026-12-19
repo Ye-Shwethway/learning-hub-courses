@@ -198,7 +198,7 @@
       "lessons": [
         {
           "id": "01-defining-functions",
-          "title": "Defining Functions & Docstrings",
+          "title": "Defining Functions, Parameters & Arguments",
           "theoryFile": "modules/08-functions/01-defining-functions.md",
           "exerciseFile": "modules/08-functions/01-defining-functions.ex.json"
         },
