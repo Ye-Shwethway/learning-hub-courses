@@ -123,6 +123,12 @@
           "title": "Conditional Tests & Boolean Logic",
           "theoryFile": "modules/05-if-statements/01-conditional-tests.md",
           "exerciseFile": "modules/05-if-statements/01-conditional-tests.ex.json"
+        },
+        {
+          "id": "02-if-chains",
+          "title": "if-elif-else Chains & Independent Checks",
+          "theoryFile": "modules/05-if-statements/02-if-chains.md",
+          "exerciseFile": "modules/05-if-statements/02-if-chains.ex.json"
         }
       ]
     }
