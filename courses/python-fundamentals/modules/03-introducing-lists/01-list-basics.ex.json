@@ -2,6 +2,17 @@
   "lessonId": "01-list-basics",
   "exercises": [
     {
+      "id": "py-lst-3",
+      "title": "Accessing the Last Item",
+      "type": "fill_blank",
+      "instructions": "Fill in the negative index that accesses the last element of any non-empty Python list.",
+      "promptText": "last_item = colors[____]",
+      "expectedAnswer": "-1",
+      "hints": [
+        "Counting backwards from the end starts at -1."
+      ]
+    },
+    {
       "id": "py-lst-1",
       "title": "First and Last Element",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Index into `names[index]` and call `.title()`."
-      ]
-    },
-    {
-      "id": "py-lst-3",
-      "title": "Accessing the Last Item",
-      "type": "fill_blank",
-      "instructions": "Fill in the negative index that accesses the last element of any non-empty Python list.",
-      "promptText": "last_item = colors[____]",
-      "expectedAnswer": "-1",
-      "hints": [
-        "Counting backwards from the end starts at -1."
       ]
     }
   ]

@@ -72,7 +72,7 @@
       "lessons": [
         {
           "id": "01-list-basics",
-          "title": "Creating & Indexing Lists",
+          "title": "List Basics & Indexing",
           "theoryFile": "modules/03-introducing-lists/01-list-basics.md",
           "exerciseFile": "modules/03-introducing-lists/01-list-basics.ex.json"
         },
