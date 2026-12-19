@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-routers-gateways-and-the-path-a-packet-takes",
+  "exercises": [
+    {
+      "id": "ns-03-03-1",
+      "type": "quiz",
+      "title": "Longest-Prefix Match",
+      "instructions": "Choose the best answer.",
+      "question": "A routing table has `0.0.0.0/0 -> isp`, `10.0.0.0/8 -> core`, and `10.5.2.0/24 -> lab`. Where does a packet to `10.5.2.99` go?",
+      "options": [
+        "`isp` (because `0.0.0.0/0` appears first)",
+        "`core`",
+        "It is broadcast to all three.",
+        "`lab` (because `/24` is the longest matching prefix)"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Routers always pick the most specific (longest prefix) matching route regardless of table order."
+      ]
+    },
+    {
+      "id": "ns-03-03-2",
+      "type": "code_runner",
+      "title": "Longest-Prefix Route Lookup",
+      "instructions": "Write `next_hop(routes, dst_ip)` where `routes` is `[(cidr_str, gateway_str), ...]`, returning the gateway for the longest matching IPv4 prefix (or `None` if no route matches).",
+      "starterCode": "import ipaddress\n\ndef next_hop(routes, dst_ip):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nr = [(\"0.0.0.0/0\", \"isp\"), (\"10.0.0.0/8\", \"core\"), (\"10.5.2.0/24\", \"lab\")]\ncheck(solution.next_hop(r, \"10.5.2.99\") == \"lab\", \"/24 wins\")\ncheck(solution.next_hop(r, \"10.1.0.1\") == \"core\", \"/8 wins\")\ncheck(solution.next_hop(r, \"1.1.1.1\") == \"isp\", \"/0 default\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Filter matching `IPv4Network(cidr)` entries and pick the one with the largest `.prefixlen`."
+      ]
+    },
+    {
+      "id": "ns-03-03-3",
+      "type": "code_runner",
+      "title": "Simulate Hop-by-Hop TTL Decrement",
+      "instructions": "Write `forward_ttl(ttl, hops)` that decrements `ttl` once per hop, returning `('delivered', remaining_ttl)` if `ttl > hops`, else `('dropped', 0)`.",
+      "starterCode": "def forward_ttl(ttl, hops):\n    return ('dropped', 0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.forward_ttl(64, 12) == (\"delivered\", 52), \"64 - 12 = 52\")\ncheck(solution.forward_ttl(3, 3) == (\"dropped\", 0), \"TTL hits 0 -> dropped\")\ncheck(solution.forward_ttl(2, 5) == (\"dropped\", 0), \"insufficient TTL\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "If `ttl > hops`, return `('delivered', ttl - hops)`, else `('dropped', 0)`."
+      ]
+    }
+  ]
+}
