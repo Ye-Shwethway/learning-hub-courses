@@ -85,6 +85,18 @@
           "exerciseFile": "modules/03-ownership-i/03-mutable-vs-shared-borrows.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-ownership-ii",
+      "title": "Ownership II",
+      "lessons": [
+        {
+          "id": "01-slices-and-string-vs-str",
+          "title": "Slices and String vs &str",
+          "theoryFile": "modules/04-ownership-ii/01-slices-and-string-vs-str.md",
+          "exerciseFile": "modules/04-ownership-ii/01-slices-and-string-vs-str.ex.json"
+        }
+      ]
     }
   ]
 }

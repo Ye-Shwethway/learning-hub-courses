@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-slices-and-string-vs-str",
+  "exercises": [
+    {
+      "id": "rs-04-01-fb1",
+      "type": "fill_blank",
+      "title": "Preferred read-only string parameter type",
+      "instructions": "Fill in the parameter type that accepts both `&String` and string literals.",
+      "promptText": "For a function that only reads text and should accept both `&String` and `\"literal\"`, write the parameter type as ____.",
+      "expectedAnswer": "&str",
+      "hints": [
+        "It is the borrowed string slice type."
+      ]
+    },
+    {
+      "id": "rs-04-01-e1",
+      "type": "code_runner",
+      "title": "Extract the file extension slice",
+      "instructions": "Implement `fn extension(filename: &str) -> &str` that returns the slice after the last `'.'` (e.g. `\"main.rs\"` -> `\"rs\"`, `\"archive.tar.gz\"` -> `\"gz\"`), or `\"\"` if there is no `'.'`.",
+      "starterCode": "fn extension(filename: &str) -> &str {\n    // Return slice after the last '.' or \"\" if none\n    \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let owned = String::from(\"report.pdf\");\n    if extension(&owned) != \"pdf\" { panic!(\"report.pdf\"); }\n    if extension(\"archive.tar.gz\") != \"gz\" { panic!(\"tar.gz\"); }\n    if extension(\"Makefile\") != \"\" { panic!(\"Makefile\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `match filename.rfind('.') { Some(i) => &filename[i + 1..], None => \"\" }`."
+      ]
+    },
+    {
+      "id": "rs-04-01-e2",
+      "type": "code_runner",
+      "title": "Sum an integer slice",
+      "instructions": "Implement `fn sum_slice(nums: &[i32]) -> i32` that sums all elements in the slice.",
+      "starterCode": "fn sum_slice(nums: &[i32]) -> i32 {\n    // Sum every element in nums\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let arr = [2, 4, 6, 8];\n    if sum_slice(&arr) != 20 { panic!(\"full\"); }\n    if sum_slice(&arr[1..3]) != 10 { panic!(\"subslice\"); }\n    if sum_slice(&[]) != 0 { panic!(\"empty\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Loop `for &n in nums { total += n; }`."
+      ]
+    }
+  ]
+}
