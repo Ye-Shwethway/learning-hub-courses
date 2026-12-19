@@ -132,7 +132,7 @@
         },
         {
           "id": "02-if-chains",
-          "title": "if-elif-else Chains & Independent Checks",
+          "title": "if-elif-else Chains vs Independent if",
           "theoryFile": "modules/05-if-statements/02-if-chains.md",
           "exerciseFile": "modules/05-if-statements/02-if-chains.ex.json"
         },

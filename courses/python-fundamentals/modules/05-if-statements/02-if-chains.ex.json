@@ -2,6 +2,17 @@
   "lessonId": "02-if-chains",
   "exercises": [
     {
+      "id": "py-if-6",
+      "title": "Python Else-If Keyword",
+      "type": "fill_blank",
+      "instructions": "Fill in Python's keyword for an else-if branch.",
+      "promptText": "____ score >= 80:\n    grade = 'B'",
+      "expectedAnswer": "elif",
+      "hints": [
+        "Shortened from else if into four letters."
+      ]
+    },
+    {
       "id": "py-if-4",
       "title": "Life Stage Classifier",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Use three separate `if` statements rather than `elif`."
-      ]
-    },
-    {
-      "id": "py-if-6",
-      "title": "Python Else-If Keyword",
-      "type": "fill_blank",
-      "instructions": "Fill in Python's keyword for an else-if branch.",
-      "promptText": "____ score >= 80:\n    grade = 'B'",
-      "expectedAnswer": "elif",
-      "hints": [
-        "Shortened from else if into four letters."
       ]
     }
   ]
