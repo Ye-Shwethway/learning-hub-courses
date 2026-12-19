@@ -246,7 +246,7 @@
         },
         {
           "id": "02-classes-and-instances",
-          "title": "Working with Instances & Default Attributes",
+          "title": "Default Attributes & Updating State Safely",
           "theoryFile": "modules/09-classes/02-classes-and-instances.md",
           "exerciseFile": "modules/09-classes/02-classes-and-instances.ex.json"
         },
