@@ -27,6 +27,12 @@
           "title": "Headings and Paragraphs",
           "theoryFile": "modules/01-first-pages/02-headings-and-paragraphs.md",
           "exerciseFile": "modules/01-first-pages/02-headings-and-paragraphs.ex.json"
+        },
+        {
+          "id": "03-semantic-structure",
+          "title": "Semantic Page Landmarks",
+          "theoryFile": "modules/01-first-pages/03-semantic-structure.md",
+          "exerciseFile": "modules/01-first-pages/03-semantic-structure.ex.json"
         }
       ]
     }

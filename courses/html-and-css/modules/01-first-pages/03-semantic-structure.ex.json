@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-semantic-structure",
+  "exercises": [
+    {
+      "id": "html-01-03-1",
+      "type": "quiz",
+      "title": "Choosing the Right Landmark",
+      "instructions": "Choose the best answer.",
+      "question": "Which HTML5 element wraps the single dominant, unique content area of a web page?",
+      "options": [
+        "<footer>",
+        "<nav>",
+        "<main>",
+        "<head>"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Every page should have exactly one `<main>` element."
+      ]
+    },
+    {
+      "id": "html-01-03-2",
+      "type": "code_runner",
+      "title": "Build a Semantic Page Shell",
+      "instructions": "Complete `HTML_DOC` with `<header>` (containing `<h1>` and `<nav>`), `<main>` (containing an `<article>` with `<h2>` and `<p>`), and `<footer>` (containing `<p>`).",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Clinic</title></head>\n<body>\n  <!-- TODO: header (h1 + nav), main (article with h2 + p), footer (p) -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nhdr = find_first(root, \"header\")\ncheck(hdr is not None and has_ancestor(hdr, \"body\"), \"Missing <header> in <body>\")\ncheck(find_first(hdr, \"h1\") is not None and find_first(hdr, \"nav\") is not None, \"<header> must contain <h1> and <nav>\")\nmains = find_all(root, \"main\")\ncheck(len(mains) == 1, \"Must have exactly one <main>\")\nart = find_first(mains[0], \"article\")\ncheck(art is not None and find_first(art, \"h2\") is not None and find_first(art, \"p\") is not None, \"<main> must contain <article> with <h2> and <p>\")\nftr = find_first(root, \"footer\")\ncheck(ftr is not None and find_first(ftr, \"p\") is not None, \"Missing <footer> with <p>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Nest `<article>` inside `<main>`, and `<h1>` + `<nav>` inside `<header>`."
+      ]
+    },
+    {
+      "id": "html-01-03-3",
+      "type": "code_runner",
+      "title": "Two Articles Inside <main>",
+      "instructions": "Complete `HTML_DOC` with one `<main>` containing two `<article>` elements, each having an `<h2>` heading and a `<p>` paragraph.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>News</title></head>\n<body>\n  <main>\n    <!-- TODO: two <article> elements -->\n  </main>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nmains = find_all(root, \"main\")\ncheck(len(mains) == 1, \"Must have exactly one <main>\")\narts = [a for a in find_all(mains[0], \"article\")]\ncheck(len(arts) == 2, \"Need exactly two <article> elements inside <main>\")\nfor i, a in enumerate(arts, 1):\n    check(find_first(a, \"h2\") is not None and len(find_first(a, \"h2\").text()) > 0, f\"Article {i} needs non-empty <h2>\")\n    check(find_first(a, \"p\") is not None and len(find_first(a, \"p\").text()) > 0, f\"Article {i} needs non-empty <p>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Write two sibling `<article>` blocks inside `<main>`, each with `<h2>` and `<p>`."
+      ]
+    }
+  ]
+}
