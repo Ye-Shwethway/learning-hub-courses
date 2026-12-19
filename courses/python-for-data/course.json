@@ -161,6 +161,18 @@
           "exerciseFile": "modules/06-grouping-and-joining/03-merging-tables.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-matplotlib-basics",
+      "title": "Matplotlib Basics",
+      "lessons": [
+        {
+          "id": "01-line-and-scatter",
+          "title": "Line & Scatter Plots with Matplotlib",
+          "theoryFile": "modules/07-matplotlib-basics/01-line-and-scatter.md",
+          "exerciseFile": "modules/07-matplotlib-basics/01-line-and-scatter.ex.json"
+        }
+      ]
     }
   ]
 }

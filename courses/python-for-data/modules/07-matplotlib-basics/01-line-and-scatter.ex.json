@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-line-and-scatter",
+  "exercises": [
+    {
+      "id": "pfd-plt-1",
+      "title": "Build a Line Plot From NumPy Arrays",
+      "type": "code_runner",
+      "instructions": "Write `make_squares_line(n)` that creates `x = np.arange(1, n + 1)` and `y = x ** 2`, plots them on `fig, ax = plt.subplots()` using `ax.plot(x, y)`, and returns `(fig, ax)`. Do **not** call `plt.show()`.",
+      "starterCode": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nimport numpy as np\n\ndef make_squares_line(n):\n    return (None, None)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport matplotlib.pyplot as plt\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nfig, ax = solution.make_squares_line(5)\ncheck(fig is not None and ax is not None, 'returns fig and ax')\ncheck(len(ax.lines) == 1, 'one plotted line')\nline = ax.lines[0]\ncheck(list(line.get_xdata()) == [1, 2, 3, 4, 5], 'x data 1..5')\ncheck(list(line.get_ydata()) == [1, 4, 9, 16, 25], 'y data squares')\nplt.close(fig)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`fig, ax = plt.subplots()`, `ax.plot(x, y)`, and `return (fig, ax)`."
+      ]
+    },
+    {
+      "id": "pfd-plt-2",
+      "title": "Build a Scatter Plot From Two Lists",
+      "type": "code_runner",
+      "instructions": "Write `make_scatter(xs, ys)` that creates `fig, ax = plt.subplots()`, calls `ax.scatter(xs, ys)`, and returns `(fig, ax)`.",
+      "starterCode": "import matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\n\ndef make_scatter(xs, ys):\n    return (None, None)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport matplotlib.pyplot as plt\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nfig, ax = solution.make_scatter([1, 2, 3], [10, 20, 15])\ncheck(len(ax.collections) == 1, 'one scatter collection')\noffsets = ax.collections[0].get_offsets()\ncheck(len(offsets) == 3, '3 points plotted')\nplt.close(fig)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `ax.scatter(xs, ys)` on the axes returned by `plt.subplots()`."
+      ]
+    },
+    {
+      "id": "pfd-plt-3",
+      "title": "Headless Matplotlib Backend",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard non-interactive matplotlib backend name used when saving charts without opening a window.",
+      "promptText": "matplotlib.use('____')",
+      "expectedAnswer": "Agg",
+      "hints": [
+        "Three letters, short for Anti-Grain Geometry."
+      ]
+    }
+  ]
+}
