@@ -2,6 +2,23 @@
   "lessonId": "01-distance-and-neighbours",
   "exercises": [
     {
+      "id": "ml-06-2",
+      "title": "Why Unscaled Features Break k-NN",
+      "type": "quiz",
+      "instructions": "Select what happens to Euclidean distance when one feature is in dollars (`0..100000`) and another is in years (`0..10`).",
+      "question": "Why should you scale features before running k-NN?",
+      "options": [
+        "Python's `math.sqrt` cannot accept numbers above 100.",
+        "Scaling reduces `k` to 1 automatically.",
+        "k-NN only accepts negative numbers.",
+        "Without scaling, the feature with the largest numeric range dominates Euclidean distance."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "A 1000-unit difference in income dwarfs a 2-unit difference in years."
+      ]
+    },
+    {
       "id": "ml-06-1",
       "title": "Euclidean Distance & k-Nearest Indices",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Sort `[(euclidean(row, query), i) for i, row in enumerate(X_train)]` and return `[i for _, i in pairs[:k]]`."
-      ]
-    },
-    {
-      "id": "ml-06-2",
-      "title": "Why Unscaled Features Break k-NN",
-      "type": "quiz",
-      "instructions": "Select what happens to Euclidean distance when one feature is in dollars (`0..100000`) and another is in years (`0..10`).",
-      "question": "Why should you scale features before running k-NN?",
-      "options": [
-        "Without scaling, the feature with the largest numeric range dominates Euclidean distance.",
-        "Python's `math.sqrt` cannot accept numbers above 100.",
-        "Scaling reduces `k` to 1 automatically.",
-        "k-NN only accepts negative numbers."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "A 1000-unit difference in income dwarfs a 2-unit difference in years."
       ]
     },
     {
