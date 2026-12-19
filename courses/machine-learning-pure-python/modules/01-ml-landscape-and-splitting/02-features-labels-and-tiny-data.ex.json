@@ -2,6 +2,17 @@
   "lessonId": "02-features-labels-and-tiny-data",
   "exercises": [
     {
+      "id": "ml-01-6",
+      "title": "Standard Notation for Inputs and Targets",
+      "type": "fill_blank",
+      "instructions": "Fill in the conventional single-letter variable name for the target/label vector paired with `X`.",
+      "promptText": "A supervised dataset is split into feature matrix X and target vector ____.",
+      "expectedAnswer": "y",
+      "hints": [
+        "The letter right after x."
+      ]
+    },
+    {
       "id": "ml-01-4",
       "title": "Separate Feature Matrix X and Target Vector y",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Return `[row[col_index] for row in X]`."
-      ]
-    },
-    {
-      "id": "ml-01-6",
-      "title": "Standard Notation for Inputs and Targets",
-      "type": "fill_blank",
-      "instructions": "Fill in the conventional single-letter variable name for the target/label vector paired with `X`.",
-      "promptText": "A supervised dataset is split into feature matrix X and target vector ____.",
-      "expectedAnswer": "y",
-      "hints": [
-        "The letter right after x."
       ]
     }
   ]
