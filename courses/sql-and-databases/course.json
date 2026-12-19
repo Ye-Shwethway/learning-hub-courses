@@ -71,6 +71,12 @@
           "title": "WHERE and Comparisons",
           "theoryFile": "modules/03-filtering-rows/01-where-and-comparisons.md",
           "exerciseFile": "modules/03-filtering-rows/01-where-and-comparisons.ex.json"
+        },
+        {
+          "id": "02-and-or-not",
+          "title": "AND, OR, and NOT",
+          "theoryFile": "modules/03-filtering-rows/02-and-or-not.md",
+          "exerciseFile": "modules/03-filtering-rows/02-and-or-not.ex.json"
         }
       ]
     }
