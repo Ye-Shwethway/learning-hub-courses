@@ -21,6 +21,12 @@
           "title": "The Perceptron Recap",
           "theoryFile": "modules/01-from-perceptron-to-neuron/01-the-perceptron-recap.md",
           "exerciseFile": "modules/01-from-perceptron-to-neuron/01-the-perceptron-recap.ex.json"
+        },
+        {
+          "id": "02-one-neuron-three-activations",
+          "title": "One Neuron, Three Activations",
+          "theoryFile": "modules/01-from-perceptron-to-neuron/02-one-neuron-three-activations.md",
+          "exerciseFile": "modules/01-from-perceptron-to-neuron/02-one-neuron-three-activations.ex.json"
         }
       ]
     }

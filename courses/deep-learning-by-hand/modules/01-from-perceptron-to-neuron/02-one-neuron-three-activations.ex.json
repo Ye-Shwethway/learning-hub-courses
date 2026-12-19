@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-one-neuron-three-activations",
+  "exercises": [
+    {
+      "id": "dl-01-02-1",
+      "title": "Implement Sigmoid, Tanh, and ReLU",
+      "type": "code_runner",
+      "instructions": "Write three functions in pure Python (`math` only): `sigmoid(z)`, `tanh_act(z)`, and `relu(z)`.",
+      "starterCode": "import math\n\ndef sigmoid(z):\n    return 0.0\n\ndef tanh_act(z):\n    return 0.0\n\ndef relu(z):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.sigmoid(0.0) - 0.5) < 1e-9, 'sigmoid(0)')\ncheck(abs(solution.sigmoid(2.0) - (1.0 / (1.0 + math.exp(-2.0)))) < 1e-9, 'sigmoid(2)')\ncheck(abs(solution.tanh_act(0.0) - 0.0) < 1e-9, 'tanh(0)')\ncheck(abs(solution.tanh_act(1.0) - math.tanh(1.0)) < 1e-9, 'tanh(1)')\ncheck(abs(solution.relu(-3.5) - 0.0) < 1e-9, 'relu(-3.5)')\ncheck(abs(solution.relu(2.25) - 2.25) < 1e-9, 'relu(2.25)')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `1.0 / (1.0 + math.exp(-z))`, `math.tanh(z)`, and `z if z > 0.0 else 0.0`."
+      ]
+    },
+    {
+      "id": "dl-01-02-2",
+      "title": "One Neuron With Selectable Activation",
+      "type": "code_runner",
+      "instructions": "Write `neuron_forward(x, weights, bias, activation='sigmoid')` supporting `'sigmoid'`, `'tanh'`, and `'relu'`. Return the activated float output.",
+      "starterCode": "import math\n\ndef neuron_forward(x, weights, bias, activation='sigmoid'):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.neuron_forward([1.0, 2.0], [0.5, -0.25], 0.0, 'sigmoid') - 0.5) < 1e-9, 'sigmoid z=0')\ncheck(abs(solution.neuron_forward([1.0, 2.0], [0.5, 0.5], -0.5, 'tanh') - math.tanh(1.0)) < 1e-9, 'tanh z=1')\ncheck(abs(solution.neuron_forward([1.0, 2.0], [-1.0, -1.0], 0.5, 'relu') - 0.0) < 1e-9, 'relu negative')\ncheck(abs(solution.neuron_forward([2.0, 3.0], [0.5, 1.0], -1.0, 'relu') - 3.0) < 1e-9, 'relu positive')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `z = sum(xi * wi for xi, wi in zip(x, weights)) + bias` first, then dispatch on `activation`."
+      ]
+    },
+    {
+      "id": "dl-01-02-3",
+      "title": "ReLU Output for Negative Inputs",
+      "type": "fill_blank",
+      "instructions": "Fill in the single number that ReLU outputs whenever `z < 0`.",
+      "promptText": "For any negative pre-activation `z`, ReLU outputs ____.",
+      "expectedAnswer": "0",
+      "hints": [
+        "ReLU is defined as `max(0, z)`."
+      ]
+    }
+  ]
+}
