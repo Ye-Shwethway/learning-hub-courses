@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-the-input-function",
+  "exercises": [
+    {
+      "id": "py-inp-1",
+      "title": "Parse Party Size for Restaurant Seating",
+      "type": "code_runner",
+      "instructions": "Write `seating_message(raw_party_size)` that converts the string `raw_party_size` to an `int` and returns `'Wait for a table.'` if `> 8`, otherwise `'Your table is ready.'`.",
+      "starterCode": "def seating_message(raw_party_size):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.seating_message('9') == 'Wait for a table.', 'party of 9')\ncheck(solution.seating_message('8') == 'Your table is ready.', 'party of 8')\ncheck(solution.seating_message(' 4 ') == 'Your table is ready.', 'party of 4 with spaces')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Convert with `int(raw_party_size)` before comparing `> 8`."
+      ]
+    },
+    {
+      "id": "py-inp-2",
+      "title": "Check Multiple of Ten",
+      "type": "code_runner",
+      "instructions": "Write `is_multiple_of_ten(raw_number)` that parses `raw_number` with `int(...)` and returns `True` if it is evenly divisible by 10 (`% 10 == 0`), else `False`.",
+      "starterCode": "def is_multiple_of_ten(raw_number):\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.is_multiple_of_ten('40') is True, '40')\ncheck(solution.is_multiple_of_ten('42') is False, '42')\ncheck(solution.is_multiple_of_ten('0') is True, '0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `int(raw_number) % 10 == 0`."
+      ]
+    },
+    {
+      "id": "py-inp-3",
+      "title": "Return Type of input()",
+      "type": "quiz",
+      "instructions": "Choose the type always returned by Python's built-in `input()` function.",
+      "question": "If the user types `42` at an `input()` prompt, what type does `input()` return?",
+      "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "`input()` always returns text until you explicitly convert it."
+      ]
+    }
+  ]
+}

@@ -161,6 +161,18 @@
           "exerciseFile": "modules/06-dictionaries/03-nesting.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-input-and-while-loops",
+      "title": "User Input and While Loops",
+      "lessons": [
+        {
+          "id": "01-the-input-function",
+          "title": "Understanding input(), Parsing & Modulo",
+          "theoryFile": "modules/07-input-and-while-loops/01-the-input-function.md",
+          "exerciseFile": "modules/07-input-and-while-loops/01-the-input-function.ex.json"
+        }
+      ]
     }
   ]
 }
