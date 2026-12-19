@@ -219,6 +219,12 @@
           "title": "Flexbox Layout (Modern Extension)",
           "theoryFile": "modules/09-layout/02-flexbox.md",
           "exerciseFile": "modules/09-layout/02-flexbox.ex.json"
+        },
+        {
+          "id": "03-grid",
+          "title": "CSS Grid Layout (Modern Extension)",
+          "theoryFile": "modules/09-layout/03-grid.md",
+          "exerciseFile": "modules/09-layout/03-grid.ex.json"
         }
       ]
     }

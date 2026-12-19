@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-grid",
+  "exercises": [
+    {
+      "id": "html-09-03-1",
+      "type": "quiz",
+      "title": "Understanding the fr Unit",
+      "instructions": "Choose the best answer.",
+      "question": "In `grid-template-columns: 1fr 2fr;`, how is the available horizontal space divided between the two columns?",
+      "options": [
+        "Column 1 gets 1/3 and Column 2 gets 2/3 of the available space.",
+        "Both columns are fixed at 100px.",
+        "Column 1 gets 1px and Column 2 gets 2px.",
+        "Column 2 wraps onto the next row."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`1fr` + `2fr` = 3 equal shares, so the columns receive 1/3 and 2/3."
+      ]
+    },
+    {
+      "id": "html-09-03-2",
+      "type": "code_runner",
+      "title": "Build a 3-Column Card Grid",
+      "instructions": "In `CSS_DOC`, style `.services-grid` with `display: grid;`, `grid-template-columns: repeat(3, 1fr);`, and `gap: 24px;`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html><html lang=\"en\"><body><section class=\"services-grid\"><article>A</article><article>B</article><article>C</article></section></body></html>\"\"\"\n\nCSS_DOC = \"\"\"\n/* TODO: .services-grid 3 equal columns + 24px gap */\n\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\nimport re\n\ndef parse_css(src):\n    text = re.sub(r\"/\\*.*?\\*/\", \"\", src or \"\", flags=re.S)\n    rules = {}\n    for m in re.finditer(r\"([^{}]+)\\{([^{}]*)\\}\", text):\n        raw_sels, body = m.group(1), m.group(2)\n        decls = {}\n        for part in body.split(\";\"):\n            if \":\" in part:\n                k, v = part.split(\":\", 1)\n                k = k.strip().lower()\n                v = \" \".join(v.strip().lower().split())\n                if k:\n                    decls[k] = v\n        for sel in raw_sels.split(\",\"):\n            s = \" \".join(sel.strip().lower().split())\n            if s:\n                rules.setdefault(s, {}).update(decls)\n    return rules\n\ndef css_prop(rules, selector, prop):\n    return rules.get(\" \".join(selector.strip().lower().split()), {}).get(prop.strip().lower())\n\nrules = parse_css(solution.CSS_DOC)\ncheck(css_prop(rules, \".services-grid\", \"display\") == \"grid\", \"Need display: grid;\")\ncols = css_prop(rules, \".services-grid\", \"grid-template-columns\") or \"\"\ncheck(cols in (\"repeat(3, 1fr)\", \"1fr 1fr 1fr\"), \"Need grid-template-columns: repeat(3, 1fr);\")\ncheck(css_prop(rules, \".services-grid\", \"gap\") == \"24px\", \"Need gap: 24px;\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Set `display: grid;`, `grid-template-columns: repeat(3, 1fr);`, and `gap: 24px;`."
+      ]
+    },
+    {
+      "id": "html-09-03-3",
+      "type": "code_runner",
+      "title": "Build a Sidebar + Main Grid",
+      "instructions": "In `CSS_DOC`, style `.layout` with `display: grid;`, `grid-template-columns: 240px 1fr;`, and `gap: 20px;`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html><html lang=\"en\"><body><div class=\"layout\"><aside>Side</aside><main>Main</main></div></body></html>\"\"\"\n\nCSS_DOC = \"\"\"\n/* TODO: .layout 240px 1fr grid */\n\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\nimport re\n\ndef parse_css(src):\n    text = re.sub(r\"/\\*.*?\\*/\", \"\", src or \"\", flags=re.S)\n    rules = {}\n    for m in re.finditer(r\"([^{}]+)\\{([^{}]*)\\}\", text):\n        raw_sels, body = m.group(1), m.group(2)\n        decls = {}\n        for part in body.split(\";\"):\n            if \":\" in part:\n                k, v = part.split(\":\", 1)\n                k = k.strip().lower()\n                v = \" \".join(v.strip().lower().split())\n                if k:\n                    decls[k] = v\n        for sel in raw_sels.split(\",\"):\n            s = \" \".join(sel.strip().lower().split())\n            if s:\n                rules.setdefault(s, {}).update(decls)\n    return rules\n\ndef css_prop(rules, selector, prop):\n    return rules.get(\" \".join(selector.strip().lower().split()), {}).get(prop.strip().lower())\n\nrules = parse_css(solution.CSS_DOC)\ncheck(css_prop(rules, \".layout\", \"display\") == \"grid\", \"Need display: grid;\")\ncheck(css_prop(rules, \".layout\", \"grid-template-columns\") == \"240px 1fr\", \"Need grid-template-columns: 240px 1fr;\")\ncheck(css_prop(rules, \".layout\", \"gap\") == \"20px\", \"Need gap: 20px;\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `grid-template-columns: 240px 1fr;` and `gap: 20px;` on `.layout`."
+      ]
+    }
+  ]
+}
