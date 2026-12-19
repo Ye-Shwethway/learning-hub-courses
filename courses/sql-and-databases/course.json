@@ -101,6 +101,12 @@
           "title": "ORDER BY",
           "theoryFile": "modules/04-sorting-and-limiting/01-order-by.md",
           "exerciseFile": "modules/04-sorting-and-limiting/01-order-by.ex.json"
+        },
+        {
+          "id": "02-limit-and-offset",
+          "title": "LIMIT and OFFSET",
+          "theoryFile": "modules/04-sorting-and-limiting/02-limit-and-offset.md",
+          "exerciseFile": "modules/04-sorting-and-limiting/02-limit-and-offset.ex.json"
         }
       ]
     }
