@@ -231,6 +231,12 @@
           "title": "The Perceptron & Its Learning Rule",
           "theoryFile": "modules/10-perceptron-and-the-wider-map/01-the-perceptron.md",
           "exerciseFile": "modules/10-perceptron-and-the-wider-map/01-the-perceptron.ex.json"
+        },
+        {
+          "id": "02-training-the-perceptron",
+          "title": "Training a Perceptron: AND Works, XOR Fails",
+          "theoryFile": "modules/10-perceptron-and-the-wider-map/02-training-the-perceptron.md",
+          "exerciseFile": "modules/10-perceptron-and-the-wider-map/02-training-the-perceptron.ex.json"
         }
       ]
     }

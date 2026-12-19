@@ -1,0 +1,47 @@
+{
+  "lessonId": "02-training-the-perceptron",
+  "exercises": [
+    {
+      "id": "ml-10-4",
+      "title": "Train Perceptron on AND (Converges) & Test on XOR (Fails)",
+      "type": "code_runner",
+      "instructions": "Write `fit_perceptron(X, y, lr=0.1, epochs=30)` starting from `weights = [0.0] * d` and `bias = 0.0`, running `epochs` passes over `zip(X, y)` applying the perceptron update rule, and returning `(weights, bias, accuracy)` where `accuracy` is the fraction of rows classified correctly after training.",
+      "starterCode": "def fit_perceptron(X, y, lr=0.1, epochs=30):\n    return ([0.0] * len(X[0]), 0.0, 0.0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX_gate = [[0, 0], [0, 1], [1, 0], [1, 1]]\ny_and = [0, 0, 0, 1]\nw_and, b_and, acc_and = solution.fit_perceptron(X_gate, y_and, lr=0.1, epochs=30)\ncheck(abs(acc_and - 1.0) < 1e-4, f'AND must reach 1.0 accuracy, got {acc_and}')\ny_xor = [0, 1, 1, 0]\n_, _, acc_xor = solution.fit_perceptron(X_gate, y_xor, lr=0.1, epochs=30)\ncheck(acc_xor < 1.0, f'XOR cannot be separated by 1 line, got {acc_xor}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "After `epochs` passes of updates, compute predictions for every row in `X` and divide matches by `len(X)`."
+      ]
+    },
+    {
+      "id": "ml-10-5",
+      "title": "Why XOR Defeats a Single Perceptron",
+      "type": "quiz",
+      "instructions": "Select the geometric reason a single perceptron cannot solve XOR.",
+      "question": "Why can a single perceptron learn logical AND and OR, yet never learn XOR?",
+      "options": [
+        "XOR is not linearly separable — no single straight line can separate `(0,1), (1,0)` from `(0,0), (1,1)`.",
+        "XOR requires floating-point inputs.",
+        "Perceptrons cannot handle 2 features.",
+        "XOR needs a negative learning rate."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "A single perceptron draws one straight decision boundary."
+      ]
+    },
+    {
+      "id": "ml-10-6",
+      "title": "Classic Non-Separable Logic Gate",
+      "type": "fill_blank",
+      "instructions": "Fill in the three-letter name of the classic 2-input logic gate that a single perceptron cannot solve.",
+      "promptText": "The ____ problem famously proved that single-layer perceptrons need hidden layers for non-linear boundaries.",
+      "expectedAnswer": "XOR",
+      "hints": [
+        "Exclusive OR."
+      ]
+    }
+  ]
+}
