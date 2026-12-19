@@ -2,6 +2,17 @@
   "lessonId": "02-one-neuron-three-activations",
   "exercises": [
     {
+      "id": "dl-01-02-3",
+      "title": "ReLU Output for Negative Inputs",
+      "type": "fill_blank",
+      "instructions": "Fill in the single number that ReLU outputs whenever `z < 0`.",
+      "promptText": "For any negative pre-activation `z`, ReLU outputs ____.",
+      "expectedAnswer": "0",
+      "hints": [
+        "ReLU is defined as `max(0, z)`."
+      ]
+    },
+    {
       "id": "dl-01-02-1",
       "title": "Implement Sigmoid, Tanh, and ReLU",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Compute `z = sum(xi * wi for xi, wi in zip(x, weights)) + bias` first, then dispatch on `activation`."
-      ]
-    },
-    {
-      "id": "dl-01-02-3",
-      "title": "ReLU Output for Negative Inputs",
-      "type": "fill_blank",
-      "instructions": "Fill in the single number that ReLU outputs whenever `z < 0`.",
-      "promptText": "For any negative pre-activation `z`, ReLU outputs ____.",
-      "expectedAnswer": "0",
-      "hints": [
-        "ReLU is defined as `max(0, z)`."
       ]
     }
   ]
