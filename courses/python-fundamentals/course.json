@@ -93,6 +93,12 @@
           "title": "Looping Through Lists & Indentation",
           "theoryFile": "modules/04-working-with-lists/01-for-loops.md",
           "exerciseFile": "modules/04-working-with-lists/01-for-loops.ex.json"
+        },
+        {
+          "id": "02-range-and-numbers",
+          "title": "Numerical Lists, range() & Aggregates",
+          "theoryFile": "modules/04-working-with-lists/02-range-and-numbers.md",
+          "exerciseFile": "modules/04-working-with-lists/02-range-and-numbers.ex.json"
         }
       ]
     }

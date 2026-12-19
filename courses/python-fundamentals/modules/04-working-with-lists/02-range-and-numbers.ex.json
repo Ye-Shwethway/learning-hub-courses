@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-range-and-numbers",
+  "exercises": [
+    {
+      "id": "py-rng-1",
+      "title": "Multiples of Three",
+      "type": "code_runner",
+      "instructions": "Write `multiples_of_three(limit)` returning a list of all multiples of 3 from `3` up to and including `limit` using `range()`.",
+      "starterCode": "def multiples_of_three(limit):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.multiples_of_three(12) == [3, 6, 9, 12], 'up to 12')\ncheck(solution.multiples_of_three(10) == [3, 6, 9], 'up to 10')\ncheck(solution.multiples_of_three(2) == [], 'below 3')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Remember `range` stops before its second argument, so pass `limit + 1`: `list(range(3, limit + 1, 3))`."
+      ]
+    },
+    {
+      "id": "py-rng-2",
+      "title": "Basic Stats Tuple",
+      "type": "code_runner",
+      "instructions": "Write `number_stats(nums)` returning `(min(nums), max(nums), sum(nums))`.",
+      "starterCode": "def number_stats(nums):\n    return (0, 0, 0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.number_stats([4, 1, 9, 2]) == (1, 9, 16), 'stats tuple')\ncheck(solution.number_stats([5]) == (5, 5, 5), 'single element')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `(min(nums), max(nums), sum(nums))`."
+      ]
+    },
+    {
+      "id": "py-rng-3",
+      "title": "Off-by-One Behavior of range()",
+      "type": "quiz",
+      "instructions": "Pick the exact list produced by `list(range(1, 5))`.",
+      "question": "What does `list(range(1, 5))` evaluate to?",
+      "options": [
+        "[1, 2, 3, 4, 5]",
+        "[1, 2, 3, 4]",
+        "[0, 1, 2, 3, 4]",
+        "[2, 3, 4, 5]"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`range(start, stop)` stops one value before `stop`."
+      ]
+    }
+  ]
+}
