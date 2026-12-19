@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-merging-tables",
+  "exercises": [
+    {
+      "id": "pfd-mrg-1",
+      "title": "Join Orders with Product Prices",
+      "type": "code_runner",
+      "instructions": "Write `compute_order_totals(orders, catalog)` that merges `orders` (`order_id, sku, qty`) with `catalog` (`sku, unit_price`) on `'sku'` using `pd.merge(..., how='inner')`, adds `'line_total' = qty * unit_price`, and returns `round(float(merged['line_total'].sum()), 2)`.",
+      "starterCode": "import pandas as pd\n\ndef compute_order_totals(orders, catalog):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\norders = pd.DataFrame({'order_id': [1, 2], 'sku': ['A1', 'B2'], 'qty': [3, 2]})\ncatalog = pd.DataFrame({'sku': ['A1', 'B2', 'C3'], 'unit_price': [4.5, 10.0, 99.0]})\ncheck(solution.compute_order_totals(orders, catalog) == 33.5, '3*4.5 + 2*10 = 33.5')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`merged = pd.merge(orders, catalog, on='sku', how='inner')`."
+      ]
+    },
+    {
+      "id": "pfd-mrg-2",
+      "title": "Stack Monthly Tables with pd.concat",
+      "type": "code_runner",
+      "instructions": "Write `stack_months(frames)` taking a list of DataFrames and stacking them vertically with `pd.concat(frames, ignore_index=True)`.",
+      "starterCode": "import pandas as pd\n\ndef stack_months(frames):\n    return pd.DataFrame()\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nf1 = pd.DataFrame({'month': ['Jan'], 'rev': [100]})\nf2 = pd.DataFrame({'month': ['Feb', 'Mar'], 'rev': [150, 200]})\nout = solution.stack_months([f1, f2])\ncheck(len(out) == 3 and list(out.index) == [0, 1, 2], 'stacked with clean index')\ncheck(int(out['rev'].sum()) == 450, 'sum preserved')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `pd.concat(frames, ignore_index=True)`."
+      ]
+    },
+    {
+      "id": "pfd-mrg-3",
+      "title": "Left Join vs Inner Join",
+      "type": "quiz",
+      "instructions": "Select what `how='left'` preserves during `pd.merge(orders, catalog, on='sku', how='left')`.",
+      "question": "If an order references a `sku` missing from `catalog`, what does `pd.merge(orders, catalog, on='sku', how='left')` do?",
+      "options": [
+        "It drops that order row.",
+        "It keeps the order row and fills the catalog columns with `NaN`.",
+        "It raises a `KeyError`.",
+        "It duplicates every row in `catalog`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "A left join always keeps every row from the left DataFrame."
+      ]
+    }
+  ]
+}

@@ -153,6 +153,12 @@
           "title": "Named Aggregations & Multi-Key Groupby",
           "theoryFile": "modules/06-grouping-and-joining/02-groupby-deeper.md",
           "exerciseFile": "modules/06-grouping-and-joining/02-groupby-deeper.ex.json"
+        },
+        {
+          "id": "03-merging-tables",
+          "title": "Merging Tables (merge) & Stacking (concat)",
+          "theoryFile": "modules/06-grouping-and-joining/03-merging-tables.md",
+          "exerciseFile": "modules/06-grouping-and-joining/03-merging-tables.ex.json"
         }
       ]
     }
