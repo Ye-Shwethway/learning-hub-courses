@@ -2,6 +2,17 @@
   "lessonId": "02-strings",
   "exercises": [
     {
+      "id": "py-str-3",
+      "title": "f-String Prefix",
+      "type": "fill_blank",
+      "instructions": "Fill in the single letter placed before an opening quote to create a formatted string literal.",
+      "promptText": "greeting = ____\"Hello, {name}!\"",
+      "expectedAnswer": "f",
+      "hints": [
+        "Short for formatted string."
+      ]
+    },
+    {
       "id": "py-str-1",
       "title": "Clean and Format a Full Name",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Chain `url.removeprefix('https://').removesuffix('.html')`."
-      ]
-    },
-    {
-      "id": "py-str-3",
-      "title": "f-String Prefix",
-      "type": "fill_blank",
-      "instructions": "Fill in the single letter placed before an opening quote to create a formatted string literal.",
-      "promptText": "greeting = ____\"Hello, {name}!\"",
-      "expectedAnswer": "f",
-      "hints": [
-        "Short for formatted string."
       ]
     }
   ]

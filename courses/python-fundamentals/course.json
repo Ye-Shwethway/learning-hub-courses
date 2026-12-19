@@ -48,7 +48,7 @@
         },
         {
           "id": "02-strings",
-          "title": "Working with Strings & f-Strings",
+          "title": "Strings & f-Strings",
           "theoryFile": "modules/02-variables-and-data-types/02-strings.md",
           "exerciseFile": "modules/02-variables-and-data-types/02-strings.ex.json"
         },
