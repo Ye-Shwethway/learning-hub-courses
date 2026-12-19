@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-layers-as-lists-of-neurons",
+  "exercises": [
+    {
+      "id": "dl-02-01-1",
+      "title": "Write dense_layer_forward",
+      "type": "code_runner",
+      "instructions": "Write `dense_layer_forward(x, weights, biases, activation='relu')` supporting `'relu'`, `'sigmoid'`, `'tanh'`, and `'linear'` (identity `z`). Return the list of neuron outputs.",
+      "starterCode": "import math\n\ndef dense_layer_forward(x, weights, biases, activation='relu'):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW = [[1.0, -1.0], [0.5, 0.5], [-2.0, 1.0]]\nb = [0.0, 0.25, 0.0]\nout_r = solution.dense_layer_forward([2.0, 1.0], W, b, 'relu')\ncheck(len(out_r) == 3, '3 neurons')\ncheck(abs(out_r[0] - 1.0) < 1e-9, 'neuron 0 relu')\ncheck(abs(out_r[1] - 1.75) < 1e-9, 'neuron 1 relu')\ncheck(abs(out_r[2] - 0.0) < 1e-9, 'neuron 2 relu clipped')\nout_l = solution.dense_layer_forward([2.0, 1.0], W, b, 'linear')\ncheck(abs(out_l[2] - (-3.0)) < 1e-9, 'neuron 2 linear')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Iterate `for w_row, b in zip(weights, biases):`, compute `z`, and apply the chosen activation."
+      ]
+    },
+    {
+      "id": "dl-02-01-2",
+      "title": "Print a Formatted Layer Output",
+      "type": "code_runner",
+      "instructions": "Compute the sigmoid output of a 2-neuron layer on `x = [1.0, 0.0]` with `W = [[0.0, 1.0], [1.0, 1.0]]` and `b = [0.0, -1.0]`, and print each output formatted to 3 decimal places on its own line (`f'{val:.3f}'`).",
+      "starterCode": "import math\n\nx = [1.0, 0.0]\nW = [[0.0, 1.0], [1.0, 1.0]]\nb = [0.0, -1.0]\n# Compute sigmoid outputs and print each formatted to 3 decimal places\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "0.500\n0.500"
+      },
+      "hints": [
+        "Both neurons have `z = 0.0`, and `sigmoid(0.0) = 0.5`, so formatted to 3 decimals both print `0.500`."
+      ]
+    },
+    {
+      "id": "dl-02-01-3",
+      "title": "Counting Parameters in a Dense Layer",
+      "type": "fill_blank",
+      "instructions": "Fill in the total number of trainable parameters (weights + biases) in a dense layer with 4 inputs and 3 neurons.",
+      "promptText": "A dense layer with 4 inputs and 3 neurons has 4 * 3 weights + 3 biases = ____ parameters.",
+      "expectedAnswer": "15",
+      "hints": [
+        "Multiply inputs by neurons for weights (12), then add one bias per neuron (3)."
+      ]
+    }
+  ]
+}

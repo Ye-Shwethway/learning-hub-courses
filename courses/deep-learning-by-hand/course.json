@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-from-perceptron-to-neuron/03-a-neuron-that-learns.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-the-forward-pass",
+      "title": "The Forward Pass",
+      "lessons": [
+        {
+          "id": "01-layers-as-lists-of-neurons",
+          "title": "Layers as Lists of Neurons",
+          "theoryFile": "modules/02-the-forward-pass/01-layers-as-lists-of-neurons.md",
+          "exerciseFile": "modules/02-the-forward-pass/01-layers-as-lists-of-neurons.ex.json"
+        }
+      ]
     }
   ]
 }
