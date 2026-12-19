@@ -2,6 +2,23 @@
   "lessonId": "03-anonymous-and-arrow-functions",
   "exercises": [
     {
+      "id": "anon-quiz-1",
+      "title": "Step 3: What Is a Closure?",
+      "type": "quiz",
+      "instructions": "Select the statement that accurately describes a closure in Dart.",
+      "question": "What makes an anonymous function act as a closure?",
+      "options": [
+        "It always uses arrow syntax (=>).",
+        "It can only be called once before being garbage-collected.",
+        "It must return void.",
+        "It captures and remembers variables from its enclosing lexical scope."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Think about how makeAdder(bonus) still knows bonus after makeAdder returns."
+      ]
+    },
+    {
       "id": "anon-ex-1",
       "title": "Step 1: Higher-Order Transform",
       "type": "code_runner",
@@ -29,23 +46,6 @@
       "hints": [
         "Return false immediately if n < 2.",
         "Loop for (var d = 2; d * d <= n; d++) { if (n % d == 0) return false; } then return true;"
-      ]
-    },
-    {
-      "id": "anon-quiz-1",
-      "title": "Step 3: What Is a Closure?",
-      "type": "quiz",
-      "instructions": "Select the statement that accurately describes a closure in Dart.",
-      "question": "What makes an anonymous function act as a closure?",
-      "options": [
-        "It always uses arrow syntax (=>).",
-        "It captures and remembers variables from its enclosing lexical scope.",
-        "It can only be called once before being garbage-collected.",
-        "It must return void."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Think about how makeAdder(bonus) still knows bonus after makeAdder returns."
       ]
     }
   ]
