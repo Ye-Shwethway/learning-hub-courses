@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-the-chain-rule-by-hand",
+  "exercises": [
+    {
+      "id": "dl-04-01-1",
+      "title": "Analytic Chain Rule for One Scalar Neuron",
+      "type": "code_runner",
+      "instructions": "Write `scalar_neuron_grads(x, y, w, b)` for `L = 0.5 * (sigmoid(w*x + b) - y)^2` and return `(loss, dL_dw, dL_db)`.",
+      "starterCode": "import math\n\ndef scalar_neuron_grads(x, y, w, b):\n    return 0.0, 0.0, 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nloss, dw, db = solution.scalar_neuron_grads(1.5, 1.0, 0.4, -0.2)\ndef f(w_, b_):\n    a = 1.0 / (1.0 + math.exp(-(w_ * 1.5 + b_)))\n    return 0.5 * (a - 1.0) ** 2\neps = 1e-5\nnum_dw = (f(0.4 + eps, -0.2) - f(0.4 - eps, -0.2)) / (2 * eps)\nnum_db = (f(0.4, -0.2 + eps) - f(0.4, -0.2 - eps)) / (2 * eps)\ncheck(abs(loss - f(0.4, -0.2)) < 1e-9, 'loss')\ncheck(abs(dw - num_dw) < 1e-6, 'dL_dw matches finite diff')\ncheck(abs(db - num_db) < 1e-6, 'dL_db matches finite diff')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `a = sigmoid(w*x + b)`, `dL_dz = (a - y) * a * (1 - a)`, then `dL_dw = dL_dz * x`, `dL_db = dL_dz`."
+      ]
+    },
+    {
+      "id": "dl-04-01-2",
+      "title": "Central Finite-Difference Helper",
+      "type": "code_runner",
+      "instructions": "Write `numerical_grad(fn, v, eps=1e-5)` that approximates `fn'(v)` using `(fn(v + eps) - fn(v - eps)) / (2.0 * eps)`.",
+      "starterCode": "def numerical_grad(fn, v, eps=1e-5):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.numerical_grad(lambda x: x * x, 3.0) - 6.0) < 1e-6, 'd/dx x^2 at 3')\ncheck(abs(solution.numerical_grad(math.sin, 0.5) - math.cos(0.5)) < 1e-6, 'd/dx sin at 0.5')\ncheck(abs(solution.numerical_grad(lambda x: x**3 - 2*x, 2.0) - 10.0) < 1e-5, 'cubic')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Call `fn(v + eps)` and `fn(v - eps)`, subtract them, and divide by `2.0 * eps`."
+      ]
+    },
+    {
+      "id": "dl-04-01-3",
+      "title": "Derivative of Sigmoid in Terms of Itself",
+      "type": "fill_blank",
+      "instructions": "Fill in the missing factor in the sigmoid derivative `sigmoid'(z) = a * (____)` where `a = sigmoid(z)`.",
+      "promptText": "When `a = sigmoid(z)`, the derivative is `a * (____)`.",
+      "expectedAnswer": "1 - a",
+      "hints": [
+        "It vanishes near 0 and near 1, and peaks at 0.25 when `a = 0.5`."
+      ]
+    }
+  ]
+}

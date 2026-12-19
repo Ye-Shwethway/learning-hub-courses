@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-loss-functions/03-softmax.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-backpropagation",
+      "title": "Backpropagation",
+      "lessons": [
+        {
+          "id": "01-the-chain-rule-by-hand",
+          "title": "The Chain Rule by Hand",
+          "theoryFile": "modules/04-backpropagation/01-the-chain-rule-by-hand.md",
+          "exerciseFile": "modules/04-backpropagation/01-the-chain-rule-by-hand.ex.json"
+        }
+      ]
     }
   ]
 }
