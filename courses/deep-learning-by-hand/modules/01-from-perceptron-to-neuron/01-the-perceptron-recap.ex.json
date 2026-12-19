@@ -2,18 +2,48 @@
   "lessonId": "01-the-perceptron-recap",
   "exercises": [
     {
-      "id": "dl-01-01-placeholder",
+      "id": "dl-01-01-1",
+      "title": "Code a Single Perceptron",
+      "type": "code_runner",
+      "instructions": "Write `perceptron(x, weights, bias)` that computes the weighted sum `z = sum(w * xi) + bias` and returns `1` if `z >= 0.0` else `0`.",
+      "starterCode": "def perceptron(x, weights, bias):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.perceptron([0, 0], [1.0, 1.0], -1.5) == 0, 'AND 0,0')\ncheck(solution.perceptron([0, 1], [1.0, 1.0], -1.5) == 0, 'AND 0,1')\ncheck(solution.perceptron([1, 0], [1.0, 1.0], -1.5) == 0, 'AND 1,0')\ncheck(solution.perceptron([1, 1], [1.0, 1.0], -1.5) == 1, 'AND 1,1')\ncheck(solution.perceptron([0.5, 0.5], [1.0, 1.0], -1.0) == 1, 'boundary z == 0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Multiply paired elements with `zip(x, weights)`, add `bias`, and compare `z >= 0.0`."
+      ]
+    },
+    {
+      "id": "dl-01-01-2",
+      "title": "Measure Perceptron Accuracy on a Dataset",
+      "type": "code_runner",
+      "instructions": "Write `perceptron_accuracy(xs, ys, weights, bias)` that predicts `1` if `sum(w*xi) + bias >= 0.0` else `0` for each row in `xs` and returns the fraction of exact matches with `ys` as a float.",
+      "starterCode": "def perceptron_accuracy(xs, ys, weights, bias):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [[0, 0], [0, 1], [1, 0], [1, 1]]\nys_and = [0, 0, 0, 1]\nys_or = [0, 1, 1, 1]\ncheck(abs(solution.perceptron_accuracy(xs, ys_and, [1.0, 1.0], -1.5) - 1.0) < 1e-9, 'AND 100%')\ncheck(abs(solution.perceptron_accuracy(xs, ys_or, [1.0, 1.0], -0.5) - 1.0) < 1e-9, 'OR 100%')\ncheck(abs(solution.perceptron_accuracy(xs, ys_and, [1.0, 1.0], -0.5) - 0.5) < 1e-9, 'OR weights on AND = 50%')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count how many predictions equal their target `y`, then divide by `len(ys)`."
+      ]
+    },
+    {
+      "id": "dl-01-01-3",
+      "title": "Why the Step Function Limits Learning",
       "type": "quiz",
-      "title": "Skeleton Placeholder",
-      "instructions": "Choose the best answer.",
-      "question": "What does a single perceptron compute before its step threshold?",
+      "instructions": "Pick the main mathematical reason deep networks replace the hard step function.",
+      "question": "Why is the hard step function unsuitable for gradient-based training?",
       "options": [
-        "A weighted sum of inputs plus a bias",
-        "A random shuffle of inputs"
+        "Its slope is 0 almost everywhere and undefined at 0, so gradients carry no useful direction.",
+        "It can only accept two inputs at a time.",
+        "It cannot represent negative weights.",
+        "It runs too slowly in Python."
       ],
       "correctIndex": 0,
       "hints": [
-        "Think of z = sum(w_i * x_i) + b."
+        "Gradient descent needs a non-zero slope to tell each weight whether to increase or decrease."
       ]
     }
   ]
