@@ -125,6 +125,12 @@
           "title": "GROUP BY",
           "theoryFile": "modules/05-aggregates-and-grouping/02-group-by.md",
           "exerciseFile": "modules/05-aggregates-and-grouping/02-group-by.ex.json"
+        },
+        {
+          "id": "03-having",
+          "title": "HAVING",
+          "theoryFile": "modules/05-aggregates-and-grouping/03-having.md",
+          "exerciseFile": "modules/05-aggregates-and-grouping/03-having.ex.json"
         }
       ]
     }
