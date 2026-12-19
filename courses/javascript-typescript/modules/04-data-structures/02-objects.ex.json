@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-objects",
+  "exercises": [
+    {
+      "id": "js-04-02-1",
+      "type": "quiz",
+      "title": "Dynamic Property Lookup",
+      "instructions": "Choose the best answer.",
+      "question": "Given `const key = \"stock\"; const item = { name: \"Mask\", stock: 20 };`, how do you read `20` using `key`?",
+      "options": [
+        "`item.key`",
+        "`item[key]`",
+        "`item->key`",
+        "`Object.get(item, key)`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`item.key` looks for a literal property named `\"key\"`; `item[key]` uses the variable's value."
+      ]
+    },
+    {
+      "id": "js-04-02-2",
+      "type": "code_runner",
+      "title": "Immutable Price Update",
+      "instructions": "Export `withPrice(item, newPrice)` returning a new object copying all properties of `item` with `price` set to `newPrice` (do NOT mutate `item`).",
+      "starterCode": "function withPrice(item, newPrice) {\n  item.price = newPrice;\n  return item;\n}\n\nmodule.exports = { withPrice };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst orig = { name: \"Gloves\", price: 9.5 };\nconst upd = mod.withPrice(orig, 8.0);\ncheck(deepEqual(upd, { name: \"Gloves\", price: 8.0 }), \"updated price\");\ncheck(orig.price === 9.5, \"original object must NOT be mutated\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `{ ...item, price: newPrice };`."
+      ]
+    },
+    {
+      "id": "js-04-02-3",
+      "type": "code_runner",
+      "title": "Count Frequency Map",
+      "instructions": "Export `countBy(words)` returning an object mapping each word in `words` to its count.",
+      "starterCode": "function countBy(words) {\n  return {};\n}\n\nmodule.exports = { countBy };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(deepEqual(mod.countBy([\"a\", \"b\", \"a\", \"c\", \"a\"]), { a: 3, b: 1, c: 1 }), \"countBy\");\ncheck(deepEqual(mod.countBy([]), {}), \"empty\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Loop over `words` and set `counts[w] = (counts[w] ?? 0) + 1;`."
+      ]
+    }
+  ]
+}

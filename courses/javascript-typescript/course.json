@@ -93,6 +93,12 @@
           "title": "Arrays, Copying vs Mutation, and Core Methods",
           "theoryFile": "modules/04-data-structures/01-arrays-and-array-methods.md",
           "exerciseFile": "modules/04-data-structures/01-arrays-and-array-methods.ex.json"
+        },
+        {
+          "id": "02-objects",
+          "title": "Objects, Methods, and this",
+          "theoryFile": "modules/04-data-structures/02-objects.md",
+          "exerciseFile": "modules/04-data-structures/02-objects.ex.json"
         }
       ]
     }
