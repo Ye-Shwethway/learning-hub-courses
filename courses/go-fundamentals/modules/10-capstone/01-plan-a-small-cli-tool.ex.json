@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-plan-a-small-cli-tool",
+  "exercises": [
+    {
+      "id": "go-10-01-q1",
+      "type": "quiz",
+      "title": "Why avoid os.Exit inside helper functions",
+      "instructions": "Select the reason Go CLI tools return `error` to `main()` instead of calling `os.Exit(1)` deep in helpers.",
+      "question": "What happens when a helper function calls `os.Exit(1)` directly instead of returning an `error`?",
+      "options": [
+        "`os.Exit(1)` runs all `defer`red functions twice.",
+        "`os.Exit(1)` converts the exit code into an `error` value.",
+        "Go forbids calling `os.Exit` outside `main()`.",
+        "The process terminates immediately without running `defer`red cleanups and the function cannot be cleanly unit-tested."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`os.Exit` exits immediately — deferred functions do NOT run."
+      ]
+    },
+    {
+      "id": "go-10-01-e1",
+      "type": "code_runner",
+      "title": "Parse CLI flags --limit and positional query",
+      "instructions": "Implement `func parseSearchArgs(args []string) (query string, ignoreCase bool, err error)` that scans `args`, sets `ignoreCase = true` if `\"--ignore-case\"` is present, takes the first non-flag argument as `query`, and returns an error if no query was provided.",
+      "starterCode": "package main\n\nimport \"errors\"\n\nfunc parseSearchArgs(args []string) (string, bool, error) {\n\t// Extract query and --ignore-case flag\n\treturn \"\", false, errors.New(\"todo\")\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tq, ic, err := parseSearchArgs([]string{\"timeout\"})\n\tif err != nil || q != \"timeout\" || ic { panic(\"basic\") }\n\tq, ic, err = parseSearchArgs([]string{\"--ignore-case\", \"ERR\"})\n\tif err != nil || q != \"ERR\" || !ic { panic(\"flag\") }\n\tif _, _, err := parseSearchArgs([]string{\"--ignore-case\"}); err == nil { panic(\"missing\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Loop over `args`: if `a == \"--ignore-case\"` set `ic = true`, else if `query == \"\"` set `query = a`."
+      ]
+    },
+    {
+      "id": "go-10-01-e2",
+      "type": "code_runner",
+      "title": "Validate a log severity string",
+      "instructions": "Implement `func normalizeLevel(s string) (string, error)` returning uppercased `\"INFO\"`, `\"WARN\"`, or `\"ERROR\"` (trimmed, case-insensitive) and an error for any other input.",
+      "starterCode": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc normalizeLevel(s string) (string, error) {\n\t_, _ = fmt.Errorf, strings.TrimSpace\n\treturn \"\", fmt.Errorf(\"todo\")\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif v, err := normalizeLevel(\" warn \"); err != nil || v != \"WARN\" { panic(\"warn\") }\n\tif v, err := normalizeLevel(\"error\"); err != nil || v != \"ERROR\" { panic(\"error\") }\n\tif _, err := normalizeLevel(\"debug\"); err == nil { panic(\"debug\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Switch on `strings.ToUpper(strings.TrimSpace(s))`."
+      ]
+    }
+  ]
+}

@@ -228,6 +228,18 @@
           "exerciseFile": "modules/09-concurrency-ii/03-worker-pools-and-fan-out.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-capstone",
+      "title": "Capstone",
+      "lessons": [
+        {
+          "id": "01-plan-a-small-cli-tool",
+          "title": "Plan a Small CLI Tool",
+          "theoryFile": "modules/10-capstone/01-plan-a-small-cli-tool.md",
+          "exerciseFile": "modules/10-capstone/01-plan-a-small-cli-tool.ex.json"
+        }
+      ]
     }
   ]
 }
