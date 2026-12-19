@@ -165,6 +165,12 @@
           "title": "ES Modules: export and import",
           "theoryFile": "modules/07-modules-and-the-browser/01-es-modules.md",
           "exerciseFile": "modules/07-modules-and-the-browser/01-es-modules.ex.json"
+        },
+        {
+          "id": "02-the-dom-tree",
+          "title": "The DOM Tree: Reading and Updating Pages",
+          "theoryFile": "modules/07-modules-and-the-browser/02-the-dom-tree.md",
+          "exerciseFile": "modules/07-modules-and-the-browser/02-the-dom-tree.ex.json"
         }
       ]
     }

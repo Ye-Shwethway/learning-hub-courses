@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-the-dom-tree",
+  "exercises": [
+    {
+      "id": "js-07-02-1",
+      "type": "quiz",
+      "title": "Safe Text Updates in the DOM",
+      "instructions": "Choose the best answer.",
+      "question": "Why should you set `el.textContent = userNote` instead of `el.innerHTML = userNote` when displaying text typed by a user?",
+      "options": [
+        "`textContent` treats the input strictly as plain text, preventing HTML/script injection (XSS).",
+        "`innerHTML` does not exist in modern browsers.",
+        "`textContent` automatically translates text into CSS.",
+        "`innerHTML` can only hold numbers."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`textContent` never parses HTML tags, eliminating XSS injection."
+      ]
+    },
+    {
+      "id": "js-07-02-2",
+      "type": "code_runner",
+      "title": "Update a Mock DOM Status Element",
+      "instructions": "Export `setStatus(el, text, isOpen)` that sets `el.textContent = text` and calls `el.classList.add(\"open\")` when `isOpen` is true or `el.classList.remove(\"open\")` when false.",
+      "starterCode": "function setStatus(el, text, isOpen) {\n  // TODO\n}\n\nmodule.exports = { setStatus };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst classes = new Set();\nconst fakeEl = { textContent: \"\", classList: { add: (c) => classes.add(c), remove: (c) => classes.delete(c) } };\nmod.setStatus(fakeEl, \"Open\", true);\ncheck(fakeEl.textContent === \"Open\" && classes.has(\"open\"), \"sets text and adds 'open'\");\nmod.setStatus(fakeEl, \"Closed\", false);\ncheck(fakeEl.textContent === \"Closed\" && !classes.has(\"open\"), \"sets text and removes 'open'\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Assign `el.textContent = text;` and call `el.classList.add('open')` or `.remove('open')`."
+      ]
+    },
+    {
+      "id": "js-07-02-3",
+      "type": "code_runner",
+      "title": "Render a List into a Mock DOM Container",
+      "instructions": "Export `renderItems(doc, listEl, names)` that for each `name` in `names` calls `const li = doc.createElement(\"li\")`, sets `li.textContent = name`, and calls `listEl.appendChild(li)`.",
+      "starterCode": "function renderItems(doc, listEl, names) {\n  // TODO\n}\n\nmodule.exports = { renderItems };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst children = [];\nconst fakeDoc = { createElement: (tag) => ({ tag, textContent: \"\" }) };\nconst fakeUl = { appendChild: (node) => children.push(node) };\nmod.renderItems(fakeDoc, fakeUl, [\"Gauze\", \"Gloves\"]);\ncheck(children.length === 2 && children[0].tag === \"li\" && children[0].textContent === \"Gauze\" && children[1].textContent === \"Gloves\", \"appends 2 <li> nodes\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Loop over `names`, call `doc.createElement('li')`, set `.textContent`, and `listEl.appendChild(li)`."
+      ]
+    }
+  ]
+}
