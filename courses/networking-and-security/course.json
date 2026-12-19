@@ -243,6 +243,12 @@
           "title": "Capstone Part 2: Auditing Controls & Hardening",
           "theoryFile": "modules/10-capstone/02-secure-a-small-network-design.md",
           "exerciseFile": "modules/10-capstone/02-secure-a-small-network-design.ex.json"
+        },
+        {
+          "id": "03-review-and-report",
+          "title": "Capstone Part 3: Prioritized Security Audit Report",
+          "theoryFile": "modules/10-capstone/03-review-and-report.md",
+          "exerciseFile": "modules/10-capstone/03-review-and-report.ex.json"
         }
       ]
     }
