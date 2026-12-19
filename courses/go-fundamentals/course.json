@@ -52,6 +52,12 @@
           "title": "for: The Only Loop",
           "theoryFile": "modules/02-control-flow/02-for-the-only-loop.md",
           "exerciseFile": "modules/02-control-flow/02-for-the-only-loop.ex.json"
+        },
+        {
+          "id": "03-defer-and-cleanup",
+          "title": "defer and Cleanup",
+          "theoryFile": "modules/02-control-flow/03-defer-and-cleanup.md",
+          "exerciseFile": "modules/02-control-flow/03-defer-and-cleanup.ex.json"
         }
       ]
     }

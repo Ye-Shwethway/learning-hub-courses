@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-defer-and-cleanup",
+  "exercises": [
+    {
+      "id": "go-02-03-q1",
+      "type": "quiz",
+      "title": "When deferred calls execute",
+      "instructions": "Choose the accurate statement about `defer` inside a loop.",
+      "question": "If you write `defer f.Close()` inside a `for` loop that opens 500 files, when do those 500 `f.Close()` calls run?",
+      "options": [
+        "At the end of each iteration of the `for` loop.",
+        "All 500 run in reverse order only when the enclosing function returns.",
+        "Immediately on the line where `defer` appears.",
+        "Go refuses to compile `defer` inside a `for` loop."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`defer` is scoped to the enclosing **function**, not the enclosing block or loop."
+      ]
+    },
+    {
+      "id": "go-02-03-e1",
+      "type": "code_runner",
+      "title": "Record execution order using defer",
+      "instructions": "Implement `func traceDefer() []string` that starts with `log := []string{}`, appends `\"start\"`, uses `defer` to append `\"cleanup\"` (using a named return `log []string` or closure), and appends `\"work\"` before returning. The returned slice must be `[\"start\", \"work\", \"cleanup\"]`.",
+      "starterCode": "package main\n\nfunc traceDefer() (log []string) {\n\t// Append \"start\", defer appending \"cleanup\", then append \"work\"\n\treturn log\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tgot := traceDefer()\n\tif len(got) != 3 || got[0] != \"start\" || got[1] != \"work\" || got[2] != \"cleanup\" {\n\t\tpanic(fmt.Sprintf(\"got %v\", got))\n\t}\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Use `defer func() { log = append(log, \"cleanup\") }()` with the named return `log`."
+      ]
+    },
+    {
+      "id": "go-02-03-e2",
+      "type": "code_runner",
+      "title": "Reverse a list of tags with LIFO defers",
+      "instructions": "Implement `func reverseViaDefer(items []string) (out []string)` that loops over `items` and uses `defer` to append each item to `out` so `out` ends up reversed.",
+      "starterCode": "package main\n\nfunc reverseViaDefer(items []string) (out []string) {\n\t// Use defer inside the loop to collect items in LIFO order\n\treturn out\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tgot := reverseViaDefer([]string{\"a\", \"b\", \"c\"})\n\tif len(got) != 3 || got[0] != \"c\" || got[1] != \"b\" || got[2] != \"a\" {\n\t\tpanic(fmt.Sprintf(\"got %v\", got))\n\t}\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Inside `for _, item := range items`, write `defer func(s string) { out = append(out, s) }(item)`."
+      ]
+    }
+  ]
+}
