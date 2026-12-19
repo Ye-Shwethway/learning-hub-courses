@@ -2,6 +2,23 @@
   "lessonId": "02-train-two-models",
   "exercises": [
     {
+      "id": "ml-11-5",
+      "title": "Why Both Models Share the Exact Same Split",
+      "type": "quiz",
+      "instructions": "Select why comparing two models requires evaluating them on the exact same train/test split.",
+      "question": "Why must Logistic Regression and k-NN be evaluated on the exact same `X_test` / `y_test` split?",
+      "options": [
+        "Because k-NN deletes `X_train` after predicting.",
+        "So score differences reflect model quality rather than one model getting easier test rows.",
+        "Because Logistic Regression only works on even-numbered rows.",
+        "It makes no difference on tiny datasets."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Fair apples-to-apples comparison requires identical evaluation data."
+      ]
+    },
+    {
       "id": "ml-11-4",
       "title": "Train & Predict with Both Logistic Regression and k-NN",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Combine your `fit_logistic` + `predict_classes` and `knn_classify` functions cleanly."
-      ]
-    },
-    {
-      "id": "ml-11-5",
-      "title": "Why Both Models Share the Exact Same Split",
-      "type": "quiz",
-      "instructions": "Select why comparing two models requires evaluating them on the exact same train/test split.",
-      "question": "Why must Logistic Regression and k-NN be evaluated on the exact same `X_test` / `y_test` split?",
-      "options": [
-        "So score differences reflect model quality rather than one model getting easier test rows.",
-        "Because k-NN deletes `X_train` after predicting.",
-        "Because Logistic Regression only works on even-numbered rows.",
-        "It makes no difference on tiny datasets."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Fair apples-to-apples comparison requires identical evaluation data."
       ]
     },
     {
