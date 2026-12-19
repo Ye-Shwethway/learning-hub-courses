@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-conditionals",
+  "exercises": [
+    {
+      "id": "js-02-02-1",
+      "type": "quiz",
+      "title": "Nullish Coalescing vs Logical OR",
+      "instructions": "Choose the best answer.",
+      "question": "What do `0 || 5` and `0 ?? 5` evaluate to in JavaScript?",
+      "options": [
+        "`5` and `0` (`||` treats `0` as falsy; `??` only falls back on `null` or `undefined`)",
+        "`0` and `0`",
+        "`5` and `5`",
+        "`0` and `5`"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`??` preserves `0`, `false`, and `\"\"`, falling back only for `null`/`undefined`."
+      ]
+    },
+    {
+      "id": "js-02-02-2",
+      "type": "code_runner",
+      "title": "Blood Pressure Classifier",
+      "instructions": "Export `bpCategory(systolic)` returning `\"Crisis\"` if `>= 180`, `\"High\"` if `>= 140`, `\"Elevated\"` if `>= 120`, else `\"Normal\"`.",
+      "starterCode": "function bpCategory(systolic) {\n  return \"\";\n}\n\nmodule.exports = { bpCategory };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.bpCategory(185) === \"Crisis\", \"185 -> Crisis\");\ncheck(mod.bpCategory(140) === \"High\", \"140 -> High\");\ncheck(mod.bpCategory(125) === \"Elevated\", \"125 -> Elevated\");\ncheck(mod.bpCategory(115) === \"Normal\", \"115 -> Normal\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Check thresholds from highest (`>= 180`) down to lowest."
+      ]
+    },
+    {
+      "id": "js-02-02-3",
+      "type": "code_runner",
+      "title": "Safe Default with ??",
+      "instructions": "Export `effectiveStock(stock, fallback)` returning `stock ?? fallback` so `0` is preserved while `null` and `undefined` use `fallback`.",
+      "starterCode": "function effectiveStock(stock, fallback) {\n  return stock || fallback;\n}\n\nmodule.exports = { effectiveStock };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.effectiveStock(0, 10) === 0, \"0 must be preserved\");\ncheck(mod.effectiveStock(null, 10) === 10, \"null -> fallback\");\ncheck(mod.effectiveStock(undefined, 10) === 10, \"undefined -> fallback\");\ncheck(mod.effectiveStock(7, 10) === 7, \"7 -> 7\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Replace `||` with `??`."
+      ]
+    }
+  ]
+}
