@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-building-a-small-tree",
+  "exercises": [
+    {
+      "id": "ml-07-4",
+      "title": "Find the Best Split (Feature & Threshold)",
+      "type": "code_runner",
+      "instructions": "Write `best_split(X, y)` that scans features `j = 0..d-1` and each sorted unique value `t` in column `j` (`left: row[j] <= t`, `right: row[j] > t`), skips splits where either side is empty, and returns `(best_feature, best_threshold, best_gini)` keeping the first split on ties. Return `None` if no valid split exists.",
+      "starterCode": "from collections import Counter\n\ndef best_split(X, y):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[1, 5], [2, 5], [8, 5], [9, 5]]\ny = [0, 0, 1, 1]\nfeat, thresh, score = solution.best_split(X, y)\ncheck(feat == 0 and thresh == 2 and abs(score - 0.0) < 1e-4, f'perfect split on feat 0 <= 2, got {(feat, thresh, score)}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Only update best when `score < best_gini` (strict `<` keeps the first best split on ties)."
+      ]
+    },
+    {
+      "id": "ml-07-5",
+      "title": "Build a Recursive Tree with max_depth",
+      "type": "code_runner",
+      "instructions": "Write `build_tree(X, y, max_depth=2, depth=0)` returning either `{'leaf': True, 'label': majority_label}` (breaking ties by smallest label) or `{'leaf': False, 'feature': f, 'threshold': t, 'left': ..., 'right': ...}`.",
+      "starterCode": "from collections import Counter\n\ndef build_tree(X, y, max_depth=2, depth=0):\n    return {'leaf': True, 'label': 0}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[1], [2], [8], [9]]\ny = [0, 0, 1, 1]\ntree = solution.build_tree(X, y, max_depth=2)\ncheck(tree['leaf'] is False and tree['feature'] == 0 and tree['threshold'] == 2, 'root splits at 2')\ncheck(tree['left'] == {'leaf': True, 'label': 0}, 'left leaf 0')\ncheck(tree['right'] == {'leaf': True, 'label': 1}, 'right leaf 1')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Stop and return leaf if `len(set(y)) == 1` or `depth >= max_depth` or `best_split` returns `None`."
+      ]
+    },
+    {
+      "id": "ml-07-6",
+      "title": "Why Unbounded Trees Overfit",
+      "type": "quiz",
+      "instructions": "Choose what happens if a decision tree has no `max_depth` limit.",
+      "question": "If you grow a decision tree with no stopping depth on noisy data, what happens?",
+      "options": [
+        "It keeps splitting until every leaf holds 1 example, memorizing training noise (overfitting).",
+        "It stops after 1 split automatically.",
+        "It turns into linear regression.",
+        "It refuses to run."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Unconstrained trees can isolate every single training point in its own leaf."
+      ]
+    }
+  ]
+}
