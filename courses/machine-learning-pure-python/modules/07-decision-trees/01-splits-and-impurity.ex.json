@@ -2,6 +2,17 @@
   "lessonId": "01-splits-and-impurity",
   "exercises": [
     {
+      "id": "ml-07-2",
+      "title": "Impurity of a Pure Node",
+      "type": "fill_blank",
+      "instructions": "Fill in the Gini impurity value of a node where 100% of examples belong to one class.",
+      "promptText": "A completely pure decision-tree leaf has Gini impurity equal to ____.",
+      "expectedAnswer": "0",
+      "hints": [
+        "`1 - 1^2`."
+      ]
+    },
+    {
       "id": "ml-07-1",
       "title": "Gini Impurity & Weighted Split Score",
       "type": "code_runner",
@@ -16,29 +27,18 @@
       ]
     },
     {
-      "id": "ml-07-2",
-      "title": "Impurity of a Pure Node",
-      "type": "fill_blank",
-      "instructions": "Fill in the Gini impurity value of a node where 100% of examples belong to one class.",
-      "promptText": "A completely pure decision-tree leaf has Gini impurity equal to ____.",
-      "expectedAnswer": "0",
-      "hints": [
-        "`1 - 1^2`."
-      ]
-    },
-    {
       "id": "ml-07-3",
       "title": "How a Tree Chooses Its Next Split",
       "type": "quiz",
       "instructions": "Select what the CART algorithm minimizes when picking a feature and threshold.",
       "question": "Among all candidate `(feature, threshold)` splits, which one does a CART classification tree pick?",
       "options": [
-        "The split with the lowest weighted Gini impurity.",
         "The split with the highest Gini impurity.",
+        "The split with the lowest weighted Gini impurity.",
         "Always feature 0 at threshold 0.",
         "A random threshold with no scoring."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hints": [
         "Lower impurity means purer child nodes."
       ]
