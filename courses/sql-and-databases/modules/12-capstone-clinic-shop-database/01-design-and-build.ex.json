@@ -2,6 +2,23 @@
   "lessonId": "01-design-and-build",
   "exercises": [
     {
+      "id": "sql-12-01-3",
+      "title": "Ordering Table Creation With Foreign Keys",
+      "type": "quiz",
+      "instructions": "Select the right order to create and populate parent vs child tables.",
+      "question": "When `receipts.product_id` references `products.id` and `PRAGMA foreign_keys = ON`, in what order must you insert rows?",
+      "options": [
+        "Insert into `receipts` first, then `products`, then `shelves`.",
+        "Order never matters when foreign keys are enabled.",
+        "Insert parent rows into `shelves`, then `products`, and finally child rows into `receipts`.",
+        "Insert into `products` only and skip `shelves`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Parent rows must exist before any child row can reference them."
+      ]
+    },
+    {
       "id": "sql-12-01-1",
       "title": "Build a Constrained 3-Table Register Schema",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "End your script with `SELECT COUNT(*) FROM register_log;`."
-      ]
-    },
-    {
-      "id": "sql-12-01-3",
-      "title": "Ordering Table Creation With Foreign Keys",
-      "type": "quiz",
-      "instructions": "Select the right order to create and populate parent vs child tables.",
-      "question": "When `receipts.product_id` references `products.id` and `PRAGMA foreign_keys = ON`, in what order must you insert rows?",
-      "options": [
-        "Insert parent rows into `shelves`, then `products`, and finally child rows into `receipts`.",
-        "Insert into `receipts` first, then `products`, then `shelves`.",
-        "Order never matters when foreign keys are enabled.",
-        "Insert into `products` only and skip `shelves`."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Parent rows must exist before any child row can reference them."
       ]
     }
   ]
