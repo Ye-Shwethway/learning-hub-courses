@@ -123,6 +123,12 @@
           "title": "HTTP Methods, Status Codes, and Headers",
           "theoryFile": "modules/05-the-webs-protocol/02-methods-status-codes-and-headers.md",
           "exerciseFile": "modules/05-the-webs-protocol/02-methods-status-codes-and-headers.ex.json"
+        },
+        {
+          "id": "03-cookies-sessions-and-state",
+          "title": "Cookies, Sessions, and Cookie Security Flags",
+          "theoryFile": "modules/05-the-webs-protocol/03-cookies-sessions-and-state.md",
+          "exerciseFile": "modules/05-the-webs-protocol/03-cookies-sessions-and-state.ex.json"
         }
       ]
     }
