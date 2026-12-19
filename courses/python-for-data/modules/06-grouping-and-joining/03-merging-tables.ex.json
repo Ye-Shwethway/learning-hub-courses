@@ -2,6 +2,23 @@
   "lessonId": "03-merging-tables",
   "exercises": [
     {
+      "id": "pfd-mrg-3",
+      "title": "Left Join vs Inner Join",
+      "type": "quiz",
+      "instructions": "Select what `how='left'` preserves during `pd.merge(orders, catalog, on='sku', how='left')`.",
+      "question": "If an order references a `sku` missing from `catalog`, what does `pd.merge(orders, catalog, on='sku', how='left')` do?",
+      "options": [
+        "It drops that order row.",
+        "It raises a `KeyError`.",
+        "It keeps the order row and fills the catalog columns with `NaN`.",
+        "It duplicates every row in `catalog`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "A left join always keeps every row from the left DataFrame."
+      ]
+    },
+    {
       "id": "pfd-mrg-1",
       "title": "Join Orders with Product Prices",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Return `pd.concat(frames, ignore_index=True)`."
-      ]
-    },
-    {
-      "id": "pfd-mrg-3",
-      "title": "Left Join vs Inner Join",
-      "type": "quiz",
-      "instructions": "Select what `how='left'` preserves during `pd.merge(orders, catalog, on='sku', how='left')`.",
-      "question": "If an order references a `sku` missing from `catalog`, what does `pd.merge(orders, catalog, on='sku', how='left')` do?",
-      "options": [
-        "It drops that order row.",
-        "It keeps the order row and fills the catalog columns with `NaN`.",
-        "It raises a `KeyError`.",
-        "It duplicates every row in `catalog`."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "A left join always keeps every row from the left DataFrame."
       ]
     }
   ]
