@@ -133,6 +133,18 @@
           "exerciseFile": "modules/05-aggregates-and-grouping/03-having.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-joins",
+      "title": "Joins",
+      "lessons": [
+        {
+          "id": "01-inner-join",
+          "title": "INNER JOIN",
+          "theoryFile": "modules/06-joins/01-inner-join.md",
+          "exerciseFile": "modules/06-joins/01-inner-join.ex.json"
+        }
+      ]
     }
   ]
 }
