@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-train-test-split-by-hand",
+  "exercises": [
+    {
+      "id": "ml-01-7",
+      "title": "Implement Reproducible train_test_split",
+      "type": "code_runner",
+      "instructions": "Write `train_test_split(X, y, test_ratio=0.2, seed=42)` that shuffles `indices = list(range(len(X)))` with `random.Random(seed).shuffle(indices)`, sets `n_test = int(len(X) * test_ratio)`, takes `test_idx = indices[:n_test]` and `train_idx = indices[n_test:]`, and returns `(X_train, X_test, y_train, y_test)`.",
+      "starterCode": "import random\n\ndef train_test_split(X, y, test_ratio=0.2, seed=42):\n    return ([], [], [], [])\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[i] for i in range(10)]\ny = [i * 10 for i in range(10)]\nX_tr, X_te, y_tr, y_te = solution.train_test_split(X, y, test_ratio=0.3, seed=42)\ncheck(len(X_te) == 3 and len(X_tr) == 7, '30/70 sizes')\ncheck(all(x[0] * 10 == t for x, t in zip(X_tr, y_tr)), 'X_train aligned with y_train')\ncheck(all(x[0] * 10 == t for x, t in zip(X_te, y_te)), 'X_test aligned with y_test')\ncheck(len({x[0] for x in X_tr} & {x[0] for x in X_te}) == 0, 'disjoint splits')\nX_tr2, X_te2, _, _ = solution.train_test_split(X, y, test_ratio=0.3, seed=42)\ncheck(X_te == X_te2, 'deterministic with same seed')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Shuffle `indices = list(range(len(X)))` with `random.Random(seed).shuffle(indices)` so `X` and `y` stay aligned."
+      ]
+    },
+    {
+      "id": "ml-01-8",
+      "title": "Why the Test Set Stays Untouched",
+      "type": "quiz",
+      "instructions": "Choose the reason we set aside a test set before tuning models.",
+      "question": "Why should you avoid inspecting or tuning on the test set while building your model?",
+      "options": [
+        "Because Python cannot read two lists at once.",
+        "Because tuning on the test set leaks information and gives an overly optimistic estimate of real-world performance.",
+        "Because test sets must always be larger than training sets.",
+        "Because shuffling deletes the test labels."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "The test set stands in for genuinely unseen future data."
+      ]
+    },
+    {
+      "id": "ml-01-9",
+      "title": "Evaluating on Unseen Data",
+      "type": "fill_blank",
+      "instructions": "Fill in the term for a model's ability to make accurate predictions on new, unseen examples.",
+      "promptText": "Holding out a test set measures how well the model will ____ to new data.",
+      "expectedAnswer": "generalize",
+      "hints": [
+        "Starts with `general...` (US spelling)."
+      ]
+    }
+  ]
+}

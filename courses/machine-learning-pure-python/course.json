@@ -27,6 +27,12 @@
           "title": "Features (X), Labels (y) & Tiny Plain-Python Tables",
           "theoryFile": "modules/01-ml-landscape-and-splitting/02-features-labels-and-tiny-data.md",
           "exerciseFile": "modules/01-ml-landscape-and-splitting/02-features-labels-and-tiny-data.ex.json"
+        },
+        {
+          "id": "03-train-test-split-by-hand",
+          "title": "Writing train_test_split by Hand",
+          "theoryFile": "modules/01-ml-landscape-and-splitting/03-train-test-split-by-hand.md",
+          "exerciseFile": "modules/01-ml-landscape-and-splitting/03-train-test-split-by-hand.ex.json"
         }
       ]
     }
