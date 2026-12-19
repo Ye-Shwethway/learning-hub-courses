@@ -1,0 +1,20 @@
+{
+  "lessonId": "01-tables-rows-and-columns",
+  "exercises": [
+    {
+      "id": "sql-01-01-placeholder",
+      "type": "quiz",
+      "title": "Skeleton Placeholder",
+      "instructions": "Select the right relational term.",
+      "question": "In a relational table, what does each horizontal row represent?",
+      "options": [
+        "One individual record",
+        "One column data type"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Columns are attributes; rows are records."
+      ]
+    }
+  ]
+}

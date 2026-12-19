@@ -1,0 +1,30 @@
+{
+  "id": "sql-and-databases",
+  "title": "SQL & Databases",
+  "language": "sql",
+  "version": "1.0.0",
+  "runner": {
+    "command": "sqlite3",
+    "args": [
+      "-bail",
+      ":memory:",
+      ".read {file}"
+    ],
+    "fileExtension": ".sql",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-relational-basics",
+      "title": "Relational Basics",
+      "lessons": [
+        {
+          "id": "01-tables-rows-and-columns",
+          "title": "Tables, Rows, and Columns",
+          "theoryFile": "modules/01-relational-basics/01-tables-rows-and-columns.md",
+          "exerciseFile": "modules/01-relational-basics/01-tables-rows-and-columns.ex.json"
+        }
+      ]
+    }
+  ]
+}
