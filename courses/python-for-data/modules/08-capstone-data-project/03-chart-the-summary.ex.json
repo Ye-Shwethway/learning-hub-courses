@@ -2,6 +2,23 @@
   "lessonId": "03-chart-the-summary",
   "exercises": [
     {
+      "id": "pfd-cap-9",
+      "title": "End-to-End Data Pipeline Sequence",
+      "type": "quiz",
+      "instructions": "Select the standard order of stages in a reproducible data analysis script.",
+      "question": "What is the safest, most reproducible order of steps for analysing a raw CSV file?",
+      "options": [
+        "Plot first → group → drop missing values → load CSV",
+        "Load CSV → inspect & clean types/missing/duplicates → filter & group → plot & save",
+        "Edit the raw CSV by hand in Notepad every time",
+        "Call `plt.show()` before loading the data"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Clean data before aggregating, and aggregate before plotting."
+      ]
+    },
+    {
       "id": "pfd-cap-7",
       "title": "Plot Branch Revenue Summary Bar Chart",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `top = summary.sort_values('total_revenue', ascending=False).iloc[0]['branch']` and `f\"{summary['total_revenue'].sum():.2f}\"`."
-      ]
-    },
-    {
-      "id": "pfd-cap-9",
-      "title": "End-to-End Data Pipeline Sequence",
-      "type": "quiz",
-      "instructions": "Select the standard order of stages in a reproducible data analysis script.",
-      "question": "What is the safest, most reproducible order of steps for analysing a raw CSV file?",
-      "options": [
-        "Plot first → group → drop missing values → load CSV",
-        "Load CSV → inspect & clean types/missing/duplicates → filter & group → plot & save",
-        "Edit the raw CSV by hand in Notepad every time",
-        "Call `plt.show()` before loading the data"
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Clean data before aggregating, and aggregate before plotting."
       ]
     }
   ]
