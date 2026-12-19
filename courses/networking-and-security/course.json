@@ -27,6 +27,12 @@
           "title": "Encapsulation, IPv4 Headers, and Checksums",
           "theoryFile": "modules/01-how-data-moves/02-encapsulation-what-a-packet-looks-like.md",
           "exerciseFile": "modules/01-how-data-moves/02-encapsulation-what-a-packet-looks-like.ex.json"
+        },
+        {
+          "id": "03-latency-bandwidth-and-why-things-feel-slow",
+          "title": "Latency, Bandwidth, and Why Things Feel Slow",
+          "theoryFile": "modules/01-how-data-moves/03-latency-bandwidth-and-why-things-feel-slow.md",
+          "exerciseFile": "modules/01-how-data-moves/03-latency-bandwidth-and-why-things-feel-slow.ex.json"
         }
       ]
     }
