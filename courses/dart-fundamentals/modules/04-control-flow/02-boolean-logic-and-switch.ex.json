@@ -2,6 +2,23 @@
   "lessonId": "02-boolean-logic-and-switch",
   "exercises": [
     {
+      "id": "sw-quiz-1",
+      "title": "Step 3: Negated Boolean Expression",
+      "type": "quiz",
+      "instructions": "Evaluate the Boolean expression carefully from inside the parentheses outward.",
+      "question": "What does `!(true && false)` evaluate to in Dart?",
+      "options": [
+        "true",
+        "false",
+        "null",
+        "A compile-time error"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "First evaluate (true && false), then apply ! to flip the result."
+      ]
+    },
+    {
       "id": "sw-ex-1",
       "title": "Step 1: Ticket Category",
       "type": "code_runner",
@@ -29,23 +46,6 @@
       "hints": [
         "Group matching cases together: case 'sat': case 'sun': return 'weekend';",
         "Use default: return 'unknown';"
-      ]
-    },
-    {
-      "id": "sw-quiz-1",
-      "title": "Step 3: Negated Boolean Expression",
-      "type": "quiz",
-      "instructions": "Evaluate the Boolean expression carefully from inside the parentheses outward.",
-      "question": "What does `!(true && false)` evaluate to in Dart?",
-      "options": [
-        "true",
-        "false",
-        "null",
-        "A compile-time error"
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "First evaluate (true && false), then apply ! to flip the result."
       ]
     }
   ]

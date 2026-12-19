@@ -1,50 +1,52 @@
 # Boolean Logic, Ternary, `switch` & `enum`
 
-Beyond basic `if / else` branches, Dart gives you compact ways to combine
-conditions and handle fixed sets of cases cleanly.
-
-## Boolean operators
-
-Combine `bool` comparisons (`==`, `!=`, `<`, `<=`, `>`, `>=`) with:
-
-- `&&` (AND) — true only when **both** sides are true.
-- `||` (OR) — true when **either** side is true.
-- `!` (NOT) — flips `true` to `false` and `false` to `true`.
-
-## The ternary operator (`condition ? a : b`)
-
-When choosing between two short values, the ternary operator replaces a four-line
-`if / else`:
+Alongside `&&` (AND), Dart provides `||` (OR — true if at least one side is true) and `!` (NOT — flips `true` to `false` and `false` to `true`).
 
 ```dart
-var status = score >= 60 ? 'pass' : 'fail';
-```
-
-## `switch` statements and `enum`
-
-When branching on several exact values, `switch` is cleaner than a long chain
-of `else if`:
-
-```dart
-switch (day) {
-  case 'sat':
-  case 'sun':
-    print('weekend');
-    break;
-  default:
-    print('weekday');
+void main() {
+  print(!(true && false));
+  print(false || true);
 }
 ```
 
-When a value can only be one of a fixed set of choices (like traffic lights or
-weather states), define an `enum` so invalid strings become impossible:
+### Trace
+
+1. `true && false` evaluates to `false`; `!false` flips it to `true` -> prints `true`.
+2. `false || true` evaluates to `true` -> prints `true`.
+
+The **ternary operator** `cond ? whenTrue : whenFalse` picks between two values in a single expression (`age < 12 ? 'child' : 'adult'`).
+
+<!-- page -->
+
+## Multi-Way Branching With `switch` and `enum`
+
+When comparing one value against several fixed cases, `switch` is cleaner than a long `if / else if` chain. Multiple `case` labels can share one body, and `default:` catches everything else:
 
 ```dart
-enum TrafficLight { red, yellow, green }
+String dayType(String day) {
+  switch (day) {
+    case 'sat':
+    case 'sun':
+      return 'weekend';
+    default:
+      return 'weekday';
+  }
+}
 ```
 
-## Key points
+### Trace
 
-- Use `&&`, `||`, and `!` to compose Boolean conditions.
-- Use `condition ? ifTrue : ifFalse` for concise two-way value selection.
-- Use `switch` for multi-way exact matches and `enum` for fixed sets of named values.
+1. `dayType('sat')` matches `case 'sat':`, falls into the shared body, and returns `'weekend'`.
+2. `dayType('mon')` matches neither `'sat'` nor `'sun'`, enters `default:`, and returns `'weekday'`.
+
+An **`enum`** (`enum Weather { sunny, rainy, cloudy }`) defines a fixed set of named constants that pair cleanly with `switch`.
+
+> **Watch out:** Always include a `default:` branch when switching over open types like `String` or `int`, otherwise unmatched values fall through without returning a result.
+
+<!-- page -->
+
+## Key Points
+
+- `!` negates a boolean; `&&` requires both; `||` requires at least one.
+- `cond ? a : b` chooses between two expressions inline.
+- `switch` matches one value against fixed `case` labels plus `default:`.
