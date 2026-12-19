@@ -2,6 +2,23 @@
   "lessonId": "02-testing-classes",
   "exercises": [
     {
+      "id": "py-tst-6",
+      "title": "When setUp() Runs in unittest",
+      "type": "quiz",
+      "instructions": "Pick how often `unittest.TestCase.setUp()` executes.",
+      "question": "If a `unittest.TestCase` class defines `setUp(self)` and has 4 `test_*` methods, how many times does `setUp()` run?",
+      "options": [
+        "Once before the entire test class.",
+        "4 times — once fresh before each `test_*` method.",
+        "Only when a test fails.",
+        "Only if you call `self.setUp()` manually."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Fixtures isolate each test method with fresh state."
+      ]
+    },
+    {
       "id": "py-tst-4",
       "title": "Employee Class with Default & Custom Raise",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Define `def setUp(self): self.survey = AnonymousSurvey('Favorite language?')` and test `self.assertIn('Python', self.survey.responses)`."
-      ]
-    },
-    {
-      "id": "py-tst-6",
-      "title": "When setUp() Runs in unittest",
-      "type": "quiz",
-      "instructions": "Pick how often `unittest.TestCase.setUp()` executes.",
-      "question": "If a `unittest.TestCase` class defines `setUp(self)` and has 4 `test_*` methods, how many times does `setUp()` run?",
-      "options": [
-        "Once before the entire test class.",
-        "4 times — once fresh before each `test_*` method.",
-        "Only when a test fails.",
-        "Only if you call `self.setUp()` manually."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Fixtures isolate each test method with fresh state."
       ]
     }
   ]

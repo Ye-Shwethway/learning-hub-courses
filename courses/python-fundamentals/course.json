@@ -306,7 +306,7 @@
         },
         {
           "id": "02-testing-classes",
-          "title": "Testing Classes & Fixtures with setUp()",
+          "title": "Testing Classes & setUp()",
           "theoryFile": "modules/11-testing-your-code/02-testing-classes.md",
           "exerciseFile": "modules/11-testing-your-code/02-testing-classes.ex.json"
         }
