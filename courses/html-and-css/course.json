@@ -213,6 +213,12 @@
           "title": "Normal Flow and CSS Positioning",
           "theoryFile": "modules/09-layout/01-normal-flow-and-positioning.md",
           "exerciseFile": "modules/09-layout/01-normal-flow-and-positioning.ex.json"
+        },
+        {
+          "id": "02-flexbox",
+          "title": "Flexbox Layout (Modern Extension)",
+          "theoryFile": "modules/09-layout/02-flexbox.md",
+          "exerciseFile": "modules/09-layout/02-flexbox.ex.json"
         }
       ]
     }
