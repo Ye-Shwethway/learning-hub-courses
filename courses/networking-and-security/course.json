@@ -21,6 +21,12 @@
           "title": "Packets and the TCP/IP Layers",
           "theoryFile": "modules/01-how-data-moves/01-packets-and-layers.md",
           "exerciseFile": "modules/01-how-data-moves/01-packets-and-layers.ex.json"
+        },
+        {
+          "id": "02-encapsulation-what-a-packet-looks-like",
+          "title": "Encapsulation, IPv4 Headers, and Checksums",
+          "theoryFile": "modules/01-how-data-moves/02-encapsulation-what-a-packet-looks-like.md",
+          "exerciseFile": "modules/01-how-data-moves/02-encapsulation-what-a-packet-looks-like.ex.json"
         }
       ]
     }
