@@ -2,6 +2,17 @@
   "lessonId": "01-creating-classes",
   "exercises": [
     {
+      "id": "py-cls-3",
+      "title": "Python Constructor Method Name",
+      "type": "fill_blank",
+      "instructions": "Fill in the special method name Python calls automatically when initializing a new instance.",
+      "promptText": "def ____(self, name):\n    self.name = name",
+      "expectedAnswer": "__init__",
+      "hints": [
+        "Double underscores before and after `init`."
+      ]
+    },
+    {
       "id": "py-cls-1",
       "title": "Restaurant Class",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Call `self.full_name()` inside `greet(self)`."
-      ]
-    },
-    {
-      "id": "py-cls-3",
-      "title": "Python Constructor Method Name",
-      "type": "fill_blank",
-      "instructions": "Fill in the special method name Python calls automatically when initializing a new instance.",
-      "promptText": "def ____(self, name):\n    self.name = name",
-      "expectedAnswer": "__init__",
-      "hints": [
-        "Double underscores before and after `init`."
       ]
     }
   ]

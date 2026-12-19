@@ -240,7 +240,7 @@
       "lessons": [
         {
           "id": "01-creating-classes",
-          "title": "Creating & Using Classes",
+          "title": "Creating Classes & Instances",
           "theoryFile": "modules/09-classes/01-creating-classes.md",
           "exerciseFile": "modules/09-classes/01-creating-classes.ex.json"
         },
