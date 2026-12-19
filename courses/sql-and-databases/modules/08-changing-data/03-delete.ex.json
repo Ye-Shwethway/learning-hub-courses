@@ -2,6 +2,23 @@
   "lessonId": "03-delete",
   "exercises": [
     {
+      "id": "sql-08-03-3",
+      "title": "What DELETE FROM table Without WHERE Does",
+      "type": "quiz",
+      "instructions": "Pick what happens when `DELETE FROM sales;` is executed without a `WHERE` clause.",
+      "question": "What does `DELETE FROM sales;` (with no `WHERE` clause) do?",
+      "options": [
+        "It drops the `sales` table structure completely.",
+        "It deletes only the last row.",
+        "It deletes every single row in `sales`, leaving an empty table.",
+        "SQLite refuses it with a syntax error."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "`DELETE` removes rows (all of them if `WHERE` is omitted), while keeping the empty table definition."
+      ]
+    },
+    {
       "id": "sql-08-03-1",
       "title": "Delete Out-of-Stock Items",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Write `DELETE FROM sales WHERE sold_on < '2026-01-08';`."
-      ]
-    },
-    {
-      "id": "sql-08-03-3",
-      "title": "What DELETE FROM table Without WHERE Does",
-      "type": "quiz",
-      "instructions": "Pick what happens when `DELETE FROM sales;` is executed without a `WHERE` clause.",
-      "question": "What does `DELETE FROM sales;` (with no `WHERE` clause) do?",
-      "options": [
-        "It deletes every single row in `sales`, leaving an empty table.",
-        "It drops the `sales` table structure completely.",
-        "It deletes only the last row.",
-        "SQLite refuses it with a syntax error."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "`DELETE` removes rows (all of them if `WHERE` is omitted), while keeping the empty table definition."
       ]
     }
   ]
