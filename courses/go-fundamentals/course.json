@@ -204,6 +204,18 @@
           "exerciseFile": "modules/08-concurrency-i/03-buffered-channels-and-range-close.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-concurrency-ii",
+      "title": "Concurrency II",
+      "lessons": [
+        {
+          "id": "01-select-and-timeouts",
+          "title": "select and Timeouts",
+          "theoryFile": "modules/09-concurrency-ii/01-select-and-timeouts.md",
+          "exerciseFile": "modules/09-concurrency-ii/01-select-and-timeouts.ex.json"
+        }
+      ]
     }
   ]
 }

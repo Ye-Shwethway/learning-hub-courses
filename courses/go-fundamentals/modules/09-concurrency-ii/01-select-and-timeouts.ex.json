@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-select-and-timeouts",
+  "exercises": [
+    {
+      "id": "go-09-01-q1",
+      "type": "quiz",
+      "title": "Non-blocking select with default",
+      "instructions": "Select what happens when a `select` includes a `default` branch.",
+      "question": "What does adding a `default:` case to a `select` statement do?",
+      "options": [
+        "It runs only after all channels are closed.",
+        "It makes the `select` non-blocking: if no channel case is immediately ready, `default` executes right away.",
+        "It waits 1 second before running.",
+        "It catches panics from closed channels."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Without `default`, `select` blocks until a channel is ready; with `default`, it never blocks."
+      ]
+    },
+    {
+      "id": "go-09-01-e1",
+      "type": "code_runner",
+      "title": "Non-blocking channel tryReceive",
+      "instructions": "Implement `func tryReceive(ch <-chan int) (int, bool)` using `select` with `default` so it returns `(v, true)` if a value is immediately available on `ch`, or `(0, false)` otherwise.",
+      "starterCode": "package main\n\nfunc tryReceive(ch <-chan int) (int, bool) {\n\t// Non-blocking receive using select + default\n\treturn 0, false\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tch := make(chan int, 1)\n\tif v, ok := tryReceive(ch); ok || v != 0 { panic(\"empty should be false\") }\n\tch <- 77\n\tif v, ok := tryReceive(ch); !ok || v != 77 { panic(\"77 should be true\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`select { case v := <-ch: return v, true; default: return 0, false }`"
+      ]
+    },
+    {
+      "id": "go-09-01-e2",
+      "type": "code_runner",
+      "title": "Wait for a result or a done cancellation channel",
+      "instructions": "Implement `func waitOrCancel(res <-chan string, done <-chan struct{}) (string, bool)` using `select` to return `(val, true)` if `res` delivers first, or `(\"\", false)` if `done` closes/delivers first.",
+      "starterCode": "package main\n\nfunc waitOrCancel(res <-chan string, done <-chan struct{}) (string, bool) {\n\t// Select between res and done\n\treturn \"\", false\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tr1 := make(chan string, 1)\n\tr1 <- \"ready\"\n\td1 := make(chan struct{})\n\tif v, ok := waitOrCancel(r1, d1); !ok || v != \"ready\" { panic(\"res\") }\n\tr2 := make(chan string)\n\td2 := make(chan struct{})\n\tclose(d2)\n\tif v, ok := waitOrCancel(r2, d2); ok || v != \"\" { panic(\"done\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`select { case v := <-res: return v, true; case <-done: return \"\", false }`"
+      ]
+    }
+  ]
+}
