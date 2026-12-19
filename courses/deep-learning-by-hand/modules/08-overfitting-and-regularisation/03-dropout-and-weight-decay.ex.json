@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-dropout-and-weight-decay",
+  "exercises": [
+    {
+      "id": "dl-08-03-1",
+      "title": "Seeded Inverted Dropout",
+      "type": "code_runner",
+      "instructions": "Write `apply_dropout(activations, drop_rate, training, seed=42)`. If `not training` or `drop_rate == 0.0`, return `list(activations)`. Otherwise use `rng = random.Random(seed)`, and for each `a` in `activations`, output `0.0` if `rng.random() < drop_rate` else `a / (1.0 - drop_rate)`.",
+      "starterCode": "import random\n\ndef apply_dropout(activations, drop_rate, training, seed=42):\n    return list(activations)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nacts = [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0]\neval_out = solution.apply_dropout(acts, 0.5, training=False, seed=42)\ncheck(eval_out == acts, 'eval mode leaves activations untouched')\ntr_out = solution.apply_dropout(acts, 0.5, training=True, seed=42)\ncheck(tr_out == solution.apply_dropout(acts, 0.5, training=True, seed=42), 'deterministic for seed')\ncheck(any(v == 0.0 for v in tr_out), 'some units dropped')\ncheck(all(v == 0.0 or abs(v - 2.0 * a) < 1e-9 for v, a in zip(tr_out, acts)), 'surviving scaled by 1/(1-p)')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Scale surviving units by `1.0 / (1.0 - drop_rate)` so expected magnitude stays constant."
+      ]
+    },
+    {
+      "id": "dl-08-03-2",
+      "title": "L2 Penalty and Weight-Decay Update",
+      "type": "code_runner",
+      "instructions": "Write `l2_penalty(W, weight_decay)` returning `0.5 * weight_decay * sum(w*w for row in W for w in row)` and `l2_update(W, dW, lr, weight_decay)` returning updated matrix `W[j][i] - lr * (dW[j][i] + weight_decay * W[j][i])`.",
+      "starterCode": "def l2_penalty(W, weight_decay):\n    return 0.0\n\ndef l2_update(W, dW, lr, weight_decay):\n    return W\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nW = [[2.0, -1.0], [0.5, 0.0]]\ndW = [[0.1, -0.2], [0.0, 0.3]]\ncheck(abs(solution.l2_penalty(W, 0.1) - (0.5 * 0.1 * (4.0 + 1.0 + 0.25))) < 1e-9, 'l2 penalty')\nnW = solution.l2_update(W, dW, lr=0.5, weight_decay=0.1)\ncheck(abs(nW[0][0] - (2.0 - 0.5 * (0.1 + 0.2))) < 1e-9, 'nW[0][0]')\ncheck(abs(nW[0][1] - (-1.0 - 0.5 * (-0.2 - 0.1))) < 1e-9, 'nW[0][1]')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Each weight gets both its data gradient `dW[j][i]` and the decay term `weight_decay * W[j][i]`."
+      ]
+    },
+    {
+      "id": "dl-08-03-3",
+      "title": "Dropout at Evaluation Time",
+      "type": "quiz",
+      "instructions": "Select how inverted dropout behaves when predicting on test data.",
+      "question": "What should happen to inverted dropout when evaluating a trained network on validation or test inputs?",
+      "options": [
+        "Turn dropout off completely and pass all activations through unchanged.",
+        "Keep dropping 50% of neurons randomly on every prediction.",
+        "Double the drop rate to 100%.",
+        "Zero out all biases."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Because inverted dropout already scaled surviving activations during training, test-time needs no scaling or dropping."
+      ]
+    }
+  ]
+}

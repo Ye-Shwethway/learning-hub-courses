@@ -195,6 +195,12 @@
           "title": "Early Stopping",
           "theoryFile": "modules/08-overfitting-and-regularisation/02-early-stopping.md",
           "exerciseFile": "modules/08-overfitting-and-regularisation/02-early-stopping.ex.json"
+        },
+        {
+          "id": "03-dropout-and-weight-decay",
+          "title": "Dropout and Weight Decay",
+          "theoryFile": "modules/08-overfitting-and-regularisation/03-dropout-and-weight-decay.md",
+          "exerciseFile": "modules/08-overfitting-and-regularisation/03-dropout-and-weight-decay.ex.json"
         }
       ]
     }
