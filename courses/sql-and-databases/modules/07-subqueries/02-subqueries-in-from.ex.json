@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-subqueries-in-from",
+  "exercises": [
+    {
+      "id": "sql-07-02-1",
+      "title": "Filter a Derived Sales Summary Table",
+      "type": "code_runner",
+      "instructions": "Using a subquery in `FROM` that computes `item_id` and `SUM(qty) AS total_qty` from `sales` grouped by `item_id`, select `item_id` and `total_qty` where `total_qty >= 4`. Expected 4 rows (unordered): `(1, 5)`, `(2, 5)`, `(7, 5)`, `(8, 4)`.",
+      "starterCode": "-- Build a derived table in FROM and filter total_qty >= 4\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.mode csv\n.nullvalue __SQL_NULL__\n.output actual.csv\n.read solution.sql\n.output stdout\nCREATE TEMP TABLE _actual (c1 TEXT, c2 TEXT);\n.import actual.csv _actual\n.mode list\nCREATE TEMP TABLE _actual_norm AS\nSELECT COALESCE(c1, '__SQL_NULL__') AS c1, COALESCE(c2, '__SQL_NULL__') AS c2 FROM _actual;\nCREATE TEMP TABLE _expected (c1 TEXT, c2 TEXT);\nINSERT INTO _expected (c1, c2) VALUES\n    ('1', '5'),\n    ('2', '5'),\n    ('7', '5'),\n    ('8', '4');\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'row count mismatch' WHERE (SELECT COUNT(*) FROM _actual_norm) != (SELECT COUNT(*) FROM _expected)\nUNION ALL\nSELECT 'missing expected row' FROM (\n    SELECT c1, c2, COUNT(*) AS _n FROM _expected GROUP BY c1, c2\n    EXCEPT\n    SELECT c1, c2, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2\n)\nUNION ALL\nSELECT 'unexpected extra row' FROM (\n    SELECT c1, c2, COUNT(*) AS _n FROM _actual_norm GROUP BY c1, c2\n    EXCEPT\n    SELECT c1, c2, COUNT(*) AS _n FROM _expected GROUP BY c1, c2\n);\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Alias the inner query `AS totals`, then filter `WHERE total_qty >= 4` in the outer query."
+      ]
+    },
+    {
+      "id": "sql-07-02-2",
+      "title": "Highest Department Average Price",
+      "type": "code_runner",
+      "instructions": "Using a derived table in `FROM` that computes `AVG(price) AS avg_price` per non-null `department_id`, select `MAX(avg_price)` (rounded to 2 decimals). Expected 1 row: `(28.50,)`.",
+      "starterCode": "-- Two-stage aggregation via a derived table in FROM\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.mode csv\n.nullvalue __SQL_NULL__\n.output actual.csv\n.read solution.sql\n.output stdout\nCREATE TEMP TABLE _actual (c1 TEXT);\n.import actual.csv _actual\n.mode list\nCREATE TEMP TABLE _actual_norm AS\nSELECT CASE WHEN c1 = '__SQL_NULL__' OR c1 IS NULL THEN '__SQL_NULL__' ELSE printf('%.2f', CAST(c1 AS REAL)) END AS c1 FROM _actual;\nCREATE TEMP TABLE _expected (c1 TEXT);\nINSERT INTO _expected (c1) VALUES\n    ('28.50');\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'row count mismatch' WHERE (SELECT COUNT(*) FROM _actual_norm) != (SELECT COUNT(*) FROM _expected)\nUNION ALL\nSELECT 'missing expected row' FROM (\n    SELECT c1, COUNT(*) AS _n FROM _expected GROUP BY c1\n    EXCEPT\n    SELECT c1, COUNT(*) AS _n FROM _actual_norm GROUP BY c1\n)\nUNION ALL\nSELECT 'unexpected extra row' FROM (\n    SELECT c1, COUNT(*) AS _n FROM _actual_norm GROUP BY c1\n    EXCEPT\n    SELECT c1, COUNT(*) AS _n FROM _expected GROUP BY c1\n);\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Inner query: `SELECT department_id, AVG(price) AS avg_price FROM items WHERE department_id IS NOT NULL GROUP BY department_id`; outer query: `SELECT MAX(avg_price) FROM (...)`."
+      ]
+    },
+    {
+      "id": "sql-07-02-3",
+      "title": "When Derived Tables Are Essential",
+      "type": "quiz",
+      "instructions": "Pick the task that genuinely needs a derived table (or CTE).",
+      "question": "Why can't you write `SELECT MAX(AVG(price)) FROM items GROUP BY department_id;` directly?",
+      "options": [
+        "SQL does not allow nesting one aggregate function directly inside another; you compute the inner `AVG` in a derived table first, then take `MAX` in the outer query.",
+        "SQLite does not support `MAX` on floats.",
+        "`AVG` cannot be used with `GROUP BY`.",
+        "`MAX` only works on text columns."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Two-stage aggregation requires an inner grouped table and an outer aggregate."
+      ]
+    }
+  ]
+}

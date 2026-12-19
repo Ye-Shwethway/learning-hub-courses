@@ -173,6 +173,12 @@
           "title": "Subqueries in WHERE",
           "theoryFile": "modules/07-subqueries/01-subqueries-in-where.md",
           "exerciseFile": "modules/07-subqueries/01-subqueries-in-where.ex.json"
+        },
+        {
+          "id": "02-subqueries-in-from",
+          "title": "Subqueries in FROM",
+          "theoryFile": "modules/07-subqueries/02-subqueries-in-from.md",
+          "exerciseFile": "modules/07-subqueries/02-subqueries-in-from.ex.json"
         }
       ]
     }
