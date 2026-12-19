@@ -2,6 +2,17 @@
   "lessonId": "03-string-operations-and-unicode",
   "exercises": [
     {
+      "id": "uni-fill-1",
+      "title": "Step 3: Raw String Prefix",
+      "type": "fill_blank",
+      "instructions": "Fill in the single-letter prefix that turns a Dart string literal into a raw string.",
+      "promptText": "var path = ____'C:\\new\\test';",
+      "expectedAnswer": "r",
+      "hints": [
+        "It stands for 'raw'."
+      ]
+    },
+    {
       "id": "uni-ex-1",
       "title": "Step 1: Raw Windows Path",
       "type": "code_runner",
@@ -29,17 +40,6 @@
       "hints": [
         "Use role.toUpperCase() and name.trim().",
         "Wrap expressions inside interpolation with ${...}: return '[${role.toUpperCase()}] ${name.trim()}';"
-      ]
-    },
-    {
-      "id": "uni-fill-1",
-      "title": "Step 3: Raw String Prefix",
-      "type": "fill_blank",
-      "instructions": "Fill in the single-letter prefix that turns a Dart string literal into a raw string.",
-      "promptText": "var path = ____'C:\\new\\test';",
-      "expectedAnswer": "r",
-      "hints": [
-        "It stands for 'raw'."
       ]
     }
   ]

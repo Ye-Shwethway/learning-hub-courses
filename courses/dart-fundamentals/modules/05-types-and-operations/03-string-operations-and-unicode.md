@@ -1,39 +1,42 @@
 # String Immutability, Multi-line & Unicode
 
-You already know basic string interpolation from earlier. Here we look deeper
-at how Dart stores strings and the tools it gives you for multi-line and raw
-text.
-
-## Strings are immutable
-
-Once created, a `String` never changes in place. Methods like `.trim()`,
-`.toUpperCase()`, or concatenation (`+`) always return a **new** `String`:
+In normal Dart strings, backslashes start escape sequences (`\n` for newline, `\t` for tab). When writing Windows file paths or regular expressions, prefix the string with **`r`** to create a **raw string** where every character is treated literally:
 
 ```dart
-var raw = '  dart  ';
-var clean = raw.trim().toUpperCase(); // 'DART'
+void main() {
+  var path = r'C:\dart\bin';
+  print(path);
+}
 ```
 
-## Multi-line and raw strings
+### Trace
 
-- Wrap text in triple quotes (`'''...'''` or `"""..."""`) to preserve line
-  breaks naturally.
-- Prefix a string with `r` (`r'...'`) to create a **raw string** where
-  backslashes (`\`) and `$` are kept literally instead of treated as escapes or
-  interpolations — very handy for Windows file paths and regular expressions:
+1. Because of the leading `r`, `\d` and `\b` are NOT interpreted as escape codes.
+2. `print(path)` outputs `C:\dart\bin` verbatim.
+
+> **Watch out:** Raw strings also disable `$variable` interpolation — `r'Hello $name'` prints the literal text `Hello $name`.
+
+<!-- page -->
+
+## Multi-Line Strings and Unicode
+
+Wrap text in triple quotes (`''' ... '''`) to span multiple lines without `\n`. Dart strings store UTF-16 code units, so emoji and international scripts work natively (`'🎯'.runes`).
 
 ```dart
-var path = r'C:\dart\bin';
+String formatBadge(String role, String name) {
+  return '[${role.trim().toUpperCase()}] ${name.trim()}';
+}
 ```
 
-## Unicode, code units, and runes
+### Trace
 
-Dart strings are sequences of **UTF-16 code units** (`string.codeUnits`).
-Because some Unicode symbols (like emoji) take two UTF-16 code units, Dart
-also exposes `string.runes` to iterate over full Unicode **code points**.
+1. `formatBadge('admin', '  Su  ')` trims `'admin'` -> `'ADMIN'` and trims `'  Su  '` -> `'Su'`.
+2. Returns `'[ADMIN] Su'`.
 
-## Key points
+<!-- page -->
 
-- Strings are immutable; string methods always produce a new string.
-- Use `r'...'` when backslashes or `$` should be treated literally.
-- `codeUnits` are UTF-16 units; `runes` are Unicode code points.
+## Key Points
+
+- Prefix a string with `r'...'` for raw strings (no escape processing or interpolation).
+- Use triple quotes `'''...'''` for multi-line text.
+- Strings are immutable; chain `.trim()` and `.toUpperCase()` cleanly.
