@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-dns-records-and-troubleshooting",
+  "exercises": [
+    {
+      "id": "ns-03-02-1",
+      "type": "fill_blank",
+      "title": "DNS Record for IPv4",
+      "instructions": "Fill in the blank.",
+      "promptText": "The DNS record type that maps a domain name to an IPv4 address is an ____ record.",
+      "expectedAnswer": "A",
+      "hints": [
+        "`A` maps to IPv4; `AAAA` maps to IPv6."
+      ]
+    },
+    {
+      "id": "ns-03-02-2",
+      "type": "code_runner",
+      "title": "Resolve CNAME Chains with Loop Guard",
+      "instructions": "Write `resolve_a(zone, name, max_hops=5)` where `zone` maps `(name, rtype)` to target string. Follow `CNAME` hops up to `max_hops` until an `A` record is found; return the IPv4 string or `None` (returning `None` on cycles or missing names).",
+      "starterCode": "def resolve_a(zone, name, max_hops=5):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nz = {(\"www.a.org\", \"CNAME\"): \"app.a.org\", (\"app.a.org\", \"A\"): \"203.0.113.9\", (\"loop.a.org\", \"CNAME\"): \"loop.a.org\"}\ncheck(solution.resolve_a(z, \"www.a.org\") == \"203.0.113.9\", \"follows CNAME\")\ncheck(solution.resolve_a(z, \"loop.a.org\", max_hops=3) is None, \"breaks on CNAME loop\")\ncheck(solution.resolve_a(z, \"missing.org\") is None, \"missing -> None\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Loop `max_hops` times checking `(cur, 'A')` then `(cur, 'CNAME')`."
+      ]
+    },
+    {
+      "id": "ns-03-02-3",
+      "type": "code_runner",
+      "title": "DNS Cache Freshness Check",
+      "instructions": "Write `cache_lookup(cache, name, now)` where `cache[name]` is `(ip, cached_at, ttl)`. Return `ip` if `name in cache` and `now < cached_at + ttl`, else `None`.",
+      "starterCode": "def cache_lookup(cache, name, now):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nc = {\"a.org\": (\"1.2.3.4\", 100, 300)}\ncheck(solution.cache_lookup(c, \"a.org\", 250) == \"1.2.3.4\", \"fresh hit\")\ncheck(solution.cache_lookup(c, \"a.org\", 400) is None, \"expired at 400\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Check `if name in cache` and unpack `(ip, cached_at, ttl)`."
+      ]
+    }
+  ]
+}

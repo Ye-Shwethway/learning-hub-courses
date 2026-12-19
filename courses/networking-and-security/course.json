@@ -69,6 +69,12 @@
           "title": "DNS: How Names Become IP Addresses",
           "theoryFile": "modules/03-names-and-routing/01-dns-how-names-become-addresses.md",
           "exerciseFile": "modules/03-names-and-routing/01-dns-how-names-become-addresses.ex.json"
+        },
+        {
+          "id": "02-dns-records-and-troubleshooting",
+          "title": "DNS Records, CNAME Chains, and TTL Caching",
+          "theoryFile": "modules/03-names-and-routing/02-dns-records-and-troubleshooting.md",
+          "exerciseFile": "modules/03-names-and-routing/02-dns-records-and-troubleshooting.ex.json"
         }
       ]
     }
