@@ -18,7 +18,7 @@ print("top 2:", ranked['product'].head(2).tolist())
 
 ### Trace
 
-1. `'Book'` and `'Lamp'` tie at `revenue = 300`; the tie-breaker `product` ascending puts `'Book'` before `'Lamp'`
+1. `'Book'` and `'Lamp'` tie at `revenue = 300`; the tie-breaker `product` ascending puts `'Book'` before `'Lamp'`.
 2. `ranked['product'].head(2).tolist()` returns `['Book', 'Lamp']`.
 
 <!-- page -->
