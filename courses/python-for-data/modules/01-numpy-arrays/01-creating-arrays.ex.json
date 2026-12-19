@@ -1,0 +1,19 @@
+{
+  "lessonId": "01-creating-arrays",
+  "exercises": [
+    {
+      "id": "pfd-np-1",
+      "title": "Placeholder",
+      "type": "code_runner",
+      "instructions": "Placeholder",
+      "starterCode": "import numpy as np\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "OK"
+      },
+      "hints": [
+        "Placeholder"
+      ]
+    }
+  ]
+}

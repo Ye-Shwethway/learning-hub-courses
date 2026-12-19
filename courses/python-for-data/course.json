@@ -1,0 +1,28 @@
+{
+  "id": "python-for-data",
+  "title": "Python for Data — NumPy & Pandas",
+  "language": "python",
+  "version": "1.0.0",
+  "runner": {
+    "command": "python",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".py",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-numpy-arrays",
+      "title": "NumPy Arrays",
+      "lessons": [
+        {
+          "id": "01-creating-arrays",
+          "title": "Creating NumPy Arrays",
+          "theoryFile": "modules/01-numpy-arrays/01-creating-arrays.md",
+          "exerciseFile": "modules/01-numpy-arrays/01-creating-arrays.ex.json"
+        }
+      ]
+    }
+  ]
+}
