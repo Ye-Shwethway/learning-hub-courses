@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-interfaces-and-type-aliases",
+  "exercises": [
+    {
+      "id": "ts-08-02-1",
+      "type": "quiz",
+      "title": "Optional Interface Properties",
+      "instructions": "Choose the best answer.",
+      "question": "In `interface Patient { name: string; phone?: string; }`, what is the type of `patient.phone` under `--strict`?",
+      "options": [
+        "`string` only",
+        "`string | null`",
+        "`string | undefined` (must be narrowed or given a fallback before calling string methods)",
+        "`any`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "An optional property `?` may be omitted, so its type is `string | undefined`."
+      ]
+    },
+    {
+      "id": "ts-08-02-2",
+      "type": "code_runner",
+      "title": "Define an Item Interface and Summary",
+      "instructions": "Export `export interface ClinicItem { id: number; name: string; price: number; note?: string; }` and `export function describeItem(item: ClinicItem): string` returning `` `${item.name} ($${item.price.toFixed(2)})` `` (plus `` ` - ${item.note}` `` if `item.note` is present).",
+      "starterCode": "export interface ClinicItem {\n  id: number;\n}\nexport function describeItem(item: ClinicItem): string {\n  return \"\";\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { ClinicItem, describeItem } from \"./solution\"; const a: ClinicItem = { id: 1, name: \"A\", price: 2 }; const s: string = describeItem(a);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(mod.describeItem({ id: 1, name: \"Gauze\", price: 4.25 }) === \"Gauze ($4.25)\", \"without note\");\ncheck(mod.describeItem({ id: 2, name: \"Mask\", price: 7, note: \"Box of 50\" }) === \"Mask ($7.00) - Box of 50\", \"with note\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Include `name: string; price: number; note?: string;` in `ClinicItem` and check `if (item.note)`."
+      ]
+    },
+    {
+      "id": "ts-08-02-3",
+      "type": "code_runner",
+      "title": "Literal Union Type Alias",
+      "instructions": "Export `export type Status = \"open\" | \"closed\" | \"busy\";` and `export function statusMessage(s: Status): string` returning `\"Walk-ins welcome\"` for `\"open\"`, `\"Back tomorrow\"` for `\"closed\"`, and `\"Short wait\"` for `\"busy\"`.",
+      "starterCode": "export type Status = string;\nexport function statusMessage(s: Status): string {\n  return \"\";\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { Status, statusMessage } from \"./solution\"; const st: Status = \"open\"; const msg: string = statusMessage(st);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(mod.statusMessage(\"open\") === \"Walk-ins welcome\", \"open\");\ncheck(mod.statusMessage(\"closed\") === \"Back tomorrow\", \"closed\");\ncheck(mod.statusMessage(\"busy\") === \"Short wait\", \"busy\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Define `export type Status = \"open\" | \"closed\" | \"busy\";` and handle all 3 cases."
+      ]
+    }
+  ]
+}

@@ -189,6 +189,12 @@
           "title": "Why Types: Annotating JavaScript with TypeScript",
           "theoryFile": "modules/08-typescript-foundations/01-why-types-annotating-js.md",
           "exerciseFile": "modules/08-typescript-foundations/01-why-types-annotating-js.ex.json"
+        },
+        {
+          "id": "02-interfaces-and-type-aliases",
+          "title": "Interfaces, Optional Properties, and Type Aliases",
+          "theoryFile": "modules/08-typescript-foundations/02-interfaces-and-type-aliases.md",
+          "exerciseFile": "modules/08-typescript-foundations/02-interfaces-and-type-aliases.ex.json"
         }
       ]
     }
