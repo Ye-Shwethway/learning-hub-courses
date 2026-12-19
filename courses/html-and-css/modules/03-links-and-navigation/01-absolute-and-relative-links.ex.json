@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-absolute-and-relative-links",
+  "exercises": [
+    {
+      "id": "html-03-01-1",
+      "type": "quiz",
+      "title": "Navigating Up a Folder",
+      "instructions": "Choose the best answer.",
+      "question": "Your current page is at `guides/flu.html` and you want a relative link back to `index.html` in the parent folder. Which `href` is right?",
+      "options": [
+        "href=\"index.html\"",
+        "href=\"../index.html\"",
+        "href=\"guides/index.html\"",
+        "href=\"http://index.html\""
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`../` moves up one directory level."
+      ]
+    },
+    {
+      "id": "html-03-01-2",
+      "type": "code_runner",
+      "title": "Create Relative and Absolute Links",
+      "instructions": "Complete `HTML_DOC` with two `<a>` links inside `<body>`: one relative link to `services.html` and one absolute link to `https://www.who.int`, both with non-empty link text.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Links</title></head>\n<body>\n  <!-- TODO: relative link to services.html and absolute link to https://www.who.int -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nlinks = [a for a in find_all(root, \"a\") if has_ancestor(a, \"body\")]\nhrefs = {a.attrs.get(\"href\", \"\"): a.text() for a in links}\ncheck(\"services.html\" in hrefs and len(hrefs[\"services.html\"]) > 0, 'Missing <a href=\"services.html\"> with text')\ncheck(\"https://www.who.int\" in hrefs and len(hrefs[\"https://www.who.int\"]) > 0, 'Missing <a href=\"https://www.who.int\"> with text')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Add `<a href=\"services.html\">Services</a>` and `<a href=\"https://www.who.int\">WHO</a>`."
+      ]
+    },
+    {
+      "id": "html-03-01-3",
+      "type": "code_runner",
+      "title": "Parent-Folder Link and Email Link",
+      "instructions": "Complete `HTML_DOC` with a parent-folder link `href=\"../index.html\"` and an email link `href=\"mailto:help@clinic.example\"`, both with descriptive text.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Contact</title></head>\n<body>\n  <!-- TODO: ../index.html link and mailto:help@clinic.example link -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nlinks = find_all(root, \"a\")\nhrefs = {a.attrs.get(\"href\", \"\"): a.text() for a in links}\ncheck(\"../index.html\" in hrefs and len(hrefs[\"../index.html\"]) > 0, 'Missing <a href=\"../index.html\">')\ncheck(\"mailto:help@clinic.example\" in hrefs and len(hrefs[\"mailto:help@clinic.example\"]) > 0, 'Missing <a href=\"mailto:help@clinic.example\">')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `href=\"../index.html\"` and `href=\"mailto:help@clinic.example\"`."
+      ]
+    }
+  ]
+}

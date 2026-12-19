@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-text-and-meaning/03-lists.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-links-and-navigation",
+      "title": "Links & Navigation",
+      "lessons": [
+        {
+          "id": "01-absolute-and-relative-links",
+          "title": "Absolute and Relative Links",
+          "theoryFile": "modules/03-links-and-navigation/01-absolute-and-relative-links.md",
+          "exerciseFile": "modules/03-links-and-navigation/01-absolute-and-relative-links.ex.json"
+        }
+      ]
     }
   ]
 }
