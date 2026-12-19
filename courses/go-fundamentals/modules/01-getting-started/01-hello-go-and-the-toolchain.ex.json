@@ -1,0 +1,15 @@
+{
+  "lessonId": "01-hello-go-and-the-toolchain",
+  "exercises": [
+    {
+      "id": "go-01-01-q1",
+      "type": "quiz",
+      "title": "Placeholder",
+      "instructions": "Placeholder",
+      "question": "Placeholder?",
+      "options": ["A", "B"],
+      "correctIndex": 0,
+      "hints": ["Placeholder"]
+    }
+  ]
+}

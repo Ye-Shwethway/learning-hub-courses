@@ -1,0 +1,29 @@
+{
+  "id": "go-fundamentals",
+  "title": "Go Fundamentals",
+  "language": "go",
+  "version": "1.0.0",
+  "runner": {
+    "command": "go",
+    "args": [
+      "run",
+      "{file}"
+    ],
+    "fileExtension": ".go",
+    "timeoutSeconds": 20
+  },
+  "modules": [
+    {
+      "id": "01-getting-started",
+      "title": "Getting Started",
+      "lessons": [
+        {
+          "id": "01-hello-go-and-the-toolchain",
+          "title": "Hello Go and the Toolchain",
+          "theoryFile": "modules/01-getting-started/01-hello-go-and-the-toolchain.md",
+          "exerciseFile": "modules/01-getting-started/01-hello-go-and-the-toolchain.ex.json"
+        }
+      ]
+    }
+  ]
+}
