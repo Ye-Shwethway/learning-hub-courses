@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-text-inputs-and-choices",
+  "exercises": [
+    {
+      "id": "html-06-02-1",
+      "type": "quiz",
+      "title": "Grouping Radio Buttons",
+      "instructions": "Choose the best answer.",
+      "question": "How do you make three `<input type=\"radio\">` buttons behave as a single mutually exclusive group?",
+      "options": [
+        "Give all three the exact same `id` attribute.",
+        "Wrap them in `<ol>`.",
+        "Give all three the exact same `value` attribute.",
+        "Give all three the exact same `name` attribute (with distinct `value`s)."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Shared `name` links radios into one mutually exclusive group."
+      ]
+    },
+    {
+      "id": "html-06-02-2",
+      "type": "code_runner",
+      "title": "Radio Group and Dropdown",
+      "instructions": "Complete `HTML_DOC` with a `<form>` containing 2 `<input type=\"radio\" name=\"visit\">` options (distinct `value`s) and a `<select name=\"dept\">` with at least 2 `<option>` elements.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Booking</title></head>\n<body>\n  <form action=\"/book\" method=\"post\">\n    <!-- TODO: 2 radios with name=\"visit\" and select name=\"dept\" with 2 options -->\n  </form>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nform = find_first(root, \"form\")\ncheck(form is not None, \"Missing <form>\")\nradios = [i for i in find_all(form, \"input\") if i.attrs.get(\"type\", \"\").lower() == \"radio\" and i.attrs.get(\"name\") == \"visit\"]\ncheck(len(radios) == 2, 'Need 2 <input type=\"radio\" name=\"visit\"> elements')\nvals = {r.attrs.get(\"value\", \"\") for r in radios}\ncheck(len(vals) == 2 and \"\" not in vals, \"Radios must have 2 distinct non-empty values\")\nsel = find_first(form, \"select\")\ncheck(sel is not None and sel.attrs.get(\"name\") == \"dept\", 'Need <select name=\"dept\">')\nopts = find_all(sel, \"option\")\ncheck(len(opts) >= 2 and all(len(o.text()) > 0 for o in opts), \"Need at least 2 non-empty <option> elements\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Give both radios `name=\"visit\"` with different `value`s, and put 2 `<option>` tags inside `<select name=\"dept\">`."
+      ]
+    },
+    {
+      "id": "html-06-02-3",
+      "type": "code_runner",
+      "title": "Email Input, Checkbox, and Textarea",
+      "instructions": "Complete `HTML_DOC` with a `<form>` containing `<input type=\"email\" name=\"email\">`, `<input type=\"checkbox\" name=\"consent\">`, and `<textarea name=\"notes\"></textarea>`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Intake</title></head>\n<body>\n  <form action=\"/intake\" method=\"post\">\n    <!-- TODO: email input, checkbox, and textarea -->\n  </form>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nform = find_first(root, \"form\")\ncheck(form is not None, \"Missing <form>\")\ninps = find_all(form, \"input\")\ncheck(any(i.attrs.get(\"type\", \"\").lower() == \"email\" and i.attrs.get(\"name\") == \"email\" for i in inps), 'Missing <input type=\"email\" name=\"email\">')\ncheck(any(i.attrs.get(\"type\", \"\").lower() == \"checkbox\" and i.attrs.get(\"name\") == \"consent\" for i in inps), 'Missing <input type=\"checkbox\" name=\"consent\">')\nta = find_first(form, \"textarea\")\ncheck(ta is not None and ta.attrs.get(\"name\") == \"notes\", 'Missing <textarea name=\"notes\">')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Add email `<input>`, checkbox `<input>`, and `<textarea name=\"notes\"></textarea>` inside `<form>`."
+      ]
+    }
+  ]
+}

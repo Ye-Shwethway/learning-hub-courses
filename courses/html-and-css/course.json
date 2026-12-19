@@ -141,6 +141,12 @@
           "title": "How HTML Forms Work",
           "theoryFile": "modules/06-forms/01-how-forms-work.md",
           "exerciseFile": "modules/06-forms/01-how-forms-work.ex.json"
+        },
+        {
+          "id": "02-text-inputs-and-choices",
+          "title": "Text Inputs, Radios, Checkboxes, and Selects",
+          "theoryFile": "modules/06-forms/02-text-inputs-and-choices.md",
+          "exerciseFile": "modules/06-forms/02-text-inputs-and-choices.ex.json"
         }
       ]
     }
