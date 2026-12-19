@@ -109,6 +109,18 @@
           "exerciseFile": "modules/04-sorting-and-limiting/02-limit-and-offset.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-aggregates-and-grouping",
+      "title": "Aggregates and Grouping",
+      "lessons": [
+        {
+          "id": "01-aggregate-functions",
+          "title": "Aggregate Functions",
+          "theoryFile": "modules/05-aggregates-and-grouping/01-aggregate-functions.md",
+          "exerciseFile": "modules/05-aggregates-and-grouping/01-aggregate-functions.ex.json"
+        }
+      ]
     }
   ]
 }
