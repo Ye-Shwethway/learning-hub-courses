@@ -93,6 +93,12 @@
           "title": "Ports, Services, and Reading a Socket Example",
           "theoryFile": "modules/04-transport/01-ports-and-sockets.md",
           "exerciseFile": "modules/04-transport/01-ports-and-sockets.ex.json"
+        },
+        {
+          "id": "02-tcp-reliability-and-the-handshake",
+          "title": "TCP Reliability and the 3-Way Handshake",
+          "theoryFile": "modules/04-transport/02-tcp-reliability-and-the-handshake.md",
+          "exerciseFile": "modules/04-transport/02-tcp-reliability-and-the-handshake.ex.json"
         }
       ]
     }
