@@ -2,6 +2,17 @@
   "lessonId": "01-inheritance-and-overrides",
   "exercises": [
     {
+      "id": "inh-fill-1",
+      "title": "Step 3: Inheritance Keyword",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to inherit from a superclass in Dart.",
+      "promptText": "class Cat ____ Animal {}",
+      "expectedAnswer": "extends",
+      "hints": [
+        "A seven-letter lowercase keyword."
+      ]
+    },
+    {
       "id": "inh-ex-1",
       "title": "Step 1: Subclass with `@override`",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "return 'VIP: ${super.badge()}';"
-      ]
-    },
-    {
-      "id": "inh-fill-1",
-      "title": "Step 3: Inheritance Keyword",
-      "type": "fill_blank",
-      "instructions": "Fill in the keyword used to inherit from a superclass in Dart.",
-      "promptText": "class Cat ____ Animal {}",
-      "expectedAnswer": "extends",
-      "hints": [
-        "A seven-letter lowercase keyword."
       ]
     }
   ]

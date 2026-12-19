@@ -1,39 +1,59 @@
 # Inheritance & Method Overriding
 
-**Inheritance** lets a subclass reuse fields and methods from a parent
-(**superclass**) using `extends`, and specialize behavior with `@override`.
-
-## `extends`, `super`, and `@override`
+Use **`extends`** to create a subclass that inherits all fields and methods from one superclass. Dart's **super parameters** (`super.brand`) forward constructor arguments cleanly to the parent constructor:
 
 ```dart
-class Animal {
-  const Animal(this.name);
-  final String name;
-
-  String speak() => '...';
+class Vehicle {
+  const Vehicle(this.brand);
+  final String brand;
+  String fuelType() => 'gasoline';
 }
 
-class Dog extends Animal {
-  const Dog(super.name);
+class ElectricCar extends Vehicle {
+  const ElectricCar(super.brand);
 
   @override
-  String speak() => '$name says woof!';
+  String fuelType() => 'electric';
 }
 ```
 
-Dart supports **single inheritance**: a class can extend only one superclass
-(every class implicitly inherits from `Object`). You can forward constructor
-arguments cleanly with `super.field` and call the parent's version of a method
-via `super.method()`.
+### Trace
 
-## Polymorphism
+1. `const ev = ElectricCar('Volt');` passes `'Volt'` up to `Vehicle(this.brand)`, setting `ev.brand = 'Volt'`.
+2. `ev.fuelType()` calls the overridden method and returns `'electric'` instead of `'gasoline'`.
 
-Because `Dog` is an `Animal`, a `List<Animal>` can hold different subclasses,
-and calling `animal.speak()` dispatches to each object's overridden version at
-run time.
+<!-- page -->
 
-## Key points
+## Extending Parent Behaviour With `super.method()`
 
-- Use `extends` to share implementation from one parent class.
-- Annotate overridden members with `@override` so the compiler verifies the signature.
-- Forward parent constructor parameters concisely with `super.param`.
+Instead of replacing a parent method completely, you can call `super.method()` inside your override to build on top of it:
+
+```dart
+class Member {
+  const Member(this.name);
+  final String name;
+  String badge() => name;
+}
+
+class VipMember extends Member {
+  const VipMember(super.name);
+
+  @override
+  String badge() => 'VIP: ${super.badge()}';
+}
+```
+
+### Trace
+
+1. `const m = VipMember('Su');` stores `name = 'Su'`.
+2. `m.badge()` calls `super.badge()` (`'Su'`) and prepends `'VIP: '` -> returns `'VIP: Su'`.
+
+> **Watch out:** Always annotate overridden methods with `@override` — if you accidentally misspell the method name, Dart warns you immediately instead of silently creating a brand-new unrelated method.
+
+<!-- page -->
+
+## Key Points
+
+- `class Sub extends Super` inherits fields and methods from one parent class.
+- Use `super.field` in subclass constructors to forward arguments to the parent.
+- Use `@override` and `super.method()` to customise or extend inherited behaviour.
