@@ -173,6 +173,12 @@
           "title": "panic! vs Result: When Each Is Right",
           "theoryFile": "modules/07-errors/02-panic-vs-result-when-each-is-right.md",
           "exerciseFile": "modules/07-errors/02-panic-vs-result-when-each-is-right.ex.json"
+        },
+        {
+          "id": "03-custom-error-types",
+          "title": "Custom Error Types",
+          "theoryFile": "modules/07-errors/03-custom-error-types.md",
+          "exerciseFile": "modules/07-errors/03-custom-error-types.ex.json"
         }
       ]
     }

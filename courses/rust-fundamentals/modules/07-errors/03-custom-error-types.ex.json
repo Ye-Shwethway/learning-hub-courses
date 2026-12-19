@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-custom-error-types",
+  "exercises": [
+    {
+      "id": "rs-07-03-q1",
+      "type": "quiz",
+      "title": "Why custom error enums beat String errors",
+      "instructions": "Choose the strongest engineering advantage of a custom error enum over `Result<T, String>`.",
+      "question": "Why is `Result<T, ConfigError>` preferred over `Result<T, String>` in larger Rust programs?",
+      "options": [
+        "`String` cannot be returned inside `Err(...)`.",
+        "`ConfigError` skips compile-time type checking.",
+        "Callers can `match` exhaustively on structured error variants instead of brittle string comparisons.",
+        "Custom enums automatically fix errors without caller intervention."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Think about how callers distinguish between different failure reasons."
+      ]
+    },
+    {
+      "id": "rs-07-03-e1",
+      "type": "code_runner",
+      "title": "Validate a username with a custom error enum",
+      "instructions": "Given `#[derive(Debug, PartialEq)] enum UserError { Empty, TooShort, HasSpace }`, implement `fn validate_user(name: &str) -> Result<&str, UserError>`:\n- `name.is_empty()` -> `Err(UserError::Empty)`\n- `name.contains(' ')` -> `Err(UserError::HasSpace)`\n- `name.len() < 3` -> `Err(UserError::TooShort)`\n- otherwise `Ok(name)`",
+      "starterCode": "#[derive(Debug, PartialEq)]\nenum UserError {\n    Empty,\n    TooShort,\n    HasSpace,\n}\n\nfn validate_user(name: &str) -> Result<&str, UserError> {\n    // Validate name and return Ok(name) or the matching UserError\n    Err(UserError::Empty)\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if validate_user(\"\") != Err(UserError::Empty) { panic!(\"empty\"); }\n    if validate_user(\"a b\") != Err(UserError::HasSpace) { panic!(\"space\"); }\n    if validate_user(\"ab\") != Err(UserError::TooShort) { panic!(\"short\"); }\n    if validate_user(\"yst\") != Ok(\"yst\") { panic!(\"ok\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Check `is_empty()`, then `contains(' ')`, then `len() < 3`, and finally return `Ok(name)`."
+      ]
+    },
+    {
+      "id": "rs-07-03-e2",
+      "type": "code_runner",
+      "title": "Parse key=value integer with custom ParseErr",
+      "instructions": "Given `#[derive(Debug, PartialEq)] enum ParseErr { NoEquals, BadInt }`, implement `fn parse_kv_i32(line: &str) -> Result<(&str, i32), ParseErr>` using `split_once('=')`, `.ok_or(ParseErr::NoEquals)?`, and `.map_err(|_| ParseErr::BadInt)?`.",
+      "starterCode": "#[derive(Debug, PartialEq)]\nenum ParseErr {\n    NoEquals,\n    BadInt,\n}\n\nfn parse_kv_i32(line: &str) -> Result<(&str, i32), ParseErr> {\n    // Split on '=' and parse value as i32\n    Err(ParseErr::NoEquals)\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if parse_kv_i32(\"retries=3\") != Ok((\"retries\", 3)) { panic!(\"ok\"); }\n    if parse_kv_i32(\"retries\") != Err(ParseErr::NoEquals) { panic!(\"no eq\"); }\n    if parse_kv_i32(\"retries=three\") != Err(ParseErr::BadInt) { panic!(\"bad int\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`let (k, v) = line.split_once('=').ok_or(ParseErr::NoEquals)?;` then `let n: i32 = v.trim().parse().map_err(|_| ParseErr::BadInt)?;`."
+      ]
+    }
+  ]
+}
