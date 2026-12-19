@@ -2,6 +2,23 @@
   "lessonId": "03-summary-reports",
   "exercises": [
     {
+      "id": "sql-12-03-3",
+      "title": "Logical Clause Evaluation Order",
+      "type": "quiz",
+      "instructions": "Pick the true order in which SQL logically evaluates clauses in a summary query.",
+      "question": "In what logical order does SQL evaluate a query containing `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, and `ORDER BY`?",
+      "options": [
+        "`FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY`",
+        "`SELECT` -> `FROM` -> `ORDER BY` -> `WHERE` -> `GROUP BY` -> `HAVING`",
+        "`ORDER BY` -> `HAVING` -> `GROUP BY` -> `WHERE` -> `FROM` -> `SELECT`",
+        "`WHERE` -> `SELECT` -> `FROM` -> `HAVING` -> `GROUP BY` -> `ORDER BY`"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "First gather tables (`FROM`), filter rows (`WHERE`), group (`GROUP BY`), filter groups (`HAVING`), project columns (`SELECT`), and finally sort (`ORDER BY`)."
+      ]
+    },
+    {
       "id": "sql-12-03-1",
       "title": "High-Revenue Departments Summary",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Compute `(SELECT item_id, SUM(qty) AS total_qty FROM sales GROUP BY item_id)` as a derived table, join it to `items`, and compare `t.total_qty > (SELECT AVG(total_qty) FROM (SELECT SUM(qty) AS total_qty FROM sales GROUP BY item_id))`."
-      ]
-    },
-    {
-      "id": "sql-12-03-3",
-      "title": "Logical Clause Evaluation Order",
-      "type": "quiz",
-      "instructions": "Pick the true order in which SQL logically evaluates clauses in a summary query.",
-      "question": "In what logical order does SQL evaluate a query containing `FROM`, `WHERE`, `GROUP BY`, `HAVING`, `SELECT`, and `ORDER BY`?",
-      "options": [
-        "`FROM` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `ORDER BY`",
-        "`SELECT` -> `FROM` -> `ORDER BY` -> `WHERE` -> `GROUP BY` -> `HAVING`",
-        "`ORDER BY` -> `HAVING` -> `GROUP BY` -> `WHERE` -> `FROM` -> `SELECT`",
-        "`WHERE` -> `SELECT` -> `FROM` -> `HAVING` -> `GROUP BY` -> `ORDER BY`"
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "First gather tables (`FROM`), filter rows (`WHERE`), group (`GROUP BY`), filter groups (`HAVING`), project columns (`SELECT`), and finally sort (`ORDER BY`)."
       ]
     }
   ]
