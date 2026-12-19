@@ -2,6 +2,17 @@
   "lessonId": "03-encoding-categories",
   "exercises": [
     {
+      "id": "ml-02-9",
+      "title": "Avoiding Fake Ordering on Unordered Categories",
+      "type": "fill_blank",
+      "instructions": "Fill in the encoding technique that turns an unordered category into binary `0/1` indicator columns.",
+      "promptText": "To prevent a linear model from assuming 'red' < 'green' < 'blue', use ____ encoding.",
+      "expectedAnswer": "one-hot",
+      "hints": [
+        "Hyphenated two-word name: `one-...`."
+      ]
+    },
+    {
       "id": "ml-02-7",
       "title": "One-Hot Encode a Category Column",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "`mapping = {v: i for i, v in enumerate(sorted(set(values)))}`."
-      ]
-    },
-    {
-      "id": "ml-02-9",
-      "title": "Avoiding Fake Ordering on Unordered Categories",
-      "type": "fill_blank",
-      "instructions": "Fill in the encoding technique that turns an unordered category into binary `0/1` indicator columns.",
-      "promptText": "To prevent a linear model from assuming 'red' < 'green' < 'blue', use ____ encoding.",
-      "expectedAnswer": "one-hot",
-      "hints": [
-        "Hyphenated two-word name: `one-...`."
       ]
     }
   ]
