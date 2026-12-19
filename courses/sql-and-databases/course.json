@@ -119,6 +119,12 @@
           "title": "Aggregate Functions",
           "theoryFile": "modules/05-aggregates-and-grouping/01-aggregate-functions.md",
           "exerciseFile": "modules/05-aggregates-and-grouping/01-aggregate-functions.ex.json"
+        },
+        {
+          "id": "02-group-by",
+          "title": "GROUP BY",
+          "theoryFile": "modules/05-aggregates-and-grouping/02-group-by.md",
+          "exerciseFile": "modules/05-aggregates-and-grouping/02-group-by.ex.json"
         }
       ]
     }
