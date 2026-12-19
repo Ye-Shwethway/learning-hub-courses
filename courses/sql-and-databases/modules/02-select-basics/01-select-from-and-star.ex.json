@@ -2,6 +2,17 @@
   "lessonId": "01-select-from-and-star",
   "exercises": [
     {
+      "id": "sql-02-01-3",
+      "title": "Clause That Names the Source Table",
+      "type": "fill_blank",
+      "instructions": "Fill in the SQL keyword that specifies which table to read from.",
+      "promptText": "In `SELECT name ____ items;`, fill in the missing clause keyword.",
+      "expectedAnswer": "FROM",
+      "hints": [
+        "Four letters, uppercase or lowercase."
+      ]
+    },
+    {
       "id": "sql-02-01-1",
       "title": "Project Name and Stock",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `SELECT item_id, qty, sold_on FROM sales;`."
-      ]
-    },
-    {
-      "id": "sql-02-01-3",
-      "title": "Clause That Names the Source Table",
-      "type": "fill_blank",
-      "instructions": "Fill in the SQL keyword that specifies which table to read from.",
-      "promptText": "In `SELECT name ____ items;`, fill in the missing clause keyword.",
-      "expectedAnswer": "FROM",
-      "hints": [
-        "Four letters, uppercase or lowercase."
       ]
     }
   ]
