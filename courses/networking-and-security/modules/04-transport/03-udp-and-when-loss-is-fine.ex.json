@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-udp-and-when-loss-is-fine",
+  "exercises": [
+    {
+      "id": "ns-04-03-1",
+      "type": "quiz",
+      "title": "Why Telemedicine Video Calls Prefer UDP",
+      "instructions": "Choose the best answer.",
+      "question": "Why do live voice and video calls generally use UDP instead of TCP?",
+      "options": [
+        "UDP has larger headers than TCP.",
+        "UDP automatically encrypts all video.",
+        "Waiting for TCP to retransmit a lost packet stalls live audio/video; skipping one tiny frame keeps latency low.",
+        "TCP cannot transmit binary data."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "In real-time media, late data is useless — avoiding TCP retransmission stalls keeps calls responsive."
+      ]
+    },
+    {
+      "id": "ns-04-03-2",
+      "type": "code_runner",
+      "title": "Build a UDP Datagram",
+      "instructions": "Write `build_udp(src_port, dst_port, payload)` returning the 8-byte `!HHHH` header (`src_port, dst_port, 8 + len(payload), 0`) followed by `payload` bytes.",
+      "starterCode": "import struct\n\ndef build_udp(src_port, dst_port, payload):\n    return b''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\npkt = solution.build_udp(50000, 53, b\"dns\")\ncheck(len(pkt) == 11, \"8 + 3 = 11 bytes\")\nimport struct\ncheck(struct.unpack(\"!HHHH\", pkt[:8]) == (50000, 53, 11, 0) and pkt[8:] == b\"dns\", \"header + payload exact\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `struct.pack('!HHHH', src_port, dst_port, 8 + len(payload), 0) + payload`."
+      ]
+    },
+    {
+      "id": "ns-04-03-3",
+      "type": "code_runner",
+      "title": "Parse a UDP Datagram",
+      "instructions": "Write `parse_udp(datagram)` returning `{'src_port': int, 'dst_port': int, 'length': int, 'payload': bytes}`.",
+      "starterCode": "import struct\n\ndef parse_udp(datagram):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nimport struct\nraw = struct.pack(\"!HHHH\", 12345, 53, 12, 0) + b\"test\"\ncheck(solution.parse_udp(raw) == {\"src_port\": 12345, \"dst_port\": 53, \"length\": 12, \"payload\": b\"test\"}, \"parse_udp\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Unpack `datagram[:8]` with `struct.unpack('!HHHH', ...)` and slice `datagram[8:]`."
+      ]
+    }
+  ]
+}

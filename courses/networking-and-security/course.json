@@ -99,6 +99,12 @@
           "title": "TCP Reliability and the 3-Way Handshake",
           "theoryFile": "modules/04-transport/02-tcp-reliability-and-the-handshake.md",
           "exerciseFile": "modules/04-transport/02-tcp-reliability-and-the-handshake.ex.json"
+        },
+        {
+          "id": "03-udp-and-when-loss-is-fine",
+          "title": "UDP and When Dropping Packets Is Better",
+          "theoryFile": "modules/04-transport/03-udp-and-when-loss-is-fine.md",
+          "exerciseFile": "modules/04-transport/03-udp-and-when-loss-is-fine.ex.json"
         }
       ]
     }
