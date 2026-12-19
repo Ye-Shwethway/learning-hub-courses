@@ -1,0 +1,44 @@
+{
+  "lessonId": "05-flexible-arguments-and-modules",
+  "exercises": [
+    {
+      "id": "py-fn-13",
+      "title": "Build a Sandwich Summary with *args",
+      "type": "code_runner",
+      "instructions": "Write `summarize_sandwich(*items)` returning `'Plain sandwich'` if no items are passed, otherwise `'Sandwich with: ' + ', '.join(items)`.",
+      "starterCode": "def summarize_sandwich(*items):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.summarize_sandwich() == 'Plain sandwich', 'empty')\ncheck(solution.summarize_sandwich('ham', 'cheese', 'lettuce') == 'Sandwich with: ham, cheese, lettuce', 'three items')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if not items: return 'Plain sandwich'`."
+      ]
+    },
+    {
+      "id": "py-fn-14",
+      "title": "Build a Car Record with **kwargs",
+      "type": "code_runner",
+      "instructions": "Write `make_car(manufacturer, model, **options)` returning a dict containing `'manufacturer'`, `'model'`, and every extra keyword argument passed in `options`.",
+      "starterCode": "def make_car(manufacturer, model, **options):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nc = solution.make_car('subaru', 'outback', color='blue', tow_package=True)\ncheck(c == {'manufacturer': 'subaru', 'model': 'outback', 'color': 'blue', 'tow_package': True}, 'car with kwargs')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `{'manufacturer': manufacturer, 'model': model, **options}`."
+      ]
+    },
+    {
+      "id": "py-fn-15",
+      "title": "Import Alias Keyword",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to give an imported function or module a shorter alias.",
+      "promptText": "from math import sqrt ____ s",
+      "expectedAnswer": "as",
+      "hints": [
+        "Two letters."
+      ]
+    }
+  ]
+}

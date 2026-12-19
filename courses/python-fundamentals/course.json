@@ -213,6 +213,12 @@
           "title": "Passing & Protecting Lists in Functions",
           "theoryFile": "modules/08-functions/04-functions-and-lists.md",
           "exerciseFile": "modules/08-functions/04-functions-and-lists.ex.json"
+        },
+        {
+          "id": "05-flexible-arguments-and-modules",
+          "title": "*args, **kwargs & Organizing Modules",
+          "theoryFile": "modules/08-functions/05-flexible-arguments-and-modules.md",
+          "exerciseFile": "modules/08-functions/05-flexible-arguments-and-modules.ex.json"
         }
       ]
     }
