@@ -2,6 +2,17 @@
   "lessonId": "01-nullable-types-and-promotion",
   "exercises": [
     {
+      "id": "null-fill-1",
+      "title": "Step 3: Nullable Type Syntax",
+      "type": "fill_blank",
+      "instructions": "Fill in the nullable String type annotation so `nickname` can hold `null`.",
+      "promptText": "____ nickname = null;",
+      "expectedAnswer": "String?",
+      "hints": [
+        "Add a question mark directly after String."
+      ]
+    },
+    {
       "id": "null-ex-1",
       "title": "Step 1: Safe Length with Promotion",
       "type": "code_runner",
@@ -28,17 +39,6 @@
       },
       "hints": [
         "Check if (value == null) return 0; then return value * 2;"
-      ]
-    },
-    {
-      "id": "null-fill-1",
-      "title": "Step 3: Nullable Type Syntax",
-      "type": "fill_blank",
-      "instructions": "Fill in the nullable String type annotation so `nickname` can hold `null`.",
-      "promptText": "____ nickname = null;",
-      "expectedAnswer": "String?",
-      "hints": [
-        "Add a question mark directly after String."
       ]
     }
   ]
