@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-headings-scope-and-spanning",
+  "exercises": [
+    {
+      "id": "html-05-02-1",
+      "type": "quiz",
+      "title": "Column Count with colspan",
+      "instructions": "Choose the best answer.",
+      "question": "In a 4-column table, a row starts with `<th scope=\"row\">Total</th>` followed by `<td colspan=\"3\">$120</td>`. How many more `<td>` cells should be in that row?",
+      "options": [
+        "3 more",
+        "1 more",
+        "0 — `1 + 3 = 4` column slots are already filled.",
+        "2 more"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "The row header occupies 1 slot and `colspan=\"3\"` occupies the remaining 3 slots."
+      ]
+    },
+    {
+      "id": "html-05-02-2",
+      "type": "code_runner",
+      "title": "Table with Column and Row Scope",
+      "instructions": "Complete `HTML_DOC` with a 2-row × 2-column `<table>`: row 1 has two `<th scope=\"col\">` headers; row 2 has one `<th scope=\"row\">` and one `<td>`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Metrics</title></head>\n<body>\n  <table>\n    <!-- TODO: header row with scope=\"col\", data row with scope=\"row\" and td -->\n  </table>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\ntrs = find_all(root, \"tr\")\ncheck(len(trs) == 2, \"Need 2 <tr> rows\")\nr1_ths = [c for c in trs[0].children if c.tag == \"th\" and c.attrs.get(\"scope\") == \"col\"]\ncheck(len(r1_ths) == 2, 'Row 1 needs two <th scope=\"col\"> cells')\nr2_th = [c for c in trs[1].children if c.tag == \"th\" and c.attrs.get(\"scope\") == \"row\"]\nr2_td = [c for c in trs[1].children if c.tag == \"td\" and len(c.text()) > 0]\ncheck(len(r2_th) == 1 and len(r2_td) == 1, 'Row 2 needs one <th scope=\"row\"> and one <td>')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `scope=\"col\"` on row 1 headers and `scope=\"row\"` on row 2's first cell."
+      ]
+    },
+    {
+      "id": "html-05-02-3",
+      "type": "code_runner",
+      "title": "Merged Summary Row with colspan",
+      "instructions": "Complete `HTML_DOC` with a 3-column `<table>`: row 1 has 3 `<th scope=\"col\">` cells, and row 2 has `<th scope=\"row\">Note</th>` plus `<td colspan=\"2\">...</td>`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Span</title></head>\n<body>\n  <table>\n    <!-- TODO: 3 col headers + row with colspan=\"2\" -->\n  </table>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\ntrs = find_all(root, \"tr\")\ncheck(len(trs) == 2, \"Need 2 rows\")\ncheck(len([c for c in trs[0].children if c.tag == \"th\"]) == 3, \"Row 1 needs 3 <th> cells\")\ntds = [c for c in trs[1].children if c.tag == \"td\"]\ncheck(len(tds) == 1 and tds[0].attrs.get(\"colspan\") == \"2\" and len(tds[0].text()) > 0, 'Row 2 needs one <td colspan=\"2\">')\ncheck(len([c for c in trs[1].children if c.tag == \"th\"]) == 1, \"Row 2 needs one <th> row header\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Row 2 should have exactly two elements: `<th scope=\"row\">Note</th>` and `<td colspan=\"2\">...</td>`."
+      ]
+    }
+  ]
+}

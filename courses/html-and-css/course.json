@@ -117,6 +117,12 @@
           "title": "Basic Table Structure",
           "theoryFile": "modules/05-tables/01-table-structure.md",
           "exerciseFile": "modules/05-tables/01-table-structure.ex.json"
+        },
+        {
+          "id": "02-headings-scope-and-spanning",
+          "title": "Table Headings, Scope, and Spanning",
+          "theoryFile": "modules/05-tables/02-headings-scope-and-spanning.md",
+          "exerciseFile": "modules/05-tables/02-headings-scope-and-spanning.ex.json"
         }
       ]
     }
