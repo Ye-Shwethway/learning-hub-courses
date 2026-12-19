@@ -75,6 +75,12 @@
           "title": "Modifying, Adding & Removing Elements",
           "theoryFile": "modules/03-introducing-lists/02-changing-lists.md",
           "exerciseFile": "modules/03-introducing-lists/02-changing-lists.ex.json"
+        },
+        {
+          "id": "03-organizing-lists",
+          "title": "Organizing Lists & Length",
+          "theoryFile": "modules/03-introducing-lists/03-organizing-lists.md",
+          "exerciseFile": "modules/03-introducing-lists/03-organizing-lists.ex.json"
         }
       ]
     }

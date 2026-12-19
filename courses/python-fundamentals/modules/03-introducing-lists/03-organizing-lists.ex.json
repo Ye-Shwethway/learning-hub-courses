@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-organizing-lists",
+  "exercises": [
+    {
+      "id": "py-org-1",
+      "title": "Sorted Copy Without Mutating Original",
+      "type": "code_runner",
+      "instructions": "Write `sorted_desc(values)` that returns a **new** list sorted in descending order using `sorted(..., reverse=True)` without modifying `values`.",
+      "starterCode": "def sorted_desc(values):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nnums = [3, 1, 4, 2]\ncheck(solution.sorted_desc(nums) == [4, 3, 2, 1], 'sorted descending')\ncheck(nums == [3, 1, 4, 2], 'original unchanged')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `sorted(values, reverse=True)`."
+      ]
+    },
+    {
+      "id": "py-org-2",
+      "title": "Describe List Size",
+      "type": "code_runner",
+      "instructions": "Write `describe_destinations(places)` that returns `f'{len(places)} places: ' + ', '.join(sorted(places))`.",
+      "starterCode": "def describe_destinations(places):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.describe_destinations(['Tokyo', 'Bagan', 'Oslo']) == '3 places: Bagan, Oslo, Tokyo', 'sorted summary')\ncheck(solution.describe_destinations(['Rome']) == '1 places: Rome', 'single')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `len(places)` and `', '.join(sorted(places))`."
+      ]
+    },
+    {
+      "id": "py-org-3",
+      "title": "Non-Destructive Sorting Function",
+      "type": "fill_blank",
+      "instructions": "Fill in the built-in function that returns a new sorted list without mutating the original.",
+      "promptText": "ordered = ____(places)",
+      "expectedAnswer": "sorted",
+      "hints": [
+        "Unlike `.sort()`, this is a standalone built-in function."
+      ]
+    }
+  ]
+}
