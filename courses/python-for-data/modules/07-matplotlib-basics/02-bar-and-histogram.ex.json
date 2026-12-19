@@ -2,6 +2,23 @@
   "lessonId": "02-bar-and-histogram",
   "exercises": [
     {
+      "id": "pfd-plt-6",
+      "title": "Choosing Bar Chart vs Histogram",
+      "type": "quiz",
+      "instructions": "Choose the right chart type for showing the distribution of 500 continuous waiting times.",
+      "question": "Which chart best displays how continuous waiting times (in minutes) are distributed across ranges?",
+      "options": [
+        "A categorical bar chart (`ax.bar`) with 500 separate bars",
+        "A histogram (`ax.hist`)",
+        "A single scalar `print()`",
+        "A dictionary lookup"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Histograms bin continuous measurements automatically."
+      ]
+    },
+    {
       "id": "pfd-plt-4",
       "title": "Department Totals Bar Chart",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Call `ax.hist(values, bins=bins)`."
-      ]
-    },
-    {
-      "id": "pfd-plt-6",
-      "title": "Choosing Bar Chart vs Histogram",
-      "type": "quiz",
-      "instructions": "Choose the right chart type for showing the distribution of 500 continuous waiting times.",
-      "question": "Which chart best displays how continuous waiting times (in minutes) are distributed across ranges?",
-      "options": [
-        "A histogram (`ax.hist`)",
-        "A categorical bar chart (`ax.bar`) with 500 separate bars",
-        "A single scalar `print()`",
-        "A dictionary lookup"
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Histograms bin continuous measurements automatically."
       ]
     }
   ]
