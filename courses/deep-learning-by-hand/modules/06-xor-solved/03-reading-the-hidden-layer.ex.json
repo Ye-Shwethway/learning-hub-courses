@@ -2,6 +2,23 @@
   "lessonId": "03-reading-the-hidden-layer",
   "exercises": [
     {
+      "id": "dl-06-03-3",
+      "title": "The Core Idea of Representation Learning",
+      "type": "quiz",
+      "instructions": "Pick the best explanation of how hidden layers solve non-linear tasks.",
+      "question": "How does the hidden layer let the final output neuron solve XOR with a single straight boundary?",
+      "options": [
+        "It deletes the `(1, 1)` example from the dataset.",
+        "It increases the learning rate automatically.",
+        "It maps the raw inputs into a new hidden space where the classes are linearly separable.",
+        "It replaces cross-entropy with sorting."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "In hidden space, `(0,1)` and `(1,0)` move into the same corner, easily separated from `(0,0)` and `(1,1)`."
+      ]
+    },
+    {
       "id": "dl-06-03-1",
       "title": "Extract Hidden-Layer Coordinates",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Compute `h` with sigmoid, then `z_out = sum(wi*hi) + b2[0]`, and check the signs of the 4 scores."
-      ]
-    },
-    {
-      "id": "dl-06-03-3",
-      "title": "The Core Idea of Representation Learning",
-      "type": "quiz",
-      "instructions": "Pick the best explanation of how hidden layers solve non-linear tasks.",
-      "question": "How does the hidden layer let the final output neuron solve XOR with a single straight boundary?",
-      "options": [
-        "It maps the raw inputs into a new hidden space where the classes are linearly separable.",
-        "It deletes the `(1, 1)` example from the dataset.",
-        "It increases the learning rate automatically.",
-        "It replaces cross-entropy with sorting."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "In hidden space, `(0,1)` and `(1,0)` move into the same corner, easily separated from `(0,0)` and `(1,1)`."
       ]
     }
   ]
