@@ -2,6 +2,23 @@
   "lessonId": "03-evaluate-and-report",
   "exercises": [
     {
+      "id": "dl-09-03-3",
+      "title": "Why Overall Accuracy Alone Is Not Enough",
+      "type": "quiz",
+      "instructions": "Pick why macro recall and a confusion matrix improve evaluation.",
+      "question": "Why is it helpful to report per-class recall and a confusion matrix alongside overall accuracy?",
+      "options": [
+        "They reveal if the model is failing completely on a rare or difficult class even when overall accuracy looks high.",
+        "They speed up backpropagation by 10x.",
+        "They automatically fix overfitting.",
+        "They replace the need for a validation split."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "High overall accuracy can mask poor performance on one specific class."
+      ]
+    },
+    {
       "id": "dl-09-03-1",
       "title": "Per-Class Recall",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Combine accuracy, per-class recall average, and confusion matrix into one returned dictionary."
-      ]
-    },
-    {
-      "id": "dl-09-03-3",
-      "title": "Why Overall Accuracy Alone Is Not Enough",
-      "type": "quiz",
-      "instructions": "Pick why macro recall and a confusion matrix improve evaluation.",
-      "question": "Why is it helpful to report per-class recall and a confusion matrix alongside overall accuracy?",
-      "options": [
-        "They reveal if the model is failing completely on a rare or difficult class even when overall accuracy looks high.",
-        "They speed up backpropagation by 10x.",
-        "They automatically fix overfitting.",
-        "They replace the need for a validation split."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "High overall accuracy can mask poor performance on one specific class."
       ]
     }
   ]
