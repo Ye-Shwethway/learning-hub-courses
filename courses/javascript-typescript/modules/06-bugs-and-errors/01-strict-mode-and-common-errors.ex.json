@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-strict-mode-and-common-errors",
+  "exercises": [
+    {
+      "id": "js-06-01-1",
+      "type": "quiz",
+      "title": "Identifying a TypeError",
+      "instructions": "Choose the best answer.",
+      "question": "Which error is thrown when you execute `const p = null; console.log(p.name);`?",
+      "options": [
+        "`TypeError` (cannot read properties of `null`)",
+        "`SyntaxError`",
+        "`RangeError`",
+        "No error — it prints `undefined`."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Accessing a property on `null` or `undefined` without `?.` throws `TypeError`."
+      ]
+    },
+    {
+      "id": "js-06-01-2",
+      "type": "code_runner",
+      "title": "Safe Nested Property Reader",
+      "instructions": "Export `getDoctorName(visit)` returning `visit?.doctor?.name ?? \"Unassigned\"` without throwing on `null`, `undefined`, or missing `doctor`.",
+      "starterCode": "function getDoctorName(visit) {\n  return visit.doctor.name;\n}\n\nmodule.exports = { getDoctorName };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.getDoctorName({ doctor: { name: \"Dr. Lin\" } }) === \"Dr. Lin\", \"present\");\ncheck(mod.getDoctorName({}) === \"Unassigned\", \"missing doctor\");\ncheck(mod.getDoctorName(null) === \"Unassigned\", \"null visit\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `visit?.doctor?.name ?? \"Unassigned\"`."
+      ]
+    },
+    {
+      "id": "js-06-01-3",
+      "type": "code_runner",
+      "title": "Safe Uppercase String Helper",
+      "instructions": "Export `safeUpper(val)` returning `val.toUpperCase()` if `typeof val === \"string\"`, else `\"\"`.",
+      "starterCode": "function safeUpper(val) {\n  return val.toUpperCase();\n}\n\nmodule.exports = { safeUpper };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.safeUpper(\"clinic\") === \"CLINIC\", \"string\");\ncheck(mod.safeUpper(null) === \"\" && mod.safeUpper(42) === \"\", \"non-string -> ''\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Check `typeof val === \"string\"` before calling `.toUpperCase()`."
+      ]
+    }
+  ]
+}

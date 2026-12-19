@@ -131,6 +131,18 @@
           "exerciseFile": "modules/05-higher-order-functions/03-a-mini-data-pipeline.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-bugs-and-errors",
+      "title": "Bugs & Errors",
+      "lessons": [
+        {
+          "id": "01-strict-mode-and-common-errors",
+          "title": "Strict Mode and Common Runtime Errors",
+          "theoryFile": "modules/06-bugs-and-errors/01-strict-mode-and-common-errors.md",
+          "exerciseFile": "modules/06-bugs-and-errors/01-strict-mode-and-common-errors.ex.json"
+        }
+      ]
     }
   ]
 }
