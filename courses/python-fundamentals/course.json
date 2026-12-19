@@ -185,6 +185,18 @@
           "exerciseFile": "modules/07-input-and-while-loops/03-while-with-lists-and-dicts.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-functions",
+      "title": "Functions",
+      "lessons": [
+        {
+          "id": "01-defining-functions",
+          "title": "Defining Functions & Docstrings",
+          "theoryFile": "modules/08-functions/01-defining-functions.md",
+          "exerciseFile": "modules/08-functions/01-defining-functions.ex.json"
+        }
+      ]
     }
   ]
 }

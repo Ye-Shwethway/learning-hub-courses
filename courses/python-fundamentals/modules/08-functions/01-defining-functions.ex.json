@@ -1,0 +1,47 @@
+{
+  "lessonId": "01-defining-functions",
+  "exercises": [
+    {
+      "id": "py-fn-1",
+      "title": "Favorite Book Message",
+      "type": "code_runner",
+      "instructions": "Write a function `favorite_book(title)` that returns `f'One of my favorite books is {title}.'`.",
+      "starterCode": "def favorite_book(title):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.favorite_book('Python Crash Course') == 'One of my favorite books is Python Crash Course.', 'formats title')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `f'One of my favorite books is {title}.'`."
+      ]
+    },
+    {
+      "id": "py-fn-2",
+      "title": "Function Definition Keyword",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to define a function in Python.",
+      "promptText": "____ calculate_area(width, height):\n    return width * height",
+      "expectedAnswer": "def",
+      "hints": [
+        "Three letters, short for define."
+      ]
+    },
+    {
+      "id": "py-fn-3",
+      "title": "Parameter vs Argument",
+      "type": "quiz",
+      "instructions": "Pick the accurate distinction between a parameter and an argument.",
+      "question": "In `def greet(name): ...` called via `greet('Ada')`, what is `'Ada'`?",
+      "options": [
+        "A parameter",
+        "An argument",
+        "A docstring",
+        "A module"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "The variable in the definition is the parameter; the value passed at the call site is the argument."
+      ]
+    }
+  ]
+}
