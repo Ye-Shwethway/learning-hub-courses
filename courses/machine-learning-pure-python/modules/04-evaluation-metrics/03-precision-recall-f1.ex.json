@@ -2,20 +2,6 @@
   "lessonId": "03-precision-recall-f1",
   "exercises": [
     {
-      "id": "ml-04-7",
-      "title": "Compute Precision, Recall & F1",
-      "type": "code_runner",
-      "instructions": "Write `classification_metrics(y_true, y_pred)` returning `{'precision': ..., 'recall': ..., 'f1': ...}` (defaulting to `0.0` if a denominator is `0`). Tolerance: `1e-4`.",
-      "starterCode": "def classification_metrics(y_true, y_pred):\n    return {}\n",
-      "validation": {
-        "mode": "test_harness",
-        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\n# tp=3, fp=1 -> prec=0.75; fn=2 -> rec=0.6; f1 = 2*0.75*0.6/1.35 = 0.6667\ny_t = [1, 1, 1, 1, 1, 0, 0]\ny_p = [1, 1, 1, 0, 0, 1, 0]\nm = solution.classification_metrics(y_t, y_p)\ncheck(abs(m['precision'] - 0.75) < 1e-4, 'precision 0.75')\ncheck(abs(m['recall'] - 0.6) < 1e-4, 'recall 0.6')\ncheck(abs(m['f1'] - (2 * 0.75 * 0.6 / 1.35)) < 1e-4, 'f1 0.6667')\nz = solution.classification_metrics([1, 0], [0, 0])\ncheck(z['precision'] == 0.0 and z['recall'] == 0.0 and z['f1'] == 0.0, 'zero-division safe')\nprint('ALL_TESTS_PASSED')\n"
-      },
-      "hints": [
-        "Guard each division with `if denom == 0 else ...`."
-      ]
-    },
-    {
       "id": "ml-04-8",
       "title": "Precision vs Recall Trade-Off",
       "type": "quiz",
@@ -30,6 +16,20 @@
       "correctIndex": 0,
       "hints": [
         "Recall measures the fraction of actual positives you catch (`TP / (TP + FN)`)."
+      ]
+    },
+    {
+      "id": "ml-04-7",
+      "title": "Compute Precision, Recall & F1",
+      "type": "code_runner",
+      "instructions": "Write `classification_metrics(y_true, y_pred)` returning `{'precision': ..., 'recall': ..., 'f1': ...}` (defaulting to `0.0` if a denominator is `0`). Tolerance: `1e-4`.",
+      "starterCode": "def classification_metrics(y_true, y_pred):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\n# tp=3, fp=1 -> prec=0.75; fn=2 -> rec=0.6; f1 = 2*0.75*0.6/1.35 = 0.6667\ny_t = [1, 1, 1, 1, 1, 0, 0]\ny_p = [1, 1, 1, 0, 0, 1, 0]\nm = solution.classification_metrics(y_t, y_p)\ncheck(abs(m['precision'] - 0.75) < 1e-4, 'precision 0.75')\ncheck(abs(m['recall'] - 0.6) < 1e-4, 'recall 0.6')\ncheck(abs(m['f1'] - (2 * 0.75 * 0.6 / 1.35)) < 1e-4, 'f1 0.6667')\nz = solution.classification_metrics([1, 0], [0, 0])\ncheck(z['precision'] == 0.0 and z['recall'] == 0.0 and z['f1'] == 0.0, 'zero-division safe')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Guard each division with `if denom == 0 else ...`."
       ]
     },
     {
