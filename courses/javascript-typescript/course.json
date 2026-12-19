@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-program-structure/03-loops.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-functions",
+      "title": "Functions",
+      "lessons": [
+        {
+          "id": "01-defining-functions",
+          "title": "Defining Functions, Defaults, and Rest Parameters",
+          "theoryFile": "modules/03-functions/01-defining-functions.md",
+          "exerciseFile": "modules/03-functions/01-defining-functions.ex.json"
+        }
+      ]
     }
   ]
 }

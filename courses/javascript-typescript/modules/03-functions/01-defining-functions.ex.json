@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-defining-functions",
+  "exercises": [
+    {
+      "id": "js-03-01-1",
+      "type": "quiz",
+      "title": "When Default Parameters Trigger",
+      "instructions": "Choose the best answer.",
+      "question": "Given `function fee(base, tax = 0.1) { return base * (1 + tax); }`, what does `fee(100)` return?",
+      "options": [
+        "`NaN`",
+        "`110` (`tax` defaults to `0.1` when omitted)",
+        "`100`",
+        "`undefined`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Omitted arguments receive their default value (`0.1`)."
+      ]
+    },
+    {
+      "id": "js-03-01-2",
+      "type": "code_runner",
+      "title": "Default Parameter Greeting",
+      "instructions": "Export `welcome(name = \"Patient\")` returning `` `Welcome, ${name}!` ``.",
+      "starterCode": "function welcome(name) {\n  return \"\";\n}\n\nmodule.exports = { welcome };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.welcome(\"Lin\") === \"Welcome, Lin!\", \"welcome('Lin')\");\ncheck(mod.welcome() === \"Welcome, Patient!\", \"welcome() default\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Set default parameter `name = \"Patient\"`."
+      ]
+    },
+    {
+      "id": "js-03-01-3",
+      "type": "code_runner",
+      "title": "Rest Parameter Maximum",
+      "instructions": "Export `maxOf(...nums)` returning the largest number among the arguments (or `null` if zero arguments are passed).",
+      "starterCode": "function maxOf(...nums) {\n  return null;\n}\n\nmodule.exports = { maxOf };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.maxOf(3, 9, 2, 7) === 9, \"maxOf(3,9,2,7) -> 9\");\ncheck(mod.maxOf(-5, -1) === -1, \"maxOf(-5,-1) -> -1\");\ncheck(mod.maxOf() === null, \"maxOf() -> null\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "If `nums.length === 0` return `null`; otherwise loop or use `Math.max(...nums)`."
+      ]
+    }
+  ]
+}
