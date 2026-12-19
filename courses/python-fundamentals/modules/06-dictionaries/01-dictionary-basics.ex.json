@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-dictionary-basics",
+  "exercises": [
+    {
+      "id": "py-dic-1",
+      "title": "Safe Lookup with Default",
+      "type": "code_runner",
+      "instructions": "Write `lookup_setting(config, key, fallback='unset')` that returns the value for `key` in `config`, or `fallback` if `key` is missing, using `.get()`.",
+      "starterCode": "def lookup_setting(config, key, fallback='unset'):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncfg = {'theme': 'dark', 'font_size': 14}\ncheck(solution.lookup_setting(cfg, 'theme') == 'dark', 'existing key')\ncheck(solution.lookup_setting(cfg, 'lang') == 'unset', 'default fallback')\ncheck(solution.lookup_setting(cfg, 'lang', 'en') == 'en', 'custom fallback')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `config.get(key, fallback)`."
+      ]
+    },
+    {
+      "id": "py-dic-2",
+      "title": "Move an Alien by Speed",
+      "type": "code_runner",
+      "instructions": "Write `move_alien(alien)` that reads `alien.get('speed', 'medium')` (`'slow'` -> +1, `'medium'` -> +2, `'fast'` -> +3), adds that increment to `alien['x']`, and returns the updated `alien['x']`.",
+      "starterCode": "def move_alien(alien):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\na1 = {'x': 0, 'speed': 'fast'}\ncheck(solution.move_alien(a1) == 3 and a1['x'] == 3, 'fast +3')\na2 = {'x': 10}\ncheck(solution.move_alien(a2) == 12 and a2['x'] == 12, 'default medium +2')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Map speed strings to increments (1, 2, 3), update `alien['x'] += step`, and return `alien['x']`."
+      ]
+    },
+    {
+      "id": "py-dic-3",
+      "title": "Missing Dictionary Key Method",
+      "type": "fill_blank",
+      "instructions": "Fill in the dictionary method that returns a default value instead of raising `KeyError`.",
+      "promptText": "role = user.____('role', 'guest')",
+      "expectedAnswer": "get",
+      "hints": [
+        "Three-letter method name."
+      ]
+    }
+  ]
+}

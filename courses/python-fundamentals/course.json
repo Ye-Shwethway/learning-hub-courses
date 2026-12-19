@@ -137,6 +137,18 @@
           "exerciseFile": "modules/05-if-statements/03-if-with-lists.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-dictionaries",
+      "title": "Dictionaries",
+      "lessons": [
+        {
+          "id": "01-dictionary-basics",
+          "title": "Working with Dictionaries & get()",
+          "theoryFile": "modules/06-dictionaries/01-dictionary-basics.md",
+          "exerciseFile": "modules/06-dictionaries/01-dictionary-basics.ex.json"
+        }
+      ]
     }
   ]
 }
