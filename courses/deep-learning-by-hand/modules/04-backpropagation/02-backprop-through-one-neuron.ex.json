@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-backprop-through-one-neuron",
+  "exercises": [
+    {
+      "id": "dl-04-02-1",
+      "title": "Single-Neuron Backward Pass",
+      "type": "code_runner",
+      "instructions": "Write `neuron_backward(x, w, b, y)` for a multi-input sigmoid neuron with loss `L = 0.5 * (a - y)^2`. Return `(dW, db, dx)` where `dW` and `dx` are lists of the same length as `x`.",
+      "starterCode": "import math\n\ndef neuron_backward(x, w, b, y):\n    return [], 0.0, []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nx = [0.5, -1.2, 0.8]\nw = [0.3, 0.7, -0.4]\nb = 0.1\ny = 1.0\ndW, db, dx = solution.neuron_backward(x, w, b, y)\ndef L(xv, wv, bv):\n    z = sum(xi * wi for xi, wi in zip(xv, wv)) + bv\n    a = 1.0 / (1.0 + math.exp(-z))\n    return 0.5 * (a - y) ** 2\neps = 1e-5\nfor i in range(3):\n    wp, wm = list(w), list(w); wp[i] += eps; wm[i] -= eps\n    check(abs(dW[i] - (L(x, wp, b) - L(x, wm, b)) / (2 * eps)) < 1e-6, f'dW[{i}]')\n    xp, xm = list(x), list(x); xp[i] += eps; xm[i] -= eps\n    check(abs(dx[i] - (L(xp, w, b) - L(xm, w, b)) / (2 * eps)) < 1e-6, f'dx[{i}]')\ncheck(abs(db - (L(x, w, b + eps) - L(x, w, b - eps)) / (2 * eps)) < 1e-6, 'db')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `dz = (a - y) * a * (1 - a)`, then `dW = [dz * xi for xi in x]`, `db = dz`, `dx = [dz * wi for wi in w]`."
+      ]
+    },
+    {
+      "id": "dl-04-02-2",
+      "title": "Build a Gradient-Check Utility for One Neuron",
+      "type": "code_runner",
+      "instructions": "Write `max_neuron_grad_diff(x, w, b, y, eps=1e-5)` that computes analytic `(dW, db)` for the sigmoid squared-error neuron and compares every component against central finite differences, returning the maximum absolute difference.",
+      "starterCode": "import math\n\ndef max_neuron_grad_diff(x, w, b, y, eps=1e-5):\n    return 1.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nerr = solution.max_neuron_grad_diff([1.0, -0.5, 0.25], [0.4, -0.2, 0.6], -0.1, 0.0)\ncheck(err < 1e-7, f'analytic vs numeric diff tiny, got {err}')\nerr2 = solution.max_neuron_grad_diff([-0.3, 0.9], [0.8, -0.5], 0.2, 1.0)\ncheck(err2 < 1e-7, f'second check tiny, got {err2}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Collect `abs(analytic - numeric)` for each weight and for `b`, then return `max(diffs)`."
+      ]
+    },
+    {
+      "id": "dl-04-02-3",
+      "title": "Why a Layer Computes dx",
+      "type": "quiz",
+      "instructions": "Select why backpropagation computes the gradient with respect to a layer's inputs `dx`.",
+      "question": "Why does a layer compute `dL/dx` during backpropagation even though inputs `x` are not trainable weights?",
+      "options": [
+        "Because `x` is the output of the previous layer, so `dL/dx` becomes the upstream gradient for that earlier layer.",
+        "Because gradient descent overwrites the training data `x`.",
+        "Because `dx` replaces the bias vector.",
+        "Because `dx` is required to compute the learning rate."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "In a multi-layer network, layer L's input is layer L-1's activation."
+      ]
+    }
+  ]
+}

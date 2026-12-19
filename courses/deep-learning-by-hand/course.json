@@ -93,6 +93,12 @@
           "title": "The Chain Rule by Hand",
           "theoryFile": "modules/04-backpropagation/01-the-chain-rule-by-hand.md",
           "exerciseFile": "modules/04-backpropagation/01-the-chain-rule-by-hand.ex.json"
+        },
+        {
+          "id": "02-backprop-through-one-neuron",
+          "title": "Backprop Through One Neuron",
+          "theoryFile": "modules/04-backpropagation/02-backprop-through-one-neuron.md",
+          "exerciseFile": "modules/04-backpropagation/02-backprop-through-one-neuron.ex.json"
         }
       ]
     }
