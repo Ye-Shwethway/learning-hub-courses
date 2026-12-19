@@ -153,6 +153,12 @@
           "title": "Looping Through Keys, Values & Sets",
           "theoryFile": "modules/06-dictionaries/02-looping-dictionaries.md",
           "exerciseFile": "modules/06-dictionaries/02-looping-dictionaries.ex.json"
+        },
+        {
+          "id": "03-nesting",
+          "title": "Nesting Lists & Dictionaries",
+          "theoryFile": "modules/06-dictionaries/03-nesting.md",
+          "exerciseFile": "modules/06-dictionaries/03-nesting.ex.json"
         }
       ]
     }

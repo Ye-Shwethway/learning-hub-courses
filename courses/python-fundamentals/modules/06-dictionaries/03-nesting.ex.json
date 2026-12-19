@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-nesting",
+  "exercises": [
+    {
+      "id": "py-dic-7",
+      "title": "Total Points Across a Fleet of Aliens",
+      "type": "code_runner",
+      "instructions": "Write `total_points_by_color(aliens, color)` that takes a list of dicts `[{'color': ..., 'points': ...}, ...]` and returns the sum of `'points'` for all aliens matching `color`.",
+      "starterCode": "def total_points_by_color(aliens, color):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nfleet = [\n    {'color': 'green', 'points': 5},\n    {'color': 'yellow', 'points': 10},\n    {'color': 'green', 'points': 5},\n]\ncheck(solution.total_points_by_color(fleet, 'green') == 10, 'sum green')\ncheck(solution.total_points_by_color(fleet, 'red') == 0, 'none red')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sum `a['points']` for each `a` in `aliens` where `a['color'] == color`."
+      ]
+    },
+    {
+      "id": "py-dic-8",
+      "title": "Flatten User Cities From Nested Dict",
+      "type": "code_runner",
+      "instructions": "Write `format_users(users)` that takes `{username: {'first': ..., 'last': ..., 'city': ...}}` and returns a dict `{username: '<First Last> (<City>)'}` with title-cased names and city.",
+      "starterCode": "def format_users(users):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nusers = {\n    'aeinstein': {'first': 'albert', 'last': 'einstein', 'city': 'princeton'},\n    'mcurie': {'first': 'marie', 'last': 'curie', 'city': 'paris'},\n}\nout = solution.format_users(users)\ncheck(out['aeinstein'] == 'Albert Einstein (Princeton)', 'einstein')\ncheck(out['mcurie'] == 'Marie Curie (Paris)', 'curie')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop `for uname, info in users.items():` and format `f\"{info['first'].title()} {info['last'].title()} ({info['city'].title()})\"`."
+      ]
+    },
+    {
+      "id": "py-dic-9",
+      "title": "Choosing Nested Structures",
+      "type": "quiz",
+      "instructions": "Pick the best data structure for storing multiple favorite programming languages per user.",
+      "question": "Which structure best models a poll where each user can list several favorite languages?",
+      "options": [
+        "A dictionary mapping each username to a list of languages.",
+        "A single flat list of usernames and languages mixed together.",
+        "A tuple of integers.",
+        "A string separated by spaces."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Keys identify each user; a list holds that user's multiple answers."
+      ]
+    }
+  ]
+}
