@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-associated-functions-and-builders",
+  "exercises": [
+    {
+      "id": "rs-05-03-q1",
+      "type": "quiz",
+      "title": "Calling associated functions vs methods",
+      "instructions": "Choose the valid way to call an associated constructor `fn new(n: u32) -> Self` on `struct Counter`.",
+      "question": "How do you invoke the associated function `fn new(n: u32) -> Self` defined inside `impl Counter`?",
+      "options": [
+        "`Counter.new(0)`",
+        "`Counter::new(0)`",
+        "`new Counter(0)`",
+        "`self::new(0)` from `main`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Associated functions are namespaced under the type with `::`."
+      ]
+    },
+    {
+      "id": "rs-05-03-e1",
+      "type": "code_runner",
+      "title": "Implement a Square associated constructor",
+      "instructions": "Given `struct Box2D { w: u32, h: u32 }`, implement `impl Box2D` with `fn square(size: u32) -> Self` and `fn area(&self) -> u32`.",
+      "starterCode": "struct Box2D {\n    w: u32,\n    h: u32,\n}\n\nimpl Box2D {\n    fn square(size: u32) -> Self {\n        Self { w: 0, h: 0 }\n    }\n\n    fn area(&self) -> u32 {\n        0\n    }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let s = Box2D::square(6);\n    if s.w != 6 || s.h != 6 || s.area() != 36 { panic!(\"square failed\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Return `Self { w: size, h: size }` in `square` and `self.w * self.h` in `area`."
+      ]
+    },
+    {
+      "id": "rs-05-03-e2",
+      "type": "code_runner",
+      "title": "Build a Timer with chained setters",
+      "instructions": "Given `struct Timer { seconds: u32, repeat: bool }`, implement `Timer::new(seconds: u32) -> Self` (default `repeat: false`) and `fn repeating(mut self) -> Self` (sets `repeat = true` and returns `self`).",
+      "starterCode": "struct Timer {\n    seconds: u32,\n    repeat: bool,\n}\n\nimpl Timer {\n    fn new(seconds: u32) -> Self {\n        Self { seconds: 0, repeat: false }\n    }\n\n    fn repeating(mut self) -> Self {\n        self\n    }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let t1 = Timer::new(30);\n    if t1.seconds != 30 || t1.repeat { panic!(\"t1\"); }\n    let t2 = Timer::new(15).repeating();\n    if t2.seconds != 15 || !t2.repeat { panic!(\"t2\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "In `repeating`, set `self.repeat = true;` and return `self`."
+      ]
+    }
+  ]
+}

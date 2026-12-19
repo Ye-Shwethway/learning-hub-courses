@@ -125,6 +125,12 @@
           "title": "impl Blocks and Methods",
           "theoryFile": "modules/05-structs-and-methods/02-impl-blocks-and-methods.md",
           "exerciseFile": "modules/05-structs-and-methods/02-impl-blocks-and-methods.ex.json"
+        },
+        {
+          "id": "03-associated-functions-and-builders",
+          "title": "Associated Functions and Builders",
+          "theoryFile": "modules/05-structs-and-methods/03-associated-functions-and-builders.md",
+          "exerciseFile": "modules/05-structs-and-methods/03-associated-functions-and-builders.ex.json"
         }
       ]
     }
