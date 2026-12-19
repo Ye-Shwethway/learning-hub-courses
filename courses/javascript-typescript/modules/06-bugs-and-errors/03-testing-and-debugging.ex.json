@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-testing-and-debugging",
+  "exercises": [
+    {
+      "id": "js-06-03-1",
+      "type": "quiz",
+      "title": "What Makes a Function Pure?",
+      "instructions": "Choose the best answer.",
+      "question": "Which property defines a **pure** function?",
+      "options": [
+        "It prints to `console.log` on every call.",
+        "It modifies at least one global variable.",
+        "For the same inputs it always returns the same output and produces no side effects.",
+        "It contains no `if` statements."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Deterministic output + zero side effects = pure function."
+      ]
+    },
+    {
+      "id": "js-06-03-2",
+      "type": "code_runner",
+      "title": "Edge-Safe Average",
+      "instructions": "Export `safeAverage(nums)` returning the arithmetic mean of `nums`, or `0` if `nums.length === 0`.",
+      "starterCode": "function safeAverage(nums) {\n  return nums.reduce((a, b) => a + b, 0) / nums.length;\n}\n\nmodule.exports = { safeAverage };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.safeAverage([10, 20, 30]) === 20, \"avg 20\");\ncheck(mod.safeAverage([]) === 0, \"empty -> 0 (not NaN)\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Guard `if (nums.length === 0) return 0;` before dividing."
+      ]
+    },
+    {
+      "id": "js-06-03-3",
+      "type": "code_runner",
+      "title": "Range Clamp Helper",
+      "instructions": "Export `clamp(value, min, max)` returning `min` if `value < min`, `max` if `value > max`, else `value`.",
+      "starterCode": "function clamp(value, min, max) {\n  return value;\n}\n\nmodule.exports = { clamp };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.clamp(5, 0, 10) === 5, \"inside\");\ncheck(mod.clamp(-2, 0, 10) === 0, \"below min\");\ncheck(mod.clamp(15, 0, 10) === 10, \"above max\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `Math.min(Math.max(value, min), max);`."
+      ]
+    }
+  ]
+}

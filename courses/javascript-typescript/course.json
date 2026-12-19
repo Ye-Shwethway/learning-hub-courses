@@ -147,6 +147,12 @@
           "title": "Throwing and Catching Exceptions",
           "theoryFile": "modules/06-bugs-and-errors/02-exceptions-try-catch.md",
           "exerciseFile": "modules/06-bugs-and-errors/02-exceptions-try-catch.ex.json"
+        },
+        {
+          "id": "03-testing-and-debugging",
+          "title": "Testing Pure Functions and Edge Cases",
+          "theoryFile": "modules/06-bugs-and-errors/03-testing-and-debugging.md",
+          "exerciseFile": "modules/06-bugs-and-errors/03-testing-and-debugging.ex.json"
         }
       ]
     }
