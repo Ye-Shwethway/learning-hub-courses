@@ -69,6 +69,12 @@
           "title": "Creating & Indexing Lists",
           "theoryFile": "modules/03-introducing-lists/01-list-basics.md",
           "exerciseFile": "modules/03-introducing-lists/01-list-basics.ex.json"
+        },
+        {
+          "id": "02-changing-lists",
+          "title": "Modifying, Adding & Removing Elements",
+          "theoryFile": "modules/03-introducing-lists/02-changing-lists.md",
+          "exerciseFile": "modules/03-introducing-lists/02-changing-lists.ex.json"
         }
       ]
     }

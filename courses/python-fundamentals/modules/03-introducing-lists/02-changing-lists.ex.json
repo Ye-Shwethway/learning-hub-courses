@@ -1,0 +1,51 @@
+{
+  "lessonId": "02-changing-lists",
+  "exercises": [
+    {
+      "id": "py-lst-4",
+      "title": "Update a Guest List",
+      "type": "code_runner",
+      "instructions": "Write `update_guests(guests, vip, cancelled)` that works on a copy of `guests`: removes `cancelled` (if present), inserts `vip` at index `0`, and returns the updated list.",
+      "starterCode": "def update_guests(guests, vip, cancelled):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\norig = ['Bob', 'Cara', 'Dan']\nout = solution.update_guests(orig, 'Ada', 'Cara')\ncheck(out == ['Ada', 'Bob', 'Dan'], 'updated list')\ncheck(orig == ['Bob', 'Cara', 'Dan'], 'original unchanged')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Start with `result = list(guests)` so you don't mutate `guests`.",
+        "Check `if cancelled in result: result.remove(cancelled)` and `result.insert(0, vip)`."
+      ]
+    },
+    {
+      "id": "py-lst-5",
+      "title": "Pop the Latest Task",
+      "type": "code_runner",
+      "instructions": "Write `pop_latest(tasks)` that removes and returns the last item from `tasks` using `.pop()`, or returns `None` if `tasks` is empty.",
+      "starterCode": "def pop_latest(tasks):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nq = ['a', 'b', 'c']\ncheck(solution.pop_latest(q) == 'c' and q == ['a', 'b'], 'pops last')\ncheck(solution.pop_latest([]) is None, 'empty returns None')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Guard with `if not tasks: return None`, then `return tasks.pop()`."
+      ]
+    },
+    {
+      "id": "py-lst-6",
+      "title": "Difference Between del and pop()",
+      "type": "quiz",
+      "instructions": "Choose the accurate difference between `del items[0]` and `items.pop(0)`.",
+      "question": "When should you prefer `items.pop(0)` over `del items[0]`?",
+      "options": [
+        "When you want to remove the item and keep using its value.",
+        "When you want to sort the list at the same time.",
+        "When the list contains numbers instead of strings.",
+        "When you want to delete every element in the list."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`pop()` returns the removed element; `del` discards it."
+      ]
+    }
+  ]
+}
