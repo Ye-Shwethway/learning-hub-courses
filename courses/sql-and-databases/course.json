@@ -263,6 +263,12 @@
           "title": "Why Indexes Matter",
           "theoryFile": "modules/11-indexes/01-why-indexes.md",
           "exerciseFile": "modules/11-indexes/01-why-indexes.ex.json"
+        },
+        {
+          "id": "02-create-index-and-query-plans",
+          "title": "CREATE INDEX and Query Plans",
+          "theoryFile": "modules/11-indexes/02-create-index-and-query-plans.md",
+          "exerciseFile": "modules/11-indexes/02-create-index-and-query-plans.ex.json"
         }
       ]
     }

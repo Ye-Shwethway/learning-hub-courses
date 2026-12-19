@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-create-index-and-query-plans",
+  "exercises": [
+    {
+      "id": "sql-11-02-1",
+      "title": "Index sales(sold_on) and Verify the Query Plan",
+      "type": "code_runner",
+      "instructions": "Write `CREATE INDEX idx_sales_sold_on ON sales(sold_on);`. The harness runs `EXPLAIN QUERY PLAN SELECT * FROM sales WHERE sold_on = '2026-01-10';` and verifies the plan shows `SEARCH` using `idx_sales_sold_on`.",
+      "starterCode": "-- Create index idx_sales_sold_on on sales(sold_on)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n.read solution.sql\n.mode list\n.output plan.txt\nEXPLAIN QUERY PLAN SELECT * FROM sales WHERE sold_on = '2026-01-10';\n.output stdout\nCREATE TEMP TABLE _plan (detail TEXT);\n.import plan.txt _plan\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'query plan did not SEARCH using idx_sales_sold_on'\nWHERE NOT EXISTS (SELECT 1 FROM _plan WHERE detail LIKE '%SEARCH%' AND detail LIKE '%idx_sales_sold_on%');\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Write `CREATE INDEX idx_sales_sold_on ON sales(sold_on);`."
+      ]
+    },
+    {
+      "id": "sql-11-02-2",
+      "title": "Index items(department_id) and Verify the Query Plan",
+      "type": "code_runner",
+      "instructions": "Write `CREATE INDEX idx_items_dept ON items(department_id);`. The harness runs `EXPLAIN QUERY PLAN SELECT name FROM items WHERE department_id = 2;` and verifies the plan shows `SEARCH` using `idx_items_dept`.",
+      "starterCode": "-- Create index idx_items_dept on items(department_id)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n.read solution.sql\n.mode list\n.output plan.txt\nEXPLAIN QUERY PLAN SELECT name FROM items WHERE department_id = 2;\n.output stdout\nCREATE TEMP TABLE _plan (detail TEXT);\n.import plan.txt _plan\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'query plan did not SEARCH using idx_items_dept'\nWHERE NOT EXISTS (SELECT 1 FROM _plan WHERE detail LIKE '%SEARCH%' AND detail LIKE '%idx_items_dept%');\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Write `CREATE INDEX idx_items_dept ON items(department_id);`."
+      ]
+    },
+    {
+      "id": "sql-11-02-3",
+      "title": "Inspecting How SQLite Runs a Query",
+      "type": "fill_blank",
+      "instructions": "Fill in the three-word SQLite command that prints whether a query uses `SCAN` or `SEARCH USING INDEX`.",
+      "promptText": "Prefix a `SELECT` with `____` to inspect SQLite's execution strategy.",
+      "expectedAnswer": "EXPLAIN QUERY PLAN",
+      "hints": [
+        "Three words: `EXPLAIN ____ ____`."
+      ]
+    }
+  ]
+}
