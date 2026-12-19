@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-loops-and-iteration",
+  "exercises": [
+    {
+      "id": "rs-02-02-q1",
+      "type": "quiz",
+      "title": "Returning a value from a loop",
+      "instructions": "Choose the loop construct that can directly evaluate to a non-`()` value using `break value;`.",
+      "question": "Which Rust loop construct can return a value directly via `break value;`?",
+      "options": [
+        "`for` loops over inclusive ranges",
+        "`while` loops with a boolean condition",
+        "All three (`loop`, `while`, and `for`)",
+        "`loop` only"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Think about which loop cannot exit naturally without hitting a `break`."
+      ]
+    },
+    {
+      "id": "rs-02-02-e1",
+      "type": "code_runner",
+      "title": "Sum of multiples of 3 up to n",
+      "instructions": "Implement `fn sum_multiples_of_3(n: u32) -> u32` that returns the sum of all integers from `1` through `n` (inclusive) divisible by `3`.",
+      "starterCode": "fn sum_multiples_of_3(n: u32) -> u32 {\n    // Sum all i in 1..=n where i % 3 == 0\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if sum_multiples_of_3(0) != 0 { panic!(\"0\"); }\n    if sum_multiples_of_3(9) != 18 { panic!(\"9 should give 3+6+9=18\"); }\n    if sum_multiples_of_3(10) != 18 { panic!(\"10 should give 18\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `for i in 1..=n` and check `if i % 3 == 0 { total += i; }`."
+      ]
+    },
+    {
+      "id": "rs-02-02-e2",
+      "type": "code_runner",
+      "title": "First power of two >= target",
+      "instructions": "Implement `fn next_power_of_two_from(target: u32) -> u32` using `loop` and `break` to return the smallest power of 2 (`1, 2, 4, 8, ...`) that is `>= target`.",
+      "starterCode": "fn next_power_of_two_from(target: u32) -> u32 {\n    // Start at 1 and double until >= target\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if next_power_of_two_from(1) != 1 { panic!(\"1\"); }\n    if next_power_of_two_from(5) != 8 { panic!(\"5\"); }\n    if next_power_of_two_from(16) != 16 { panic!(\"16\"); }\n    if next_power_of_two_from(17) != 32 { panic!(\"17\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`let mut p = 1; loop { if p >= target { break p; } p *= 2; }`"
+      ]
+    }
+  ]
+}

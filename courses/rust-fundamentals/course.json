@@ -47,6 +47,12 @@
           "title": "if and match as Expressions",
           "theoryFile": "modules/02-flow-and-functions/01-if-and-match-as-expressions.md",
           "exerciseFile": "modules/02-flow-and-functions/01-if-and-match-as-expressions.ex.json"
+        },
+        {
+          "id": "02-loops-and-iteration",
+          "title": "Loops and Iteration",
+          "theoryFile": "modules/02-flow-and-functions/02-loops-and-iteration.md",
+          "exerciseFile": "modules/02-flow-and-functions/02-loops-and-iteration.ex.json"
         }
       ]
     }
