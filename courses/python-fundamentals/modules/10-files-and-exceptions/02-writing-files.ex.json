@@ -2,6 +2,23 @@
   "lessonId": "02-writing-files",
   "exercises": [
     {
+      "id": "py-fil-6",
+      "title": "Behavior of Path.write_text()",
+      "type": "quiz",
+      "instructions": "Pick what happens if `Path('notes.txt').write_text('new')` is called when `notes.txt` already exists.",
+      "question": "What does `Path('notes.txt').write_text('new')` do if `notes.txt` already contains `'old'`?",
+      "options": [
+        "It overwrites the file so it contains only `'new'`.",
+        "It appends `'new'` after `'old'`.",
+        "It raises `FileExistsError`.",
+        "It creates `notes_2.txt` automatically."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`write_text()` always replaces existing file contents."
+      ]
+    },
+    {
       "id": "py-fil-4",
       "title": "Write a Guest Book File",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Open with mode `'a'` (append) and call `f.write(entry + '\\n')`."
-      ]
-    },
-    {
-      "id": "py-fil-6",
-      "title": "Behavior of Path.write_text()",
-      "type": "quiz",
-      "instructions": "Pick what happens if `Path('notes.txt').write_text('new')` is called when `notes.txt` already exists.",
-      "question": "What does `Path('notes.txt').write_text('new')` do if `notes.txt` already contains `'old'`?",
-      "options": [
-        "It appends `'new'` after `'old'`.",
-        "It overwrites the file so it contains only `'new'`.",
-        "It raises `FileExistsError`.",
-        "It creates `notes_2.txt` automatically."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "`write_text()` always replaces existing file contents."
       ]
     }
   ]

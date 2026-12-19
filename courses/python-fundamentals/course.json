@@ -276,7 +276,7 @@
         },
         {
           "id": "02-writing-files",
-          "title": "Writing Multi-Line Files",
+          "title": "Writing Multi-Line & Appending to Files",
           "theoryFile": "modules/10-files-and-exceptions/02-writing-files.md",
           "exerciseFile": "modules/10-files-and-exceptions/02-writing-files.ex.json"
         },
