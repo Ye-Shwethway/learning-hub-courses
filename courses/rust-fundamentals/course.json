@@ -71,6 +71,12 @@
           "title": "What Ownership Is and Move Semantics",
           "theoryFile": "modules/03-ownership-i/01-what-ownership-is-and-move-semantics.md",
           "exerciseFile": "modules/03-ownership-i/01-what-ownership-is-and-move-semantics.ex.json"
+        },
+        {
+          "id": "02-references-and-borrowing",
+          "title": "References and Borrowing",
+          "theoryFile": "modules/03-ownership-i/02-references-and-borrowing.md",
+          "exerciseFile": "modules/03-ownership-i/02-references-and-borrowing.ex.json"
         }
       ]
     }

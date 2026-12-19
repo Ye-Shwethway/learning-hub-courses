@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-references-and-borrowing",
+  "exercises": [
+    {
+      "id": "rs-03-02-q1",
+      "type": "quiz",
+      "title": "What happens when a reference leaves scope?",
+      "instructions": "Select the statement that accurately describes borrowing.",
+      "question": "When a function parameter `s: &String` goes out of scope at the end of the function, what happens to the `String` data on the heap?",
+      "options": [
+        "Nothing is freed; the caller still owns the `String` and can keep using it.",
+        "The heap buffer is freed immediately and the caller's variable is invalidated.",
+        "A deep copy is automatically created for the caller.",
+        "The `String` becomes mutable in the caller."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Borrowing does not transfer ownership."
+      ]
+    },
+    {
+      "id": "rs-03-02-e1",
+      "type": "code_runner",
+      "title": "Check if a borrowed String is empty",
+      "instructions": "Implement `fn is_blank(s: &String) -> bool` that returns `true` if `s.trim().is_empty()` without taking ownership.",
+      "starterCode": "fn is_blank(s: &String) -> bool {\n    // Return true if s contains only whitespace or is empty\n    false\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let a = String::from(\"   \");\n    let b = String::from(\"rust\");\n    if !is_blank(&a) { panic!(\"spaces should be blank\"); }\n    if is_blank(&b) { panic!(\"rust should not be blank\"); }\n    if b != \"rust\" { panic!(\"caller must still own b\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Call `s.trim().is_empty()` directly on the borrowed `s`."
+      ]
+    },
+    {
+      "id": "rs-03-02-e2",
+      "type": "code_runner",
+      "title": "Sum lengths of two borrowed Strings",
+      "instructions": "Implement `fn combined_len(a: &String, b: &String) -> usize` returning `a.len() + b.len()`.",
+      "starterCode": "fn combined_len(a: &String, b: &String) -> usize {\n    // Return total byte length of a and b\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let x = String::from(\"hello\");\n    let y = String::from(\"world!\");\n    if combined_len(&x, &y) != 11 { panic!(\"expected 11\"); }\n    if x.len() != 5 || y.len() != 6 { panic!(\"ownership lost\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Return `a.len() + b.len()`."
+      ]
+    }
+  ]
+}
