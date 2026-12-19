@@ -2,6 +2,17 @@
   "lessonId": "02-train-the-network",
   "exercises": [
     {
+      "id": "dl-09-02-3",
+      "title": "Name of Squared-Weight Regularisation",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-character name of the weight regularisation that adds `0.5 * lambda * sum(w^2)` to the loss.",
+      "promptText": "Weight decay corresponds to ____ regularisation on the weights.",
+      "expectedAnswer": "L2",
+      "hints": [
+        "A letter followed by a digit (2 characters)."
+      ]
+    },
+    {
       "id": "dl-09-02-1",
       "title": "Train the Capstone Softmax MLP With Weight Decay",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Because softmax is monotonic, `argmax(logits)` gives the exact same class index as `argmax(softmax(logits))`."
-      ]
-    },
-    {
-      "id": "dl-09-02-3",
-      "title": "Name of Squared-Weight Regularisation",
-      "type": "fill_blank",
-      "instructions": "Fill in the two-character name of the weight regularisation that adds `0.5 * lambda * sum(w^2)` to the loss.",
-      "promptText": "Weight decay corresponds to ____ regularisation on the weights.",
-      "expectedAnswer": "L2",
-      "hints": [
-        "A letter followed by a digit (2 characters)."
       ]
     }
   ]
