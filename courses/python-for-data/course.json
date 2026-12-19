@@ -45,6 +45,12 @@
           "title": "Vectorised Arithmetic & Universal Functions",
           "theoryFile": "modules/02-numpy-computation/01-vectorised-operations.md",
           "exerciseFile": "modules/02-numpy-computation/01-vectorised-operations.ex.json"
+        },
+        {
+          "id": "02-boolean-masks",
+          "title": "Boolean Masks, Filtering & np.where",
+          "theoryFile": "modules/02-numpy-computation/02-boolean-masks.md",
+          "exerciseFile": "modules/02-numpy-computation/02-boolean-masks.ex.json"
         }
       ]
     }

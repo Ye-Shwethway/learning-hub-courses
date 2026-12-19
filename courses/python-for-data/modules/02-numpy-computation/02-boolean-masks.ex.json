@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-boolean-masks",
+  "exercises": [
+    {
+      "id": "pfd-msk-1",
+      "title": "Filter Readings Within Safe Band",
+      "type": "code_runner",
+      "instructions": "Write `in_band(values, low, high)` returning a 1D NumPy array containing only elements `v` where `low <= v <= high`.",
+      "starterCode": "import numpy as np\n\ndef in_band(values, low, high):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\narr = np.array([5, 12, 18, 25, 30])\ncheck(solution.in_band(arr, 10, 25).tolist() == [12, 18, 25], 'inclusive band')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `mask = (values >= low) & (values <= high)` and return `values[mask]`."
+      ]
+    },
+    {
+      "id": "pfd-msk-2",
+      "title": "Label Pass or Retry with np.where",
+      "type": "code_runner",
+      "instructions": "Write `grade_labels(scores, cutoff=60)` using `np.where` to return a Python list of `'pass'` (when `score >= cutoff`) and `'retry'` otherwise.",
+      "starterCode": "import numpy as np\n\ndef grade_labels(scores, cutoff=60):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.grade_labels(np.array([40, 60, 85, 59]))\ncheck(out == ['retry', 'pass', 'pass', 'retry'], 'np.where labels')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `np.where(scores >= cutoff, 'pass', 'retry').tolist()`."
+      ]
+    },
+    {
+      "id": "pfd-msk-3",
+      "title": "Combining NumPy Boolean Masks",
+      "type": "quiz",
+      "instructions": "Choose the correct way to combine two NumPy boolean arrays element-wise.",
+      "question": "Why does `(a > 0) and (a < 10)` fail on a NumPy array `a`, and what should you write instead?",
+      "options": [
+        "`and` expects a single truth value; use `(a > 0) & (a < 10)` for element-wise AND.",
+        "`and` only works on floats; convert `a` to `int` first.",
+        "Use `a > 0 && a < 10`.",
+        "NumPy arrays cannot be compared twice."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Use bitwise `&` / `|` with parentheses around each condition."
+      ]
+    }
+  ]
+}
