@@ -2,6 +2,23 @@
   "lessonId": "01-the-model-and-its-cost",
   "exercises": [
     {
+      "id": "ml-03-2",
+      "title": "Why MSE Squares the Residuals",
+      "type": "quiz",
+      "instructions": "Select why MSE squares `(\\hat{y} - y)` instead of averaging raw `(\\hat{y} - y)`.",
+      "question": "Why does MSE square each prediction error `(\\hat{y}_i - y_i)`?",
+      "options": [
+        "Because Python cannot compute negative numbers.",
+        "To force all predictions to be integers.",
+        "So positive and negative errors do not cancel out, and larger errors are penalized more heavily.",
+        "So the cost is always between 0 and 1."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Squaring makes every error non-negative and smooth to differentiate."
+      ]
+    },
+    {
       "id": "ml-03-1",
       "title": "Dot-Product Prediction & MSE Cost",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "In `mse_cost`, average `(predict_row(row, weights, bias) - target) ** 2` over `zip(X, y)`."
-      ]
-    },
-    {
-      "id": "ml-03-2",
-      "title": "Why MSE Squares the Residuals",
-      "type": "quiz",
-      "instructions": "Select why MSE squares `(\\hat{y} - y)` instead of averaging raw `(\\hat{y} - y)`.",
-      "question": "Why does MSE square each prediction error `(\\hat{y}_i - y_i)`?",
-      "options": [
-        "So positive and negative errors do not cancel out, and larger errors are penalized more heavily.",
-        "Because Python cannot compute negative numbers.",
-        "To force all predictions to be integers.",
-        "So the cost is always between 0 and 1."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Squaring makes every error non-negative and smooth to differentiate."
       ]
     },
     {
