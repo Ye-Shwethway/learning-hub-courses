@@ -2,6 +2,17 @@
   "lessonId": "02-filtering-rows",
   "exercises": [
     {
+      "id": "pfd-flt-3",
+      "title": "Membership Filter Method",
+      "type": "fill_blank",
+      "instructions": "Fill in the pandas `Series` method that tests whether each value is in a list of allowed values.",
+      "promptText": "mask = df['category'].____(['Books', 'Music'])",
+      "expectedAnswer": "isin",
+      "hints": [
+        "Four letters: `is` + `in`."
+      ]
+    },
+    {
       "id": "pfd-flt-1",
       "title": "Filter by Allowed Departments & Fee Range",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "`int(((df['urgent']) | (df['wait_mins'] >= 45)).sum())`."
-      ]
-    },
-    {
-      "id": "pfd-flt-3",
-      "title": "Membership Filter Method",
-      "type": "fill_blank",
-      "instructions": "Fill in the pandas `Series` method that tests whether each value is in a list of allowed values.",
-      "promptText": "mask = df['category'].____(['Books', 'Music'])",
-      "expectedAnswer": "isin",
-      "hints": [
-        "Four letters: `is` + `in`."
       ]
     }
   ]
