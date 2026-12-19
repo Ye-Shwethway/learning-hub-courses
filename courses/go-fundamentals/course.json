@@ -180,6 +180,18 @@
           "exerciseFile": "modules/07-errors-in-depth/03-panic-and-recover-and-when-not-to.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-concurrency-i",
+      "title": "Concurrency I",
+      "lessons": [
+        {
+          "id": "01-goroutines",
+          "title": "Goroutines",
+          "theoryFile": "modules/08-concurrency-i/01-goroutines.md",
+          "exerciseFile": "modules/08-concurrency-i/01-goroutines.ex.json"
+        }
+      ]
     }
   ]
 }

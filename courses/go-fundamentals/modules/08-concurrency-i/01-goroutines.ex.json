@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-goroutines",
+  "exercises": [
+    {
+      "id": "go-08-01-q1",
+      "type": "quiz",
+      "title": "Where to call wg.Add(1)",
+      "instructions": "Select the race-free placement for `wg.Add(1)`.",
+      "question": "Why should `wg.Add(1)` be called *before* the `go func() { ... }()` statement rather than inside the goroutine?",
+      "options": [
+        "`wg.Wait()` could run before the new goroutine even starts and return early with unfinished work.",
+        "`sync.WaitGroup` panics if `Add` is called inside any goroutine.",
+        "`go` statements refuse to compile without `wg.Add(1)` on the line above.",
+        "Calling `Add` inside the goroutine causes a deadlock every time."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "The scheduler might reach `wg.Wait()` before the newly spawned goroutine executes its first line."
+      ]
+    },
+    {
+      "id": "go-08-01-e1",
+      "type": "code_runner",
+      "title": "Compute cubes concurrently with sync.WaitGroup",
+      "instructions": "Implement `func parallelCubes(nums []int) []int` that preallocates `out := make([]int, len(nums))`, spawns one goroutine per index with `sync.WaitGroup` to compute `n * n * n` into `out[idx]`, waits for all goroutines, and returns `out`.",
+      "starterCode": "package main\n\nimport \"sync\"\n\nfunc parallelCubes(nums []int) []int {\n\tvar wg sync.WaitGroup\n\t_ = &wg\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tgot := parallelCubes([]int{1, 2, 3, 4})\n\tif len(got) != 4 || got[0] != 1 || got[1] != 8 || got[2] != 27 || got[3] != 64 { panic(\"cubes\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Call `wg.Add(1)` before `go func(i, v int) { defer wg.Done(); out[i] = v * v * v }(i, v)` and `wg.Wait()` before returning."
+      ]
+    },
+    {
+      "id": "go-08-01-e2",
+      "type": "code_runner",
+      "title": "Run N tasks and wait for all to finish",
+      "instructions": "Implement `func runAll(tasks []func() int) []int` that runs each function in `tasks` in its own goroutine, stores `tasks[i]()` into `out[i]`, waits with `sync.WaitGroup`, and returns `out`.",
+      "starterCode": "package main\n\nimport \"sync\"\n\nfunc runAll(tasks []func() int) []int {\n\tvar wg sync.WaitGroup\n\t_ = &wg\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\ttasks := []func() int{\n\t\tfunc() int { return 10 },\n\t\tfunc() int { return 20 },\n\t\tfunc() int { return 30 },\n\t}\n\tgot := runAll(tasks)\n\tif len(got) != 3 || got[0] != 10 || got[1] != 20 || got[2] != 30 { panic(\"runAll\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Preallocate `out := make([]int, len(tasks))` and launch a goroutine for each `(i, fn)`."
+      ]
+    }
+  ]
+}
