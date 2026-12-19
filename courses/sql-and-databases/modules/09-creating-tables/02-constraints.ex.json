@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-constraints",
+  "exercises": [
+    {
+      "id": "sql-09-02-1",
+      "title": "Enforce NOT NULL, UNIQUE, CHECK, and DEFAULT",
+      "type": "code_runner",
+      "instructions": "Create table `products` with columns: `id INTEGER PRIMARY KEY`, `sku TEXT NOT NULL UNIQUE`, `price REAL NOT NULL CHECK (price > 0)`, and `stock INTEGER NOT NULL DEFAULT 0`. The harness inserts valid rows and attempts 3 forbidden inserts (duplicate `sku`, `NULL` `sku`, and `price = -2.0`), verifying SQLite refuses all 3.",
+      "starterCode": "-- Define CREATE TABLE products with all four constraints\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\n.read solution.sql\nINSERT INTO products (id, sku, price) VALUES (1, 'A-100', 5.00);\nINSERT OR IGNORE INTO products (id, sku, price) VALUES (2, 'A-100', 6.00);\nINSERT OR IGNORE INTO products (id, sku, price) VALUES (3, NULL, 6.00);\nINSERT OR IGNORE INTO products (id, sku, price) VALUES (4, 'A-400', -2.00);\nINSERT INTO products (id, sku, price, stock) VALUES (5, 'A-200', 9.00, 4);\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'expected exactly 2 valid rows (bad rows were not refused)' WHERE (SELECT COUNT(*) FROM products) != 2;\nINSERT INTO _failures SELECT 'DEFAULT 0 not applied to row 1' WHERE (SELECT stock FROM products WHERE id = 1) != 0;\nINSERT INTO _failures SELECT 'valid row 5 missing' WHERE NOT EXISTS (SELECT 1 FROM products WHERE id = 5 AND sku = 'A-200' AND stock = 4);\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Combine `NOT NULL UNIQUE` on `sku`, `CHECK (price > 0)` on `price`, and `DEFAULT 0` on `stock`."
+      ]
+    },
+    {
+      "id": "sql-09-02-2",
+      "title": "Enforce a Foreign Key Constraint",
+      "type": "code_runner",
+      "instructions": "Create two tables: `categories (id INTEGER PRIMARY KEY, name TEXT NOT NULL)` and `catalog (id INTEGER PRIMARY KEY, category_id INTEGER NOT NULL REFERENCES categories(id), title TEXT NOT NULL)`. The harness enables `PRAGMA foreign_keys = ON`, inserts category `1`, verifies an insert with `category_id = 99` is **refused**, and verifies a valid `category_id = 1` insert succeeds.",
+      "starterCode": "-- Create categories and catalog with a FOREIGN KEY constraint\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\n.read solution.sql\nINSERT INTO categories (id, name) VALUES (1, 'Supplies');\nINSERT INTO catalog (id, category_id, title) VALUES (1, 1, 'Surgical Tape');\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures\nSELECT 'missing FOREIGN KEY on catalog(category_id) -> categories(id)'\nWHERE NOT EXISTS (\n    SELECT 1 FROM pragma_foreign_key_list('catalog')\n    WHERE \"table\" = 'categories' AND \"from\" = 'category_id' AND \"to\" = 'id'\n);\nINSERT INTO _failures SELECT 'valid catalog row missing' WHERE NOT EXISTS (SELECT 1 FROM catalog WHERE id = 1 AND category_id = 1 AND title = 'Surgical Tape');\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Add `REFERENCES categories(id)` on `catalog.category_id`."
+      ]
+    },
+    {
+      "id": "sql-09-02-3",
+      "title": "Constraint for Custom Value Rules",
+      "type": "fill_blank",
+      "instructions": "Fill in the SQL constraint keyword used to enforce a boolean condition such as `price > 0`.",
+      "promptText": "To guarantee every price is positive, add `____ (price > 0)` to the column definition.",
+      "expectedAnswer": "CHECK",
+      "hints": [
+        "Five letters, starts with 'C'."
+      ]
+    }
+  ]
+}

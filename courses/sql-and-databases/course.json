@@ -221,6 +221,12 @@
           "title": "CREATE TABLE and SQLite Types",
           "theoryFile": "modules/09-creating-tables/01-create-table-and-types.md",
           "exerciseFile": "modules/09-creating-tables/01-create-table-and-types.ex.json"
+        },
+        {
+          "id": "02-constraints",
+          "title": "Constraints",
+          "theoryFile": "modules/09-creating-tables/02-constraints.md",
+          "exerciseFile": "modules/09-creating-tables/02-constraints.ex.json"
         }
       ]
     }
