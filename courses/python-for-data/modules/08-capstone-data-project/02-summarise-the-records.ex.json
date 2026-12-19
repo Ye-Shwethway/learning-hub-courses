@@ -2,6 +2,17 @@
   "lessonId": "02-summarise-the-records",
   "exercises": [
     {
+      "id": "pfd-cap-6",
+      "title": "Keeping Group Keys as Regular Columns",
+      "type": "fill_blank",
+      "instructions": "Fill in the `groupby` keyword argument set to `False` so group keys remain regular columns instead of becoming the index.",
+      "promptText": "df.groupby('branch', ____=False).agg(total=('revenue', 'sum'))",
+      "expectedAnswer": "as_index",
+      "hints": [
+        "Two words joined by an underscore."
+      ]
+    },
+    {
       "id": "pfd-cap-4",
       "title": "Branch Revenue & Units Summary",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Divide `out['total_revenue']` by `out['total_revenue'].sum()`, multiply by `100`, and `.round(1)`."
-      ]
-    },
-    {
-      "id": "pfd-cap-6",
-      "title": "Keeping Group Keys as Regular Columns",
-      "type": "fill_blank",
-      "instructions": "Fill in the `groupby` keyword argument set to `False` so group keys remain regular columns instead of becoming the index.",
-      "promptText": "df.groupby('branch', ____=False).agg(total=('revenue', 'sum'))",
-      "expectedAnswer": "as_index",
-      "hints": [
-        "Two words joined by an underscore."
       ]
     }
   ]
