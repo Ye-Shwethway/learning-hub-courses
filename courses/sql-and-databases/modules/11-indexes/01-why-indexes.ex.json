@@ -25,12 +25,12 @@
       "instructions": "Pick the real downside of indexing every column in a write-heavy table.",
       "question": "What extra cost does every additional index add to a table?",
       "options": [
-        "Extra storage space and slower `INSERT` / `UPDATE` / `DELETE` writes because each index must be kept up to date.",
         "It makes `SELECT` queries return wrong rows.",
+        "Extra storage space and slower `INSERT` / `UPDATE` / `DELETE` writes because each index must be kept up to date.",
         "It disables `PRIMARY KEY` constraints.",
         "It prevents `LEFT JOIN` from working."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hints": [
         "Reads get faster, while writes pay the maintenance cost."
       ]
