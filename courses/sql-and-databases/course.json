@@ -179,6 +179,12 @@
           "title": "Subqueries in FROM",
           "theoryFile": "modules/07-subqueries/02-subqueries-in-from.md",
           "exerciseFile": "modules/07-subqueries/02-subqueries-in-from.ex.json"
+        },
+        {
+          "id": "03-exists",
+          "title": "EXISTS and NOT EXISTS",
+          "theoryFile": "modules/07-subqueries/03-exists.md",
+          "exerciseFile": "modules/07-subqueries/03-exists.ex.json"
         }
       ]
     }
