@@ -2,6 +2,17 @@
   "lessonId": "03-late-and-nullable-collections",
   "exercises": [
     {
+      "id": "late-fill-1",
+      "title": "Step 3: Null-Aware Index Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in the operator that safely reads index `0` from a nullable list `items`.",
+      "promptText": "int? first = items____[0];",
+      "expectedAnswer": "?",
+      "hints": [
+        "A single question mark placed right before [0]."
+      ]
+    },
+    {
       "id": "late-ex-1",
       "title": "Step 1: Sum Non-Null Elements",
       "type": "code_runner",
@@ -29,17 +40,6 @@
       "hints": [
         "if (items == null || items.isEmpty) return fallback;",
         "return items.first;"
-      ]
-    },
-    {
-      "id": "late-fill-1",
-      "title": "Step 3: Null-Aware Index Operator",
-      "type": "fill_blank",
-      "instructions": "Fill in the operator that safely reads index `0` from a nullable list `items`.",
-      "promptText": "int? first = items____[0];",
-      "expectedAnswer": "?",
-      "hints": [
-        "A single question mark placed right before [0]."
       ]
     }
   ]
