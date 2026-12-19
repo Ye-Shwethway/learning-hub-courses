@@ -2,6 +2,23 @@
   "lessonId": "02-changing-lists",
   "exercises": [
     {
+      "id": "py-lst-6",
+      "title": "Difference Between del and pop()",
+      "type": "quiz",
+      "instructions": "Choose the accurate difference between `del items[0]` and `items.pop(0)`.",
+      "question": "When should you prefer `items.pop(0)` over `del items[0]`?",
+      "options": [
+        "When you want to sort the list at the same time.",
+        "When the list contains numbers instead of strings.",
+        "When you want to delete every element in the list.",
+        "When you want to remove the item and keep using its value."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`pop()` returns the removed element; `del` discards it."
+      ]
+    },
+    {
       "id": "py-lst-4",
       "title": "Update a Guest List",
       "type": "code_runner",
@@ -28,23 +45,6 @@
       },
       "hints": [
         "Guard with `if not tasks: return None`, then `return tasks.pop()`."
-      ]
-    },
-    {
-      "id": "py-lst-6",
-      "title": "Difference Between del and pop()",
-      "type": "quiz",
-      "instructions": "Choose the accurate difference between `del items[0]` and `items.pop(0)`.",
-      "question": "When should you prefer `items.pop(0)` over `del items[0]`?",
-      "options": [
-        "When you want to remove the item and keep using its value.",
-        "When you want to sort the list at the same time.",
-        "When the list contains numbers instead of strings.",
-        "When you want to delete every element in the list."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "`pop()` returns the removed element; `del` discards it."
       ]
     }
   ]

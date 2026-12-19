@@ -78,7 +78,7 @@
         },
         {
           "id": "02-changing-lists",
-          "title": "Modifying, Adding & Removing Elements",
+          "title": "Changing, Adding & Removing Elements",
           "theoryFile": "modules/03-introducing-lists/02-changing-lists.md",
           "exerciseFile": "modules/03-introducing-lists/02-changing-lists.ex.json"
         },
