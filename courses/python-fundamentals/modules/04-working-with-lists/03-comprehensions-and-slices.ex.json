@@ -2,6 +2,17 @@
   "lessonId": "03-comprehensions-and-slices",
   "exercises": [
     {
+      "id": "py-slc-3",
+      "title": "Slice Syntax to Copy a List",
+      "type": "fill_blank",
+      "instructions": "Fill in the slice symbol inside the brackets that copies an entire list.",
+      "promptText": "cloned = original[____]",
+      "expectedAnswer": ":",
+      "hints": [
+        "Omitting both start and stop around a colon selects every element."
+      ]
+    },
+    {
       "id": "py-slc-1",
       "title": "Cubes with a List Comprehension",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Copy with `extended = items[:]` then `extended.append(extra)`."
-      ]
-    },
-    {
-      "id": "py-slc-3",
-      "title": "Slice Syntax to Copy a List",
-      "type": "fill_blank",
-      "instructions": "Fill in the slice symbol inside the brackets that copies an entire list.",
-      "promptText": "cloned = original[____]",
-      "expectedAnswer": ":",
-      "hints": [
-        "Omitting both start and stop around a colon selects every element."
       ]
     }
   ]
