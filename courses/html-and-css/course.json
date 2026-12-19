@@ -69,6 +69,12 @@
           "title": "Absolute and Relative Links",
           "theoryFile": "modules/03-links-and-navigation/01-absolute-and-relative-links.md",
           "exerciseFile": "modules/03-links-and-navigation/01-absolute-and-relative-links.ex.json"
+        },
+        {
+          "id": "02-linking-to-fragments-and-new-tabs",
+          "title": "In-Page Fragments and Opening New Tabs",
+          "theoryFile": "modules/03-links-and-navigation/02-linking-to-fragments-and-new-tabs.md",
+          "exerciseFile": "modules/03-links-and-navigation/02-linking-to-fragments-and-new-tabs.ex.json"
         }
       ]
     }
