@@ -2,6 +2,23 @@
   "lessonId": "02-range-and-numbers",
   "exercises": [
     {
+      "id": "py-rng-3",
+      "title": "Off-by-One Behavior of range()",
+      "type": "quiz",
+      "instructions": "Pick the exact list produced by `list(range(1, 5))`.",
+      "question": "What does `list(range(1, 5))` evaluate to?",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[1, 2, 3, 4, 5]",
+        "[0, 1, 2, 3, 4]",
+        "[2, 3, 4, 5]"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`range(start, stop)` stops one value before `stop`."
+      ]
+    },
+    {
       "id": "py-rng-1",
       "title": "Multiples of Three",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Return `(min(nums), max(nums), sum(nums))`."
-      ]
-    },
-    {
-      "id": "py-rng-3",
-      "title": "Off-by-One Behavior of range()",
-      "type": "quiz",
-      "instructions": "Pick the exact list produced by `list(range(1, 5))`.",
-      "question": "What does `list(range(1, 5))` evaluate to?",
-      "options": [
-        "[1, 2, 3, 4, 5]",
-        "[1, 2, 3, 4]",
-        "[0, 1, 2, 3, 4]",
-        "[2, 3, 4, 5]"
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "`range(start, stop)` stops one value before `stop`."
       ]
     }
   ]

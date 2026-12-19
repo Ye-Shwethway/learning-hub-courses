@@ -102,7 +102,7 @@
         },
         {
           "id": "02-range-and-numbers",
-          "title": "Numerical Lists, range() & Aggregates",
+          "title": "Ranges & Number Statistics",
           "theoryFile": "modules/04-working-with-lists/02-range-and-numbers.md",
           "exerciseFile": "modules/04-working-with-lists/02-range-and-numbers.ex.json"
         },
