@@ -225,6 +225,12 @@
           "title": "Arbitrary Arguments: *args and **kwargs",
           "theoryFile": "modules/08-functions/05-flexible-arguments-and-modules.md",
           "exerciseFile": "modules/08-functions/05-flexible-arguments-and-modules.ex.json"
+        },
+        {
+          "id": "06-modules-and-imports",
+          "title": "Storing Functions in Modules",
+          "theoryFile": "modules/08-functions/06-modules-and-imports.md",
+          "exerciseFile": "modules/08-functions/06-modules-and-imports.ex.json"
         }
       ]
     },

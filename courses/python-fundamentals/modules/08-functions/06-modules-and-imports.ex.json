@@ -1,0 +1,47 @@
+{
+  "lessonId": "06-modules-and-imports",
+  "exercises": [
+    {
+      "id": "py-fn-15",
+      "title": "Import Alias Keyword",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used to give an imported function or module a shorter alias.",
+      "promptText": "from math import sqrt ____ s",
+      "expectedAnswer": "as",
+      "hints": [
+        "Two letters."
+      ]
+    },
+    {
+      "id": "py-fn-16",
+      "title": "Hypotenuse Using math.sqrt",
+      "type": "code_runner",
+      "instructions": "Import `sqrt` from `math` (optionally with an alias) and write `hypotenuse(a, b)` returning `round(sqrt(a**2 + b**2), 2)`.",
+      "starterCode": "# Import sqrt from math and implement hypotenuse(a, b)\ndef hypotenuse(a, b):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.hypotenuse(3, 4) - 5.0) < 1e-6, '3-4-5 triangle')\ncheck(abs(solution.hypotenuse(5, 12) - 13.0) < 1e-6, '5-12-13 triangle')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Add `from math import sqrt` at the top, then return `round(sqrt(a**2 + b**2), 2)`."
+      ]
+    },
+    {
+      "id": "py-fn-17",
+      "title": "Why Avoid Wildcard Imports",
+      "type": "quiz",
+      "instructions": "Pick the main reason `from module import *` is discouraged in real code.",
+      "question": "Why should you avoid `from math import *` in Python programs?",
+      "options": [
+        "Python forbids `*` in import statements.",
+        "It makes `sqrt()` return an integer instead of a float.",
+        "It slows down `print()`.",
+        "It floods your namespace with uninvited names that can silently overwrite your own variables or functions."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Explicit imports make it obvious where every name came from."
+      ]
+    }
+  ]
+}
