@@ -1,0 +1,47 @@
+{
+  "lessonId": "04-tuples-and-style",
+  "exercises": [
+    {
+      "id": "py-tup-1",
+      "title": "Scale a Dimensions Tuple",
+      "type": "code_runner",
+      "instructions": "Write `scale_dimensions(dims, factor)` that takes a 2-tuple `(width, height)` and returns a new tuple `(width * factor, height * factor)`.",
+      "starterCode": "def scale_dimensions(dims, factor):\n    return (0, 0)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.scale_dimensions((200, 50), 2)\ncheck(isinstance(out, tuple) and out == (400, 100), 'returns scaled tuple')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Unpack `w, h = dims` and return `(w * factor, h * factor)`."
+      ]
+    },
+    {
+      "id": "py-tup-2",
+      "title": "Tuple Immutability",
+      "type": "quiz",
+      "instructions": "Choose what happens when you attempt to modify an element inside a tuple.",
+      "question": "What happens if you run `coords = (10, 20); coords[0] = 99`?",
+      "options": [
+        "`coords` becomes `(99, 20)`.",
+        "Python raises a `TypeError` because tuples are immutable.",
+        "`coords` is automatically converted into a list.",
+        "Python silently ignores the assignment."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Tuples do not support item assignment."
+      ]
+    },
+    {
+      "id": "py-tup-3",
+      "title": "Single-Element Tuple Syntax",
+      "type": "fill_blank",
+      "instructions": "Fill in the punctuation mark required to make `(5)` a 1-element tuple instead of the integer `5`.",
+      "promptText": "one_item = (5____)",
+      "expectedAnswer": ",",
+      "hints": [
+        "A trailing comma defines a single-element tuple."
+      ]
+    }
+  ]
+}

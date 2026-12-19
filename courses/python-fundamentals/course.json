@@ -105,6 +105,12 @@
           "title": "List Comprehensions & Slicing",
           "theoryFile": "modules/04-working-with-lists/03-comprehensions-and-slices.md",
           "exerciseFile": "modules/04-working-with-lists/03-comprehensions-and-slices.ex.json"
+        },
+        {
+          "id": "04-tuples-and-style",
+          "title": "Tuples & PEP 8 Style",
+          "theoryFile": "modules/04-working-with-lists/04-tuples-and-style.md",
+          "exerciseFile": "modules/04-working-with-lists/04-tuples-and-style.ex.json"
         }
       ]
     }
