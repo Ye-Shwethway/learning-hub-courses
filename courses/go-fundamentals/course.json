@@ -142,6 +142,12 @@
           "title": "Interfaces and Satisfaction",
           "theoryFile": "modules/06-interfaces/01-interfaces-and-satisfaction.md",
           "exerciseFile": "modules/06-interfaces/01-interfaces-and-satisfaction.ex.json"
+        },
+        {
+          "id": "02-the-empty-interface-and-type-assertions",
+          "title": "The Empty Interface and Type Assertions",
+          "theoryFile": "modules/06-interfaces/02-the-empty-interface-and-type-assertions.md",
+          "exerciseFile": "modules/06-interfaces/02-the-empty-interface-and-type-assertions.ex.json"
         }
       ]
     }

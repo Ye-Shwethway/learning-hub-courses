@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-the-empty-interface-and-type-assertions",
+  "exercises": [
+    {
+      "id": "go-06-02-q1",
+      "type": "quiz",
+      "title": "Safe vs panicking type assertions",
+      "instructions": "Predict what happens when a single-value type assertion fails.",
+      "question": "If `var v any = 100` and you execute `s := v.(string)` (without `, ok`), what happens?",
+      "options": [
+        "`s` becomes `\"100\"` automatically.",
+        "`s` becomes `\"\"` silently.",
+        "The program panics at runtime with an interface conversion error.",
+        "It fails to compile."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Only the two-value `s, ok := v.(string)` form is panic-free on mismatch."
+      ]
+    },
+    {
+      "id": "go-06-02-e1",
+      "type": "code_runner",
+      "title": "Extract an int safely from any",
+      "instructions": "Implement `func asInt(v any) (int, bool)` using a comma-ok type assertion.",
+      "starterCode": "package main\n\nfunc asInt(v any) (int, bool) {\n\t// Safely assert int from v\n\treturn 0, false\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif n, ok := asInt(42); !ok || n != 42 { panic(\"42\") }\n\tif n, ok := asInt(\"42\"); ok || n != 0 { panic(\"str\") }\n\tif n, ok := asInt(nil); ok || n != 0 { panic(\"nil\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`n, ok := v.(int); return n, ok`"
+      ]
+    },
+    {
+      "id": "go-06-02-e2",
+      "type": "code_runner",
+      "title": "Sum only the ints in a []any slice",
+      "instructions": "Implement `func sumOnlyInts(items []any) int` using a type switch (or comma-ok assertion) to sum every `int` element and ignore all other types.",
+      "starterCode": "package main\n\nfunc sumOnlyInts(items []any) int {\n\t// Sum only elements whose concrete type is int\n\treturn 0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tgot := sumOnlyInts([]any{10, \"hi\", 5, true, 3.5, -2})\n\tif got != 13 { panic(\"expected 13\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Inside `for _, item := range items`, check `if n, ok := item.(int); ok { total += n }`."
+      ]
+    }
+  ]
+}
