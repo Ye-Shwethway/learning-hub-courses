@@ -83,6 +83,12 @@
           "title": "IN and BETWEEN",
           "theoryFile": "modules/03-filtering-rows/03-in-and-between.md",
           "exerciseFile": "modules/03-filtering-rows/03-in-and-between.ex.json"
+        },
+        {
+          "id": "04-like-and-null",
+          "title": "LIKE and NULL",
+          "theoryFile": "modules/03-filtering-rows/04-like-and-null.md",
+          "exerciseFile": "modules/03-filtering-rows/04-like-and-null.ex.json"
         }
       ]
     }
