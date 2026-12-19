@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-vectorised-operations",
+  "exercises": [
+    {
+      "id": "pfd-vec-1",
+      "title": "Celsius to Fahrenheit Vectorised",
+      "type": "code_runner",
+      "instructions": "Write `celsius_to_fahrenheit(temps_c)` accepting a 1D NumPy array and returning `np.round(temps_c * 9 / 5 + 32, 1)` without Python loops.",
+      "starterCode": "import numpy as np\n\ndef celsius_to_fahrenheit(temps_c):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.celsius_to_fahrenheit(np.array([0.0, 20.0, 37.0, 100.0]))\ncheck([round(float(x), 1) for x in out] == [32.0, 68.0, 98.6, 212.0], 'converted temps')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `np.round(temps_c * 9 / 5 + 32, 1)`."
+      ]
+    },
+    {
+      "id": "pfd-vec-2",
+      "title": "Euclidean Distance Between Two Vectors",
+      "type": "code_runner",
+      "instructions": "Write `euclidean_distance(a, b)` taking two 1D NumPy arrays and returning `round(float(np.sqrt(np.sum((a - b) ** 2))), 2)`.",
+      "starterCode": "import numpy as np\n\ndef euclidean_distance(a, b):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.euclidean_distance(np.array([0, 0]), np.array([3, 4])) == 5.0, '3-4-5 triangle')\ncheck(solution.euclidean_distance(np.array([1, 2]), np.array([2, 4])) == 2.24, 'sqrt(5) rounded')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Subtract `a - b`, square with `** 2`, sum with `np.sum`, take `np.sqrt`, and round to 2 decimals."
+      ]
+    },
+    {
+      "id": "pfd-vec-3",
+      "title": "Clamping Values to a Range",
+      "type": "fill_blank",
+      "instructions": "Fill in the NumPy function that limits array values between a minimum and maximum bound.",
+      "promptText": "bounded = np.____(scores, 0, 100)",
+      "expectedAnswer": "clip",
+      "hints": [
+        "Four-letter verb meaning to trim/bound values."
+      ]
+    }
+  ]
+}

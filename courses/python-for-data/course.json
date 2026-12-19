@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-numpy-arrays/03-indexing-and-slicing.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-numpy-computation",
+      "title": "NumPy Computation",
+      "lessons": [
+        {
+          "id": "01-vectorised-operations",
+          "title": "Vectorised Arithmetic & Universal Functions",
+          "theoryFile": "modules/02-numpy-computation/01-vectorised-operations.md",
+          "exerciseFile": "modules/02-numpy-computation/01-vectorised-operations.ex.json"
+        }
+      ]
     }
   ]
 }
