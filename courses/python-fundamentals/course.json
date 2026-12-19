@@ -1,0 +1,28 @@
+{
+  "id": "python-fundamentals",
+  "title": "Python Fundamentals",
+  "language": "python",
+  "version": "1.0.0",
+  "runner": {
+    "command": "python",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".py",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-getting-started",
+      "title": "Getting Started",
+      "lessons": [
+        {
+          "id": "01-hello-python",
+          "title": "Hello, Python!",
+          "theoryFile": "modules/01-getting-started/01-hello-python.md",
+          "exerciseFile": "modules/01-getting-started/01-hello-python.ex.json"
+        }
+      ]
+    }
+  ]
+}
