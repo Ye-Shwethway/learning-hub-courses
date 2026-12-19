@@ -21,6 +21,12 @@
           "title": "Hello, Python!",
           "theoryFile": "modules/01-getting-started/01-hello-python.md",
           "exerciseFile": "modules/01-getting-started/01-hello-python.ex.json"
+        },
+        {
+          "id": "02-running-and-errors",
+          "title": "Running Scripts & Reading Errors",
+          "theoryFile": "modules/01-getting-started/02-running-and-errors.md",
+          "exerciseFile": "modules/01-getting-started/02-running-and-errors.ex.json"
         }
       ]
     }

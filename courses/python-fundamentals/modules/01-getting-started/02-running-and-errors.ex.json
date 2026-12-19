@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-running-and-errors",
+  "exercises": [
+    {
+      "id": "py-err-1",
+      "title": "Fix Two Broken Print Statements",
+      "type": "code_runner",
+      "instructions": "The starter code has a misspelled function name and a missing closing quote. Fix both lines so the program prints:\n`Ready`\n`Set`\n`Go`",
+      "starterCode": "prnt(\"Ready\")\nprint(\"Set)\nprint(\"Go\")\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Ready\nSet\nGo"
+      },
+      "hints": [
+        "Change `prnt` to `print` and add the closing `\"` after `Set`."
+      ]
+    },
+    {
+      "id": "py-err-2",
+      "title": "Identify a NameError",
+      "type": "quiz",
+      "instructions": "Choose what kind of error Python raises for a misspelled function name.",
+      "question": "Which error does Python report when you run `prnt('Hi')`?",
+      "options": [
+        "SyntaxError",
+        "NameError",
+        "ValueError",
+        "IndentationError"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "The syntax is valid, but `prnt` is not a defined name."
+      ]
+    },
+    {
+      "id": "py-err-3",
+      "title": "Fix Indentation & Quotes",
+      "type": "code_runner",
+      "instructions": "Fix the unexpected leading spaces and unmatched quotes so the program outputs `No errors here!`.",
+      "starterCode": "  print('No errors here!\")\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "No errors here!"
+      },
+      "hints": [
+        "Remove the leading spaces before `print` and use matching quotes on both ends."
+      ]
+    }
+  ]
+}
