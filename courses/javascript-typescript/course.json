@@ -195,6 +195,12 @@
           "title": "Interfaces, Optional Properties, and Type Aliases",
           "theoryFile": "modules/08-typescript-foundations/02-interfaces-and-type-aliases.md",
           "exerciseFile": "modules/08-typescript-foundations/02-interfaces-and-type-aliases.ex.json"
+        },
+        {
+          "id": "03-unions-and-narrowing",
+          "title": "Union Types and Type Narrowing",
+          "theoryFile": "modules/08-typescript-foundations/03-unions-and-narrowing.md",
+          "exerciseFile": "modules/08-typescript-foundations/03-unions-and-narrowing.ex.json"
         }
       ]
     }

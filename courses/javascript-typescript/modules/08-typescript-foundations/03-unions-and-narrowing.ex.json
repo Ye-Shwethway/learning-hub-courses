@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-unions-and-narrowing",
+  "exercises": [
+    {
+      "id": "ts-08-03-1",
+      "type": "quiz",
+      "title": "What Does a Type Assertion (as) Actually Do?",
+      "instructions": "Choose the best answer.",
+      "question": "What happens at runtime when you write `const n = (\"abc\" as unknown as number); n.toFixed(2);`?",
+      "options": [
+        "TypeScript converts `\"abc\"` into `0` automatically.",
+        "`tsc` refuses to compile the `as` keyword.",
+        "It prints `\"abc.00\"`.",
+        "It compiles without error because `as` overrode the compiler, then crashes at runtime with `TypeError`."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Type assertions are erased at compile time — they never convert values at runtime."
+      ]
+    },
+    {
+      "id": "ts-08-03-2",
+      "type": "code_runner",
+      "title": "Narrow a string | number Input",
+      "instructions": "Export `export function toCents(val: number | string): number` that returns `Math.round(val * 100)` when `typeof val === \"number\"`, or `Math.round(Number(val.replace(\"$\", \"\")) * 100)` when `typeof val === \"string\"`.",
+      "starterCode": "export function toCents(val: number | string): number {\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { toCents } from \"./solution\"; const a: number = toCents(1.5); const b: number = toCents(\"$2.00\");', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(!srcText.includes(\" as \"), \"Narrow with typeof instead of using 'as'\");\ncheck(mod.toCents(4.25) === 425, \"number 4.25 -> 425\");\ncheck(mod.toCents(\"$12.50\") === 1250, \"string '$12.50' -> 1250\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `if (typeof val === \"number\") ... else ...`."
+      ]
+    },
+    {
+      "id": "ts-08-03-3",
+      "type": "code_runner",
+      "title": "Discriminated Union Result Formatter",
+      "instructions": "Export `export type CheckResult = { kind: \"pass\"; score: number } | { kind: \"fail\"; reason: string };` and `export function report(r: CheckResult): string` returning `` `PASS (${r.score})` `` or `` `FAIL: ${r.reason}` ``.",
+      "starterCode": "export type CheckResult = { kind: \"pass\"; score: number } | { kind: \"fail\"; reason: string };\nexport function report(r: CheckResult): string {\n  return \"\";\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { CheckResult, report } from \"./solution\"; const r: CheckResult = { kind: \"pass\", score: 100 }; const s: string = report(r);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(mod.report({ kind: \"pass\", score: 95 }) === \"PASS (95)\", \"pass branch\");\ncheck(mod.report({ kind: \"fail\", reason: \"Timeout\" }) === \"FAIL: Timeout\", \"fail branch\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Branch on `if (r.kind === \"pass\")`."
+      ]
+    }
+  ]
+}
