@@ -2,6 +2,17 @@
   "lessonId": "01-inner-join",
   "exercises": [
     {
+      "id": "sql-06-01-3",
+      "title": "Keyword Introducing the Join Condition",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-letter keyword that specifies how two joined tables match rows.",
+      "promptText": "In `FROM items INNER JOIN departments ____ items.department_id = departments.id;`, fill in the missing keyword.",
+      "expectedAnswer": "ON",
+      "hints": [
+        "Two letters."
+      ]
+    },
+    {
       "id": "sql-06-01-1",
       "title": "Join Every Assigned Item to Its Department",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Add `WHERE departments.name = 'Diagnostics'` after the `INNER JOIN ... ON ...` clause."
-      ]
-    },
-    {
-      "id": "sql-06-01-3",
-      "title": "Keyword Introducing the Join Condition",
-      "type": "fill_blank",
-      "instructions": "Fill in the two-letter keyword that specifies how two joined tables match rows.",
-      "promptText": "In `FROM items INNER JOIN departments ____ items.department_id = departments.id;`, fill in the missing keyword.",
-      "expectedAnswer": "ON",
-      "hints": [
-        "Two letters."
       ]
     }
   ]
