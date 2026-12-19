@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-all-or-nothing",
+  "exercises": [
+    {
+      "id": "sql-10-01-1",
+      "title": "Why Multi-Step Updates Need a Transaction",
+      "type": "quiz",
+      "instructions": "Pick why recording a sale and decrementing stock belong in one transaction.",
+      "question": "Why should inserting into `sales` and reducing `items.stock` run inside a single transaction?",
+      "options": [
+        "So either both changes succeed together or neither takes effect, preventing half-finished inconsistent data.",
+        "Because SQLite forbids `UPDATE` outside a transaction.",
+        "To double the speed of `SELECT *`.",
+        "To bypass `FOREIGN KEY` constraints."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Atomicity means all-or-nothing."
+      ]
+    },
+    {
+      "id": "sql-10-01-2",
+      "title": "Undoing an Open Transaction",
+      "type": "fill_blank",
+      "instructions": "Fill in the SQL command that cancels every change made since `BEGIN;`.",
+      "promptText": "To undo all uncommitted changes in the current transaction, execute `____;`.",
+      "expectedAnswer": "ROLLBACK",
+      "hints": [
+        "Eight letters, starts with 'R'."
+      ]
+    },
+    {
+      "id": "sql-10-01-3",
+      "title": "Making Changes Permanent",
+      "type": "quiz",
+      "instructions": "Select the command that finalises an open transaction.",
+      "question": "Which SQL statement finalises an open transaction so all its changes become permanent?",
+      "options": [
+        "`COMMIT;`",
+        "`BEGIN;`",
+        "`ROLLBACK;`",
+        "`HAVING;`"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`BEGIN` opens, `ROLLBACK` cancels, and `COMMIT` finalises."
+      ]
+    }
+  ]
+}

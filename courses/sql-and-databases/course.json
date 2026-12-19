@@ -235,6 +235,18 @@
           "exerciseFile": "modules/09-creating-tables/03-alter-and-drop.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-transactions",
+      "title": "Transactions",
+      "lessons": [
+        {
+          "id": "01-all-or-nothing",
+          "title": "All or Nothing",
+          "theoryFile": "modules/10-transactions/01-all-or-nothing.md",
+          "exerciseFile": "modules/10-transactions/01-all-or-nothing.ex.json"
+        }
+      ]
     }
   ]
 }
