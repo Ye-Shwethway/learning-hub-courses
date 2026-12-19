@@ -2,6 +2,23 @@
   "lessonId": "03-having",
   "exercises": [
     {
+      "id": "sql-05-03-3",
+      "title": "WHERE vs HAVING",
+      "type": "quiz",
+      "instructions": "Pick the exact difference between `WHERE` and `HAVING`.",
+      "question": "When do `WHERE` and `HAVING` run during a grouped query?",
+      "options": [
+        "`HAVING` filters individual rows before `GROUP BY`; `WHERE` filters groups after.",
+        "`WHERE` filters individual rows before `GROUP BY`; `HAVING` filters grouped summary rows after `GROUP BY`.",
+        "They are identical synonyms.",
+        "`HAVING` can only be used without `GROUP BY`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Row-level conditions go in `WHERE`; aggregate conditions go in `HAVING`."
+      ]
+    },
+    {
       "id": "sql-05-03-1",
       "title": "Departments With Average Price Above 6.00",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Write `SELECT item_id, SUM(qty) FROM sales GROUP BY item_id HAVING SUM(qty) >= 5;`."
-      ]
-    },
-    {
-      "id": "sql-05-03-3",
-      "title": "WHERE vs HAVING",
-      "type": "quiz",
-      "instructions": "Pick the exact difference between `WHERE` and `HAVING`.",
-      "question": "When do `WHERE` and `HAVING` run during a grouped query?",
-      "options": [
-        "`WHERE` filters individual rows before `GROUP BY`; `HAVING` filters grouped summary rows after `GROUP BY`.",
-        "`HAVING` filters individual rows before `GROUP BY`; `WHERE` filters groups after.",
-        "They are identical synonyms.",
-        "`HAVING` can only be used without `GROUP BY`."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Row-level conditions go in `WHERE`; aggregate conditions go in `HAVING`."
       ]
     }
   ]
