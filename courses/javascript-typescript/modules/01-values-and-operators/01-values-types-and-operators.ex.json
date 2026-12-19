@@ -4,12 +4,47 @@
     {
       "id": "js-01-01-1",
       "type": "quiz",
-      "title": "Placeholder",
-      "instructions": "Select the correct answer.",
-      "question": "Placeholder?",
-      "options": ["Yes", "No"],
-      "correctIndex": 0,
-      "hints": ["Placeholder hint."]
+      "title": "The Famous typeof null Quirk",
+      "instructions": "Choose the best answer.",
+      "question": "What does `typeof null` return in JavaScript?",
+      "options": [
+        "\"null\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"number\""
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Because of a legacy 1995 bug, `typeof null` returns `\"object\"`."
+      ]
+    },
+    {
+      "id": "js-01-01-2",
+      "type": "code_runner",
+      "title": "Print Arithmetic Results",
+      "instructions": "Use `console.log` to print two lines: first `7 * 6`, then `17 % 5`.",
+      "starterCode": "// Print 7 * 6 on line 1 and 17 % 5 on line 2\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "42\n2"
+      },
+      "hints": [
+        "Call `console.log(7 * 6);` and `console.log(17 % 5);`."
+      ]
+    },
+    {
+      "id": "js-01-01-3",
+      "type": "code_runner",
+      "title": "Safe Null and Float Checks",
+      "instructions": "Export `isNull(v)` (returns `true` only for `null`) and `approxEqual(a, b)` (returns `true` when `Math.abs(a - b) < 1e-9`).",
+      "starterCode": "function isNull(v) {\n  return false;\n}\n\nfunction approxEqual(a, b) {\n  return false;\n}\n\nmodule.exports = { isNull, approxEqual };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.isNull(null) === true, \"isNull(null) should be true\");\ncheck(mod.isNull(undefined) === false && mod.isNull({}) === false && mod.isNull(0) === false, \"isNull must only match null\");\ncheck(mod.approxEqual(0.1 + 0.2, 0.3) === true, \"0.1 + 0.2 should approxEqual 0.3\");\ncheck(mod.approxEqual(0.1, 0.2) === false, \"0.1 should not approxEqual 0.2\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `v === null` and `Math.abs(a - b) < 1e-9`."
+      ]
     }
   ]
 }
