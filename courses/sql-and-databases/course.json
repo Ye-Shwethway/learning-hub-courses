@@ -29,6 +29,12 @@
           "title": "Primary and Foreign Keys",
           "theoryFile": "modules/01-relational-basics/02-primary-and-foreign-keys.md",
           "exerciseFile": "modules/01-relational-basics/02-primary-and-foreign-keys.ex.json"
+        },
+        {
+          "id": "03-the-sample-database",
+          "title": "The Sample Database",
+          "theoryFile": "modules/01-relational-basics/03-the-sample-database.md",
+          "exerciseFile": "modules/01-relational-basics/03-the-sample-database.ex.json"
         }
       ]
     }
