@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-comprehensions-and-slices",
+  "exercises": [
+    {
+      "id": "py-slc-1",
+      "title": "Cubes with a List Comprehension",
+      "type": "code_runner",
+      "instructions": "Write `first_n_cubes(n)` returning `[1, 8, 27, ...]` for integers `1` through `n` using a list comprehension.",
+      "starterCode": "def first_n_cubes(n):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.first_n_cubes(4) == [1, 8, 27, 64], '1..4 cubes')\ncheck(solution.first_n_cubes(0) == [], 'zero')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return [x ** 3 for x in range(1, n + 1)]`."
+      ]
+    },
+    {
+      "id": "py-slc-2",
+      "title": "Top Three & Independent Copy",
+      "type": "code_runner",
+      "instructions": "Write `top_three_copy(items, extra)` that returns a tuple `(first_three, extended_copy)` where `first_three` is the first 3 elements of `items` and `extended_copy` is a copy of `items` with `extra` appended — without modifying `items`.",
+      "starterCode": "def top_three_copy(items, extra):\n    return ([], [])\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nbase = ['a', 'b', 'c', 'd']\ntop, ext = solution.top_three_copy(base, 'e')\ncheck(top == ['a', 'b', 'c'], 'first three slice')\ncheck(ext == ['a', 'b', 'c', 'd', 'e'], 'copy with extra')\ncheck(base == ['a', 'b', 'c', 'd'], 'original untouched')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Copy with `extended = items[:]` then `extended.append(extra)`."
+      ]
+    },
+    {
+      "id": "py-slc-3",
+      "title": "Slice Syntax to Copy a List",
+      "type": "fill_blank",
+      "instructions": "Fill in the slice symbol inside the brackets that copies an entire list.",
+      "promptText": "cloned = original[____]",
+      "expectedAnswer": ":",
+      "hints": [
+        "Omitting both start and stop around a colon selects every element."
+      ]
+    }
+  ]
+}

@@ -99,6 +99,12 @@
           "title": "Numerical Lists, range() & Aggregates",
           "theoryFile": "modules/04-working-with-lists/02-range-and-numbers.md",
           "exerciseFile": "modules/04-working-with-lists/02-range-and-numbers.ex.json"
+        },
+        {
+          "id": "03-comprehensions-and-slices",
+          "title": "List Comprehensions & Slicing",
+          "theoryFile": "modules/04-working-with-lists/03-comprehensions-and-slices.md",
+          "exerciseFile": "modules/04-working-with-lists/03-comprehensions-and-slices.ex.json"
         }
       ]
     }
