@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-small-interfaces-big-design",
+  "exercises": [
+    {
+      "id": "go-06-03-q1",
+      "type": "quiz",
+      "title": "Why io.Reader makes code easy to test",
+      "instructions": "Select the practical advantage of taking `io.Reader` instead of `*os.File`.",
+      "question": "Why is `func countLines(r io.Reader) (int, error)` easier to test than `func countLines(f *os.File) (int, error)`?",
+      "options": [
+        "Tests can pass `strings.NewReader(...)` directly in memory without creating temporary files on disk.",
+        "`io.Reader` automatically ignores I/O errors.",
+        "`*os.File` cannot be passed to functions in Go.",
+        "`io.Reader` runs in parallel automatically."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`strings.Reader` implements `io.Reader` completely in memory."
+      ]
+    },
+    {
+      "id": "go-06-03-e1",
+      "type": "code_runner",
+      "title": "Count non-empty lines from an io.Reader",
+      "instructions": "Implement `func countNonEmptyLines(r io.Reader) (int, error)` that reads all text from `r`, splits by lines (`bufio.Scanner` or `strings.Split`), and returns the count of lines where `strings.TrimSpace(line) != \"\"`.",
+      "starterCode": "package main\n\nimport (\n\t\"bufio\"\n\t\"io\"\n\t\"strings\"\n)\n\nfunc countNonEmptyLines(r io.Reader) (int, error) {\n\t_, _ = bufio.NewScanner, strings.TrimSpace\n\treturn 0, nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\nfunc main() {\n\tn, err := countNonEmptyLines(strings.NewReader(\"a\\n\\n  \\nb\\nc\\n\"))\n\tif err != nil || n != 3 { panic(fmt.Sprintf(\"got %d, %v\", n, err)) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Scan lines with `sc := bufio.NewScanner(r); for sc.Scan() { if strings.TrimSpace(sc.Text()) != \"\" { count++ } }; return count, sc.Err()`."
+      ]
+    },
+    {
+      "id": "go-06-03-e2",
+      "type": "code_runner",
+      "title": "Write numbered lines to an io.Writer",
+      "instructions": "Implement `func writeNumbered(w io.Writer, items []string) error` that writes `\"1: <item>\\n\"`, `\"2: <item>\\n\"`, etc. to `w` using `fmt.Fprintf`.",
+      "starterCode": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n)\n\nfunc writeNumbered(w io.Writer, items []string) error {\n\t_ = fmt.Fprintf\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"bytes\"\n\t\"fmt\"\n)\nfunc main() {\n\tvar buf bytes.Buffer\n\terr := writeNumbered(&buf, []string{\"alpha\", \"beta\"})\n\tif err != nil || buf.String() != \"1: alpha\\n2: beta\\n\" { panic(buf.String()) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Loop `for i, item := range items { if _, err := fmt.Fprintf(w, \"%d: %s\\n\", i+1, item); err != nil { return err } }`."
+      ]
+    }
+  ]
+}

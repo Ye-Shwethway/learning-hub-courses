@@ -148,6 +148,12 @@
           "title": "The Empty Interface and Type Assertions",
           "theoryFile": "modules/06-interfaces/02-the-empty-interface-and-type-assertions.md",
           "exerciseFile": "modules/06-interfaces/02-the-empty-interface-and-type-assertions.ex.json"
+        },
+        {
+          "id": "03-small-interfaces-big-design",
+          "title": "Small Interfaces, Big Design",
+          "theoryFile": "modules/06-interfaces/03-small-interfaces-big-design.md",
+          "exerciseFile": "modules/06-interfaces/03-small-interfaces-big-design.ex.json"
         }
       ]
     }
