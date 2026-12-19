@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-first-pages/03-semantic-structure.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-text-and-meaning",
+      "title": "Text & Meaning",
+      "lessons": [
+        {
+          "id": "01-bold-italic-and-emphasis",
+          "title": "Bold, Italic, and Semantic Emphasis",
+          "theoryFile": "modules/02-text-and-meaning/01-bold-italic-and-emphasis.md",
+          "exerciseFile": "modules/02-text-and-meaning/01-bold-italic-and-emphasis.ex.json"
+        }
+      ]
     }
   ]
 }
