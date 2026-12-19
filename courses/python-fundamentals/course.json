@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-variables-and-data-types/04-comments-and-zen.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-introducing-lists",
+      "title": "Introducing Lists",
+      "lessons": [
+        {
+          "id": "01-list-basics",
+          "title": "Creating & Indexing Lists",
+          "theoryFile": "modules/03-introducing-lists/01-list-basics.md",
+          "exerciseFile": "modules/03-introducing-lists/01-list-basics.ex.json"
+        }
+      ]
     }
   ]
 }

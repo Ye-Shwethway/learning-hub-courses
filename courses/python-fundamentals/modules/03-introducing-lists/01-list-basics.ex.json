@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-list-basics",
+  "exercises": [
+    {
+      "id": "py-lst-1",
+      "title": "First and Last Element",
+      "type": "code_runner",
+      "instructions": "Write `first_and_last(items)` that returns `(items[0], items[-1])`, or `None` if `items` is empty.",
+      "starterCode": "def first_and_last(items):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.first_and_last([10, 20, 30]) == (10, 30), 'three items')\ncheck(solution.first_and_last(['only']) == ('only', 'only'), 'single item')\ncheck(solution.first_and_last([]) is None, 'empty list')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if not items: return None`, then return `(items[0], items[-1])`."
+      ]
+    },
+    {
+      "id": "py-lst-2",
+      "title": "Build a Greeting From a List",
+      "type": "code_runner",
+      "instructions": "Write `greet_friend(names, index)` that returns `f'Hello, {names[index].title()}!'`.",
+      "starterCode": "def greet_friend(names, index):\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.greet_friend(['alice', 'bob', 'cara'], 0) == 'Hello, Alice!', 'first')\ncheck(solution.greet_friend(['alice', 'bob', 'cara'], -1) == 'Hello, Cara!', 'negative index')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Index into `names[index]` and call `.title()`."
+      ]
+    },
+    {
+      "id": "py-lst-3",
+      "title": "Accessing the Last Item",
+      "type": "fill_blank",
+      "instructions": "Fill in the negative index that accesses the last element of any non-empty Python list.",
+      "promptText": "last_item = colors[____]",
+      "expectedAnswer": "-1",
+      "hints": [
+        "Counting backwards from the end starts at -1."
+      ]
+    }
+  ]
+}
