@@ -245,6 +245,12 @@
           "title": "Build It",
           "theoryFile": "modules/10-capstone/02-build-it.md",
           "exerciseFile": "modules/10-capstone/02-build-it.ex.json"
+        },
+        {
+          "id": "03-review-and-report",
+          "title": "Review and Report",
+          "theoryFile": "modules/10-capstone/03-review-and-report.md",
+          "exerciseFile": "modules/10-capstone/03-review-and-report.ex.json"
         }
       ]
     }

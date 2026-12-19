@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-review-and-report",
+  "exercises": [
+    {
+      "id": "rs-10-03-q1",
+      "type": "quiz",
+      "title": "Why HashMap output order varies between runs",
+      "instructions": "Select the reason Rust's `HashMap` does not guarantee deterministic iteration order.",
+      "question": "Why should you sort keys (or use `BTreeMap`) before formatting a report from a `HashMap` in Rust?",
+      "options": [
+        "`HashMap` cannot be iterated over in Rust.",
+        "`HashMap` sorts keys in reverse alphabetical order.",
+        "`HashMap` uses a randomized hash seed per run (for HashDoS protection), so iteration order is non-deterministic.",
+        "`HashMap` drops duplicate keys randomly."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Rust randomizes `HashMap` hashing for security."
+      ]
+    },
+    {
+      "id": "rs-10-03-e1",
+      "type": "code_runner",
+      "title": "Count log levels in deterministic order",
+      "instructions": "Implement `fn level_report(raw: &str) -> String` that counts non-empty lines starting with `\"INFO|\"`, `\"WARN|\"`, and `\"ERROR|\"` (counting any other non-empty line as `other`) and returns:\n`INFO=<n> WARN=<n> ERROR=<n> OTHER=<n>`",
+      "starterCode": "fn level_report(raw: &str) -> String {\n    // Count INFO, WARN, ERROR, OTHER across non-empty lines\n    String::new()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let logs = \"INFO|a|1\\nWARN|b|2\\nERROR|c|3\\nINFO|d|4\\njunk\\n\\n\";\n    let rep = level_report(logs);\n    if rep != \"INFO=2 WARN=1 ERROR=1 OTHER=1\" { panic!(\"got {}\", rep); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `line.starts_with(\"INFO|\")` etc., skipping `line.trim().is_empty()`."
+      ]
+    },
+    {
+      "id": "rs-10-03-e2",
+      "type": "code_runner",
+      "title": "Format a sorted service count summary",
+      "instructions": "Implement `fn sorted_counts(items: &[&str]) -> Vec<String>` that counts occurrences of each string in `items` and returns `\"name=count\"` entries sorted alphabetically by `name`.",
+      "starterCode": "use std::collections::BTreeMap;\n\nfn sorted_counts(items: &[&str]) -> Vec<String> {\n    // Count each item and return sorted \"name=count\" strings\n    Vec::new()\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let out = sorted_counts(&[\"web\", \"db\", \"web\", \"auth\"]);\n    if out != vec![\"auth=1\", \"db=1\", \"web=2\"] { panic!(\"got {:?}\", out); }\n    if sorted_counts(&[]) != Vec::<String>::new() { panic!(\"empty\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`BTreeMap` keeps keys sorted automatically: `counts.into_iter().map(|(k, v)| format!(\"{}={}\", k, v)).collect()`."
+      ]
+    }
+  ]
+}
