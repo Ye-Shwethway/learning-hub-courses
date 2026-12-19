@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-plan-a-small-cli-tool",
+  "exercises": [
+    {
+      "id": "rs-10-01-q1",
+      "type": "quiz",
+      "title": "Separating CLI parsing from main()",
+      "instructions": "Choose the main architectural benefit of passing `&[&str]` to `parse_args`.",
+      "question": "Why should a Rust CLI tool parse arguments in a pure function `parse_args(args: &[&str]) -> Result<Config, E>` instead of calling `std::env::args()` inside business logic?",
+      "options": [
+        "`std::env::args()` does not exist in Rust's standard library.",
+        "Pure functions bypass the borrow checker.",
+        "Returning `Result` is forbidden inside `fn main()`.",
+        "It makes argument validation and error cases directly testable with plain slices and no OS process spawning."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Think about unit testing your CLI parser."
+      ]
+    },
+    {
+      "id": "rs-10-01-e1",
+      "type": "code_runner",
+      "title": "Parse a severity rank with an enum",
+      "instructions": "Given `#[derive(Debug, PartialEq, PartialOrd, Eq, Ord, Clone, Copy)] enum Severity { Info, Warn, Error }`, implement `fn parse_severity(s: &str) -> Result<Severity, String>` accepting `\"INFO\"`, `\"WARN\"`, `\"ERROR\"` (case-insensitive) and returning `Err` otherwise.",
+      "starterCode": "#[derive(Debug, PartialEq, PartialOrd, Eq, Ord, Clone, Copy)]\nenum Severity {\n    Info,\n    Warn,\n    Error,\n}\n\nfn parse_severity(s: &str) -> Result<Severity, String> {\n    // Parse INFO/WARN/ERROR case-insensitively\n    Err(String::from(\"todo\"))\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if parse_severity(\"info\") != Ok(Severity::Info) { panic!(\"info\"); }\n    if parse_severity(\"WARN\") != Ok(Severity::Warn) { panic!(\"warn\"); }\n    if parse_severity(\"Error\") != Ok(Severity::Error) { panic!(\"error\"); }\n    if !parse_severity(\"debug\").is_err() { panic!(\"debug\"); }\n    if !(Severity::Error > Severity::Warn && Severity::Warn > Severity::Info) { panic!(\"order\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Match on `s.trim().to_ascii_uppercase().as_str()`."
+      ]
+    },
+    {
+      "id": "rs-10-01-e2",
+      "type": "code_runner",
+      "title": "Check for a --case-insensitive flag in args",
+      "instructions": "Implement `fn parse_query_args(args: &[&str]) -> Result<(String, bool), String>` that extracts the first non-flag argument as `query` and sets `ignore_case = true` if `\"--ignore-case\"` appears in `args`. Return `Err` if no query argument is provided.",
+      "starterCode": "fn parse_query_args(args: &[&str]) -> Result<(String, bool), String> {\n    // Return Ok((query, ignore_case)) or Err if query missing\n    Err(String::from(\"todo\"))\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if parse_query_args(&[\"timeout\"]) != Ok((String::from(\"timeout\"), false)) { panic!(\"basic\"); }\n    if parse_query_args(&[\"--ignore-case\", \"ERR\"]) != Ok((String::from(\"ERR\"), true)) { panic!(\"flag\"); }\n    if !parse_query_args(&[\"--ignore-case\"]).is_err() { panic!(\"missing query\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Iterate over `args`: if `a == \"--ignore-case\"` set flag, else capture first non-flag into `Option<String>`."
+      ]
+    }
+  ]
+}
