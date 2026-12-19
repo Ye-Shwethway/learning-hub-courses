@@ -2,6 +2,17 @@
   "lessonId": "02-a-hidden-layer-solves-xor",
   "exercises": [
     {
+      "id": "dl-06-02-3",
+      "title": "Minimum Hidden Width for 2-Input XOR",
+      "type": "fill_blank",
+      "instructions": "Fill in the smallest number of hidden neurons needed in a single hidden layer to solve 2-input XOR.",
+      "promptText": "A single hidden layer needs at least ____ hidden neurons to solve 2-input XOR.",
+      "expectedAnswer": "2",
+      "hints": [
+        "Think of the 2-2-1 network architecture."
+      ]
+    },
+    {
       "id": "dl-06-02-1",
       "title": "Train a 2-2-1 MLP to Solve XOR",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Predict `1` when `out >= 0.5` else `0`, and divide the count of matches by `4.0`."
-      ]
-    },
-    {
-      "id": "dl-06-02-3",
-      "title": "Minimum Hidden Width for 2-Input XOR",
-      "type": "fill_blank",
-      "instructions": "Fill in the smallest number of hidden neurons needed in a single hidden layer to solve 2-input XOR.",
-      "promptText": "A single hidden layer needs at least ____ hidden neurons to solve 2-input XOR.",
-      "expectedAnswer": "2",
-      "hints": [
-        "Think of the 2-2-1 network architecture."
       ]
     }
   ]
