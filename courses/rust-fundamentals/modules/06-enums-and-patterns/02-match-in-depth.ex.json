@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-match-in-depth",
+  "exercises": [
+    {
+      "id": "rs-06-02-q1",
+      "type": "quiz",
+      "title": "Match arm evaluation order",
+      "instructions": "Predict what happens when a wildcard arm appears before a specific arm.",
+      "question": "What happens if `_ => \"any\"` is placed before `42 => \"answer\"` in a `match` expression?",
+      "options": [
+        "Rust automatically sorts the arms so `42` is checked first.",
+        "Both arms execute when the value is `42`.",
+        "`_ => \"any\"` matches every value first, making `42 => \"answer\"` unreachable (with a compiler warning).",
+        "The code panics at runtime when `42` is passed."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "`match` tests arms strictly top-to-bottom."
+      ]
+    },
+    {
+      "id": "rs-06-02-e1",
+      "type": "code_runner",
+      "title": "Classify a 2D coordinate quadrant",
+      "instructions": "Implement `fn locate(pt: (i32, i32)) -> &'static str` using `match`:\n- `(0, 0)` -> `\"origin\"`\n- `(_, 0)` -> `\"x-axis\"`\n- `(0, _)` -> `\"y-axis\"`\n- `(x, y) if x > 0 && y > 0` -> `\"Q1\"`\n- anything else -> `\"other\"`",
+      "starterCode": "fn locate(pt: (i32, i32)) -> &'static str {\n    // Match on tuple pt\n    \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if locate((0, 0)) != \"origin\" { panic!(\"origin\"); }\n    if locate((5, 0)) != \"x-axis\" { panic!(\"x-axis\"); }\n    if locate((0, -3)) != \"y-axis\" { panic!(\"y-axis\"); }\n    if locate((2, 4)) != \"Q1\" { panic!(\"Q1\"); }\n    if locate((-1, 2)) != \"other\" { panic!(\"other\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Put `(0, 0)` first, before `(_, 0)` and `(0, _)`."
+      ]
+    },
+    {
+      "id": "rs-06-02-e2",
+      "type": "code_runner",
+      "title": "Score a dice roll with or-patterns and guards",
+      "instructions": "Implement `fn roll_outcome(roll: Option<u8>) -> &'static str`:\n- `None` -> `\"no roll\"`\n- `Some(1)` -> `\"crit fail\"`\n- `Some(6)` -> `\"crit win\"`\n- `Some(2 | 3)` -> `\"low\"`\n- `Some(4 | 5)` -> `\"high\"`\n- `Some(_)` -> `\"invalid\"`",
+      "starterCode": "fn roll_outcome(roll: Option<u8>) -> &'static str {\n    // Match on roll\n    \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if roll_outcome(None) != \"no roll\" { panic!(\"none\"); }\n    if roll_outcome(Some(1)) != \"crit fail\" { panic!(\"1\"); }\n    if roll_outcome(Some(3)) != \"low\" { panic!(\"3\"); }\n    if roll_outcome(Some(5)) != \"high\" { panic!(\"5\"); }\n    if roll_outcome(Some(6)) != \"crit win\" { panic!(\"6\"); }\n    if roll_outcome(Some(9)) != \"invalid\" { panic!(\"9\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `Some(2 | 3) => \"low\"` and `Some(4 | 5) => \"high\"`."
+      ]
+    }
+  ]
+}

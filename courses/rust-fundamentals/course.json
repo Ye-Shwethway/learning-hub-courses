@@ -143,6 +143,12 @@
           "title": "Enums and Option",
           "theoryFile": "modules/06-enums-and-patterns/01-enums-and-option.md",
           "exerciseFile": "modules/06-enums-and-patterns/01-enums-and-option.ex.json"
+        },
+        {
+          "id": "02-match-in-depth",
+          "title": "match in Depth",
+          "theoryFile": "modules/06-enums-and-patterns/02-match-in-depth.md",
+          "exerciseFile": "modules/06-enums-and-patterns/02-match-in-depth.ex.json"
         }
       ]
     }
