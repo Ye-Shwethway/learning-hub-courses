@@ -181,6 +181,18 @@
           "exerciseFile": "modules/07-errors/03-custom-error-types.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-collections-and-iteration",
+      "title": "Collections & Iteration",
+      "lessons": [
+        {
+          "id": "01-vec-and-hashmap",
+          "title": "Vec and HashMap",
+          "theoryFile": "modules/08-collections-and-iteration/01-vec-and-hashmap.md",
+          "exerciseFile": "modules/08-collections-and-iteration/01-vec-and-hashmap.ex.json"
+        }
+      ]
     }
   ]
 }
