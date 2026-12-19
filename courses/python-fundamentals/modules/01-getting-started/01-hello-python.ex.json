@@ -3,16 +3,41 @@
   "exercises": [
     {
       "id": "py-gs-1",
-      "title": "Placeholder",
+      "title": "Print a Greeting",
       "type": "code_runner",
-      "instructions": "Placeholder",
-      "starterCode": "# TODO\n",
+      "instructions": "Write a Python program that prints `Hello, Python!` to the console.",
+      "starterCode": "# Print Hello, Python! below\n",
       "validation": {
         "mode": "stdout_exact",
         "expectedOutput": "Hello, Python!"
       },
       "hints": [
-        "Placeholder"
+        "Call `print(\"Hello, Python!\")`."
+      ]
+    },
+    {
+      "id": "py-gs-2",
+      "title": "Print Three Ordered Steps",
+      "type": "code_runner",
+      "instructions": "Print three lines in exact order:\n`1. Edit`\n`2. Run`\n`3. Verify`",
+      "starterCode": "# Print the three numbered steps\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "1. Edit\n2. Run\n3. Verify"
+      },
+      "hints": [
+        "Use three separate `print(...)` calls, one per line."
+      ]
+    },
+    {
+      "id": "py-gs-3",
+      "title": "Python Source File Extension",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard file extension for a Python script (including the dot).",
+      "promptText": "Save your script as hello____ before running it.",
+      "expectedAnswer": ".py",
+      "hints": [
+        "It is a two-letter abbreviation of Python preceded by a dot."
       ]
     }
   ]
