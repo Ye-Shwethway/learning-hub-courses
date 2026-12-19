@@ -245,6 +245,18 @@
           "exerciseFile": "modules/10-perceptron-and-the-wider-map/03-the-wider-map.ex.json"
         }
       ]
+    },
+    {
+      "id": "11-capstone-ml-pipeline",
+      "title": "Capstone ML Pipeline",
+      "lessons": [
+        {
+          "id": "01-prepare-and-split",
+          "title": "Capstone Part 1: Clean, Encode, Split & Scale",
+          "theoryFile": "modules/11-capstone-ml-pipeline/01-prepare-and-split.md",
+          "exerciseFile": "modules/11-capstone-ml-pipeline/01-prepare-and-split.ex.json"
+        }
+      ]
     }
   ]
 }
