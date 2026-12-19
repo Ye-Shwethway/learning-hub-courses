@@ -2,6 +2,17 @@
   "lessonId": "02-sets-and-collection-operators",
   "exercises": [
     {
+      "id": "set-fill-1",
+      "title": "Step 3: Spread Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in Dart's spread operator to unpack `more` into `combined`.",
+      "promptText": "final combined = [1, 2, ____more];",
+      "expectedAnswer": "...",
+      "hints": [
+        "Three dots placed immediately before the collection name."
+      ]
+    },
+    {
       "id": "set-ex-1",
       "title": "Step 1: Shared Tags",
       "type": "code_runner",
@@ -19,25 +30,14 @@
       "id": "set-ex-2",
       "title": "Step 2: Collection `if` & Spread",
       "type": "code_runner",
-      "instructions": "Write a function `buildMenu(List<String> mains, {required bool includeDessert})` that returns a new list starting with `'soup'`, spreading `mains`, and appending `'cake'` only when `includeDessert` is `true`. Do NOT write `main()`.",
-      "starterCode": "List<String> buildMenu(List<String> mains, {required bool includeDessert}) {\n  // Build and return the menu using ... and collection if.\n  return [];\n}\n",
+      "instructions": "Write a function `buildMenu(List<String> mains, bool includeDessert)` that returns a new list starting with `'Soup'`, followed by all items from `mains` (using the spread operator `...`), and ending with `'Cake'` only if `includeDessert` is `true` (using collection `if`). Do NOT write `main()`.",
+      "starterCode": "List<String> buildMenu(List<String> mains, bool includeDessert) {\n  // Build and return the menu using ... and collection if.\n  return [];\n}\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final m1 = buildMenu(['rice', 'curry'], includeDessert: true);\n  check(m1.join(',') == 'soup,rice,curry,cake', 'withDessert');\n  final m2 = buildMenu(['noodles'], includeDessert: false);\n  check(m2.join(',') == 'soup,noodles', 'noDessert');\n  print('ALL_TESTS_PASSED');\n}\n"
+        "testCode": "import 'solution.dart';\n\nvoid check(bool cond, String name) {\n  if (!cond) throw StateError('FAILED: $name');\n}\n\nvoid main() {\n  var m1 = buildMenu(['Rice', 'Curry'], true);\n  check(m1.length == 4 && m1[0] == 'Soup' && m1[1] == 'Rice' && m1[2] == 'Curry' && m1[3] == 'Cake', 'with dessert');\n  var m2 = buildMenu(['Noodles'], false);\n  check(m2.length == 2 && m2[0] == 'Soup' && m2[1] == 'Noodles', 'without dessert');\n  print('ALL_TESTS_PASSED');\n}\n"
       },
       "hints": [
         "return ['soup', ...mains, if (includeDessert) 'cake'];"
-      ]
-    },
-    {
-      "id": "set-fill-1",
-      "title": "Step 3: Spread Operator",
-      "type": "fill_blank",
-      "instructions": "Fill in Dart's spread operator to unpack `more` into `combined`.",
-      "promptText": "final combined = [1, 2, ____more];",
-      "expectedAnswer": "...",
-      "hints": [
-        "Three dots placed immediately before the collection name."
       ]
     }
   ]

@@ -1,44 +1,50 @@
 # Sets & Collection Operators
 
-You already know `List` (ordered, duplicates allowed) and `Map` (key-value
-pairs). Dart's third core collection is **`Set`**, paired with expressive
-collection syntax for building lists and sets declaratively.
-
-## `Set<T>` — unique elements
-
-A `Set` stores **unique** values with fast membership checks (`contains`) and
-built-in set algebra:
+A **`Set<T>`** is an unordered collection of **unique** items — duplicates are automatically ignored. Sets excel at membership tests and set math such as `.intersection(...)` and `.union(...)`:
 
 ```dart
-final a = {1, 2, 3};
-final b = {3, 4, 5};
-print(a.union(b));        // {1, 2, 3, 4, 5}
-print(a.intersection(b)); // {3}
-print(a.difference(b));   // {1, 2}
+void main() {
+  var a = {'dart', 'flutter', 'sql'};
+  var b = {'sql', 'python', 'dart'};
+  print(a.intersection(b));
+}
 ```
 
-Use `<String>{}` for an empty `Set` (bare `{}` creates an empty `Map`).
+### Trace
 
-## Spread (`...`), collection `if`, and collection `for`
+1. `a` holds 3 unique tags; `b` holds 3 unique tags.
+2. `a.intersection(b)` keeps only elements present in **both** sets -> prints `{dart, sql}`.
 
-Dart lets you compose collections directly inside literal brackets:
+> **Watch out:** Empty `{}` creates a **`Map`**, not a `Set`! To create an empty `Set<String>`, always write `<String>{}`.
+
+<!-- page -->
+
+## Spread (`...`) and Collection `if`
+
+Dart lets you build lists declaratively using two handy operators inside `[...]`:
+- **`...otherList`** unpacks every element of `otherList` into the new list.
+- **`if (cond) value`** includes `value` only when `cond` is `true`.
 
 ```dart
-final extra = ['kiwi'];
-final includePear = true;
-final basket = [
-  'apple',
-  ...extra,
-  if (includePear) 'pear',
-  for (var n in [1, 2]) 'item-$n',
-];
+void main() {
+  var extras = ['B', 'C'];
+  var showEnd = true;
+  var letters = ['A', ...extras, if (showEnd) 'Z'];
+  print(letters);
+}
 ```
 
-Use `...?nullableList` (null-aware spread) when the spread collection might be
-`null`.
+### Trace
 
-## Key points
+1. `'A'` is placed first.
+2. `...extras` unpacks `'B'` and `'C'` inline.
+3. Because `showEnd` is `true`, `'Z'` is appended.
+4. `print(letters)` outputs `[A, B, C, Z]`.
 
-- `Set` enforces uniqueness and supports `union`, `intersection`, and `difference`.
-- Spread (`...` / `...?`) unpacks one collection inside another.
-- Collection `if` and collection `for` build dynamic lists and sets without imperative `.add()` loops.
+<!-- page -->
+
+## Key Points
+
+- `Set<T>` stores unique values and supports `.intersection()` and `.union()`.
+- Write `<String>{}` (not `{}`) for an empty set.
+- Use `...` to unpack one collection into another, and `if (cond)` inside a list literal for conditional items.
