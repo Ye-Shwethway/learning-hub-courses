@@ -21,6 +21,12 @@
           "title": "Anatomy of a Web Page",
           "theoryFile": "modules/01-first-pages/01-anatomy-of-a-page.md",
           "exerciseFile": "modules/01-first-pages/01-anatomy-of-a-page.ex.json"
+        },
+        {
+          "id": "02-headings-and-paragraphs",
+          "title": "Headings and Paragraphs",
+          "theoryFile": "modules/01-first-pages/02-headings-and-paragraphs.md",
+          "exerciseFile": "modules/01-first-pages/02-headings-and-paragraphs.ex.json"
         }
       ]
     }
