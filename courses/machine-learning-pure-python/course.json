@@ -21,6 +21,12 @@
           "title": "What Is Machine Learning?",
           "theoryFile": "modules/01-ml-landscape-and-splitting/01-what-is-ml.md",
           "exerciseFile": "modules/01-ml-landscape-and-splitting/01-what-is-ml.ex.json"
+        },
+        {
+          "id": "02-features-labels-and-tiny-data",
+          "title": "Features (X), Labels (y) & Tiny Plain-Python Tables",
+          "theoryFile": "modules/01-ml-landscape-and-splitting/02-features-labels-and-tiny-data.md",
+          "exerciseFile": "modules/01-ml-landscape-and-splitting/02-features-labels-and-tiny-data.ex.json"
         }
       ]
     }

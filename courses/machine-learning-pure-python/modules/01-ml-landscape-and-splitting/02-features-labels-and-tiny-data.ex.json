@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-features-labels-and-tiny-data",
+  "exercises": [
+    {
+      "id": "ml-01-4",
+      "title": "Separate Feature Matrix X and Target Vector y",
+      "type": "code_runner",
+      "instructions": "Write `split_xy(rows, feature_keys, target_key)` taking a list of dicts `rows` and returning `(X, y)` where `X` is `[[row[k] for k in feature_keys] for row in rows]` and `y` is `[row[target_key] for row in rows]`.",
+      "starterCode": "def split_xy(rows, feature_keys, target_key):\n    return ([], [])\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nrows = [\n    {'area': 40, 'rooms': 1, 'rent': 500},\n    {'area': 75, 'rooms': 2, 'rent': 900},\n]\nX, y = solution.split_xy(rows, ['area', 'rooms'], 'rent')\ncheck(X == [[40, 1], [75, 2]], 'feature matrix X')\ncheck(y == [500, 900], 'label vector y')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use list comprehensions over `rows`."
+      ]
+    },
+    {
+      "id": "ml-01-5",
+      "title": "Extract One Feature Column",
+      "type": "code_runner",
+      "instructions": "Write `get_column(X, col_index)` returning a list of all values in column `col_index` from a list-of-lists `X`.",
+      "starterCode": "def get_column(X, col_index):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[1, 10], [2, 20], [3, 30]]\ncheck(solution.get_column(X, 1) == [10, 20, 30], 'column 1')\ncheck(solution.get_column(X, 0) == [1, 2, 3], 'column 0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `[row[col_index] for row in X]`."
+      ]
+    },
+    {
+      "id": "ml-01-6",
+      "title": "Standard Notation for Inputs and Targets",
+      "type": "fill_blank",
+      "instructions": "Fill in the conventional single-letter variable name for the target/label vector paired with `X`.",
+      "promptText": "A supervised dataset is split into feature matrix X and target vector ____.",
+      "expectedAnswer": "y",
+      "hints": [
+        "The letter right after x."
+      ]
+    }
+  ]
+}
