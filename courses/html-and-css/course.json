@@ -237,6 +237,12 @@
           "title": "Capstone Part 1: Plan a Small Site",
           "theoryFile": "modules/10-capstone/01-plan-a-small-site.md",
           "exerciseFile": "modules/10-capstone/01-plan-a-small-site.ex.json"
+        },
+        {
+          "id": "02-build-the-pages",
+          "title": "Capstone Part 2: Build Services & Contact Content",
+          "theoryFile": "modules/10-capstone/02-build-the-pages.md",
+          "exerciseFile": "modules/10-capstone/02-build-the-pages.ex.json"
         }
       ]
     }
