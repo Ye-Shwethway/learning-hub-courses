@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-functions/03-arrow-functions-and-callbacks.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-data-structures",
+      "title": "Data Structures",
+      "lessons": [
+        {
+          "id": "01-arrays-and-array-methods",
+          "title": "Arrays, Copying vs Mutation, and Core Methods",
+          "theoryFile": "modules/04-data-structures/01-arrays-and-array-methods.md",
+          "exerciseFile": "modules/04-data-structures/01-arrays-and-array-methods.ex.json"
+        }
+      ]
     }
   ]
 }

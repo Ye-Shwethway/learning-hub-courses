@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-arrays-and-array-methods",
+  "exercises": [
+    {
+      "id": "js-04-01-1",
+      "type": "quiz",
+      "title": "Default Array.prototype.sort Trap",
+      "instructions": "Choose the best answer.",
+      "question": "What does `[10, 2, 1].sort()` return in JavaScript when called with no comparator?",
+      "options": [
+        "`[1, 10, 2]` (default `.sort()` converts elements to strings and sorts lexicographically)",
+        "`[1, 2, 10]`",
+        "`[10, 2, 1]`",
+        "It throws a `TypeError`."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Always pass `(a, b) => a - b` when sorting numbers."
+      ]
+    },
+    {
+      "id": "js-04-01-2",
+      "type": "code_runner",
+      "title": "Non-Mutating Sorted Copy",
+      "instructions": "Export `sortedNumbers(nums)` returning a NEW array sorted ascending without mutating `nums`.",
+      "starterCode": "function sortedNumbers(nums) {\n  return nums;\n}\n\nmodule.exports = { sortedNumbers };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst orig = [10, 2, 1, 20];\nconst res = mod.sortedNumbers(orig);\ncheck(deepEqual(res, [1, 2, 10, 20]), \"must sort numerically ascending\");\ncheck(deepEqual(orig, [10, 2, 1, 20]), \"must NOT mutate original array\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `[...nums].sort((a, b) => a - b);`."
+      ]
+    },
+    {
+      "id": "js-04-01-3",
+      "type": "code_runner",
+      "title": "Append Without Mutation",
+      "instructions": "Export `appendItem(list, item)` returning a new array with `item` at the end while leaving `list` unchanged.",
+      "starterCode": "function appendItem(list, item) {\n  list.push(item);\n  return list;\n}\n\nmodule.exports = { appendItem };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nconst orig = [\"a\", \"b\"];\nconst res = mod.appendItem(orig, \"c\");\ncheck(deepEqual(res, [\"a\", \"b\", \"c\"]), \"new array has item appended\");\ncheck(deepEqual(orig, [\"a\", \"b\"]), \"original array must remain unchanged\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Return `[...list, item];`."
+      ]
+    }
+  ]
+}
