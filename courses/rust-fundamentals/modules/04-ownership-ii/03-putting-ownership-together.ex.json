@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-putting-ownership-together",
+  "exercises": [
+    {
+      "id": "rs-04-03-q1",
+      "type": "quiz",
+      "title": "Why Vec::push fails during a shared loop",
+      "instructions": "Choose the real memory-safety reason Rust rejects `nums.push(...)` inside `for n in &nums`.",
+      "question": "Why does Rust forbid calling `nums.push(x)` inside `for n in &nums`?",
+      "options": [
+        "`Vec::push` can only be called outside of loops.",
+        "Integers inside a `Vec` are always immutable.",
+        "Pushing may reallocate the `Vec`'s heap buffer, which would invalidate the iterator's active references.",
+        "`for` loops always take ownership of `nums` even with `&nums`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Think about what happens to existing pointers when a dynamic array grows and moves in memory."
+      ]
+    },
+    {
+      "id": "rs-04-03-e1",
+      "type": "code_runner",
+      "title": "Append doubled evens safely",
+      "instructions": "Implement `fn append_doubled_evens(nums: &mut Vec<i32>)` that inspects all current elements of `nums`, and appends `n * 2` for every even element (preserving order).",
+      "starterCode": "fn append_doubled_evens(nums: &mut Vec<i32>) {\n    // Collect doubled evens first, then append to nums\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let mut v = vec![1, 2, 3, 4];\n    append_doubled_evens(&mut v);\n    if v != vec![1, 2, 3, 4, 4, 8] { panic!(\"got {:?}\", v); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Build `let mut extras = Vec::new();` in a `for &n in nums.iter()` loop, then call `nums.extend(extras);`."
+      ]
+    },
+    {
+      "id": "rs-04-03-e2",
+      "type": "code_runner",
+      "title": "Extract longest word from a slice of strings",
+      "instructions": "Implement `fn longest_entry<'a>(items: &'a [&'a str]) -> &'a str` returning the first longest string in `items`, or `\"\"` if `items` is empty.",
+      "starterCode": "fn longest_entry<'a>(items: &'a [&'a str]) -> &'a str {\n    // Return the longest &str in items, or \"\" if empty\n    \"\"\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let words = [\"lan\", \"router\", \"dns\", \"switch\"];\n    if longest_entry(&words) != \"router\" { panic!(\"expected router\"); }\n    if longest_entry(&[]) != \"\" { panic!(\"expected empty\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Track `let mut best = \"\";` and update when `w.len() > best.len()`."
+      ]
+    }
+  ]
+}

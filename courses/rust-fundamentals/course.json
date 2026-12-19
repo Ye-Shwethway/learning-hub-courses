@@ -101,6 +101,12 @@
           "title": "Lifetimes: Why They Exist",
           "theoryFile": "modules/04-ownership-ii/02-lifetimes-why-they-exist.md",
           "exerciseFile": "modules/04-ownership-ii/02-lifetimes-why-they-exist.ex.json"
+        },
+        {
+          "id": "03-putting-ownership-together",
+          "title": "Putting Ownership Together",
+          "theoryFile": "modules/04-ownership-ii/03-putting-ownership-together.md",
+          "exerciseFile": "modules/04-ownership-ii/03-putting-ownership-together.ex.json"
         }
       ]
     }
