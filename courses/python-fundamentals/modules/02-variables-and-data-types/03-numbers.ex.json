@@ -2,6 +2,17 @@
   "lessonId": "03-numbers",
   "exercises": [
     {
+      "id": "py-num-3",
+      "title": "Exponentiation Operator",
+      "type": "fill_blank",
+      "instructions": "Fill in the Python operator that raises a number to a power.",
+      "promptText": "cube = 3 ____ 3  # equals 27",
+      "expectedAnswer": "**",
+      "hints": [
+        "Two asterisks side by side."
+      ]
+    },
+    {
       "id": "py-num-1",
       "title": "Compute Total with Tax",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "`hours = total_minutes // 60` and `minutes = total_minutes % 60`."
-      ]
-    },
-    {
-      "id": "py-num-3",
-      "title": "Exponentiation Operator",
-      "type": "fill_blank",
-      "instructions": "Fill in the Python operator that raises a number to a power.",
-      "promptText": "cube = 3 ____ 3  # equals 27",
-      "expectedAnswer": "**",
-      "hints": [
-        "Two asterisks side by side."
       ]
     }
   ]

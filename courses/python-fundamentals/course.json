@@ -54,7 +54,7 @@
         },
         {
           "id": "03-numbers",
-          "title": "Integers, Floats & Constants",
+          "title": "Numbers, Floats & Constants",
           "theoryFile": "modules/02-variables-and-data-types/03-numbers.md",
           "exerciseFile": "modules/02-variables-and-data-types/03-numbers.ex.json"
         },
