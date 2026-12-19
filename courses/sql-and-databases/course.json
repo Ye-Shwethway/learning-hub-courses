@@ -163,6 +163,18 @@
           "exerciseFile": "modules/06-joins/04-joining-three-tables.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-subqueries",
+      "title": "Subqueries",
+      "lessons": [
+        {
+          "id": "01-subqueries-in-where",
+          "title": "Subqueries in WHERE",
+          "theoryFile": "modules/07-subqueries/01-subqueries-in-where.md",
+          "exerciseFile": "modules/07-subqueries/01-subqueries-in-where.ex.json"
+        }
+      ]
     }
   ]
 }
