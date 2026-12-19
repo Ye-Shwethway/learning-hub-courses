@@ -2,6 +2,17 @@
   "lessonId": "01-subqueries-in-where",
   "exercises": [
     {
+      "id": "sql-07-01-3",
+      "title": "Name of a One-Value Subquery",
+      "type": "fill_blank",
+      "instructions": "Fill in the term for a subquery that returns exactly one row and one column.",
+      "promptText": "A subquery that returns a single value (1 row, 1 column) is called a ____ subquery.",
+      "expectedAnswer": "scalar",
+      "hints": [
+        "Six letters, starts with 's'."
+      ]
+    },
+    {
       "id": "sql-07-01-1",
       "title": "Items Priced Above the Shop Average",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `SELECT name FROM items WHERE id IN (SELECT item_id FROM sales);`."
-      ]
-    },
-    {
-      "id": "sql-07-01-3",
-      "title": "Name of a One-Value Subquery",
-      "type": "fill_blank",
-      "instructions": "Fill in the term for a subquery that returns exactly one row and one column.",
-      "promptText": "A subquery that returns a single value (1 row, 1 column) is called a ____ subquery.",
-      "expectedAnswer": "scalar",
-      "hints": [
-        "Six letters, starts with 's'."
       ]
     }
   ]
