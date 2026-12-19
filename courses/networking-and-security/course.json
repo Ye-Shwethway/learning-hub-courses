@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-how-data-moves/03-latency-bandwidth-and-why-things-feel-slow.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-addressing",
+      "title": "Addressing",
+      "lessons": [
+        {
+          "id": "01-ip-addresses-v4-and-v6",
+          "title": "IP Addresses: IPv4 and IPv6",
+          "theoryFile": "modules/02-addressing/01-ip-addresses-v4-and-v6.md",
+          "exerciseFile": "modules/02-addressing/01-ip-addresses-v4-and-v6.ex.json"
+        }
+      ]
     }
   ]
 }

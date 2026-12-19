@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-ip-addresses-v4-and-v6",
+  "exercises": [
+    {
+      "id": "ns-02-01-1",
+      "type": "quiz",
+      "title": "Why an IP Address Is Not a User Identity",
+      "instructions": "Choose the best answer.",
+      "question": "Why is trusting `client_ip == '203.0.113.5'` a poor substitute for authenticating a doctor on your clinic app?",
+      "options": [
+        "Because many staff devices behind the hospital's NAT share that same public IP, and IPs change over time.",
+        "Because IPv4 addresses cannot contain dots.",
+        "Because Python cannot compare strings.",
+        "Because `127.0.0.1` is public."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "NAT hides many devices behind one public IP, and DHCP reassigns addresses."
+      ]
+    },
+    {
+      "id": "ns-02-01-2",
+      "type": "code_runner",
+      "title": "Validate and Classify an IP String",
+      "instructions": "Write `classify_ip(text)` using `ipaddress.ip_address` returning `{'valid': True, 'version': 4|6, 'is_private': bool, 'is_loopback': bool}` or `{'valid': False}` on `ValueError`.",
+      "starterCode": "import ipaddress\n\ndef classify_ip(text):\n    return {'valid': False}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.classify_ip(\"8.8.8.8\") == {\"valid\": True, \"version\": 4, \"is_private\": False, \"is_loopback\": False}, \"8.8.8.8\")\ncheck(solution.classify_ip(\"::1\") == {\"valid\": True, \"version\": 6, \"is_private\": True, \"is_loopback\": True}, \"::1\")\ncheck(solution.classify_ip(\"999.1.1.1\") == {\"valid\": False}, \"invalid IP\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Wrap `ip = ipaddress.ip_address(text)` in `try ... except ValueError`."
+      ]
+    },
+    {
+      "id": "ns-02-01-3",
+      "type": "code_runner",
+      "title": "Convert IPv4 to 32-Bit Integer",
+      "instructions": "Write `ipv4_to_int(text)` returning the exact 32-bit unsigned integer for an IPv4 address (e.g. `'192.168.1.1' -> 3232235777`).",
+      "starterCode": "import ipaddress\n\ndef ipv4_to_int(text):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.ipv4_to_int(\"0.0.0.1\") == 1, \"0.0.0.1 -> 1\")\ncheck(solution.ipv4_to_int(\"192.168.1.1\") == 3232235777, \"192.168.1.1 -> 3232235777\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `int(ipaddress.IPv4Address(text))`."
+      ]
+    }
+  ]
+}
