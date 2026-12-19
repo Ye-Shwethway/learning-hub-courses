@@ -141,6 +141,12 @@
           "title": "Symmetric vs Asymmetric Crypto and HMAC Integrity",
           "theoryFile": "modules/06-tls-and-encryption/01-symmetric-and-asymmetric-encryption.md",
           "exerciseFile": "modules/06-tls-and-encryption/01-symmetric-and-asymmetric-encryption.ex.json"
+        },
+        {
+          "id": "02-the-tls-handshake-and-certificates",
+          "title": "The TLS Handshake and Certificates",
+          "theoryFile": "modules/06-tls-and-encryption/02-the-tls-handshake-and-certificates.md",
+          "exerciseFile": "modules/06-tls-and-encryption/02-the-tls-handshake-and-certificates.ex.json"
         }
       ]
     }
