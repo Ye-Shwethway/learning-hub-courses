@@ -2,6 +2,23 @@
   "lessonId": "04-joining-three-tables",
   "exercises": [
     {
+      "id": "sql-06-04-3",
+      "title": "Chaining Joins Safely",
+      "type": "quiz",
+      "instructions": "Select why `sales` joins through `items` to reach `departments`.",
+      "question": "Why does our query join `sales` to `items` before joining to `departments`?",
+      "options": [
+        "SQL only allows joining tables in alphabetical order.",
+        "`departments` has more rows than `sales`.",
+        "`sales` cannot be joined to any table without `GROUP BY`.",
+        "`sales` stores `item_id` (not `department_id`), and `items` holds the `department_id` foreign key."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Follow the foreign keys: `sales.item_id -> items.id`, then `items.department_id -> departments.id`."
+      ]
+    },
+    {
       "id": "sql-06-04-1",
       "title": "Three-Table Sales Report",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Group by `d.name` and sum `s.qty * i.price`."
-      ]
-    },
-    {
-      "id": "sql-06-04-3",
-      "title": "Chaining Joins Safely",
-      "type": "quiz",
-      "instructions": "Select why `sales` joins through `items` to reach `departments`.",
-      "question": "Why does our query join `sales` to `items` before joining to `departments`?",
-      "options": [
-        "`sales` stores `item_id` (not `department_id`), and `items` holds the `department_id` foreign key.",
-        "SQL only allows joining tables in alphabetical order.",
-        "`departments` has more rows than `sales`.",
-        "`sales` cannot be joined to any table without `GROUP BY`."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Follow the foreign keys: `sales.item_id -> items.id`, then `items.department_id -> departments.id`."
       ]
     }
   ]
