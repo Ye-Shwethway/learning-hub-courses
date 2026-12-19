@@ -1,45 +1,54 @@
 # Constructors & Immutability
 
-A **constructor** initializes a new object when it is created. Dart offers
-concise syntax so you rarely write repetitive boilerplate.
-
-## Short-form & named constructors
-
-Prefix constructor parameters with `this.` to assign directly to fields. You
-can also add **named constructors** (`ClassName.name(...)`) for clarity or
-alternative creation paths, and **forward** one constructor to another with
-`: this(...)`:
+A **constructor** initialises a new object at creation time. Prefixing parameters with `this.` assigns them straight to fields with zero boilerplate:
 
 ```dart
-class User {
-  const User({required this.id, required this.name});
+class Profile {
+  const Profile(this.name, this.level);
 
-  const User.guest() : this(id: 0, name: 'Guest');
-
-  final int id;
   final String name;
+  final int level;
 }
 ```
 
-Marking all fields `final` and adding `const` to the constructor makes instances
-**immutable** and eligible for compile-time canonicalization.
+### Trace
 
-## Initializer lists & `factory` constructors
+When you write `const p = Profile('Aung', 3);`, Dart assigns `p.name = 'Aung'` and `p.level = 3` before the object is handed back. Because every field is `final`, `p` is **immutable** — its fields can never be mutated later — which allows the constructor to be marked `const`.
 
-- An **initializer list** (`: assert(...), field = expr`) runs *before* the
-  constructor body — ideal for computing derived `final` fields.
-- A **`factory` constructor** can run custom logic (such as parsing a `Map`,
-  validating input, or returning a cached instance) before returning an object:
+> **Watch out:** Adding `const` to a constructor when even one field is *not* `final` is a compile error. Every instance field in a `const` class must be `final`.
+
+<!-- page -->
+
+## Named & Forwarding Constructors
+
+Dart classes can define **named constructors** (`ClassName.specialName(...)`) for alternative creation paths. A named constructor can **forward** to the main constructor with `: this(...)`:
 
 ```dart
-factory User.fromMap(Map<String, Object> data) {
-  return User(id: data['id'] as int, name: data['name'] as String);
+class Profile {
+  const Profile(this.name, this.level);
+
+  const Profile.starter(String name) : this(name, 1);
+
+  final String name;
+  final int level;
+}
+
+void main() {
+  const guest = Profile.starter('Lin');
+  print('${guest.name} (Lv ${guest.level})');
 }
 ```
 
-## Key points
+### Trace
 
-- Use `this.field` in constructors for concise initialization.
-- Named constructors clarify intent and can forward via `: this(...)`.
-- Make fields `final` with a `const` constructor whenever objects do not need to mutate.
-- Use `factory` constructors when creation requires parsing, validation, or caching.
+1. `Profile.starter('Lin')` forwards straight to `Profile('Lin', 1)`.
+2. `guest.name` is `'Lin'` and `guest.level` is `1`.
+3. `print(...)` outputs `Lin (Lv 1)`.
+
+<!-- page -->
+
+## Key Points
+
+- Use `this.field` parameters for concise constructors.
+- Mark all fields `final` to enable `const` constructors and immutable objects.
+- Use named constructors (`ClassName.name(...)`) and `: this(...)` forwarding to avoid duplicating setup logic.

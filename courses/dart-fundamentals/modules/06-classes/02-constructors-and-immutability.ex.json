@@ -2,6 +2,23 @@
   "lessonId": "02-constructors-and-immutability",
   "exercises": [
     {
+      "id": "ctor-quiz-1",
+      "title": "Step 3: Requirements for a `const` Constructor",
+      "type": "quiz",
+      "instructions": "Choose what must be true for a class to declare a `const` constructor in Dart.",
+      "question": "Which requirement must hold for a class to have a `const` constructor?",
+      "options": [
+        "All instance fields in the class must be declared final.",
+        "Every method in the class must return void.",
+        "The class must have a factory constructor.",
+        "The class cannot have any named constructors."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Compile-time constants cannot mutate after creation."
+      ]
+    },
+    {
       "id": "ctor-ex-1",
       "title": "Step 1: Named & Forwarding Constructor",
       "type": "code_runner",
@@ -16,34 +33,14 @@
       ]
     },
     {
-      "id": "ctor-ex-2",
-      "title": "Step 2: Factory Constructor from Map",
-      "type": "code_runner",
-      "instructions": "Add a `factory Item.fromMap(Map<String, Object> map)` constructor to `Item` that reads `map['name'] as String` and `map['price'] as int` and returns an `Item`. Do NOT write `main()`.",
-      "starterCode": "class Item {\n  const Item({required this.name, required this.price});\n\n  // Add factory Item.fromMap(Map<String, Object> map).\n\n  final String name;\n  final int price;\n}\n",
-      "validation": {
-        "mode": "test_harness",
-        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final it = Item.fromMap({'name': 'Notebook', 'price': 1500});\n  check(it.name == 'Notebook' && it.price == 1500, 'fromMap');\n  print('ALL_TESTS_PASSED');\n}\n"
-      },
+      "id": "ctor-fill-1",
+      "title": "Step 3: Forwarding Constructor Keyword",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword used after `:` to forward a named constructor to the main constructor.",
+      "promptText": "const Profile.starter(String name) : ____(name, 1);",
+      "expectedAnswer": "this",
       "hints": [
-        "factory Item.fromMap(Map<String, Object> map) { return Item(name: map['name'] as String, price: map['price'] as int); }"
-      ]
-    },
-    {
-      "id": "ctor-quiz-1",
-      "title": "Step 3: Requirements for a `const` Constructor",
-      "type": "quiz",
-      "instructions": "Choose what must be true for a class to declare a `const` constructor in Dart.",
-      "question": "Which requirement must hold for a class to have a `const` constructor?",
-      "options": [
-        "Every method in the class must return void.",
-        "All instance fields in the class must be declared final.",
-        "The class must have a factory constructor.",
-        "The class cannot have any named constructors."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Compile-time constants cannot mutate after creation."
+        "Four letters: refers to the current class's default constructor."
       ]
     }
   ]
