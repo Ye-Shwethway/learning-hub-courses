@@ -1,0 +1,15 @@
+{
+  "lessonId": "01-values-types-and-operators",
+  "exercises": [
+    {
+      "id": "js-01-01-1",
+      "type": "quiz",
+      "title": "Placeholder",
+      "instructions": "Select the correct answer.",
+      "question": "Placeholder?",
+      "options": ["Yes", "No"],
+      "correctIndex": 0,
+      "hints": ["Placeholder hint."]
+    }
+  ]
+}

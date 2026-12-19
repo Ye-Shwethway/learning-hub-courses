@@ -1,0 +1,28 @@
+{
+  "id": "javascript-typescript",
+  "title": "JavaScript & TypeScript",
+  "language": "javascript",
+  "version": "1.0.0",
+  "runner": {
+    "command": "node",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".ts",
+    "timeoutSeconds": 15
+  },
+  "modules": [
+    {
+      "id": "01-values-and-operators",
+      "title": "Values & Operators",
+      "lessons": [
+        {
+          "id": "01-values-types-and-operators",
+          "title": "Values, Types, and Operators",
+          "theoryFile": "modules/01-values-and-operators/01-values-types-and-operators.md",
+          "exerciseFile": "modules/01-values-and-operators/01-values-types-and-operators.ex.json"
+        }
+      ]
+    }
+  ]
+}
