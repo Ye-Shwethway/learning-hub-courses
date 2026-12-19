@@ -2,6 +2,17 @@
   "lessonId": "03-exceptions",
   "exercises": [
     {
+      "id": "py-exc-3",
+      "title": "Silent Exception Placeholder",
+      "type": "fill_blank",
+      "instructions": "Fill in the Python no-op statement used inside an `except` block to fail silently.",
+      "promptText": "except FileNotFoundError:\n    ____",
+      "expectedAnswer": "pass",
+      "hints": [
+        "Four-letter Python placeholder statement."
+      ]
+    },
+    {
       "id": "py-exc-1",
       "title": "Safe Addition with ValueError Handling",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Catch `FileNotFoundError` and return `default`."
-      ]
-    },
-    {
-      "id": "py-exc-3",
-      "title": "Silent Exception Placeholder",
-      "type": "fill_blank",
-      "instructions": "Fill in the Python no-op statement used inside an `except` block to fail silently.",
-      "promptText": "except FileNotFoundError:\n    ____",
-      "expectedAnswer": "pass",
-      "hints": [
-        "Four-letter Python placeholder statement."
       ]
     }
   ]

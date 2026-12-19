@@ -282,7 +282,7 @@
         },
         {
           "id": "03-exceptions",
-          "title": "Handling Exceptions with try-except-else",
+          "title": "Handling Exceptions With try / except",
           "theoryFile": "modules/10-files-and-exceptions/03-exceptions.md",
           "exerciseFile": "modules/10-files-and-exceptions/03-exceptions.ex.json"
         },

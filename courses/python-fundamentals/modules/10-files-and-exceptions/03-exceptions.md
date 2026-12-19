@@ -1,16 +1,31 @@
-# Handling Exceptions with `try-except-else`
+# Handling Exceptions With `try` / `except`
 
-Exceptions let your program recover cleanly from runtime problems like dividing by zero, bad numeric input, or missing files:
+Instead of letting bad user input (`int('abc')` -> `ValueError`) or a missing file (`FileNotFoundError`) crash your program, wrap the risky call in **`try` / `except`**:
 
 ```python
-try:
-    result = int(a) / int(b)
-except ZeroDivisionError:
-    print("Cannot divide by zero.")
-except ValueError:
-    print("Please provide valid numbers.")
-else:
-    print(f"Result: {result}")
+def safe_add(a, b):
+    try:
+        return int(a) + int(b)
+    except ValueError:
+        return None
+
+print(safe_add('4', '5'))
+print(safe_add('4', 'oops'))
 ```
 
-The `else` block runs **only** when the `try` block succeeded with no exception. Use `pass` inside an `except` block only when failing silently is genuinely desired.
+### Trace
+
+1. `safe_add('4', '5')`: `int('4') + int('5')` succeeds -> returns and prints `9`.
+2. `safe_add('4', 'oops')`: `int('oops')` raises `ValueError` -> jumps to `except ValueError:` and returns `None`.
+
+When you intentionally want to ignore an exception and move on, write **`pass`** inside the `except` block.
+
+> **Watch out:** Catch **specific** exception types (`ValueError`, `FileNotFoundError`) rather than a bare `except:` — catching everything blindly can hide real typos or bugs!
+
+<!-- page -->
+
+## Key Points
+
+- Wrap risky operations in `try:` and handle specific failures in `except SpecificError:`.
+- `ValueError` handles bad conversions; `FileNotFoundError` handles missing files.
+- Use `pass` inside `except` when silent failure is genuinely desired.
