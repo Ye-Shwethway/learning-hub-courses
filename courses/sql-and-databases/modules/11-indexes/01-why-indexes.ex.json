@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-why-indexes",
+  "exercises": [
+    {
+      "id": "sql-11-01-1",
+      "title": "Table Scan vs Index Search",
+      "type": "quiz",
+      "instructions": "Select what happens when a query filters on an unindexed column.",
+      "question": "How does SQLite execute `WHERE sold_on = '2026-01-10'` when there is no index on `sold_on`?",
+      "options": [
+        "A full table scan — it reads every row in `sales` to check `sold_on`.",
+        "It refuses to run the query.",
+        "It guesses the row by primary key.",
+        "It automatically creates a permanent index."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Without an index, the engine has no choice but to scan every row."
+      ]
+    },
+    {
+      "id": "sql-11-01-2",
+      "title": "The Cost of Adding Too Many Indexes",
+      "type": "quiz",
+      "instructions": "Pick the real downside of indexing every column in a write-heavy table.",
+      "question": "What extra cost does every additional index add to a table?",
+      "options": [
+        "Extra storage space and slower `INSERT` / `UPDATE` / `DELETE` writes because each index must be kept up to date.",
+        "It makes `SELECT` queries return wrong rows.",
+        "It disables `PRIMARY KEY` constraints.",
+        "It prevents `LEFT JOIN` from working."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Reads get faster, while writes pay the maintenance cost."
+      ]
+    },
+    {
+      "id": "sql-11-01-3",
+      "title": "Command to Build an Index",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-word SQL command used to create an index on a table column.",
+      "promptText": "To index `sales(sold_on)`, run `____ idx_sales_date ON sales(sold_on);`.",
+      "expectedAnswer": "CREATE INDEX",
+      "hints": [
+        "Two words: `CREATE ____`."
+      ]
+    }
+  ]
+}

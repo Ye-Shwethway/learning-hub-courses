@@ -253,6 +253,18 @@
           "exerciseFile": "modules/10-transactions/02-commit-and-rollback-in-practice.ex.json"
         }
       ]
+    },
+    {
+      "id": "11-indexes",
+      "title": "Indexes",
+      "lessons": [
+        {
+          "id": "01-why-indexes",
+          "title": "Why Indexes Matter",
+          "theoryFile": "modules/11-indexes/01-why-indexes.md",
+          "exerciseFile": "modules/11-indexes/01-why-indexes.ex.json"
+        }
+      ]
     }
   ]
 }
