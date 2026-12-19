@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-writing-files",
+  "exercises": [
+    {
+      "id": "py-fil-4",
+      "title": "Write a Guest Book File",
+      "type": "code_runner",
+      "instructions": "Write `save_guest_book(filename, names)` that writes each name (title-cased) on its own line into `Path(filename)` and returns the `Path` object.",
+      "starterCode": "from pathlib import Path\n\ndef save_guest_book(filename, names):\n    return Path(filename)\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfrom pathlib import Path\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\np = solution.save_guest_book('guests.txt', ['ada', 'bob', 'cara'])\ncheck(isinstance(p, Path) and p.exists(), 'file created')\ncheck(p.read_text(encoding='utf-8').splitlines() == ['Ada', 'Bob', 'Cara'], 'title-cased lines')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Join `[n.title() for n in names]` with `'\\n'` and call `p.write_text(..., encoding='utf-8')`."
+      ]
+    },
+    {
+      "id": "py-fil-5",
+      "title": "Append Log Entries with with open",
+      "type": "code_runner",
+      "instructions": "Write `append_log(filename, entry)` that appends `entry + '\\n'` to `filename` using `with Path(filename).open('a', encoding='utf-8') as f:` so calling it twice preserves both lines.",
+      "starterCode": "from pathlib import Path\n\ndef append_log(filename, entry):\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfrom pathlib import Path\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nsolution.append_log('app.log', 'started')\nsolution.append_log('app.log', 'finished')\nlines = Path('app.log').read_text(encoding='utf-8').splitlines()\ncheck(lines == ['started', 'finished'], 'both lines preserved')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Open with mode `'a'` (append) and call `f.write(entry + '\\n')`."
+      ]
+    },
+    {
+      "id": "py-fil-6",
+      "title": "Behavior of Path.write_text()",
+      "type": "quiz",
+      "instructions": "Pick what happens if `Path('notes.txt').write_text('new')` is called when `notes.txt` already exists.",
+      "question": "What does `Path('notes.txt').write_text('new')` do if `notes.txt` already contains `'old'`?",
+      "options": [
+        "It appends `'new'` after `'old'`.",
+        "It overwrites the file so it contains only `'new'`.",
+        "It raises `FileExistsError`.",
+        "It creates `notes_2.txt` automatically."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`write_text()` always replaces existing file contents."
+      ]
+    }
+  ]
+}

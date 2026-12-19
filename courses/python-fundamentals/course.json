@@ -261,6 +261,12 @@
           "title": "Reading Files with pathlib.Path",
           "theoryFile": "modules/10-files-and-exceptions/01-reading-files.md",
           "exerciseFile": "modules/10-files-and-exceptions/01-reading-files.ex.json"
+        },
+        {
+          "id": "02-writing-files",
+          "title": "Writing Multi-Line Files",
+          "theoryFile": "modules/10-files-and-exceptions/02-writing-files.md",
+          "exerciseFile": "modules/10-files-and-exceptions/02-writing-files.ex.json"
         }
       ]
     }
