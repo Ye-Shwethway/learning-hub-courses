@@ -2,6 +2,17 @@
   "lessonId": "04-like-and-null",
   "exercises": [
     {
+      "id": "sql-03-04-3",
+      "title": "Testing for Missing Values",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-word SQL test used to check whether a column is `NULL`.",
+      "promptText": "To find rows with a missing `department_id`, write `WHERE department_id ____`.",
+      "expectedAnswer": "IS NULL",
+      "hints": [
+        "Two words: `IS ____`."
+      ]
+    },
+    {
       "id": "sql-03-04-1",
       "title": "Find Items Matching a Text Pattern",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Never write `= NULL`; write `WHERE department_id IS NULL`."
-      ]
-    },
-    {
-      "id": "sql-03-04-3",
-      "title": "Testing for Missing Values",
-      "type": "fill_blank",
-      "instructions": "Fill in the two-word SQL test used to check whether a column is `NULL`.",
-      "promptText": "To find rows with a missing `department_id`, write `WHERE department_id ____`.",
-      "expectedAnswer": "IS NULL",
-      "hints": [
-        "Two words: `IS ____`."
       ]
     }
   ]
