@@ -2,6 +2,23 @@
   "lessonId": "02-gradient-descent",
   "exercises": [
     {
+      "id": "ml-03-5",
+      "title": "Effect of an Oversized Learning Rate",
+      "type": "quiz",
+      "instructions": "Select what typically happens when the learning rate `lr` is set far too high.",
+      "question": "What happens during gradient descent if the learning rate is much too large?",
+      "options": [
+        "The model automatically shrinks `lr` to 0.",
+        "The training set is shuffled.",
+        "MSE immediately drops to 0 in one step.",
+        "The weights jump across the valley and the cost diverges upward."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Too big a step overshoots the minimum and climbs the opposite wall."
+      ]
+    },
+    {
       "id": "ml-03-4",
       "title": "Train Linear Regression with Batch Gradient Descent",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "For each epoch, compute errors `err_i = sum(x_ij * w_j) + b - y_i`, then `grad_w[j] = (2 / n) * sum(err_i * X[i][j])` and `grad_b = (2 / n) * sum(err_i)`."
-      ]
-    },
-    {
-      "id": "ml-03-5",
-      "title": "Effect of an Oversized Learning Rate",
-      "type": "quiz",
-      "instructions": "Select what typically happens when the learning rate `lr` is set far too high.",
-      "question": "What happens during gradient descent if the learning rate is much too large?",
-      "options": [
-        "The weights jump across the valley and the cost diverges upward.",
-        "The model automatically shrinks `lr` to 0.",
-        "The training set is shuffled.",
-        "MSE immediately drops to 0 in one step."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Too big a step overshoots the minimum and climbs the opposite wall."
       ]
     },
     {
