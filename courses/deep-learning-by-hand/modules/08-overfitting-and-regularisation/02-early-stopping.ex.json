@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-early-stopping",
+  "exercises": [
+    {
+      "id": "dl-08-02-1",
+      "title": "Deterministic Early-Stopping Trigger",
+      "type": "code_runner",
+      "instructions": "Write `early_stopping_epoch(val_losses, patience, min_delta=0.0)` scanning `val_losses` from epoch 0. Epoch 0 sets `best_loss = val_losses[0], best_epoch = 0, wait = 0`. For each subsequent epoch `e`, if `val_losses[e] < best_loss - min_delta`, update `best_loss`, `best_epoch = e`, `wait = 0`; else `wait += 1` and if `wait >= patience`, stop immediately and return `(e, best_epoch, best_loss)`. If patience is never reached, return `(len(val_losses) - 1, best_epoch, best_loss)`.",
+      "starterCode": "def early_stopping_epoch(val_losses, patience, min_delta=0.0):\n    return 0, 0, 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nstop, best, bloss = solution.early_stopping_epoch([0.9, 0.7, 0.5, 0.52, 0.55, 0.60], patience=2)\ncheck(stop == 4 and best == 2 and abs(bloss - 0.5) < 1e-9, f'stop=4 best=2, got {(stop, best, bloss)}')\nstop2, best2, bloss2 = solution.early_stopping_epoch([0.9, 0.8, 0.7, 0.6], patience=2)\ncheck(stop2 == 3 and best2 == 3 and abs(bloss2 - 0.6) < 1e-9, 'never triggered')\nstop3, best3, bloss3 = solution.early_stopping_epoch([0.9, 0.895, 0.892, 0.891], patience=2, min_delta=0.01)\ncheck(stop3 == 2 and best3 == 0 and abs(bloss3 - 0.9) < 1e-9, 'min_delta filters tiny noise')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Start with `best_loss = val_losses[0]`, `best_epoch = 0`, `wait = 0`, and loop `for e in range(1, len(val_losses)):`."
+      ]
+    },
+    {
+      "id": "dl-08-02-2",
+      "title": "Restore the Best Checkpoint Weights",
+      "type": "code_runner",
+      "instructions": "Write `select_best_checkpoint(val_losses, snapshots, patience)` that runs the same early-stopping rule (`min_delta=0.0`) and returns `snapshots[best_epoch]`.",
+      "starterCode": "def select_best_checkpoint(val_losses, snapshots, patience):\n    return snapshots[0]\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nsnaps = ['w0', 'w1', 'w2', 'w3', 'w4']\ncheck(solution.select_best_checkpoint([0.8, 0.4, 0.5, 0.6, 0.2], snaps, patience=2) == 'w1', 'stops at epoch 3 and restores w1, never sees epoch 4')\ncheck(solution.select_best_checkpoint([0.8, 0.7, 0.6], snaps[:3], patience=2) == 'w2', 'best at end')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Notice that once `wait >= patience`, training stops — so a later epoch is never reached!"
+      ]
+    },
+    {
+      "id": "dl-08-02-3",
+      "title": "Early Stopping Wait Limit",
+      "type": "fill_blank",
+      "instructions": "Fill in the standard name for the number of consecutive non-improving epochs allowed before early stopping halts training.",
+      "promptText": "The maximum number of consecutive epochs without validation improvement before stopping is called ____.",
+      "expectedAnswer": "patience",
+      "hints": [
+        "8 letters, starts with 'p'."
+      ]
+    }
+  ]
+}

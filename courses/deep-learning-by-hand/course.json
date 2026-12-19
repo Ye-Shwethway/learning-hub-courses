@@ -189,6 +189,12 @@
           "title": "When a Network Memorises",
           "theoryFile": "modules/08-overfitting-and-regularisation/01-when-a-network-memorises.md",
           "exerciseFile": "modules/08-overfitting-and-regularisation/01-when-a-network-memorises.ex.json"
+        },
+        {
+          "id": "02-early-stopping",
+          "title": "Early Stopping",
+          "theoryFile": "modules/08-overfitting-and-regularisation/02-early-stopping.md",
+          "exerciseFile": "modules/08-overfitting-and-regularisation/02-early-stopping.ex.json"
         }
       ]
     }
