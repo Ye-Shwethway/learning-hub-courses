@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-generics-and-bounds",
+  "exercises": [
+    {
+      "id": "rs-09-01-q1",
+      "type": "quiz",
+      "title": "Why Rust generics have zero runtime cost",
+      "instructions": "Select the compilation mechanism Rust uses for generic functions.",
+      "question": "How does `rustc` compile a generic function `fn id<T>(x: T) -> T` called with both `i32` and `String`?",
+      "options": [
+        "It boxes every argument on the heap as an `Object` pointer at runtime.",
+        "It monomorphizes the function at compile time, emitting specialized machine code for `i32` and for `String`.",
+        "It interprets generic functions in a virtual machine.",
+        "It forbids calling the same generic function with two different types."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think of the term *monomorphization*."
+      ]
+    },
+    {
+      "id": "rs-09-01-e1",
+      "type": "code_runner",
+      "title": "Generic Pair struct with swap method",
+      "instructions": "Define `#[derive(Debug, PartialEq)] struct Pair<T> { first: T, second: T }` and implement `fn swap(self) -> Pair<T>` returning `Pair { first: self.second, second: self.first }`.",
+      "starterCode": "#[derive(Debug, PartialEq)]\nstruct Pair<T> {\n    first: T,\n    second: T,\n}\n\nimpl<T> Pair<T> {\n    fn swap(self) -> Pair<T> {\n        self\n    }\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let p = Pair { first: 1, second: 2 }.swap();\n    if p != (Pair { first: 2, second: 1 }) { panic!(\"i32 swap\"); }\n    let s = Pair { first: \"a\", second: \"b\" }.swap();\n    if s != (Pair { first: \"b\", second: \"a\" }) { panic!(\"str swap\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Return `Pair { first: self.second, second: self.first }` inside `swap(self)`."
+      ]
+    },
+    {
+      "id": "rs-09-01-e2",
+      "type": "code_runner",
+      "title": "Generic smallest element with PartialOrd",
+      "instructions": "Implement `fn smallest<T: PartialOrd>(items: &[T]) -> Option<&T>` returning a reference to the smallest element, or `None` if `items` is empty.",
+      "starterCode": "fn smallest<T: PartialOrd>(items: &[T]) -> Option<&T> {\n    // Return Some(&min) or None if empty\n    None\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if smallest(&[9, 3, 7, 1, 5]) != Some(&1) { panic!(\"nums\"); }\n    if smallest(&[\"pear\", \"apple\", \"fig\"]) != Some(&\"apple\") { panic!(\"strs\"); }\n    let empty: [i32; 0] = [];\n    if smallest(&empty) != None { panic!(\"empty\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Start with `let mut best = items.first()?;` then update when `item < best`."
+      ]
+    }
+  ]
+}

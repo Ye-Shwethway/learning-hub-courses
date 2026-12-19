@@ -205,6 +205,18 @@
           "exerciseFile": "modules/08-collections-and-iteration/03-closures.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-traits-and-generics",
+      "title": "Traits & Generics",
+      "lessons": [
+        {
+          "id": "01-generics-and-bounds",
+          "title": "Generics and Bounds",
+          "theoryFile": "modules/09-traits-and-generics/01-generics-and-bounds.md",
+          "exerciseFile": "modules/09-traits-and-generics/01-generics-and-bounds.ex.json"
+        }
+      ]
     }
   ]
 }
