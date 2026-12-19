@@ -51,28 +51,52 @@
       "title": "Expressions, Variables & Constants"
     },
     {
-      "id": "05-types-and-operations",
+      "id": "02-collections",
       "lessons": [
         {
-          "exerciseFile": "modules/05-types-and-operations/01-type-inference-and-conversion.ex.json",
-          "id": "01-type-inference-and-conversion",
-          "theoryFile": "modules/05-types-and-operations/01-type-inference-and-conversion.md",
-          "title": "Type Inference & Conversion"
+          "exerciseFile": "modules/02-collections/01-lists-maps.ex.json",
+          "id": "01-lists-maps",
+          "theoryFile": "modules/02-collections/01-lists-maps.md",
+          "title": "Lists & Maps"
         },
         {
-          "exerciseFile": "modules/05-types-and-operations/02-operators-and-casting.ex.json",
-          "id": "02-operators-and-casting",
-          "theoryFile": "modules/05-types-and-operations/02-operators-and-casting.md",
-          "title": "Type Checking, num, dynamic & Object"
+          "exerciseFile": "modules/02-collections/02-sets-and-collection-operators.ex.json",
+          "id": "02-sets-and-collection-operators",
+          "theoryFile": "modules/02-collections/02-sets-and-collection-operators.md",
+          "title": "Sets & Collection Operators"
         },
         {
-          "exerciseFile": "modules/05-types-and-operations/03-string-operations-and-unicode.ex.json",
-          "id": "03-string-operations-and-unicode",
-          "theoryFile": "modules/05-types-and-operations/03-string-operations-and-unicode.md",
-          "title": "String Immutability, Multi-line & Unicode"
+          "exerciseFile": "modules/02-collections/03-higher-order-collection-methods.ex.json",
+          "id": "03-higher-order-collection-methods",
+          "theoryFile": "modules/02-collections/03-higher-order-collection-methods.md",
+          "title": "Higher-Order Collection Methods"
         }
       ],
-      "title": "Types & Operations"
+      "title": "Collections"
+    },
+    {
+      "id": "03-functions",
+      "lessons": [
+        {
+          "exerciseFile": "modules/03-functions/01-functions.ex.json",
+          "id": "01-functions",
+          "theoryFile": "modules/03-functions/01-functions.md",
+          "title": "Writing Functions"
+        },
+        {
+          "exerciseFile": "modules/03-functions/02-parameters-and-scope.ex.json",
+          "id": "02-parameters-and-scope",
+          "theoryFile": "modules/03-functions/02-parameters-and-scope.md",
+          "title": "Optional, Named & Default Parameters"
+        },
+        {
+          "exerciseFile": "modules/03-functions/03-anonymous-and-arrow-functions.ex.json",
+          "id": "03-anonymous-and-arrow-functions",
+          "theoryFile": "modules/03-functions/03-anonymous-and-arrow-functions.md",
+          "title": "First-Class Functions, Closures & Arrow Syntax"
+        }
+      ],
+      "title": "Functions"
     },
     {
       "id": "04-control-flow",
@@ -99,28 +123,28 @@
       "title": "Control Flow"
     },
     {
-      "id": "03-functions",
+      "id": "05-types-and-operations",
       "lessons": [
         {
-          "exerciseFile": "modules/03-functions/01-functions.ex.json",
-          "id": "01-functions",
-          "theoryFile": "modules/03-functions/01-functions.md",
-          "title": "Writing Functions"
+          "exerciseFile": "modules/05-types-and-operations/01-type-inference-and-conversion.ex.json",
+          "id": "01-type-inference-and-conversion",
+          "theoryFile": "modules/05-types-and-operations/01-type-inference-and-conversion.md",
+          "title": "Type Inference & Conversion"
         },
         {
-          "exerciseFile": "modules/03-functions/02-parameters-and-scope.ex.json",
-          "id": "02-parameters-and-scope",
-          "theoryFile": "modules/03-functions/02-parameters-and-scope.md",
-          "title": "Optional, Named & Default Parameters"
+          "exerciseFile": "modules/05-types-and-operations/02-operators-and-casting.ex.json",
+          "id": "02-operators-and-casting",
+          "theoryFile": "modules/05-types-and-operations/02-operators-and-casting.md",
+          "title": "Type Checking, num, dynamic & Object"
         },
         {
-          "exerciseFile": "modules/03-functions/03-anonymous-and-arrow-functions.ex.json",
-          "id": "03-anonymous-and-arrow-functions",
-          "theoryFile": "modules/03-functions/03-anonymous-and-arrow-functions.md",
-          "title": "First-Class Functions, Closures & Arrow Syntax"
+          "exerciseFile": "modules/05-types-and-operations/03-string-operations-and-unicode.ex.json",
+          "id": "03-string-operations-and-unicode",
+          "theoryFile": "modules/05-types-and-operations/03-string-operations-and-unicode.md",
+          "title": "String Immutability, Multi-line & Unicode"
         }
       ],
-      "title": "Functions"
+      "title": "Types & Operations"
     },
     {
       "id": "06-classes",
@@ -169,30 +193,6 @@
         }
       ],
       "title": "Nullability"
-    },
-    {
-      "id": "02-collections",
-      "lessons": [
-        {
-          "exerciseFile": "modules/02-collections/01-lists-maps.ex.json",
-          "id": "01-lists-maps",
-          "theoryFile": "modules/02-collections/01-lists-maps.md",
-          "title": "Lists & Maps"
-        },
-        {
-          "exerciseFile": "modules/02-collections/02-sets-and-collection-operators.ex.json",
-          "id": "02-sets-and-collection-operators",
-          "theoryFile": "modules/02-collections/02-sets-and-collection-operators.md",
-          "title": "Sets & Collection Operators"
-        },
-        {
-          "exerciseFile": "modules/02-collections/03-higher-order-collection-methods.ex.json",
-          "id": "03-higher-order-collection-methods",
-          "theoryFile": "modules/02-collections/03-higher-order-collection-methods.md",
-          "title": "Higher-Order Collection Methods"
-        }
-      ],
-      "title": "Collections"
     },
     {
       "id": "09-advanced-classes",
