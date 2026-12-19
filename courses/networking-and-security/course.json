@@ -165,6 +165,12 @@
           "title": "LANs, Switches, MAC Addresses, and Wi-Fi",
           "theoryFile": "modules/07-local-networks-and-wi-fi/01-lans-switches-and-wifi-basics.md",
           "exerciseFile": "modules/07-local-networks-and-wi-fi/01-lans-switches-and-wifi-basics.ex.json"
+        },
+        {
+          "id": "02-home-and-hospital-network-shapes",
+          "title": "Home & Hospital Network Segmentation",
+          "theoryFile": "modules/07-local-networks-and-wi-fi/02-home-and-hospital-network-shapes.md",
+          "exerciseFile": "modules/07-local-networks-and-wi-fi/02-home-and-hospital-network-shapes.ex.json"
         }
       ]
     }
