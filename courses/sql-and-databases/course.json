@@ -187,6 +187,18 @@
           "exerciseFile": "modules/07-subqueries/03-exists.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-changing-data",
+      "title": "Changing Data",
+      "lessons": [
+        {
+          "id": "01-insert",
+          "title": "INSERT",
+          "theoryFile": "modules/08-changing-data/01-insert.md",
+          "exerciseFile": "modules/08-changing-data/01-insert.ex.json"
+        }
+      ]
     }
   ]
 }

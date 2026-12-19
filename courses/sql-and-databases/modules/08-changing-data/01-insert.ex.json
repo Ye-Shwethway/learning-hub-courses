@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-insert",
+  "exercises": [
+    {
+      "id": "sql-08-01-1",
+      "title": "Insert One New Department",
+      "type": "code_runner",
+      "instructions": "Insert a new row into `departments` with `id = 5` and `name = 'Wellness'`. The harness re-queries `departments` and expects 5 rows total including `(5, 'Wellness')`.",
+      "starterCode": "-- Insert department (5, 'Wellness')\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'expected 5 departments' WHERE (SELECT COUNT(*) FROM departments) != 5;\nINSERT INTO _failures SELECT 'missing (5, Wellness)' WHERE NOT EXISTS (SELECT 1 FROM departments WHERE id = 5 AND name = 'Wellness');\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Write `INSERT INTO departments (id, name) VALUES (5, 'Wellness');`."
+      ]
+    },
+    {
+      "id": "sql-08-01-2",
+      "title": "Insert Two New Items in One Statement",
+      "type": "code_runner",
+      "instructions": "Insert two rows into `items`: `(11, 'Ice Pack', 1, 8.00, 15)` and `(12, 'Saline Rinse', 1, 5.50, 20)`. The harness verifies `items` now has 12 rows and both new rows match exactly.",
+      "starterCode": "-- Insert two new items into items\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\nCREATE TABLE departments (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL\n);\nCREATE TABLE items (\n    id INTEGER PRIMARY KEY,\n    name TEXT NOT NULL,\n    department_id INTEGER REFERENCES departments(id),\n    price REAL NOT NULL,\n    stock INTEGER NOT NULL\n);\nCREATE TABLE sales (\n    id INTEGER PRIMARY KEY,\n    item_id INTEGER NOT NULL REFERENCES items(id),\n    qty INTEGER NOT NULL,\n    sold_on TEXT NOT NULL\n);\n\nINSERT INTO departments (id, name) VALUES\n    (1, 'First Aid'),\n    (2, 'Diagnostics'),\n    (3, 'Hygiene'),\n    (4, 'Mobility');\n\nINSERT INTO items (id, name, department_id, price, stock) VALUES\n    (1, 'Adhesive Bandages', 1, 3.50, 40),\n    (2, 'Gauze Pads', 1, 4.25, 25),\n    (3, 'Antiseptic Spray', 1, 6.00, 15),\n    (4, 'Digital Thermometer', 2, 14.50, 12),\n    (5, 'Pulse Oximeter', 2, 29.00, 8),\n    (6, 'Blood Pressure Cuff', 2, 42.00, 5),\n    (7, 'Hand Sanitiser', 3, 5.00, 30),\n    (8, 'Nitrile Gloves', 3, 9.50, 20),\n    (9, 'Face Masks', 3, 7.00, 0),\n    (10, 'Mystery Sample Pack', NULL, 2.00, 10);\n\nINSERT INTO sales (id, item_id, qty, sold_on) VALUES\n    (1, 1, 3, '2026-01-05'),\n    (2, 4, 1, '2026-01-06'),\n    (3, 7, 2, '2026-01-06'),\n    (4, 1, 2, '2026-01-08'),\n    (5, 5, 1, '2026-01-10'),\n    (6, 8, 4, '2026-01-11'),\n    (7, 2, 5, '2026-01-12'),\n    (8, 6, 1, '2026-01-15'),\n    (9, 4, 2, '2026-01-18'),\n    (10, 7, 3, '2026-01-20');\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'expected 12 items' WHERE (SELECT COUNT(*) FROM items) != 12;\nINSERT INTO _failures SELECT 'missing Ice Pack' WHERE NOT EXISTS (SELECT 1 FROM items WHERE id = 11 AND name = 'Ice Pack' AND department_id = 1 AND abs(price - 8.0) < 0.001 AND stock = 15);\nINSERT INTO _failures SELECT 'missing Saline Rinse' WHERE NOT EXISTS (SELECT 1 FROM items WHERE id = 12 AND name = 'Saline Rinse' AND department_id = 1 AND abs(price - 5.5) < 0.001 AND stock = 20);\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Separate the two value tuples with a comma after `VALUES`."
+      ]
+    },
+    {
+      "id": "sql-08-01-3",
+      "title": "Why Name Columns in INSERT",
+      "type": "quiz",
+      "instructions": "Select why naming columns explicitly in `INSERT INTO table (col1, col2) VALUES (...)` is best practice.",
+      "question": "Why should an `INSERT` statement explicitly list its column names?",
+      "options": [
+        "It stays clear and safe even if new columns are later added to the table or columns are reordered.",
+        "SQLite refuses every `INSERT` that omits column names.",
+        "It makes integers automatically convert to text.",
+        "It skips primary key checks."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Explicit column lists protect your SQL against future schema changes."
+      ]
+    }
+  ]
+}
