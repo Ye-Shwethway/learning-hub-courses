@@ -1,37 +1,55 @@
 # Optional, Named & Default Parameters
 
-Dart lets you design function signatures that read almost like plain English at
-the call site.
+Positional parameters (`add(3, 5)`) work well when there are only one or two inputs. When a function has options or flags, **named parameters** wrapped in `{...}` make call sites self-documenting.
 
-## Positional vs named parameters
+## Named Parameters With Default Values
 
-- **Required positional** parameters are passed in order: `add(2, 3)`.
-- **Optional positional** parameters are wrapped in `[...]`, usually with a
-  default value:
+Any named parameter with a default value (`= 'Hello'`) is optional at the call site:
 
 ```dart
-String pad(String text, [int width = 10]) => text.padLeft(width);
-```
+String greetUser(String name, {String greeting = 'Hello'}) {
+  return '$greeting, $name!';
+}
 
-- **Named parameters** are wrapped in `{...}` and passed by name, making call
-  sites self-documenting. Give each one either a default value or the
-  `required` keyword:
-
-```dart
-String formatOrder(String item, {required int qty, String currency = 'USD'}) {
-  return '$qty x $item ($currency)';
+void main() {
+  print(greetUser('Su'));
+  print(greetUser('Su', greeting: 'Welcome'));
 }
 ```
 
-## Pure functions and avoiding side effects
+### Trace
 
-A **side effect** is anything a function changes outside its own return value
-(mutating global variables, writing files, printing to console). Whenever
-possible, keep functions short, focused on a single job, and free of hidden
-side effects so they are easy to test and reuse.
+1. `greetUser('Su')` omits `greeting`, so Dart uses the default `'Hello'` -> prints `Hello, Su!`.
+2. `greetUser('Su', greeting: 'Welcome')` overrides `greeting` -> prints `Welcome, Su!`.
 
-## Key points
+<!-- page -->
 
-- Wrap named parameters in `{...}`; mark mandatory ones with `required`.
-- Supply default values (`int count = 1`) for optional parameters.
-- Prefer pure functions that compute and return a result without hidden side effects.
+## Making a Named Parameter `required`
+
+If a named parameter has **no** default value and cannot be null, mark it with `required` so callers cannot forget it:
+
+```dart
+double applyDiscount(double price, {required double percent}) {
+  return price * (1 - percent / 100);
+}
+
+void main() {
+  print(applyDiscount(100.0, percent: 20));
+}
+```
+
+### Trace
+
+1. `price = 100.0`, `percent = 20`.
+2. `1 - 20 / 100` evaluates to `0.8`.
+3. `100.0 * 0.8` returns `80.0` and prints `80.0`.
+
+> **Watch out:** Forgetting `required` on a non-nullable named parameter with no default value is a compile error under Dart null safety. Also, variables declared inside a function live only inside that function's **scope** (`{ ... }`) and cannot be read outside it.
+
+<!-- page -->
+
+## Key Points
+
+- Wrap named parameters in `{...}` and pass them by name (`percent: 20`).
+- Give optional named parameters a default value (`= ...`) or mark mandatory ones `required`.
+- Variables exist only inside the `{ ... }` scope where they are declared.
