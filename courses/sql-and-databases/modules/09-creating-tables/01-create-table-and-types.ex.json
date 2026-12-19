@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-create-table-and-types",
+  "exercises": [
+    {
+      "id": "sql-09-01-1",
+      "title": "Create a Suppliers Table and Insert Two Rows",
+      "type": "code_runner",
+      "instructions": "Write `CREATE TABLE suppliers (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT);` followed by inserting two rows: `(1, 'MedSupply Co', '555-0101')` and `(2, 'CareDepot', '555-0102')`.",
+      "starterCode": "-- Create suppliers table and insert 2 rows\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'expected 2 suppliers' WHERE (SELECT COUNT(*) FROM suppliers) != 2;\nINSERT INTO _failures SELECT 'missing MedSupply Co' WHERE NOT EXISTS (SELECT 1 FROM suppliers WHERE id = 1 AND name = 'MedSupply Co' AND phone = '555-0101');\nINSERT INTO _failures SELECT 'missing CareDepot' WHERE NOT EXISTS (SELECT 1 FROM suppliers WHERE id = 2 AND name = 'CareDepot' AND phone = '555-0102');\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Run `CREATE TABLE suppliers (...);` first, then `INSERT INTO suppliers (id, name, phone) VALUES ...;`."
+      ]
+    },
+    {
+      "id": "sql-09-01-2",
+      "title": "Create a Discounts Table With REAL Values",
+      "type": "code_runner",
+      "instructions": "Write `CREATE TABLE discounts (id INTEGER PRIMARY KEY, code TEXT NOT NULL, percent REAL NOT NULL);` and insert `(1, 'CLINIC10', 10.0)`.",
+      "starterCode": "-- Create discounts table and insert 1 row\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": ".bail on\nPRAGMA foreign_keys = ON;\n\n\n.read solution.sql\nCREATE TEMP TABLE _failures (msg TEXT);\nINSERT INTO _failures SELECT 'expected 1 discount' WHERE (SELECT COUNT(*) FROM discounts) != 1;\nINSERT INTO _failures SELECT 'missing CLINIC10' WHERE NOT EXISTS (SELECT 1 FROM discounts WHERE id = 1 AND code = 'CLINIC10' AND abs(percent - 10.0) < 0.001);\n\nSELECT 'FAIL: ' || msg FROM _failures;\nSELECT 'ALL_TESTS_PASSED' WHERE (SELECT COUNT(*) FROM _failures) = 0;\n"
+      },
+      "hints": [
+        "Use `REAL` for floating-point percentages and `TEXT` for the discount code."
+      ]
+    },
+    {
+      "id": "sql-09-01-3",
+      "title": "SQLite Storage Classes",
+      "type": "quiz",
+      "instructions": "Select the three core column types we use in SQLite schemas.",
+      "question": "Which set of types maps cleanly onto SQLite's native numeric and text storage classes?",
+      "options": [
+        "`INTEGER`, `REAL`, and `TEXT`",
+        "`VARCHAR2`, `NUMBER`, and `CLOB`",
+        "`BOOL`, `CHAR(1)`, and `DATETIME` only",
+        "`LIST`, `DICT`, and `TUPLE`"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "SQLite stores values natively as `INTEGER`, `REAL`, `TEXT`, `BLOB`, or `NULL`."
+      ]
+    }
+  ]
+}

@@ -211,6 +211,18 @@
           "exerciseFile": "modules/08-changing-data/03-delete.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-creating-tables",
+      "title": "Creating Tables",
+      "lessons": [
+        {
+          "id": "01-create-table-and-types",
+          "title": "CREATE TABLE and SQLite Types",
+          "theoryFile": "modules/09-creating-tables/01-create-table-and-types.md",
+          "exerciseFile": "modules/09-creating-tables/01-create-table-and-types.ex.json"
+        }
+      ]
     }
   ]
 }
