@@ -2,6 +2,23 @@
   "lessonId": "03-a-neuron-that-learns",
   "exercises": [
     {
+      "id": "dl-01-03-3",
+      "title": "Sign of the Gradient Update",
+      "type": "quiz",
+      "instructions": "Choose the right direction to move weights during gradient descent.",
+      "question": "If `dL/dw` is positive for a weight `w`, which way should gradient descent move `w` to reduce the loss?",
+      "options": [
+        "Increase `w` (add `lr * dL/dw`).",
+        "Set `w` to zero.",
+        "Decrease `w` (subtract `lr * dL/dw`).",
+        "Double `w`."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "A positive slope means increasing `w` increases the loss, so we step in the opposite direction."
+      ]
+    },
+    {
       "id": "dl-01-03-1",
       "title": "One Sigmoid Neuron Update Step",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Loop `for _ in range(epochs): for x, y in zip(xs, ys):` and apply the sigmoid gradient update."
-      ]
-    },
-    {
-      "id": "dl-01-03-3",
-      "title": "Sign of the Gradient Update",
-      "type": "quiz",
-      "instructions": "Choose the right direction to move weights during gradient descent.",
-      "question": "If `dL/dw` is positive for a weight `w`, which way should gradient descent move `w` to reduce the loss?",
-      "options": [
-        "Decrease `w` (subtract `lr * dL/dw`).",
-        "Increase `w` (add `lr * dL/dw`).",
-        "Set `w` to zero.",
-        "Double `w`."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "A positive slope means increasing `w` increases the loss, so we step in the opposite direction."
       ]
     }
   ]
