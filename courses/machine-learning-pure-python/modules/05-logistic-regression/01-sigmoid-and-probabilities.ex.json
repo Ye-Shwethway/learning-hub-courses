@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-sigmoid-and-probabilities",
+  "exercises": [
+    {
+      "id": "ml-05-1",
+      "title": "Implement Sigmoid & Probability Prediction",
+      "type": "code_runner",
+      "instructions": "Write `sigmoid(z)` returning `1.0 / (1.0 + math.exp(-z))` and `predict_proba(x, weights, bias)` returning `sigmoid(sum(xi * wi for xi, wi in zip(x, weights)) + bias)`. Tolerance: `1e-4`.",
+      "starterCode": "import math\n\ndef sigmoid(z):\n    return 0.0\n\ndef predict_proba(x, weights, bias):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.sigmoid(0.0) - 0.5) < 1e-4, 'sigmoid(0) == 0.5')\ncheck(abs(solution.sigmoid(2.0) - 0.880797) < 1e-3, 'sigmoid(2)')\ncheck(abs(solution.predict_proba([1.0, 2.0], [1.0, -0.5], 0.0) - 0.5) < 1e-4, 'boundary z=0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `math.exp(-z)` inside `1.0 / (1.0 + math.exp(-z))`."
+      ]
+    },
+    {
+      "id": "ml-05-2",
+      "title": "Classify Probability with 0.5 Boundary",
+      "type": "code_runner",
+      "instructions": "Write `predict_classes(X, weights, bias, threshold=0.5)` returning a list of `1`s and `0`s (`1` if `sigmoid(w·x + b) >= threshold`, else `0`).",
+      "starterCode": "import math\n\ndef predict_classes(X, weights, bias, threshold=0.5):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nX = [[-2.0], [0.0], [2.0]]\ncheck(solution.predict_classes(X, [1.0], 0.0) == [0, 1, 1], '0.5 boundary')\ncheck(solution.predict_classes(X, [1.0], 0.0, threshold=0.7) == [0, 0, 1], '0.7 boundary')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `p = 1.0 / (1.0 + math.exp(-(sum(...) + bias)))` and return `1 if p >= threshold else 0`."
+      ]
+    },
+    {
+      "id": "ml-05-3",
+      "title": "Sigmoid Output at z = 0",
+      "type": "fill_blank",
+      "instructions": "Fill in the decimal value of `sigmoid(0.0)`.",
+      "promptText": "At the decision boundary z = 0, sigmoid(0) equals ____.",
+      "expectedAnswer": "0.5",
+      "hints": [
+        "`1 / (1 + e^0) = 1 / 2`."
+      ]
+    }
+  ]
+}

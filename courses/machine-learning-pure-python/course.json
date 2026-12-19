@@ -119,6 +119,18 @@
           "exerciseFile": "modules/04-evaluation-metrics/03-precision-recall-f1.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-logistic-regression",
+      "title": "Logistic Regression",
+      "lessons": [
+        {
+          "id": "01-sigmoid-and-probabilities",
+          "title": "The Sigmoid Function & Probabilities",
+          "theoryFile": "modules/05-logistic-regression/01-sigmoid-and-probabilities.md",
+          "exerciseFile": "modules/05-logistic-regression/01-sigmoid-and-probabilities.ex.json"
+        }
+      ]
     }
   ]
 }
