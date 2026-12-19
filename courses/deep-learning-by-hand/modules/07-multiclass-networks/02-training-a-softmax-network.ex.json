@@ -2,6 +2,23 @@
   "lessonId": "02-training-a-softmax-network",
   "exercises": [
     {
+      "id": "dl-07-02-3",
+      "title": "Gradient of Softmax + Cross-Entropy",
+      "type": "quiz",
+      "instructions": "Select the simplified gradient with respect to output logits.",
+      "question": "When softmax is paired with categorical cross-entropy against one-hot target `y`, what is `dL/dlogit_k`?",
+      "options": [
+        "`p_k * y_k`",
+        "`log(p_k)`",
+        "`(p_k - y_k)^2`",
+        "`p_k - y_k` (predicted probability minus target indicator)."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "The softmax Jacobian and cross-entropy derivative cancel neatly to `p_k - y_k`."
+      ]
+    },
+    {
       "id": "dl-07-02-1",
       "title": "Softmax + Cross-Entropy Loss and Gradient",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "For each sample: `dlogits[k] = probs[k] - (1.0 if k == y else 0.0)`, then `dh[j] = sum(dlogits[k] * W2[k][j]) * h[j] * (1 - h[j])`."
-      ]
-    },
-    {
-      "id": "dl-07-02-3",
-      "title": "Gradient of Softmax + Cross-Entropy",
-      "type": "quiz",
-      "instructions": "Select the simplified gradient with respect to output logits.",
-      "question": "When softmax is paired with categorical cross-entropy against one-hot target `y`, what is `dL/dlogit_k`?",
-      "options": [
-        "`p_k - y_k` (predicted probability minus target indicator).",
-        "`p_k * y_k`",
-        "`log(p_k)`",
-        "`(p_k - y_k)^2`"
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "The softmax Jacobian and cross-entropy derivative cancel neatly to `p_k - y_k`."
       ]
     }
   ]
