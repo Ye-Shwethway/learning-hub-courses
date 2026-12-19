@@ -53,6 +53,12 @@
           "title": "Loops and Iteration",
           "theoryFile": "modules/02-flow-and-functions/02-loops-and-iteration.md",
           "exerciseFile": "modules/02-flow-and-functions/02-loops-and-iteration.ex.json"
+        },
+        {
+          "id": "03-functions-and-expressions-vs-statements",
+          "title": "Functions and Expressions vs Statements",
+          "theoryFile": "modules/02-flow-and-functions/03-functions-and-expressions-vs-statements.md",
+          "exerciseFile": "modules/02-flow-and-functions/03-functions-and-expressions-vs-statements.ex.json"
         }
       ]
     }

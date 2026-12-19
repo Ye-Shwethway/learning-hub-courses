@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-functions-and-expressions-vs-statements",
+  "exercises": [
+    {
+      "id": "rs-02-03-q1",
+      "type": "quiz",
+      "title": "Spot the semicolon effect",
+      "instructions": "Identify what happens when a semicolon is added to the final line of a function returning `i32`.",
+      "question": "What does `fn inc(x: i32) -> i32 { x + 1; }` do when compiled?",
+      "options": [
+        "It compiles and returns `x + 1` as usual.",
+        "It fails to compile because `x + 1;` is a statement that yields `()`, not `i32`.",
+        "It compiles but returns `0` at runtime.",
+        "It compiles with a warning and strips the semicolon."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Semicolons turn expressions into statements returning unit `()`."
+      ]
+    },
+    {
+      "id": "rs-02-03-e1",
+      "type": "code_runner",
+      "title": "Clamp a number to a range",
+      "instructions": "Implement `fn clamp_i32(val: i32, lo: i32, hi: i32) -> i32` returning `lo` if `val < lo`, `hi` if `val > hi`, otherwise `val`.",
+      "starterCode": "fn clamp_i32(val: i32, lo: i32, hi: i32) -> i32 {\n    // Return val clamped between lo and hi\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if clamp_i32(-5, 0, 10) != 0 { panic!(\"below lo\"); }\n    if clamp_i32(5, 0, 10) != 5 { panic!(\"inside\"); }\n    if clamp_i32(42, 0, 10) != 10 { panic!(\"above hi\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Use `if val < lo { lo } else if val > hi { hi } else { val }`."
+      ]
+    },
+    {
+      "id": "rs-02-03-e2",
+      "type": "code_runner",
+      "title": "Compute rectangle perimeter",
+      "instructions": "Implement `fn perimeter(width: u32, height: u32) -> u32` returning `2 * (width + height)` as a tail expression (no `return` keyword needed).",
+      "starterCode": "fn perimeter(width: u32, height: u32) -> u32 {\n    // Return 2 * (width + height)\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if perimeter(3, 4) != 14 { panic!(\"3x4\"); }\n    if perimeter(10, 5) != 30 { panic!(\"10x5\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Write `2 * (width + height)` with no trailing semicolon."
+      ]
+    }
+  ]
+}
