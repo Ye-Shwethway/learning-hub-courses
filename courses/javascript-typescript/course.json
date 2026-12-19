@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-values-and-operators/03-type-coercion-and-its-traps.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-program-structure",
+      "title": "Program Structure",
+      "lessons": [
+        {
+          "id": "01-bindings-and-statements",
+          "title": "Bindings (const, let, var) and Statements",
+          "theoryFile": "modules/02-program-structure/01-bindings-and-statements.md",
+          "exerciseFile": "modules/02-program-structure/01-bindings-and-statements.ex.json"
+        }
+      ]
     }
   ]
 }

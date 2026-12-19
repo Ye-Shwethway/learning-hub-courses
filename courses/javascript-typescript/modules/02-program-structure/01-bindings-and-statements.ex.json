@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-bindings-and-statements",
+  "exercises": [
+    {
+      "id": "js-02-01-1",
+      "type": "quiz",
+      "title": "Why Prefer const and let Over var?",
+      "instructions": "Choose the best answer.",
+      "question": "What happens if you read a `var` binding before its declaration line in JavaScript?",
+      "options": [
+        "JavaScript throws a `SyntaxError` immediately.",
+        "It automatically equals `0`.",
+        "It deletes the surrounding function.",
+        "Hoisting initializes it to `undefined`, silently hiding the bug instead of throwing `ReferenceError`."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`var` declarations are hoisted and initialized to `undefined`; `let`/`const` throw `ReferenceError`."
+      ]
+    },
+    {
+      "id": "js-02-01-2",
+      "type": "code_runner",
+      "title": "Update a let Counter",
+      "instructions": "Declare `const label = \"Queue\";` and `let count = 2;`, increment `count` by `3`, and print `Queue: 5`.",
+      "starterCode": "// Declare const label, let count, update count, and log\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Queue: 5"
+      },
+      "hints": [
+        "Use `let count = 2; count += 3;` and ``console.log(`${label}: ${count}`);``."
+      ]
+    },
+    {
+      "id": "js-02-01-3",
+      "type": "code_runner",
+      "title": "Block-Scoped Accumulation",
+      "instructions": "Export `runningTotal(a, b, c)` that initializes `let total = 0;`, adds `a`, `b`, and `c` to `total`, and returns `total`.",
+      "starterCode": "function runningTotal(a, b, c) {\n  return 0;\n}\n\nmodule.exports = { runningTotal };\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const mod = require(\"./solution.ts\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\ncheck(mod.runningTotal(10, 20, 5) === 35, \"10+20+5 = 35\");\ncheck(mod.runningTotal(-2, 2, 7) === 7, \"-2+2+7 = 7\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `let total = 0; total += a; total += b; total += c; return total;`."
+      ]
+    }
+  ]
+}
