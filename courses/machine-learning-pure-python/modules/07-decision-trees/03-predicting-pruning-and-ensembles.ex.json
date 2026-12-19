@@ -2,6 +2,23 @@
   "lessonId": "03-predicting-pruning-and-ensembles",
   "exercises": [
     {
+      "id": "ml-07-8",
+      "title": "What Random Forests Add Beyond Bagging",
+      "type": "quiz",
+      "instructions": "Select the extra source of randomness that distinguishes a Random Forest from plain bagging of decision trees.",
+      "question": "Besides training on bootstrap samples, what else does a Random Forest randomize?",
+      "options": [
+        "It randomly flips 50% of the labels.",
+        "It removes all leaf nodes.",
+        "It replaces Gini impurity with Euclidean distance.",
+        "At each split, it considers only a random subset of features."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Restricting candidate features per split decorrelates the trees."
+      ]
+    },
+    {
       "id": "ml-07-7",
       "title": "Walk a Decision Tree to Predict Labels",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Loop `while not node['leaf']: node = node['left'] if x[node['feature']] <= node['threshold'] else node['right']`."
-      ]
-    },
-    {
-      "id": "ml-07-8",
-      "title": "What Random Forests Add Beyond Bagging",
-      "type": "quiz",
-      "instructions": "Select the extra source of randomness that distinguishes a Random Forest from plain bagging of decision trees.",
-      "question": "Besides training on bootstrap samples, what else does a Random Forest randomize?",
-      "options": [
-        "At each split, it considers only a random subset of features.",
-        "It randomly flips 50% of the labels.",
-        "It removes all leaf nodes.",
-        "It replaces Gini impurity with Euclidean distance."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Restricting candidate features per split decorrelates the trees."
       ]
     },
     {
