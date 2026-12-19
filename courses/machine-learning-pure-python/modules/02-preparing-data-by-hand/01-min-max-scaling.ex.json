@@ -2,10 +2,27 @@
   "lessonId": "01-min-max-scaling",
   "exercises": [
     {
+      "id": "ml-02-3",
+      "title": "Output Range of Min-Max Scaling",
+      "type": "quiz",
+      "instructions": "Choose the range of values produced by min-max scaling on training data.",
+      "question": "When min-max scaling is fitted and applied to a non-constant training column, what are its new minimum and maximum?",
+      "options": [
+        "`-1.0` and `1.0`",
+        "`0.0` and `100.0`",
+        "Mean `0.0` and std `1.0`",
+        "`0.0` and `1.0`"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "At $x = x_{\\min}$ the numerator is 0; at $x = x_{\\max}$ numerator equals denominator."
+      ]
+    },
+    {
       "id": "ml-02-1",
       "title": "Min-Max Scale a Single Feature Column",
       "type": "code_runner",
-      "instructions": "Write `min_max_scale(values)` returning a list of floats rescaled to `[0.0, 1.0]` (returning all `0.0`s if `max == min`). Tolerance in tests: `1e-4`.",
+      "instructions": "Write `min_max_scale(values)` returning a list of floats rescaled to `[0.0, 1.0]` (returning all `0.0`s if `max == min`). Tolerance: `1e-4`.",
       "starterCode": "def min_max_scale(values):\n    return []\n",
       "validation": {
         "mode": "test_harness",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Iterate over column index `j` in `range(len(X_train[0]))` to compute `(min(col), max(col))`."
-      ]
-    },
-    {
-      "id": "ml-02-3",
-      "title": "Output Range of Min-Max Scaling",
-      "type": "quiz",
-      "instructions": "Choose the range of values produced by min-max scaling on training data.",
-      "question": "When min-max scaling is fitted and applied to a non-constant training column, what are its new minimum and maximum?",
-      "options": [
-        "`-1.0` and `1.0`",
-        "`0.0` and `1.0`",
-        "`0.0` and `100.0`",
-        "Mean `0.0` and std `1.0`"
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "At $x = x_{\\min}$ the numerator is 0; at $x = x_{\\max}$ numerator equals denominator."
       ]
     }
   ]
