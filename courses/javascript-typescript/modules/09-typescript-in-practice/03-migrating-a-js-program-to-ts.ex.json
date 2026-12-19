@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-migrating-a-js-program-to-ts",
+  "exercises": [
+    {
+      "id": "ts-09-03-1",
+      "type": "fill_blank",
+      "title": "Strict TypeScript Compiler Flag",
+      "instructions": "Fill in the blank.",
+      "promptText": "Running `tsc --____` enables TypeScript's full strict type-checking suite (including `noImplicitAny` and `strictNullChecks`).",
+      "expectedAnswer": "strict",
+      "hints": [
+        "Always compile TypeScript with `--strict`."
+      ]
+    },
+    {
+      "id": "ts-09-03-2",
+      "type": "code_runner",
+      "title": "Migrate a Billing Helper to Strict TS",
+      "instructions": "Export `export interface LineItem { name: string; unitPrice: number; qty: number; }` and `export function invoiceTotal(items: readonly LineItem[]): number` returning the sum of `unitPrice * qty` (0 for empty).",
+      "starterCode": "export function invoiceTotal(items) {\n  return 0;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { LineItem, invoiceTotal } from \"./solution\"; const x: LineItem[] = [{ name: \"A\", unitPrice: 1, qty: 2 }]; const t: number = invoiceTotal(x);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(!srcText.includes(\"any\"), \"No any allowed\");\ncheck(mod.invoiceTotal([{ name: \"A\", unitPrice: 5, qty: 2 }, { name: \"B\", unitPrice: 3, qty: 4 }]) === 22, \"5*2 + 3*4 = 22\");\ncheck(mod.invoiceTotal([]) === 0, \"empty -> 0\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Export `interface LineItem` and type `invoiceTotal(items: readonly LineItem[]): number`."
+      ]
+    },
+    {
+      "id": "ts-09-03-3",
+      "type": "code_runner",
+      "title": "Fix Optional Discount in Migrated Code",
+      "instructions": "Export `export interface Quote { subtotal: number; discount?: number; }` and `export function finalPrice(q: Quote): number` returning `Math.max(0, q.subtotal - (q.discount ?? 0))`.",
+      "starterCode": "export function finalPrice(q) {\n  return q.subtotal - q.discount;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { Quote, finalPrice } from \"./solution\"; const q: Quote = { subtotal: 20 }; const p: number = finalPrice(q);', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(!srcText.includes(\"any\"), \"No any allowed\");\ncheck(mod.finalPrice({ subtotal: 50, discount: 10 }) === 40, \"50 - 10 = 40\");\ncheck(mod.finalPrice({ subtotal: 50 }) === 50, \"missing discount -> 50\");\ncheck(mod.finalPrice({ subtotal: 10, discount: 25 }) === 0, \"clamped at 0\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Export `interface Quote`, use `q.discount ?? 0`, and clamp with `Math.max(0, ...)`."
+      ]
+    }
+  ]
+}

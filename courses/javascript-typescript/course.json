@@ -219,6 +219,12 @@
           "title": "Typing Arrays, Records, and Callback Functions",
           "theoryFile": "modules/09-typescript-in-practice/02-typing-arrays-objects-and-functions.md",
           "exerciseFile": "modules/09-typescript-in-practice/02-typing-arrays-objects-and-functions.ex.json"
+        },
+        {
+          "id": "03-migrating-a-js-program-to-ts",
+          "title": "Migrating a JavaScript Program to Strict TypeScript",
+          "theoryFile": "modules/09-typescript-in-practice/03-migrating-a-js-program-to-ts.md",
+          "exerciseFile": "modules/09-typescript-in-practice/03-migrating-a-js-program-to-ts.ex.json"
         }
       ]
     }
