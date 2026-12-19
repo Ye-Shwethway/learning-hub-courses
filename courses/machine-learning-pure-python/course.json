@@ -261,6 +261,12 @@
           "title": "Capstone Part 2: Train Logistic Regression & k-NN",
           "theoryFile": "modules/11-capstone-ml-pipeline/02-train-two-models.md",
           "exerciseFile": "modules/11-capstone-ml-pipeline/02-train-two-models.ex.json"
+        },
+        {
+          "id": "03-evaluate-and-report",
+          "title": "Capstone Part 3: Evaluate & Choose the Winner",
+          "theoryFile": "modules/11-capstone-ml-pipeline/03-evaluate-and-report.md",
+          "exerciseFile": "modules/11-capstone-ml-pipeline/03-evaluate-and-report.ex.json"
         }
       ]
     }

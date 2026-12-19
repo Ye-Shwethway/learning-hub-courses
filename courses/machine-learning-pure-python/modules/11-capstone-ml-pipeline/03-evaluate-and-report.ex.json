@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-evaluate-and-report",
+  "exercises": [
+    {
+      "id": "ml-11-7",
+      "title": "Compare Two Models & Pick Winner by F1",
+      "type": "code_runner",
+      "instructions": "Write `compare_models(y_test, preds_by_name)` taking `{model_name: pred_list}` and returning `{'scores': {name: {'precision': ..., 'recall': ..., 'f1': ...}}, 'winner': best_name}` (highest F1; ties broken alphabetically by model name). Tolerance: `1e-4`.",
+      "starterCode": "def compare_models(y_test, preds_by_name):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ny_te = [1, 1, 1, 0, 0, 0]\nres = solution.compare_models(y_te, {\n    'logistic': [1, 1, 1, 0, 0, 0],\n    'knn': [1, 1, 0, 1, 0, 0],\n})\ncheck(res['winner'] == 'logistic', 'logistic wins with F1=1.0')\ncheck(abs(res['scores']['logistic']['f1'] - 1.0) < 1e-4, 'logistic F1')\ncheck(abs(res['scores']['knn']['f1'] - (2 / 3)) < 1e-4, 'knn F1 = 2/3')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute precision/recall/F1 for each model, then pick `min(scores.items(), key=lambda kv: (-kv[1]['f1'], kv[0]))[0]`."
+      ]
+    },
+    {
+      "id": "ml-11-8",
+      "title": "Print Formatted Model Verdict",
+      "type": "code_runner",
+      "instructions": "Given `y_test = [1, 1, 0, 0]` and `preds = [1, 1, 0, 1]`, compute accuracy and F1 in pure Python and print exactly:\n`Accuracy: 0.75`\n`F1: 0.80`",
+      "starterCode": "y_test = [1, 1, 0, 0]\npreds = [1, 1, 0, 1]\n# Compute accuracy and F1 and print formatted to 2 decimal places\n",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Accuracy: 0.75\nF1: 0.80"
+      },
+      "hints": [
+        "`tp=2, fp=1, fn=0, tn=1` -> `acc = 3/4 = 0.75`, `prec = 2/3`, `rec = 1.0`, `f1 = 4/5 = 0.80`."
+      ]
+    },
+    {
+      "id": "ml-11-9",
+      "title": "First Thing to Check When a Model Scores 100% Too Easily",
+      "type": "quiz",
+      "instructions": "Choose the healthiest engineering instinct when a model unexpectedly gets 100% on a messy dataset.",
+      "question": "If your pipeline unexpectedly reports 100% test accuracy on a noisy real-world problem, what should you check first?",
+      "options": [
+        "Check for data leakage (e.g. target column left in `X`, duplicate rows across train and test, or fitting preprocessing before splitting).",
+        "Deploy immediately without checking.",
+        "Delete the test set.",
+        "Increase `epochs` to 1,000,000."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Too-good-to-be-true test scores almost always point to leakage."
+      ]
+    }
+  ]
+}
