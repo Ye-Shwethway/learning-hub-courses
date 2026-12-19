@@ -2,6 +2,23 @@
   "lessonId": "03-softmax",
   "exercises": [
     {
+      "id": "dl-03-03-3",
+      "title": "Why Subtract max(logits) in Softmax?",
+      "type": "quiz",
+      "instructions": "Pick the exact reason we subtract `max(logits)` before exponentiating.",
+      "question": "Why do we compute `math.exp(z - max(logits))` instead of `math.exp(z)`?",
+      "options": [
+        "It forces all logits to become positive.",
+        "It produces the exact same probabilities while preventing floating-point overflow on large logits.",
+        "It makes the probabilities sum to 0.",
+        "It turns softmax into ReLU."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Because `exp(z - m) = exp(z) / exp(m)`, the common `exp(m)` factor cancels out."
+      ]
+    },
+    {
       "id": "dl-03-03-1",
       "title": "Numerically Stable Softmax",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Use `max(range(len(probs)), key=lambda i: probs[i])` to find the winning index."
-      ]
-    },
-    {
-      "id": "dl-03-03-3",
-      "title": "Why Subtract max(logits) in Softmax?",
-      "type": "quiz",
-      "instructions": "Pick the exact reason we subtract `max(logits)` before exponentiating.",
-      "question": "Why do we compute `math.exp(z - max(logits))` instead of `math.exp(z)`?",
-      "options": [
-        "It produces the exact same probabilities while preventing floating-point overflow on large logits.",
-        "It forces all logits to become positive.",
-        "It makes the probabilities sum to 0.",
-        "It turns softmax into ReLU."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Because `exp(z - m) = exp(z) / exp(m)`, the common `exp(m)` factor cancels out."
       ]
     }
   ]
