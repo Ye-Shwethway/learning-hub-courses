@@ -172,6 +172,12 @@
           "title": "Sentinel Errors and errors.Is / errors.As",
           "theoryFile": "modules/07-errors-in-depth/02-sentinel-errors-and-errors-is-as.md",
           "exerciseFile": "modules/07-errors-in-depth/02-sentinel-errors-and-errors-is-as.ex.json"
+        },
+        {
+          "id": "03-panic-and-recover-and-when-not-to",
+          "title": "panic, recover, and When Not to Use Them",
+          "theoryFile": "modules/07-errors-in-depth/03-panic-and-recover-and-when-not-to.md",
+          "exerciseFile": "modules/07-errors-in-depth/03-panic-and-recover-and-when-not-to.ex.json"
         }
       ]
     }

@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-panic-and-recover-and-when-not-to",
+  "exercises": [
+    {
+      "id": "go-07-03-q1",
+      "type": "quiz",
+      "title": "Where recover() works",
+      "instructions": "Select the rule governing `recover()` in Go.",
+      "question": "Where must `recover()` be called to catch a `panic`?",
+      "options": [
+        "Immediately after the line that panicked in the same function.",
+        "Inside `func main()` before calling any other function.",
+        "Directly inside a `defer`red function on the unwinding call stack.",
+        "Inside a `switch` statement."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "During a panic, only deferred functions execute as the stack unwinds."
+      ]
+    },
+    {
+      "id": "go-07-03-e1",
+      "type": "code_runner",
+      "title": "Implement a safeDivRecover wrapper",
+      "instructions": "Implement `func safeIndex(xs []int, idx int) (val int, err error)` that uses `defer` + `recover()` to return `(0, fmt.Errorf(\"recovered: %v\", r))` if `xs[idx]` panics out of bounds.",
+      "starterCode": "package main\n\nimport \"fmt\"\n\nfunc safeIndex(xs []int, idx int) (val int, err error) {\n\t// Add defer + recover() boundary around return xs[idx], nil\n\t_ = fmt.Errorf\n\treturn 0, nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tv, err := safeIndex([]int{10, 20}, 1)\n\tif err != nil || v != 20 { panic(\"valid\") }\n\tv, err = safeIndex([]int{10, 20}, 99)\n\tif err == nil || v != 0 { panic(\"should recover error\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`defer func() { if r := recover(); r != nil { val = 0; err = fmt.Errorf(\"recovered: %v\", r) } }()` then `return xs[idx], nil`."
+      ]
+    },
+    {
+      "id": "go-07-03-e2",
+      "type": "code_runner",
+      "title": "Replace panic with an idiomatic error return",
+      "instructions": "Implement `func mustPositive(n int) (int, error)` that returns `(n, nil)` when `n > 0` and `(0, errors.New(\"must be positive\"))` otherwise — without panicking.",
+      "starterCode": "package main\n\nimport \"errors\"\n\nfunc mustPositive(n int) (int, error) {\n\t// Return error instead of panicking when n <= 0\n\treturn 0, errors.New(\"todo\")\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tv, err := mustPositive(7)\n\tif err != nil || v != 7 { panic(\"7\") }\n\tif _, err := mustPositive(0); err == nil { panic(\"0\") }\n\tif _, err := mustPositive(-3); err == nil { panic(\"-3\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`if n <= 0 { return 0, errors.New(\"must be positive\") }; return n, nil`"
+      ]
+    }
+  ]
+}
