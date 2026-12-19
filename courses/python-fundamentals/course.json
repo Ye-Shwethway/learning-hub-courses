@@ -147,6 +147,12 @@
           "title": "Working with Dictionaries & get()",
           "theoryFile": "modules/06-dictionaries/01-dictionary-basics.md",
           "exerciseFile": "modules/06-dictionaries/01-dictionary-basics.ex.json"
+        },
+        {
+          "id": "02-looping-dictionaries",
+          "title": "Looping Through Keys, Values & Sets",
+          "theoryFile": "modules/06-dictionaries/02-looping-dictionaries.md",
+          "exerciseFile": "modules/06-dictionaries/02-looping-dictionaries.ex.json"
         }
       ]
     }

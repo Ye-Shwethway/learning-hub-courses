@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-looping-dictionaries",
+  "exercises": [
+    {
+      "id": "py-dic-4",
+      "title": "Unique Languages in Sorted Order",
+      "type": "code_runner",
+      "instructions": "Write `unique_languages(poll)` that takes a dict `{person: language}` and returns a sorted list of unique language names.",
+      "starterCode": "def unique_languages(poll):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\npoll = {'jen': 'python', 'sarah': 'c', 'edward': 'rust', 'phil': 'python'}\ncheck(solution.unique_languages(poll) == ['c', 'python', 'rust'], 'unique sorted')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `sorted(set(poll.values()))`."
+      ]
+    },
+    {
+      "id": "py-dic-5",
+      "title": "Format River Descriptions",
+      "type": "code_runner",
+      "instructions": "Write `describe_rivers(rivers)` that takes `{river: country}` and returns a list of strings `f'The {r.title()} runs through {c.title()}.'` sorted alphabetically by river name.",
+      "starterCode": "def describe_rivers(rivers):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.describe_rivers({'nile': 'egypt', 'ayeyarwady': 'myanmar'})\ncheck(out == ['The Ayeyarwady runs through Myanmar.', 'The Nile runs through Egypt.'], 'sorted sentences')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop over `sorted(rivers.items())`."
+      ]
+    },
+    {
+      "id": "py-dic-6",
+      "title": "Iterating Key-Value Pairs",
+      "type": "fill_blank",
+      "instructions": "Fill in the dictionary method that yields `(key, value)` pairs.",
+      "promptText": "for name, lang in favorite_languages.____():",
+      "expectedAnswer": "items",
+      "hints": [
+        "Starts with `i`, five letters."
+      ]
+    }
+  ]
+}
