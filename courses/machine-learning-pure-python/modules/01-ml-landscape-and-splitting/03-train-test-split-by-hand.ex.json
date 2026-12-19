@@ -2,6 +2,23 @@
   "lessonId": "03-train-test-split-by-hand",
   "exercises": [
     {
+      "id": "ml-01-8",
+      "title": "Why the Test Set Stays Untouched",
+      "type": "quiz",
+      "instructions": "Choose the reason we set aside a test set before tuning models.",
+      "question": "Why should you avoid inspecting or tuning on the test set while building your model?",
+      "options": [
+        "Because Python cannot read two lists at once.",
+        "Because test sets must always be larger than training sets.",
+        "Because tuning on the test set leaks information and gives an overly optimistic estimate of real-world performance.",
+        "Because shuffling deletes the test labels."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "The test set stands in for genuinely unseen future data."
+      ]
+    },
+    {
       "id": "ml-01-7",
       "title": "Implement Reproducible train_test_split",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "Shuffle `indices = list(range(len(X)))` with `random.Random(seed).shuffle(indices)` so `X` and `y` stay aligned."
-      ]
-    },
-    {
-      "id": "ml-01-8",
-      "title": "Why the Test Set Stays Untouched",
-      "type": "quiz",
-      "instructions": "Choose the reason we set aside a test set before tuning models.",
-      "question": "Why should you avoid inspecting or tuning on the test set while building your model?",
-      "options": [
-        "Because Python cannot read two lists at once.",
-        "Because tuning on the test set leaks information and gives an overly optimistic estimate of real-world performance.",
-        "Because test sets must always be larger than training sets.",
-        "Because shuffling deletes the test labels."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "The test set stands in for genuinely unseen future data."
       ]
     },
     {
