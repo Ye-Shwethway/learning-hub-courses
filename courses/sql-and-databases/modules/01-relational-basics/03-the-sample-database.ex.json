@@ -2,6 +2,23 @@
   "lessonId": "03-the-sample-database",
   "exercises": [
     {
+      "id": "sql-01-03-3",
+      "title": "Navigating the Three-Table Schema",
+      "type": "quiz",
+      "instructions": "Choose how `sales` connects back to `departments`.",
+      "question": "How do you find which department a row in `sales` belongs to?",
+      "options": [
+        "Read `sales.department_id` directly.",
+        "Match `sales.id` to `departments.id`.",
+        "Match `sales.qty` to `items.stock`.",
+        "Follow `sales.item_id` to `items.id`, then follow `items.department_id` to `departments.id`."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`sales` links to `items`, and `items` links to `departments`."
+      ]
+    },
+    {
       "id": "sql-01-03-1",
       "title": "View Every Department With SELECT *",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "List the three column names after `SELECT`: `SELECT id, name, price FROM items;`."
-      ]
-    },
-    {
-      "id": "sql-01-03-3",
-      "title": "Navigating the Three-Table Schema",
-      "type": "quiz",
-      "instructions": "Choose how `sales` connects back to `departments`.",
-      "question": "How do you find which department a row in `sales` belongs to?",
-      "options": [
-        "Follow `sales.item_id` to `items.id`, then follow `items.department_id` to `departments.id`.",
-        "Read `sales.department_id` directly.",
-        "Match `sales.id` to `departments.id`.",
-        "Match `sales.qty` to `items.stock`."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "`sales` links to `items`, and `items` links to `departments`."
       ]
     }
   ]
