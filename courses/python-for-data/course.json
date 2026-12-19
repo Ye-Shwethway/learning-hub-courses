@@ -21,6 +21,12 @@
           "title": "Creating NumPy Arrays",
           "theoryFile": "modules/01-numpy-arrays/01-creating-arrays.md",
           "exerciseFile": "modules/01-numpy-arrays/01-creating-arrays.ex.json"
+        },
+        {
+          "id": "02-shape-dtype-and-size",
+          "title": "Inspecting ndim, shape, size & dtype",
+          "theoryFile": "modules/01-numpy-arrays/02-shape-dtype-and-size.md",
+          "exerciseFile": "modules/01-numpy-arrays/02-shape-dtype-and-size.ex.json"
         }
       ]
     }

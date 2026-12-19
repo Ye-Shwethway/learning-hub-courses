@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-shape-dtype-and-size",
+  "exercises": [
+    {
+      "id": "pfd-np-4",
+      "title": "Summarize Array Metadata",
+      "type": "code_runner",
+      "instructions": "Write `describe_array(arr)` returning a dict `{'ndim': arr.ndim, 'shape': arr.shape, 'size': arr.size, 'dtype': str(arr.dtype)}`.",
+      "starterCode": "import numpy as np\n\ndef describe_array(arr):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\na = np.zeros((2, 4), dtype=np.float64)\ninfo = solution.describe_array(a)\ncheck(info == {'ndim': 2, 'shape': (2, 4), 'size': 8, 'dtype': 'float64'}, 'metadata dict')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Read `arr.ndim`, `arr.shape`, `arr.size`, and `str(arr.dtype)`."
+      ]
+    },
+    {
+      "id": "pfd-np-5",
+      "title": "Convert Cents Array to Dollars Float64",
+      "type": "code_runner",
+      "instructions": "Write `cents_to_dollars(cents_list)` that creates a NumPy array from `cents_list`, converts it to `np.float64` via `.astype(np.float64)`, and returns the array divided by `100.0`.",
+      "starterCode": "import numpy as np\n\ndef cents_to_dollars(cents_list):\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport numpy as np\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nd = solution.cents_to_dollars([150, 299, 500])\ncheck(isinstance(d, np.ndarray) and d.dtype == np.float64, 'float64 array')\ncheck([round(float(x), 2) for x in d] == [1.5, 2.99, 5.0], 'converted values')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `np.array(cents_list).astype(np.float64) / 100.0`."
+      ]
+    },
+    {
+      "id": "pfd-np-6",
+      "title": "What shape Returns for a 2D Array",
+      "type": "quiz",
+      "instructions": "Select the value of `arr.shape` for a 2D array with 3 rows and 5 columns.",
+      "question": "If `arr = np.ones((3, 5))`, what are `arr.shape` and `arr.size`?",
+      "options": [
+        "`shape == (5, 3)` and `size == 8`",
+        "`shape == (3, 5)` and `size == 15`",
+        "`shape == 15` and `size == (3, 5)`",
+        "`shape == [3, 5]` and `size == 2`"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`shape` is a tuple `(rows, cols)` and `size` is the total element count."
+      ]
+    }
+  ]
+}
