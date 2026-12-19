@@ -51,6 +51,12 @@
           "title": "Subnets and CIDR Notation",
           "theoryFile": "modules/02-addressing/02-subnets-and-cidr.md",
           "exerciseFile": "modules/02-addressing/02-subnets-and-cidr.ex.json"
+        },
+        {
+          "id": "03-private-addresses-nat-and-dhcp",
+          "title": "Private Addresses, NAT, and DHCP",
+          "theoryFile": "modules/02-addressing/03-private-addresses-nat-and-dhcp.md",
+          "exerciseFile": "modules/02-addressing/03-private-addresses-nat-and-dhcp.ex.json"
         }
       ]
     }
