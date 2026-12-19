@@ -81,6 +81,12 @@
           "title": "Building & Inspecting DataFrames",
           "theoryFile": "modules/03-pandas-foundations/02-dataframe-basics.md",
           "exerciseFile": "modules/03-pandas-foundations/02-dataframe-basics.ex.json"
+        },
+        {
+          "id": "03-loading-csv",
+          "title": "Loading & Inspecting CSV Files with read_csv",
+          "theoryFile": "modules/03-pandas-foundations/03-loading-csv.md",
+          "exerciseFile": "modules/03-pandas-foundations/03-loading-csv.ex.json"
         }
       ]
     }

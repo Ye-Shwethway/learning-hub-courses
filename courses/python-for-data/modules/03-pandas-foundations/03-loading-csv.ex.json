@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-loading-csv",
+  "exercises": [
+    {
+      "id": "pfd-csv-1",
+      "title": "Write and Load a CSV Ledger",
+      "type": "code_runner",
+      "instructions": "Write `load_and_inspect(csv_text)` that writes `csv_text` to `'ledger.csv'` using `Path`, loads it with `pd.read_csv('ledger.csv')`, and returns `{'rows': len(df), 'cols': list(df.columns), 'total_units': int(df['units'].sum())}`.",
+      "starterCode": "from pathlib import Path\nimport pandas as pd\n\ndef load_and_inspect(csv_text):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncsv_data = 'day,item,units\\nMon,Pen,5\\nTue,Notebook,3\\nWed,Pen,7\\n'\nout = solution.load_and_inspect(csv_data)\ncheck(out == {'rows': 3, 'cols': ['day', 'item', 'units'], 'total_units': 15}, 'loaded csv summary')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Write with `Path('ledger.csv').write_text(csv_text, encoding='utf-8')`, then `df = pd.read_csv('ledger.csv')`."
+      ]
+    },
+    {
+      "id": "pfd-csv-2",
+      "title": "Load CSV with Custom Delimiter",
+      "type": "code_runner",
+      "instructions": "Write `load_semicolon_csv(text)` that writes `text` to `'semi.csv'`, reads it with `pd.read_csv('semi.csv', sep=';')`, and returns `int(df['amount'].sum())`.",
+      "starterCode": "from pathlib import Path\nimport pandas as pd\n\ndef load_semicolon_csv(text):\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.load_semicolon_csv('dept;amount\\nLab;120\\nPharmacy;80\\n') == 200, 'semicolon csv')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Pass `sep=';'` to `pd.read_csv`."
+      ]
+    },
+    {
+      "id": "pfd-csv-3",
+      "title": "Pandas CSV Loader Function",
+      "type": "fill_blank",
+      "instructions": "Fill in the pandas function that loads a comma-separated file into a `DataFrame`.",
+      "promptText": "df = pd.____('records.csv')",
+      "expectedAnswer": "read_csv",
+      "hints": [
+        "Two words joined by an underscore."
+      ]
+    }
+  ]
+}
