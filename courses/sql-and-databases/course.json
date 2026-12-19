@@ -271,6 +271,18 @@
           "exerciseFile": "modules/11-indexes/02-create-index-and-query-plans.ex.json"
         }
       ]
+    },
+    {
+      "id": "12-capstone-clinic-shop-database",
+      "title": "Capstone: Clinic Shop Database",
+      "lessons": [
+        {
+          "id": "01-design-and-build",
+          "title": "Design and Build the Register",
+          "theoryFile": "modules/12-capstone-clinic-shop-database/01-design-and-build.md",
+          "exerciseFile": "modules/12-capstone-clinic-shop-database/01-design-and-build.ex.json"
+        }
+      ]
     }
   ]
 }
