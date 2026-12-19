@@ -2,6 +2,17 @@
   "lessonId": "01-reading-files",
   "exercises": [
     {
+      "id": "py-fil-3",
+      "title": "Standard Library Path Class",
+      "type": "fill_blank",
+      "instructions": "Fill in the class imported from `pathlib` for modern file paths.",
+      "promptText": "from pathlib import ____",
+      "expectedAnswer": "Path",
+      "hints": [
+        "Capitalized four-letter word."
+      ]
+    },
+    {
       "id": "py-fil-1",
       "title": "Write, Read Back, and Replace Words",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "`p.read_text(encoding='utf-8').split()` splits on any whitespace."
-      ]
-    },
-    {
-      "id": "py-fil-3",
-      "title": "Standard Library Path Class",
-      "type": "fill_blank",
-      "instructions": "Fill in the class imported from `pathlib` for modern file paths.",
-      "promptText": "from pathlib import ____",
-      "expectedAnswer": "Path",
-      "hints": [
-        "Capitalized four-letter word."
       ]
     }
   ]

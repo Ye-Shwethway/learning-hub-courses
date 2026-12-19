@@ -270,7 +270,7 @@
       "lessons": [
         {
           "id": "01-reading-files",
-          "title": "Reading Files with pathlib.Path",
+          "title": "Reading Files With pathlib.Path",
           "theoryFile": "modules/10-files-and-exceptions/01-reading-files.md",
           "exerciseFile": "modules/10-files-and-exceptions/01-reading-files.ex.json"
         },
