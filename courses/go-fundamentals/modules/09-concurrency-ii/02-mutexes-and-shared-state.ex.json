@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-mutexes-and-shared-state",
+  "exercises": [
+    {
+      "id": "go-09-02-q1",
+      "type": "quiz",
+      "title": "Protecting shared state from data races",
+      "instructions": "Select the statement that accurately describes `sync.Mutex` and data races in Go.",
+      "question": "Why must a method on `type Store struct { mu sync.Mutex; m map[string]int }` use a pointer receiver `(s *Store)`?",
+      "options": [
+        "Go forbids value receivers on structs that contain a `map`.",
+        "A pointer receiver automatically locks `mu` without calling `mu.Lock()`.",
+        "A value receiver copies `s.mu` by value, so each call locks a different copy instead of the shared mutex.",
+        "`sync.Mutex` only works on global variables."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Copying a `sync.Mutex` means goroutines lock separate copies instead of one shared lock."
+      ]
+    },
+    {
+      "id": "go-09-02-e1",
+      "type": "code_runner",
+      "title": "Build a concurrency-safe SafeMap",
+      "instructions": "Implement `type SafeMap struct { mu sync.Mutex; data map[string]int }` with `func newSafeMap() *SafeMap`, `func (s *SafeMap) Inc(key string)`, and `func (s *SafeMap) Get(key string) int`.",
+      "starterCode": "package main\n\nimport \"sync\"\n\ntype SafeMap struct {\n\tmu   sync.Mutex\n\tdata map[string]int\n}\n\nfunc newSafeMap() *SafeMap {\n\treturn &SafeMap{data: make(map[string]int)}\n}\n\n// Implement Inc(key string) and Get(key string) int with mutex locking\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\nfunc main() {\n\tsm := newSafeMap()\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 40; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tsm.Inc(\"hits\")\n\t\t}()\n\t}\n\twg.Wait()\n\tif sm.Get(\"hits\") != 40 { panic(fmt.Sprintf(\"got %d\", sm.Get(\"hits\"))) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Lock `s.mu.Lock(); defer s.mu.Unlock()` in both `Inc` and `Get`."
+      ]
+    },
+    {
+      "id": "go-09-02-e2",
+      "type": "code_runner",
+      "title": "Thread-safe bounded accumulator",
+      "instructions": "Implement `type SafeSum struct { mu sync.Mutex; total int }` with `func (s *SafeSum) Add(n int)` and `func (s *SafeSum) Total() int`, both mutex-protected.",
+      "starterCode": "package main\n\nimport \"sync\"\n\ntype SafeSum struct {\n\tmu    sync.Mutex\n\ttotal int\n}\n\n// Implement Add(n int) and Total() int\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\nfunc main() {\n\tvar s SafeSum\n\tvar wg sync.WaitGroup\n\tfor i := 1; i <= 20; i++ {\n\t\twg.Add(1)\n\t\tgo func(v int) {\n\t\t\tdefer wg.Done()\n\t\t\ts.Add(v)\n\t\t}(i)\n\t}\n\twg.Wait()\n\tif s.Total() != 210 { panic(fmt.Sprintf(\"got %d\", s.Total())) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`s.mu.Lock(); defer s.mu.Unlock(); s.total += n`"
+      ]
+    }
+  ]
+}
