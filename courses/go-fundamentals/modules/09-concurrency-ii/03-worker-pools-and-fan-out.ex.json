@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-worker-pools-and-fan-out",
+  "exercises": [
+    {
+      "id": "go-09-03-q1",
+      "type": "quiz",
+      "title": "Why close results after wg.Wait()",
+      "instructions": "Select the reason a worker pool waits for all workers before closing `results`.",
+      "question": "In a multi-worker pool where all workers send to one `results` channel, why shouldn't an individual worker call `close(results)` when `jobs` is empty?",
+      "options": [
+        "Other workers may still be sending to `results`, which would panic with `send on closed channel`.",
+        "Only `func main()` is allowed to call `close`.",
+        "Closing `results` deletes unread buffered values.",
+        "Go forbids closing buffered channels."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Remember: sending on a closed channel panics!"
+      ]
+    },
+    {
+      "id": "go-09-03-e1",
+      "type": "code_runner",
+      "title": "Sum transformed inputs using a worker pool",
+      "instructions": "Implement `func poolSumDoubled(nums []int, workers int) int` using a worker pool of `workers` goroutines (treat `workers < 1` as `1`) where each worker doubles each job `n * 2`, and return the total sum.",
+      "starterCode": "package main\n\nimport \"sync\"\n\nfunc poolSumDoubled(nums []int, workers int) int {\n\tvar wg sync.WaitGroup\n\t_ = &wg\n\treturn 0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tif poolSumDoubled([]int{1, 2, 3, 4, 5}, 3) != 30 { panic(\"30\") }\n\tif poolSumDoubled(nil, 2) != 0 { panic(\"empty\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Follow the worked example: `jobs`, `results`, `wg`, `close(jobs)`, closer goroutine calling `wg.Wait(); close(results)`."
+      ]
+    },
+    {
+      "id": "go-09-03-e2",
+      "type": "code_runner",
+      "title": "Order-preserving indexed worker pool",
+      "instructions": "Implement `func poolMapStrings(items []string, workers int, fn func(string) string) []string` using an indexed job struct (`type strJob struct { idx int; val string }`) and a worker pool so the returned slice preserves the exact input order.",
+      "starterCode": "package main\n\nimport \"sync\"\n\nfunc poolMapStrings(items []string, workers int, fn func(string) string) []string {\n\tvar wg sync.WaitGroup\n\t_ = &wg\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\nfunc main() {\n\tgot := poolMapStrings([]string{\"a\", \"bb\", \"ccc\"}, 2, strings.ToUpper)\n\tif len(got) != 3 || got[0] != \"A\" || got[1] != \"BB\" || got[2] != \"CCC\" { panic(fmt.Sprintf(\"got %v\", got)) }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Preallocate `out := make([]string, len(items))` and have each worker write `out[job.idx] = fn(job.val)` (distinct indices, zero races!)."
+      ]
+    }
+  ]
+}

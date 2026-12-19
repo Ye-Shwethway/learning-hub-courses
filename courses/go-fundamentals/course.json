@@ -220,6 +220,12 @@
           "title": "Mutexes and Shared State",
           "theoryFile": "modules/09-concurrency-ii/02-mutexes-and-shared-state.md",
           "exerciseFile": "modules/09-concurrency-ii/02-mutexes-and-shared-state.ex.json"
+        },
+        {
+          "id": "03-worker-pools-and-fan-out",
+          "title": "Worker Pools and Fan-Out",
+          "theoryFile": "modules/09-concurrency-ii/03-worker-pools-and-fan-out.md",
+          "exerciseFile": "modules/09-concurrency-ii/03-worker-pools-and-fan-out.ex.json"
         }
       ]
     }
