@@ -2,6 +2,23 @@
   "lessonId": "04-functions-and-lists",
   "exercises": [
     {
+      "id": "py-fn-12",
+      "title": "Preventing List Mutation",
+      "type": "quiz",
+      "instructions": "Pick how to call `consume(items)` so the caller's list `original` is not emptied.",
+      "question": "If `consume(items)` empties the list passed to it, how can you keep `original` intact?",
+      "options": [
+        "Call `consume(original)` — Python always copies lists automatically.",
+        "Call `consume(original[:])` to pass a shallow copy.",
+        "Wrap `original` in `print(original)`.",
+        "Declare `original` in ALL_CAPS."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Slicing `[:]` creates a separate copy of the list."
+      ]
+    },
+    {
       "id": "py-fn-10",
       "title": "Send Messages Without Mutating Original",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Loop with `for i in range(len(magicians)): magicians[i] = f'The Great {magicians[i]}'`."
-      ]
-    },
-    {
-      "id": "py-fn-12",
-      "title": "Preventing List Mutation",
-      "type": "quiz",
-      "instructions": "Pick how to call `consume(items)` so the caller's list `original` is not emptied.",
-      "question": "If `consume(items)` empties the list passed to it, how can you keep `original` intact?",
-      "options": [
-        "Call `consume(original[:])` to pass a shallow copy.",
-        "Call `consume(original)` — Python always copies lists automatically.",
-        "Wrap `original` in `print(original)`.",
-        "Declare `original` in ALL_CAPS."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Slicing `[:]` creates a separate copy of the list."
       ]
     }
   ]

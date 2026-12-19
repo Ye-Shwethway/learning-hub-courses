@@ -216,7 +216,7 @@
         },
         {
           "id": "04-functions-and-lists",
-          "title": "Passing & Protecting Lists in Functions",
+          "title": "Passing Lists & Avoiding Unwanted Mutation",
           "theoryFile": "modules/08-functions/04-functions-and-lists.md",
           "exerciseFile": "modules/08-functions/04-functions-and-lists.ex.json"
         },
