@@ -1,0 +1,15 @@
+{
+  "lessonId": "01-packets-and-layers",
+  "exercises": [
+    {
+      "id": "ns-01-01-1",
+      "type": "quiz",
+      "title": "Placeholder",
+      "instructions": "Choose the best answer.",
+      "question": "Placeholder?",
+      "options": ["Yes", "No"],
+      "correctIndex": 0,
+      "hints": ["Placeholder hint."]
+    }
+  ]
+}

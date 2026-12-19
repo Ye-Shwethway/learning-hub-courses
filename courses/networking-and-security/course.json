@@ -1,0 +1,28 @@
+{
+  "id": "networking-and-security",
+  "title": "Networking & Security",
+  "language": "python",
+  "version": "1.0.0",
+  "runner": {
+    "command": "python",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".py",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-how-data-moves",
+      "title": "How Data Moves",
+      "lessons": [
+        {
+          "id": "01-packets-and-layers",
+          "title": "Packets and the TCP/IP Layers",
+          "theoryFile": "modules/01-how-data-moves/01-packets-and-layers.md",
+          "exerciseFile": "modules/01-how-data-moves/01-packets-and-layers.ex.json"
+        }
+      ]
+    }
+  ]
+}
