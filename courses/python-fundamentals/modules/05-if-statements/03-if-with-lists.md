@@ -1,16 +1,51 @@
-# Using `if` Statements with Lists
+# Using `if` Statements With Lists
 
-Combining `for` loops with `if` lets you handle special items, guard against empty lists, and compare two lists cleanly:
+## Empty-List Truthiness
+
+In Python, an empty list `[]` is **falsy**, and any non-empty list is **truthy**:
 
 ```python
-if not requested_toppings:
-    print("Making a plain pizza.")
+items = []
+if items:
+    print('Has items')
 else:
-    for topping in requested_toppings:
-        if topping in available_toppings:
-            print(f"Adding {topping}.")
-        else:
-            print(f"Sorry, we don't have {topping}.")
+    print('Empty list')
 ```
 
-In Python, an empty list `[]` evaluates to `False` in a boolean context (`if items:` is `True` only when at least one element exists).
+### Trace
+
+1. `items` is `[]` (falsy), so the `if` branch is skipped.
+2. The `else` branch runs and prints `Empty list`.
+
+<!-- page -->
+
+## Filtering One List Against Another
+
+Combine a `for` loop with `if ... not in ...` to filter items while preserving original casing:
+
+```python
+current = ['Admin', 'Su']
+new_users = ['su', 'Ken']
+taken = [u.lower() for u in current]
+available = []
+for u in new_users:
+    if u.lower() not in taken:
+        available.append(u)
+print(available)
+```
+
+### Trace
+
+1. `taken` becomes `['admin', 'su']`.
+2. `u = 'su'`: `'su' not in taken` is `False` -> skipped.
+3. `u = 'Ken'`: `'ken' not in taken` is `True` -> appended as `'Ken'`.
+4. Prints `['Ken']`.
+
+> **Watch out:** Never remove elements from a list while iterating over that same list with `for x in items:` — skipping indices causes elements to be missed silently. Build a new result list instead!
+
+<!-- page -->
+
+## Key Points
+
+- An empty list `[]` is falsy; `if items:` runs only when `items` has at least one element.
+- Combine `for` + `if` to filter or format elements into a fresh list.

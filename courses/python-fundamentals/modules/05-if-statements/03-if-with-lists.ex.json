@@ -2,6 +2,23 @@
   "lessonId": "03-if-with-lists",
   "exercises": [
     {
+      "id": "py-if-9",
+      "title": "Truthiness of an Empty List",
+      "type": "quiz",
+      "instructions": "Select what `if items:` evaluates to when `items = []`.",
+      "question": "If `items = []`, which branch runs in `if items: ... else: ...`?",
+      "options": [
+        "The `if` branch runs because `items` is defined.",
+        "Python raises a `ValueError`.",
+        "Neither branch runs.",
+        "The `else` branch runs because an empty list is falsy in Python."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Empty collections evaluate to `False` in boolean contexts."
+      ]
+    },
+    {
       "id": "py-if-7",
       "title": "Check New Usernames Case-Insensitively",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Handle `1 -> '1st'`, `2 -> '2nd'`, `3 -> '3rd'`, and all others -> `f'{n}th'`."
-      ]
-    },
-    {
-      "id": "py-if-9",
-      "title": "Truthiness of an Empty List",
-      "type": "quiz",
-      "instructions": "Select what `if items:` evaluates to when `items = []`.",
-      "question": "If `items = []`, which branch runs in `if items: ... else: ...`?",
-      "options": [
-        "The `if` branch runs because `items` is defined.",
-        "The `else` branch runs because an empty list is falsy in Python.",
-        "Python raises a `ValueError`.",
-        "Neither branch runs."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "Empty collections evaluate to `False` in boolean contexts."
       ]
     }
   ]

@@ -138,7 +138,7 @@
         },
         {
           "id": "03-if-with-lists",
-          "title": "Using if Statements with Lists",
+          "title": "Using if Statements With Lists",
           "theoryFile": "modules/05-if-statements/03-if-with-lists.md",
           "exerciseFile": "modules/05-if-statements/03-if-with-lists.ex.json"
         }
