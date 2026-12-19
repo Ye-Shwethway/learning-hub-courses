@@ -2,20 +2,6 @@
   "lessonId": "01-prepare-and-split",
   "exercises": [
     {
-      "id": "ml-11-1",
-      "title": "Build a Leak-Free Pure-Python Prep Pipeline",
-      "type": "code_runner",
-      "instructions": "Write `prepare_tickets(rows, test_ratio=0.25, seed=42)` taking dicts with `'wait_mins'` (float or None), `'complexity'` (float), `'channel'` (`'phone'`->`1.0`, `'web'`->`0.0`), `'escalated'` (`0/1`). Split with `random.Random(seed).shuffle(indices)` (`n_test = int(len(rows) * test_ratio)`), impute `None` in `'wait_mins'` using **train mean only**, standardise all 3 features using **train mean & population std only**, and return `(X_train_s, X_test_s, y_train, y_test)`.",
-      "starterCode": "import math\nimport random\n\ndef prepare_tickets(rows, test_ratio=0.25, seed=42):\n    return ([], [], [], [])\n",
-      "validation": {
-        "mode": "test_harness",
-        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nrows = [\n    {'wait_mins': 5.0, 'complexity': 1.0, 'channel': 'web', 'escalated': 0},\n    {'wait_mins': 8.0, 'complexity': 2.0, 'channel': 'web', 'escalated': 0},\n    {'wait_mins': None, 'complexity': 1.5, 'channel': 'web', 'escalated': 0},\n    {'wait_mins': 12.0, 'complexity': 2.0, 'channel': 'phone', 'escalated': 0},\n    {'wait_mins': 45.0, 'complexity': 4.0, 'channel': 'phone', 'escalated': 1},\n    {'wait_mins': 50.0, 'complexity': 5.0, 'channel': 'phone', 'escalated': 1},\n    {'wait_mins': 40.0, 'complexity': 4.5, 'channel': 'web', 'escalated': 1},\n    {'wait_mins': 55.0, 'complexity': 5.0, 'channel': 'phone', 'escalated': 1},\n]\nX_tr, X_te, y_tr, y_te = solution.prepare_tickets(rows, test_ratio=0.25, seed=42)\ncheck(len(X_tr) == 6 and len(X_te) == 2, '75/25 split')\ncheck(all(len(r) == 3 and all(v is not None for v in r) for r in X_tr + X_te), '3 clean numeric features')\n# Mean of each standardised train column must be ~0\nfor j in range(3):\n    col_mean = sum(r[j] for r in X_tr) / len(X_tr)\n    check(abs(col_mean) < 1e-4, f'train col {j} centered at 0')\nprint('ALL_TESTS_PASSED')\n"
-      },
-      "hints": [
-        "Split indices FIRST, then compute train mean for `wait_mins` imputation, then compute train `(mean, std)` for scaling."
-      ]
-    },
-    {
       "id": "ml-11-2",
       "title": "Why Imputation Happens After Splitting",
       "type": "quiz",
@@ -30,6 +16,20 @@
       "correctIndex": 0,
       "hints": [
         "Every learned preprocessing statistic belongs to the training split alone."
+      ]
+    },
+    {
+      "id": "ml-11-1",
+      "title": "Build a Leak-Free Pure-Python Prep Pipeline",
+      "type": "code_runner",
+      "instructions": "Write `prepare_tickets(rows, test_ratio=0.25, seed=42)` taking dicts with `'wait_mins'` (float or None), `'complexity'` (float), `'channel'` (`'phone'`->`1.0`, `'web'`->`0.0`), `'escalated'` (`0/1`). Split with `random.Random(seed).shuffle(indices)` (`n_test = int(len(rows) * test_ratio)`), impute `None` in `'wait_mins'` using **train mean only**, standardise all 3 features using **train mean & population std only**, and return `(X_train_s, X_test_s, y_train, y_test)`.",
+      "starterCode": "import math\nimport random\n\ndef prepare_tickets(rows, test_ratio=0.25, seed=42):\n    return ([], [], [], [])\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nrows = [\n    {'wait_mins': 5.0, 'complexity': 1.0, 'channel': 'web', 'escalated': 0},\n    {'wait_mins': 8.0, 'complexity': 2.0, 'channel': 'web', 'escalated': 0},\n    {'wait_mins': None, 'complexity': 1.5, 'channel': 'web', 'escalated': 0},\n    {'wait_mins': 12.0, 'complexity': 2.0, 'channel': 'phone', 'escalated': 0},\n    {'wait_mins': 45.0, 'complexity': 4.0, 'channel': 'phone', 'escalated': 1},\n    {'wait_mins': 50.0, 'complexity': 5.0, 'channel': 'phone', 'escalated': 1},\n    {'wait_mins': 40.0, 'complexity': 4.5, 'channel': 'web', 'escalated': 1},\n    {'wait_mins': 55.0, 'complexity': 5.0, 'channel': 'phone', 'escalated': 1},\n]\nX_tr, X_te, y_tr, y_te = solution.prepare_tickets(rows, test_ratio=0.25, seed=42)\ncheck(len(X_tr) == 6 and len(X_te) == 2, '75/25 split')\ncheck(all(len(r) == 3 and all(v is not None for v in r) for r in X_tr + X_te), '3 clean numeric features')\n# Mean of each standardised train column must be ~0\nfor j in range(3):\n    col_mean = sum(r[j] for r in X_tr) / len(X_tr)\n    check(abs(col_mean) < 1e-4, f'train col {j} centered at 0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split indices FIRST, then compute train mean for `wait_mins` imputation, then compute train `(mean, std)` for scaling."
       ]
     },
     {
