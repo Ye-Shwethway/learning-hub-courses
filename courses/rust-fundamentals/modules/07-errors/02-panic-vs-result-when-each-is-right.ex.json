@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-panic-vs-result-when-each-is-right",
+  "exercises": [
+    {
+      "id": "rs-07-02-q1",
+      "type": "quiz",
+      "title": "Choosing between Result and panic!",
+      "instructions": "Select the scenario where returning `Result` is the right choice instead of `panic!`.",
+      "question": "A hospital web tool reads a patient age typed into a form by a nurse. What should the validation function do when the input is `\"abc\"`?",
+      "options": [
+        "Call `.unwrap()` so the server crashes immediately.",
+        "Return `Err(...)` via `Result` so the caller can display a clear validation message.",
+        "Call `panic!(\"invalid age\")` to force a restart.",
+        "Return `0` silently without telling the caller."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Bad user input is always a recoverable error."
+      ]
+    },
+    {
+      "id": "rs-07-02-e1",
+      "type": "code_runner",
+      "title": "Validate a percentage without panicking",
+      "instructions": "Implement `fn parse_percent(s: &str) -> Result<u8, String>` that parses `s.trim()` as `u8` and returns `Ok(n)` if `n <= 100`, otherwise returns `Err(...)` (any non-empty message).",
+      "starterCode": "fn parse_percent(s: &str) -> Result<u8, String> {\n    // Return Ok(0..=100) or Err without panicking\n    Err(String::from(\"todo\"))\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    if parse_percent(\"0\") != Ok(0) { panic!(\"0\"); }\n    if parse_percent(\"100\") != Ok(100) { panic!(\"100\"); }\n    if !parse_percent(\"101\").is_err() { panic!(\"101 should err\"); }\n    if !parse_percent(\"-5\").is_err() { panic!(\"-5 should err\"); }\n    if !parse_percent(\"fifty\").is_err() { panic!(\"fifty should err\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Parse into `u8` with `.map_err(|_| String::from(\"parse error\"))?` and check `if n > 100`."
+      ]
+    },
+    {
+      "id": "rs-07-02-e2",
+      "type": "code_runner",
+      "title": "Safe slice lookup returning Result",
+      "instructions": "Implement `fn get_checked(items: &[i32], index: usize) -> Result<i32, String>` using `items.get(index)` so out-of-bounds indices return `Err` instead of panicking.",
+      "starterCode": "fn get_checked(items: &[i32], index: usize) -> Result<i32, String> {\n    // Use items.get(index) to avoid panicking\n    Err(String::from(\"todo\"))\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let data = [10, 20, 30];\n    if get_checked(&data, 1) != Ok(20) { panic!(\"index 1\"); }\n    if !get_checked(&data, 9).is_err() { panic!(\"index 9 should err\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`items.get(index).copied().ok_or_else(|| String::from(\"index out of bounds\"))`"
+      ]
+    }
+  ]
+}

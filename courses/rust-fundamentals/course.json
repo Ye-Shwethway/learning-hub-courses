@@ -167,6 +167,12 @@
           "title": "Result and the ? Operator",
           "theoryFile": "modules/07-errors/01-result-and-the-question-mark-operator.md",
           "exerciseFile": "modules/07-errors/01-result-and-the-question-mark-operator.ex.json"
+        },
+        {
+          "id": "02-panic-vs-result-when-each-is-right",
+          "title": "panic! vs Result: When Each Is Right",
+          "theoryFile": "modules/07-errors/02-panic-vs-result-when-each-is-right.md",
+          "exerciseFile": "modules/07-errors/02-panic-vs-result-when-each-is-right.ex.json"
         }
       ]
     }
