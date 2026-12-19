@@ -156,6 +156,18 @@
           "exerciseFile": "modules/06-interfaces/03-small-interfaces-big-design.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-errors-in-depth",
+      "title": "Errors in Depth",
+      "lessons": [
+        {
+          "id": "01-creating-and-wrapping-errors",
+          "title": "Creating and Wrapping Errors",
+          "theoryFile": "modules/07-errors-in-depth/01-creating-and-wrapping-errors.md",
+          "exerciseFile": "modules/07-errors-in-depth/01-creating-and-wrapping-errors.ex.json"
+        }
+      ]
     }
   ]
 }

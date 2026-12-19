@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-creating-and-wrapping-errors",
+  "exercises": [
+    {
+      "id": "go-07-01-q1",
+      "type": "quiz",
+      "title": "Difference between %w and %v in fmt.Errorf",
+      "instructions": "Select what `%w` preserves that `%v` discards.",
+      "question": "What is the key difference between `fmt.Errorf(\"parse: %w\", err)` and `fmt.Errorf(\"parse: %v\", err)`?",
+      "options": [
+        "`%w` prints the error to stderr automatically.",
+        "`%w` suppresses the inner error's message.",
+        "`%v` is a syntax error in `fmt.Errorf`.",
+        "`%w` wraps `err` so `errors.Unwrap`, `errors.Is`, and `errors.As` can still inspect the underlying error, whereas `%v` only formats its string."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`%w` stands for *wrap*."
+      ]
+    },
+    {
+      "id": "go-07-01-e1",
+      "type": "code_runner",
+      "title": "Wrap a strconv.Atoi error with field context",
+      "instructions": "Implement `func parseFieldInt(field, raw string) (int, error)` that parses `raw` with `strconv.Atoi` and, on error, wraps it with `fmt.Errorf(\"field %s: %w\", field, err)`.",
+      "starterCode": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc parseFieldInt(field, raw string) (int, error) {\n\t_, _ = fmt.Errorf, strconv.Atoi\n\treturn 0, nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\nfunc main() {\n\tv, err := parseFieldInt(\"port\", \"8080\")\n\tif err != nil || v != 8080 { panic(\"8080\") }\n\t_, err = parseFieldInt(\"port\", \"abc\")\n\tif err == nil || !strings.Contains(err.Error(), \"field port:\") { panic(\"msg\") }\n\tif !errors.Is(err, strconv.ErrSyntax) { panic(\"must wrap with %w\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`return 0, fmt.Errorf(\"field %s: %w\", field, err)`"
+      ]
+    },
+    {
+      "id": "go-07-01-e2",
+      "type": "code_runner",
+      "title": "Parse key=value int with wrapped errors",
+      "instructions": "Implement `func parseKVInt(line string) (string, int, error)` splitting on `'='` with `strings.Cut(line, \"=\")`. If `'='` is missing return `errors.New(\"missing =\")`; if value fails `strconv.Atoi`, wrap with `fmt.Errorf(\"key %s: %w\", k, err)`.",
+      "starterCode": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc parseKVInt(line string) (string, int, error) {\n\t_, _, _, _ = errors.New, fmt.Errorf, strconv.Atoi, strings.Cut\n\treturn \"\", 0, errors.New(\"todo\")\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n)\nfunc main() {\n\tk, v, err := parseKVInt(\"retries=5\")\n\tif err != nil || k != \"retries\" || v != 5 { panic(\"ok\") }\n\tif _, _, err := parseKVInt(\"broken\"); err == nil { panic(\"no =\") }\n\tif _, _, err := parseKVInt(\"retries=x\"); !errors.Is(err, strconv.ErrSyntax) { panic(\"wrap\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`k, raw, ok := strings.Cut(line, \"=\")` then `strconv.Atoi(strings.TrimSpace(raw))`."
+      ]
+    }
+  ]
+}
