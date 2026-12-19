@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-while-with-lists-and-dicts",
+  "exercises": [
+    {
+      "id": "py-whl-4",
+      "title": "Remove All Pastrami Orders & Fulfill Rest",
+      "type": "code_runner",
+      "instructions": "Write `fulfill_sandwiches(orders)` that works on a copy of `orders`: removes every `'pastrami'` using a `while` loop, then moves each remaining sandwich into `finished` in order and returns `finished`.",
+      "starterCode": "def fulfill_sandwiches(orders):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\norig = ['tuna', 'pastrami', 'club', 'pastrami', 'veggie']\ncheck(solution.fulfill_sandwiches(orig) == ['tuna', 'club', 'veggie'], 'removes all pastrami')\ncheck(orig == ['tuna', 'pastrami', 'club', 'pastrami', 'veggie'], 'original untouched')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Make `queue = list(orders)`, run `while 'pastrami' in queue: queue.remove('pastrami')`, then drain `while queue: finished.append(queue.pop(0))`."
+      ]
+    },
+    {
+      "id": "py-whl-5",
+      "title": "Build a Poll Dictionary From Pairs",
+      "type": "code_runner",
+      "instructions": "Write `record_poll(responses)` taking a list of `(name, destination)` pairs and using a `while` loop to populate and return a dictionary `{name: destination}` (later entries for the same name overwrite earlier ones).",
+      "starterCode": "def record_poll(responses):\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nout = solution.record_poll([('ada', 'kyoto'), ('bob', 'oslo'), ('ada', 'bagan')])\ncheck(out == {'ada': 'bagan', 'bob': 'oslo'}, 'poll dict built')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop with an index `i = 0` over `responses` and assign `results[name] = dest`."
+      ]
+    },
+    {
+      "id": "py-whl-6",
+      "title": "Removing All Occurrences From a List",
+      "type": "quiz",
+      "instructions": "Choose why a `while` loop is used with `list.remove(val)`.",
+      "question": "Why does `while 'cat' in pets: pets.remove('cat')` need a loop?",
+      "options": [
+        "`remove()` deletes only the first matching occurrence each time it is called.",
+        "`remove()` only works inside `while` loops.",
+        "`remove()` deletes elements from the end of the list only.",
+        "`remove()` raises `IndexError` on the first call."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`list.remove(x)` stops after removing the first `x` it finds."
+      ]
+    }
+  ]
+}
