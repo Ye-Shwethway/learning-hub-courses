@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-while-loops",
+  "exercises": [
+    {
+      "id": "py-whl-1",
+      "title": "Collect Entries Until Quit Sentinel",
+      "type": "code_runner",
+      "instructions": "Write `collect_until_quit(entries)` using a `while` loop (or `break`) that collects items from `entries` in order, stopping immediately when it encounters `'quit'` (case-insensitive), without including `'quit'`.",
+      "starterCode": "def collect_until_quit(entries):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.collect_until_quit(['olives', 'basil', 'quit', 'ham']) == ['olives', 'basil'], 'stops at quit')\ncheck(solution.collect_until_quit(['QUIT', 'a']) == [], 'quit first')\ncheck(solution.collect_until_quit(['a', 'b']) == ['a', 'b'], 'no quit')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Track index `i = 0`, loop `while i < len(entries):`, `break` if `entries[i].lower() == 'quit'`."
+      ]
+    },
+    {
+      "id": "py-whl-2",
+      "title": "Odd Numbers Using continue",
+      "type": "code_runner",
+      "instructions": "Write `odd_numbers_up_to(n)` using a `while` loop and `continue` to skip even numbers, returning a list of odd integers from `1` up to `n`.",
+      "starterCode": "def odd_numbers_up_to(n):\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(solution.odd_numbers_up_to(7) == [1, 3, 5, 7], 'up to 7')\ncheck(solution.odd_numbers_up_to(0) == [], 'zero')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Increment `current += 1` BEFORE checking `if current % 2 == 0: continue` so you don't create an infinite loop!"
+      ]
+    },
+    {
+      "id": "py-whl-3",
+      "title": "Exit a Loop Immediately",
+      "type": "fill_blank",
+      "instructions": "Fill in the keyword that exits the enclosing loop immediately.",
+      "promptText": "if cmd == 'quit':\n    ____",
+      "expectedAnswer": "break",
+      "hints": [
+        "Five-letter loop control keyword."
+      ]
+    }
+  ]
+}
