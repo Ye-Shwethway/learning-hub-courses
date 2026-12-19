@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-review-and-report",
+  "exercises": [
+    {
+      "id": "ts-10-03-1",
+      "type": "quiz",
+      "title": "Handling Empty Data in Typed Reports",
+      "instructions": "Choose the best answer.",
+      "question": "In a `SummaryReport`, why is `topDept: string | null` better than `topDept: string`?",
+      "options": [
+        "Because `string` cannot hold spaces.",
+        "Because `null` sorts faster than strings.",
+        "Because `tsc` forbids plain `string` inside interfaces.",
+        "Because when there are zero sales, there is no top department — typing it as `string | null` forces callers to handle the empty case safely."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Explicitly modeling `null` in the type prevents `undefined` crashes on empty datasets."
+      ]
+    },
+    {
+      "id": "ts-10-03-2",
+      "type": "code_runner",
+      "title": "Build a Typed SummaryReport",
+      "instructions": "Export `export interface SummaryReport { totalRevenue: number; topDept: string | null; }` and `export function buildSummary(revByDept: Record<string, number>): SummaryReport` computing `totalRevenue` and `topDept` (highest revenue; ties broken alphabetically; `null` if empty).",
+      "starterCode": "export interface SummaryReport { totalRevenue: number; topDept: string | null; }\nexport function buildSummary(revByDept: Record<string, number>): SummaryReport {\n  return { totalRevenue: 0, topDept: null };\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { SummaryReport, buildSummary } from \"./solution\"; const r: SummaryReport = buildSummary({ A: 10 });', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(deepEqual(mod.buildSummary({ Hygiene: 40, Diagnostics: 90, \"First Aid\": 40 }), { totalRevenue: 170, topDept: \"Diagnostics\" }), \"clear winner\");\ncheck(deepEqual(mod.buildSummary({ Lab: 50, Care: 50 }), { totalRevenue: 100, topDept: \"Care\" }), \"alphabetical tie-break\");\ncheck(deepEqual(mod.buildSummary({}), { totalRevenue: 0, topDept: null }), \"empty -> null\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Iterate `Object.entries(revByDept)`, sum values, and pick the best key by `val > bestVal || (val === bestVal && key < bestKey)`."
+      ]
+    },
+    {
+      "id": "ts-10-03-3",
+      "type": "code_runner",
+      "title": "Format the Capstone Report Line",
+      "instructions": "Export `export interface SummaryReport { totalRevenue: number; topDept: string | null; lowStockCount: number; }` and `export function formatSummary(r: SummaryReport): string` returning `` `Total: $${r.totalRevenue.toFixed(2)} | Top: ${r.topDept ?? \"None\"} | Low: ${r.lowStockCount}` ``.",
+      "starterCode": "export interface SummaryReport { totalRevenue: number; topDept: string | null; lowStockCount: number; }\nexport function formatSummary(r: SummaryReport): string {\n  return \"\";\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "const { execFileSync } = require(\"node:child_process\");\nconst path = require(\"node:path\");\nconst fs = require(\"node:fs\");\n\nconst tscJs = path.join(process.env.APPDATA || \"\", \"npm\", \"node_modules\", \"typescript\", \"bin\", \"tsc\");\nconst srcText = fs.readFileSync(\"solution.ts\", \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(\n      process.execPath,\n      [tscJs, \"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  } else {\n    execFileSync(\n      \"tsc\",\n      [\"--strict\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"--outDir\", \"out\", \"solution.ts\"],\n      { stdio: \"pipe\", encoding: \"utf8\" }\n    );\n  }\n} catch (err) {\n  console.error(\"TypeScript compile error:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\nconst mod = require(\"./out/solution.js\");\n\nfunction deepEqual(a, b) {\n  if (Object.is(a, b)) return true;\n  if (typeof a !== typeof b || a === null || b === null) return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  if (Array.isArray(a)) {\n    if (a.length !== b.length) return false;\n    for (let i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;\n    return true;\n  }\n  if (typeof a === \"object\") {\n    const ka = Object.keys(a), kb = Object.keys(b);\n    if (ka.length !== kb.length) return false;\n    for (const k of ka) if (!Object.prototype.hasOwnProperty.call(b, k) || !deepEqual(a[k], b[k])) return false;\n    return true;\n  }\n  return false;\n}\n\nfunction check(cond, msg) {\n  if (!cond) {\n    console.error(\"FAIL:\", msg);\n    process.exit(1);\n  }\n}\n\nfs.writeFileSync(\"_typecheck.ts\", 'import { formatSummary } from \"./solution\"; const s: string = formatSummary({ totalRevenue: 0, topDept: null, lowStockCount: 0 });', \"utf8\");\ntry {\n  if (fs.existsSync(tscJs)) {\n    execFileSync(process.execPath, [tscJs, \"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  } else {\n    execFileSync(\"tsc\", [\"--strict\", \"--noEmit\", \"--target\", \"ES2022\", \"--module\", \"commonjs\", \"_typecheck.ts\"], { stdio: \"pipe\", encoding: \"utf8\" });\n  }\n} catch (err) {\n  console.error(\"TypeScript signature check failed:\\n\" + (err.stdout || err.stderr || err.message));\n  process.exit(1);\n}\n\ncheck(mod.formatSummary({ totalRevenue: 114.5, topDept: \"Diagnostics\", lowStockCount: 2 }) === \"Total: $114.50 | Top: Diagnostics | Low: 2\", \"non-empty\");\ncheck(mod.formatSummary({ totalRevenue: 0, topDept: null, lowStockCount: 0 }) === \"Total: $0.00 | Top: None | Low: 0\", \"null topDept -> None\");\nconsole.log(\"ALL_TESTS_PASSED\");\n"
+      },
+      "hints": [
+        "Use `r.totalRevenue.toFixed(2)` and `r.topDept ?? \"None\"`."
+      ]
+    }
+  ]
+}

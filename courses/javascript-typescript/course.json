@@ -243,6 +243,12 @@
           "title": "Capstone Part 2: Pure Inventory & Sales Operations",
           "theoryFile": "modules/10-capstone/02-build-it-in-typescript.md",
           "exerciseFile": "modules/10-capstone/02-build-it-in-typescript.ex.json"
+        },
+        {
+          "id": "03-review-and-report",
+          "title": "Capstone Part 3: Typed Summary Report & Review",
+          "theoryFile": "modules/10-capstone/03-review-and-report.md",
+          "exerciseFile": "modules/10-capstone/03-review-and-report.ex.json"
         }
       ]
     }
