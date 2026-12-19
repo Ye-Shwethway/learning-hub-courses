@@ -93,6 +93,12 @@
           "title": "Images and Accessible Alt Text",
           "theoryFile": "modules/04-images-and-media/01-images-and-alt-text.md",
           "exerciseFile": "modules/04-images-and-media/01-images-and-alt-text.ex.json"
+        },
+        {
+          "id": "02-figures-and-captions",
+          "title": "Figures and Captions",
+          "theoryFile": "modules/04-images-and-media/02-figures-and-captions.md",
+          "exerciseFile": "modules/04-images-and-media/02-figures-and-captions.ex.json"
         }
       ]
     }

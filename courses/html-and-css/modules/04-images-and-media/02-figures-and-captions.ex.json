@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-figures-and-captions",
+  "exercises": [
+    {
+      "id": "html-04-02-1",
+      "type": "fill_blank",
+      "title": "Caption Element Inside <figure>",
+      "instructions": "Fill in the blank.",
+      "promptText": "Inside a `<figure>` element, the visible caption is marked up with the ____ element.",
+      "expectedAnswer": "figcaption",
+      "hints": [
+        "HTML5 pairs `<figure>` with `<figcaption>`."
+      ]
+    },
+    {
+      "id": "html-04-02-2",
+      "type": "code_runner",
+      "title": "Build a Captioned Figure",
+      "instructions": "Complete `HTML_DOC` with a `<figure>` containing an `<img src=\"images/xray.jpg\" alt=\"...\">` (non-empty `alt`) and a `<figcaption>` with non-empty caption text.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Imaging</title></head>\n<body>\n  <!-- TODO: figure containing img and figcaption -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nfig = find_first(root, \"figure\")\ncheck(fig is not None and has_ancestor(fig, \"body\"), \"Missing <figure> in <body>\")\nimg = find_first(fig, \"img\")\ncap = find_first(fig, \"figcaption\")\ncheck(img is not None and img.attrs.get(\"src\") == \"images/xray.jpg\", 'Need <img src=\"images/xray.jpg\"> inside <figure>')\ncheck(len(img.attrs.get(\"alt\", \"\").strip()) > 0, \"<img> needs non-empty alt\")\ncheck(cap is not None and len(cap.text()) > 0, \"Need non-empty <figcaption> inside <figure>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Put both `<img>` and `<figcaption>` inside `<figure>...</figure>`."
+      ]
+    },
+    {
+      "id": "html-04-02-3",
+      "type": "code_runner",
+      "title": "Two Images Sharing One Figure",
+      "instructions": "Complete `HTML_DOC` with a single `<figure>` containing two `<img>` elements (both with `src` and non-empty `alt`) and one `<figcaption>` describing the comparison.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Compare</title></head>\n<body>\n  <figure>\n    <!-- TODO: two imgs and one figcaption -->\n  </figure>\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nfig = find_first(root, \"figure\")\ncheck(fig is not None, \"Missing <figure>\")\nimgs = find_all(fig, \"img\")\ncheck(len(imgs) == 2, \"Need exactly 2 <img> elements inside <figure>\")\ncheck(all(i.attrs.get(\"src\") and i.attrs.get(\"alt\", \"\").strip() for i in imgs), \"Both <img> elements need src and non-empty alt\")\ncaps = find_all(fig, \"figcaption\")\ncheck(len(caps) == 1 and len(caps[0].text()) > 0, \"Need exactly 1 non-empty <figcaption>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Multiple `<img>` elements can share a single `<figcaption>` inside one `<figure>`."
+      ]
+    }
+  ]
+}
