@@ -2,6 +2,17 @@
   "lessonId": "03-labels-and-saving",
   "exercises": [
     {
+      "id": "pfd-plt-8",
+      "title": "Method to Save a Matplotlib Figure",
+      "type": "fill_blank",
+      "instructions": "Fill in the `Figure` method that writes a chart image to a file.",
+      "promptText": "fig.____('output.png', bbox_inches='tight')",
+      "expectedAnswer": "savefig",
+      "hints": [
+        "Seven letters: `save` + `fig`."
+      ]
+    },
+    {
       "id": "pfd-plt-7",
       "title": "Label and Save a Multi-Series Line Chart",
       "type": "code_runner",
@@ -16,17 +27,6 @@
       ]
     },
     {
-      "id": "pfd-plt-8",
-      "title": "Method to Save a Matplotlib Figure",
-      "type": "fill_blank",
-      "instructions": "Fill in the `Figure` method that writes a chart image to a file.",
-      "promptText": "fig.____('output.png', bbox_inches='tight')",
-      "expectedAnswer": "savefig",
-      "hints": [
-        "Seven letters: `save` + `fig`."
-      ]
-    },
-    {
       "id": "pfd-plt-9",
       "title": "Why plt.close(fig) Matters in Loops",
       "type": "quiz",
@@ -34,11 +34,11 @@
       "question": "Why should you call `plt.close(fig)` after `fig.savefig(...)` when generating charts in a script?",
       "options": [
         "It deletes the saved PNG file.",
-        "It frees the figure's memory so matplotlib does not accumulate open figures.",
         "It makes the saved image higher resolution.",
-        "`savefig()` will not write to disk until `plt.close()` is called."
+        "`savefig()` will not write to disk until `plt.close()` is called.",
+        "It frees the figure's memory so matplotlib does not accumulate open figures."
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "hints": [
         "Matplotlib keeps references to open figures until closed."
       ]
