@@ -37,6 +37,18 @@
           "exerciseFile": "modules/01-relational-basics/03-the-sample-database.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-select-basics",
+      "title": "SELECT Basics",
+      "lessons": [
+        {
+          "id": "01-select-from-and-star",
+          "title": "SELECT, FROM, and Star",
+          "theoryFile": "modules/02-select-basics/01-select-from-and-star.md",
+          "exerciseFile": "modules/02-select-basics/01-select-from-and-star.ex.json"
+        }
+      ]
     }
   ]
 }
