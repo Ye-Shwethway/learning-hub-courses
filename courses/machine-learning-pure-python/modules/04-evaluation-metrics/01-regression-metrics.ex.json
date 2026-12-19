@@ -2,6 +2,23 @@
   "lessonId": "01-regression-metrics",
   "exercises": [
     {
+      "id": "ml-04-2",
+      "title": "Interpreting R² = 0.0",
+      "type": "quiz",
+      "instructions": "Choose what an $R^2$ score of `0.0` means.",
+      "question": "What does an $R^2$ score of `0.0` tell you about a regression model?",
+      "options": [
+        "Every prediction is 100% exact.",
+        "All weights are equal to 1.",
+        "The model's squared error is no better than simply predicting the mean of `y_true` for every row.",
+        "The dataset has 0 rows."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "When `ss_res == ss_tot`, `1 - ss_res/ss_tot == 0.0`."
+      ]
+    },
+    {
       "id": "ml-04-1",
       "title": "Compute MAE, MSE, RMSE and R²",
       "type": "code_runner",
@@ -13,23 +30,6 @@
       },
       "hints": [
         "`ss_res = sum((t - p) ** 2 for t, p in zip(y_true, y_pred))` and `ss_tot = sum((t - mean_y) ** 2 for t in y_true)`."
-      ]
-    },
-    {
-      "id": "ml-04-2",
-      "title": "Interpreting R² = 0.0",
-      "type": "quiz",
-      "instructions": "Choose what an $R^2$ score of `0.0` means.",
-      "question": "What does an $R^2$ score of `0.0` tell you about a regression model?",
-      "options": [
-        "Every prediction is 100% exact.",
-        "The model's squared error is no better than simply predicting the mean of `y_true` for every row.",
-        "All weights are equal to 1.",
-        "The dataset has 0 rows."
-      ],
-      "correctIndex": 1,
-      "hints": [
-        "When `ss_res == ss_tot`, `1 - ss_res/ss_tot == 0.0`."
       ]
     },
     {
