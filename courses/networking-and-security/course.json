@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-addressing/03-private-addresses-nat-and-dhcp.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-names-and-routing",
+      "title": "Names & Routing",
+      "lessons": [
+        {
+          "id": "01-dns-how-names-become-addresses",
+          "title": "DNS: How Names Become IP Addresses",
+          "theoryFile": "modules/03-names-and-routing/01-dns-how-names-become-addresses.md",
+          "exerciseFile": "modules/03-names-and-routing/01-dns-how-names-become-addresses.ex.json"
+        }
+      ]
     }
   ]
 }

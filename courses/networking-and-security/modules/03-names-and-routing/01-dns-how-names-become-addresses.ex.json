@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-dns-how-names-become-addresses",
+  "exercises": [
+    {
+      "id": "ns-03-01-1",
+      "type": "quiz",
+      "title": "Order of Recursive DNS Lookup",
+      "instructions": "Choose the best answer.",
+      "question": "On a cold cache, in what order does a recursive DNS resolver query servers to resolve `app.clinic.org`?",
+      "options": [
+        "Authoritative → TLD → Root",
+        "TLD → Root → Authoritative",
+        "Root (`.`) → TLD (`.org`) → Authoritative (`clinic.org`)",
+        "DHCP → NAT → Root"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "DNS hierarchy walks from the root down through TLD to the authoritative nameserver."
+      ]
+    },
+    {
+      "id": "ns-03-01-2",
+      "type": "code_runner",
+      "title": "Build a 12-Byte DNS Query Header",
+      "instructions": "Write `build_dns_header(txid, rd=True)` returning 12 bytes (`struct.pack('!HHHHHH', txid, flags, 1, 0, 0, 0)`) where `flags = 0x0100` if `rd` is True else `0x0000`.",
+      "starterCode": "import struct\n\ndef build_dns_header(txid, rd=True):\n    return b''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nh = solution.build_dns_header(0xABCD, True)\ncheck(len(h) == 12 and h == bytes.fromhex(\"abcd01000001000000000000\"), f\"got {h.hex()}\")\ncheck(solution.build_dns_header(1, False) == bytes.fromhex(\"000100000001000000000000\"), \"rd=False\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Set `flags = 0x0100 if rd else 0x0000` and pack with `struct.pack('!HHHHHH', txid, flags, 1, 0, 0, 0)`."
+      ]
+    },
+    {
+      "id": "ns-03-01-3",
+      "type": "code_runner",
+      "title": "Encode a DNS QNAME",
+      "instructions": "Write `encode_qname(domain)` returning length-prefixed ASCII labels terminated by `b'\\x00'` (e.g. `'a.bc'` → `b'\\x01a\\x02bc\\x00'`).",
+      "starterCode": "def encode_qname(domain):\n    return b''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\ncheck(solution.encode_qname(\"a.bc\") == b\"\\x01a\\x02bc\\x00\", \"a.bc\")\ncheck(solution.encode_qname(\"clinic.org.\") == b\"\\x06clinic\\x03org\\x00\", \"trailing dot stripped\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Strip trailing `.`, split on `.`, prepend `bytes([len(label)])` to each ASCII label, and end with `b'\\x00'`."
+      ]
+    }
+  ]
+}
