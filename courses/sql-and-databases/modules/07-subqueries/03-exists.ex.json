@@ -2,6 +2,17 @@
   "lessonId": "03-exists",
   "exercises": [
     {
+      "id": "sql-07-03-3",
+      "title": "Testing for Non-Matching Rows",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-word SQL predicate that checks whether a correlated subquery returns zero rows.",
+      "promptText": "To find items with no sales records, use `WHERE ____ (SELECT 1 FROM sales s WHERE s.item_id = i.id)`.",
+      "expectedAnswer": "NOT EXISTS",
+      "hints": [
+        "Two words: `NOT ____`."
+      ]
+    },
+    {
       "id": "sql-07-03-1",
       "title": "Departments That Have At Least One Item",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Write `WHERE NOT EXISTS (SELECT 1 FROM sales AS s WHERE s.item_id = i.id)`."
-      ]
-    },
-    {
-      "id": "sql-07-03-3",
-      "title": "Testing for Non-Matching Rows",
-      "type": "fill_blank",
-      "instructions": "Fill in the two-word SQL predicate that checks whether a correlated subquery returns zero rows.",
-      "promptText": "To find items with no sales records, use `WHERE ____ (SELECT 1 FROM sales s WHERE s.item_id = i.id)`.",
-      "expectedAnswer": "NOT EXISTS",
-      "hints": [
-        "Two words: `NOT ____`."
       ]
     }
   ]
