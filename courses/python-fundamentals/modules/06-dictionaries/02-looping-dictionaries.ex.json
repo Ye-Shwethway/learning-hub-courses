@@ -2,6 +2,17 @@
   "lessonId": "02-looping-dictionaries",
   "exercises": [
     {
+      "id": "py-dic-6",
+      "title": "Iterating Key-Value Pairs",
+      "type": "fill_blank",
+      "instructions": "Fill in the dictionary method that yields `(key, value)` pairs.",
+      "promptText": "for name, lang in favorite_languages.____():",
+      "expectedAnswer": "items",
+      "hints": [
+        "Starts with `i`, five letters."
+      ]
+    },
+    {
       "id": "py-dic-4",
       "title": "Unique Languages in Sorted Order",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Loop over `sorted(rivers.items())`."
-      ]
-    },
-    {
-      "id": "py-dic-6",
-      "title": "Iterating Key-Value Pairs",
-      "type": "fill_blank",
-      "instructions": "Fill in the dictionary method that yields `(key, value)` pairs.",
-      "promptText": "for name, lang in favorite_languages.____():",
-      "expectedAnswer": "items",
-      "hints": [
-        "Starts with `i`, five letters."
       ]
     }
   ]

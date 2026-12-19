@@ -156,7 +156,7 @@
         },
         {
           "id": "02-looping-dictionaries",
-          "title": "Looping Through Keys, Values & Sets",
+          "title": "Looping Through Dictionaries",
           "theoryFile": "modules/06-dictionaries/02-looping-dictionaries.md",
           "exerciseFile": "modules/06-dictionaries/02-looping-dictionaries.ex.json"
         },
