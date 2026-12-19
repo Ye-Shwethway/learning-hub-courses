@@ -2,6 +2,17 @@
   "lessonId": "01-creating-arrays",
   "exercises": [
     {
+      "id": "pfd-np-3",
+      "title": "Evenly Spaced Points Including Both Endpoints",
+      "type": "fill_blank",
+      "instructions": "Fill in the NumPy function that creates `num` evenly spaced numbers from `start` to `stop` inclusive.",
+      "promptText": "pts = np.____(0.0, 10.0, 5)",
+      "expectedAnswer": "linspace",
+      "hints": [
+        "Short for linear space."
+      ]
+    },
+    {
       "id": "pfd-np-1",
       "title": "Build Evenly Spaced Grid & Step Sequence",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Start with `arr = np.zeros((rows, cols), dtype=np.int64)`, then assign `arr[0, :] = 1`."
-      ]
-    },
-    {
-      "id": "pfd-np-3",
-      "title": "Evenly Spaced Points Including Both Endpoints",
-      "type": "fill_blank",
-      "instructions": "Fill in the NumPy function that creates `num` evenly spaced numbers from `start` to `stop` inclusive.",
-      "promptText": "pts = np.____(0.0, 10.0, 5)",
-      "expectedAnswer": "linspace",
-      "hints": [
-        "Short for linear space."
       ]
     }
   ]
