@@ -203,6 +203,18 @@
           "exerciseFile": "modules/08-security-foundations/03-malware-phishing-and-social-engineering.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-authentication-and-secrets",
+      "title": "Authentication & Secrets",
+      "lessons": [
+        {
+          "id": "01-passwords-hashing-and-salting",
+          "title": "Password Hashing, Salting, and PBKDF2",
+          "theoryFile": "modules/09-authentication-and-secrets/01-passwords-hashing-and-salting.md",
+          "exerciseFile": "modules/09-authentication-and-secrets/01-passwords-hashing-and-salting.ex.json"
+        }
+      ]
     }
   ]
 }
