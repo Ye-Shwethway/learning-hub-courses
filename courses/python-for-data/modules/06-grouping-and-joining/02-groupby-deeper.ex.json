@@ -2,6 +2,17 @@
   "lessonId": "02-groupby-deeper",
   "exercises": [
     {
+      "id": "pfd-grp-6",
+      "title": "Computing Multiple Aggregations at Once",
+      "type": "fill_blank",
+      "instructions": "Fill in the method called on a `DataFrameGroupBy` object to compute several named aggregations in one call.",
+      "promptText": "summary = df.groupby('dept').____(total=('fee', 'sum'), avg=('fee', 'mean'))",
+      "expectedAnswer": "agg",
+      "hints": [
+        "Three-letter abbreviation of aggregate."
+      ]
+    },
+    {
       "id": "pfd-grp-4",
       "title": "Multi-Metric Department Summary Table",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "`df.groupby(['branch', 'category'])['sales'].sum().items()` yields `((branch, category), total)` pairs."
-      ]
-    },
-    {
-      "id": "pfd-grp-6",
-      "title": "Computing Multiple Aggregations at Once",
-      "type": "fill_blank",
-      "instructions": "Fill in the method called on a `DataFrameGroupBy` object to compute several named aggregations in one call.",
-      "promptText": "summary = df.groupby('dept').____(total=('fee', 'sum'), avg=('fee', 'mean'))",
-      "expectedAnswer": "agg",
-      "hints": [
-        "Three-letter abbreviation of aggregate."
       ]
     }
   ]
