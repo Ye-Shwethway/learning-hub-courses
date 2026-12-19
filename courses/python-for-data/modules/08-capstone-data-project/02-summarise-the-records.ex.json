@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-summarise-the-records",
+  "exercises": [
+    {
+      "id": "pfd-cap-4",
+      "title": "Branch Revenue & Units Summary",
+      "type": "code_runner",
+      "instructions": "Write `summarise_branches(df, min_units=1)` that filters to rows with `df['units'] >= min_units`, groups by `'branch'` (`as_index=False`), computes `total_revenue=('revenue', 'sum')` and `total_units=('units', 'sum')`, sorts by `'total_revenue'` descending, and returns the reset-indexed DataFrame.",
+      "starterCode": "import pandas as pd\n\ndef summarise_branches(df, min_units=1):\n    return pd.DataFrame()\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({\n    'branch': ['North', 'South', 'North', 'West'],\n    'units': [4, 10, 6, 1],\n    'revenue': [20.0, 50.0, 35.0, 5.0],\n})\nout = solution.summarise_branches(df, min_units=2)\ncheck(out['branch'].tolist() == ['North', 'South'], 'filtered West and sorted desc')\ncheck([round(float(x), 1) for x in out['total_revenue']] == [55.0, 50.0], 'revenue sums')\ncheck(out['total_units'].tolist() == [10, 10], 'unit sums')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter `filtered = df[df['units'] >= min_units]` before `.groupby('branch', as_index=False).agg(...)`."
+      ]
+    },
+    {
+      "id": "pfd-cap-5",
+      "title": "Compute Revenue Share Percentage Column",
+      "type": "code_runner",
+      "instructions": "Write `add_revenue_share(summary_df)` returning a copy of `summary_df` with `'share_pct'` equal to `(summary_df['total_revenue'] / summary_df['total_revenue'].sum() * 100).round(1)`.",
+      "starterCode": "import pandas as pd\n\ndef add_revenue_share(summary_df):\n    return summary_df\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ns = pd.DataFrame({'branch': ['North', 'South'], 'total_revenue': [75.0, 25.0]})\nout = solution.add_revenue_share(s)\ncheck(out['share_pct'].tolist() == [75.0, 25.0], 'share percentages')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Divide `out['total_revenue']` by `out['total_revenue'].sum()`, multiply by `100`, and `.round(1)`."
+      ]
+    },
+    {
+      "id": "pfd-cap-6",
+      "title": "Keeping Group Keys as Regular Columns",
+      "type": "fill_blank",
+      "instructions": "Fill in the `groupby` keyword argument set to `False` so group keys remain regular columns instead of becoming the index.",
+      "promptText": "df.groupby('branch', ____=False).agg(total=('revenue', 'sum'))",
+      "expectedAnswer": "as_index",
+      "hints": [
+        "Two words joined by an underscore."
+      ]
+    }
+  ]
+}

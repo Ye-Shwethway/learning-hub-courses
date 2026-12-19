@@ -195,6 +195,12 @@
           "title": "Capstone Part 1: Load & Clean a Messy Ledger",
           "theoryFile": "modules/08-capstone-data-project/01-clean-the-records.md",
           "exerciseFile": "modules/08-capstone-data-project/01-clean-the-records.ex.json"
+        },
+        {
+          "id": "02-summarise-the-records",
+          "title": "Capstone Part 2: Filter, Group & Summarise",
+          "theoryFile": "modules/08-capstone-data-project/02-summarise-the-records.md",
+          "exerciseFile": "modules/08-capstone-data-project/02-summarise-the-records.ex.json"
         }
       ]
     }
