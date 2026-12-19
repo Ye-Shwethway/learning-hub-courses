@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-slice-internals-append-and-aliasing",
+  "exercises": [
+    {
+      "id": "go-04-02-q1",
+      "type": "quiz",
+      "title": "Predicting slice append aliasing",
+      "instructions": "Trace what happens to `a` when `append` runs on a sub-slice with spare capacity.",
+      "question": "Given `a := []int{10, 20, 30}; b := a[:1]; b = append(b, 77)`, what is `a` afterwards?",
+      "options": [
+        "`[10, 20, 30]` because `append` always allocates a new array.",
+        "`[10, 77, 30]` because `b` had spare capacity in `a`'s backing array and overwrote `a[1]`.",
+        "`[10, 20, 30, 77]` because `a` grew automatically.",
+        "It panics at runtime due to aliasing."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`b` has `len=1, cap=3`, so `append` writes at index `1` of the shared backing array."
+      ]
+    },
+    {
+      "id": "go-04-02-e1",
+      "type": "code_runner",
+      "title": "Clone a slice independently with copy",
+      "instructions": "Implement `func cloneSlice(xs []int) []int` returning a brand-new slice with the same elements so mutating or appending to the returned slice never affects `xs`.",
+      "starterCode": "package main\n\nfunc cloneSlice(xs []int) []int {\n\t// Return an independent copy of xs\n\treturn xs\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\torig := []int{1, 2, 3}\n\tcp := cloneSlice(orig)\n\tcp[0] = 99\n\tif orig[0] != 1 { panic(\"aliased!\") }\n\tif len(cp) != 3 || cp[1] != 2 || cp[2] != 3 { panic(\"values\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "`out := make([]int, len(xs)); copy(out, xs); return out`"
+      ]
+    },
+    {
+      "id": "go-04-02-e2",
+      "type": "code_runner",
+      "title": "Append safely without mutating the source slice",
+      "instructions": "Implement `func safePrefixAppend(src []int, n int, extra int) []int` that returns a new slice containing `src[:n]` followed by `extra`, guaranteeing `src` is never mutated.",
+      "starterCode": "package main\n\nfunc safePrefixAppend(src []int, n int, extra int) []int {\n\t// Return src[:n] + extra without mutating src\n\treturn nil\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "package main\nimport \"fmt\"\nfunc main() {\n\tsrc := []int{1, 2, 3, 4}\n\tgot := safePrefixAppend(src, 2, 99)\n\tif src[2] != 3 { panic(\"src was mutated!\") }\n\tif len(got) != 3 || got[0] != 1 || got[1] != 2 || got[2] != 99 { panic(\"got wrong\") }\n\tfmt.Println(\"ALL_TESTS_PASSED\")\n}\n"
+      },
+      "hints": [
+        "Use `append(src[:n:n], extra)` so capacity is capped at `n`."
+      ]
+    }
+  ]
+}

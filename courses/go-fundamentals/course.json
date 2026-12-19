@@ -94,6 +94,12 @@
           "title": "Arrays and Slices",
           "theoryFile": "modules/04-collections/01-arrays-and-slices.md",
           "exerciseFile": "modules/04-collections/01-arrays-and-slices.ex.json"
+        },
+        {
+          "id": "02-slice-internals-append-and-aliasing",
+          "title": "Slice Internals, append, and Aliasing",
+          "theoryFile": "modules/04-collections/02-slice-internals-append-and-aliasing.md",
+          "exerciseFile": "modules/04-collections/02-slice-internals-append-and-aliasing.ex.json"
         }
       ]
     }
