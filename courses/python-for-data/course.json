@@ -129,6 +129,12 @@
           "title": "Fixing Types, String Cleaning & Parsing Dates",
           "theoryFile": "modules/05-cleaning-data/02-fixing-types.md",
           "exerciseFile": "modules/05-cleaning-data/02-fixing-types.ex.json"
+        },
+        {
+          "id": "03-duplicates-and-tidying",
+          "title": "Deduplicating, Renaming & Resetting Index",
+          "theoryFile": "modules/05-cleaning-data/03-duplicates-and-tidying.md",
+          "exerciseFile": "modules/05-cleaning-data/03-duplicates-and-tidying.ex.json"
         }
       ]
     }

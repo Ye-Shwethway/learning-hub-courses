@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-duplicates-and-tidying",
+  "exercises": [
+    {
+      "id": "pfd-tdy-1",
+      "title": "Tidy a Messy Orders Table",
+      "type": "code_runner",
+      "instructions": "Write `tidy_orders(df)` that: (1) drops duplicate rows by `subset=['order_id']` keeping `'first'`, (2) renames `'amt'` -> `'amount'`, (3) drops `'debug'` column, and (4) resets index with `drop=True`. Return the cleaned DataFrame.",
+      "starterCode": "import pandas as pd\n\ndef tidy_orders(df):\n    return df\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nimport pandas as pd\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ndf = pd.DataFrame({\n    'order_id': [101, 102, 101],\n    'amt': [25, 40, 25],\n    'debug': ['x', 'y', 'z'],\n})\nout = solution.tidy_orders(df)\ncheck(list(out.columns) == ['order_id', 'amount'], 'renamed and dropped debug')\ncheck(len(out) == 2 and list(out.index) == [0, 1], 'deduped and reset index')\ncheck(int(out['amount'].sum()) == 65, 'kept first amounts')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Chain `.drop_duplicates(subset=['order_id'], keep='first').rename(columns={'amt': 'amount'}).drop(columns=['debug']).reset_index(drop=True)`."
+      ]
+    },
+    {
+      "id": "pfd-tdy-2",
+      "title": "Why reset_index(drop=True) Uses drop=True",
+      "type": "quiz",
+      "instructions": "Choose what happens if you call `df.reset_index()` without `drop=True`.",
+      "question": "After filtering a DataFrame, what does `df.reset_index()` (without `drop=True`) do?",
+      "options": [
+        "It deletes all rows with missing values.",
+        "It inserts the old index as a new column named `'index'`.",
+        "It sorts the DataFrame alphabetically.",
+        "It raises a `KeyError`."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`drop=True` tells pandas to discard the old index instead of keeping it as a column."
+      ]
+    },
+    {
+      "id": "pfd-tdy-3",
+      "title": "Removing Duplicate Rows",
+      "type": "fill_blank",
+      "instructions": "Fill in the `DataFrame` method that removes duplicate rows.",
+      "promptText": "unique_rows = df.____(subset=['id'])",
+      "expectedAnswer": "drop_duplicates",
+      "hints": [
+        "Two words joined by an underscore."
+      ]
+    }
+  ]
+}
