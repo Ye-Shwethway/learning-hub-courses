@@ -2,6 +2,23 @@
   "lessonId": "01-why-one-layer-fails",
   "exercises": [
     {
+      "id": "dl-06-01-3",
+      "title": "Why One Neuron Cannot Solve XOR",
+      "type": "quiz",
+      "instructions": "Select the geometric reason a single neuron fails on XOR.",
+      "question": "Why can no single neuron (with sigmoid or step activation) ever achieve 100% accuracy on XOR?",
+      "options": [
+        "XOR has too many training examples for one neuron.",
+        "A single neuron can only draw one straight line, and the XOR classes sit on opposite diagonals.",
+        "Sigmoid outputs can never be smaller than 0.5.",
+        "Gradient descent cannot update two weights at once."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Think of the 2D unit square with `(0,1)` and `(1,0)` labeled 1."
+      ]
+    },
+    {
       "id": "dl-06-01-1",
       "title": "Watch One Neuron Stall on XOR",
       "type": "code_runner",
@@ -27,23 +44,6 @@
       },
       "hints": [
         "Try all triples `(w0, w1, b)` and return `True` as soon as one matches all 4 labels."
-      ]
-    },
-    {
-      "id": "dl-06-01-3",
-      "title": "Why One Neuron Cannot Solve XOR",
-      "type": "quiz",
-      "instructions": "Select the geometric reason a single neuron fails on XOR.",
-      "question": "Why can no single neuron (with sigmoid or step activation) ever achieve 100% accuracy on XOR?",
-      "options": [
-        "A single neuron can only draw one straight line, and the XOR classes sit on opposite diagonals.",
-        "XOR has too many training examples for one neuron.",
-        "Sigmoid outputs can never be smaller than 0.5.",
-        "Gradient descent cannot update two weights at once."
-      ],
-      "correctIndex": 0,
-      "hints": [
-        "Think of the 2D unit square with `(0,1)` and `(1,0)` labeled 1."
       ]
     }
   ]
