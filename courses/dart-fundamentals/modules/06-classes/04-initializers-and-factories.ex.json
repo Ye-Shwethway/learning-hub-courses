@@ -1,0 +1,47 @@
+{
+  "lessonId": "04-initializers-and-factories",
+  "exercises": [
+    {
+      "id": "fact-quiz-1",
+      "title": "Concept Check: Why Use a factory Constructor",
+      "type": "quiz",
+      "instructions": "Select what distinguishes a `factory` constructor from a normal generative constructor.",
+      "question": "What can a `factory` constructor do that a normal short-form constructor cannot?",
+      "options": [
+        "Bypass all field type checks.",
+        "Mutate `const` objects after creation.",
+        "Skip the `return` statement completely.",
+        "Run custom parsing or caching logic and explicitly return an instance (even a cached or subtype instance)."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "A `factory` constructor behaves like a function that returns an instance of the class."
+      ]
+    },
+    {
+      "id": "ctor-ex-2",
+      "title": "Step 2: Factory Constructor from Map",
+      "type": "code_runner",
+      "instructions": "Add a `factory Item.fromMap(Map<String, Object> map)` constructor to `Item` that reads `map['name'] as String` and `map['price'] as int` and returns an `Item`. Do NOT write `main()`.",
+      "starterCode": "class Item {\n  const Item({required this.name, required this.price});\n\n  // Add factory Item.fromMap(Map<String, Object> map).\n\n  final String name;\n  final int price;\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import 'solution.dart';\n\nvoid main() {\n  void check(bool ok, String name) { if (!ok) { throw StateError('FAILED: ' + name); } }\n  final it = Item.fromMap({'name': 'Notebook', 'price': 1500});\n  check(it.name == 'Notebook' && it.price == 1500, 'fromMap');\n  print('ALL_TESTS_PASSED');\n}\n"
+      },
+      "hints": [
+        "factory Item.fromMap(Map<String, Object> map) { return Item(name: map['name'] as String, price: map['price'] as int); }"
+      ]
+    },
+    {
+      "id": "fact-fill-1",
+      "title": "Step 3: Declaring a Factory Constructor",
+      "type": "fill_blank",
+      "instructions": "Fill in the Dart keyword used to declare a constructor that parses a `Map` and returns an `Item`.",
+      "promptText": "____ Item.fromMap(Map<String, Object> map) { return Item(...); }",
+      "expectedAnswer": "factory",
+      "hints": [
+        "Seven letters, starts with 'f'."
+      ]
+    }
+  ]
+}

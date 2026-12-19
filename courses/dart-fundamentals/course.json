@@ -172,6 +172,12 @@
           "id": "03-getters-setters-and-static",
           "theoryFile": "modules/06-classes/03-getters-setters-and-static.md",
           "title": "Getters, Setters & Static Members"
+        },
+        {
+          "id": "04-initializers-and-factories",
+          "title": "Initializer Lists & Factory Constructors",
+          "theoryFile": "modules/06-classes/04-initializers-and-factories.md",
+          "exerciseFile": "modules/06-classes/04-initializers-and-factories.ex.json"
         }
       ],
       "title": "Classes"
