@@ -2,6 +2,17 @@
   "lessonId": "03-left-join",
   "exercises": [
     {
+      "id": "sql-06-03-3",
+      "title": "Join That Preserves Unmatched Left Rows",
+      "type": "fill_blank",
+      "instructions": "Fill in the two-word join type that keeps all rows from the left table and fills unmatched right columns with `NULL`.",
+      "promptText": "To keep every row from the first table even without a match, use a ____.",
+      "expectedAnswer": "LEFT JOIN",
+      "hints": [
+        "Two words: `____ JOIN`."
+      ]
+    },
+    {
       "id": "sql-06-03-1",
       "title": "Keep Unassigned Items With LEFT JOIN",
       "type": "code_runner",
@@ -27,17 +38,6 @@
       },
       "hints": [
         "Add `WHERE i.id IS NULL` after the `LEFT JOIN`."
-      ]
-    },
-    {
-      "id": "sql-06-03-3",
-      "title": "Join That Preserves Unmatched Left Rows",
-      "type": "fill_blank",
-      "instructions": "Fill in the two-word join type that keeps all rows from the left table and fills unmatched right columns with `NULL`.",
-      "promptText": "To keep every row from the first table even without a match, use a ____.",
-      "expectedAnswer": "LEFT JOIN",
-      "hints": [
-        "Two words: `____ JOIN`."
       ]
     }
   ]
