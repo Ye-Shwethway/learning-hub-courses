@@ -165,6 +165,12 @@
           "title": "One-Hot Targets and the Data",
           "theoryFile": "modules/07-multiclass-networks/01-one-hot-targets-and-the-data.md",
           "exerciseFile": "modules/07-multiclass-networks/01-one-hot-targets-and-the-data.ex.json"
+        },
+        {
+          "id": "02-training-a-softmax-network",
+          "title": "Training a Softmax Network",
+          "theoryFile": "modules/07-multiclass-networks/02-training-a-softmax-network.md",
+          "exerciseFile": "modules/07-multiclass-networks/02-training-a-softmax-network.ex.json"
         }
       ]
     }

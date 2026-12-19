@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-training-a-softmax-network",
+  "exercises": [
+    {
+      "id": "dl-07-02-1",
+      "title": "Softmax + Cross-Entropy Loss and Gradient",
+      "type": "code_runner",
+      "instructions": "Write `softmax_ce_grad(logits, one_hot, eps=1e-12)` returning `(loss, dL_dlogits)` where `probs = softmax(logits)` (max-shifted), `loss = -sum(y * log(clamp(p)))`, and `dL_dlogits = [p - y for p, y in zip(probs, one_hot)]`.",
+      "starterCode": "import math\n\ndef softmax_ce_grad(logits, one_hot, eps=1e-12):\n    return 0.0, []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nlogits = [1.2, -0.4, 0.5]\noh = [0.0, 0.0, 1.0]\nloss, grad = solution.softmax_ce_grad(logits, oh)\ndef L(lg):\n    m = max(lg); ex = [math.exp(v - m) for v in lg]; s = sum(ex)\n    p = [e / s for e in ex]\n    return -sum(y * math.log(max(pi, 1e-12)) for pi, y in zip(p, oh))\neps = 1e-5\ncheck(abs(loss - L(logits)) < 1e-9, 'loss exact')\nfor k in range(3):\n    lp, lm = list(logits), list(logits); lp[k] += eps; lm[k] -= eps\n    num = (L(lp) - L(lm)) / (2 * eps)\n    check(abs(grad[k] - num) < 1e-6, f'grad[{k}] matches finite diff')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute stable softmax probabilities `probs`, then `grad = [p - y for p, y in zip(probs, one_hot)]`."
+      ]
+    },
+    {
+      "id": "dl-07-02-2",
+      "title": "Train a 3-Class Softmax MLP",
+      "type": "code_runner",
+      "instructions": "Write `train_multiclass_mlp(xs, ys, W1, b1, W2, b2, lr, epochs)` for a `2 -> 4 (sigmoid) -> 3 (softmax)` network using categorical cross-entropy and full-batch gradient descent (`ys` are integer class labels `0, 1, 2`). Return `(W1, b1, W2, b2)`.",
+      "starterCode": "import math\n\ndef train_multiclass_mlp(xs, ys, W1, b1, W2, b2, lr, epochs):\n    return W1, b1, W2, b2\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\nxs = [\n    [-1.5, -1.2], [-1.2, -0.8], [-1.8, -1.0], [-1.1, -1.4],\n    [0.0, 1.4], [0.2, 1.6], [-0.3, 1.3], [0.1, 1.8],\n    [1.5, -1.0], [1.2, -1.3], [1.7, -0.8], [1.4, -1.5],\n]\nys = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2]\nW1 = [[0.3, -0.2], [-0.4, 0.5], [0.2, 0.4], [-0.5, -0.3]]\nb1 = [0.0, 0.0, 0.0, 0.0]\nW2 = [[0.2, -0.1, 0.3, -0.2], [-0.3, 0.2, -0.1, 0.4], [0.1, 0.3, -0.2, -0.1]]\nb2 = [0.0, 0.0, 0.0]\nnW1, nb1, nW2, nb2 = solution.train_multiclass_mlp(xs, ys, W1, b1, W2, b2, 0.8, 250)\nsig = lambda z: 1.0 / (1.0 + math.exp(-z))\ncorrect = 0\nfor x, y in zip(xs, ys):\n    h = [sig(sum(wi * xi for wi, xi in zip(row, x)) + bi) for row, bi in zip(nW1, nb1)]\n    logits = [sum(wi * hi for wi, hi in zip(row, h)) + bi for row, bi in zip(nW2, nb2)]\n    pred = max(range(3), key=lambda k: logits[k])\n    if pred == y:\n        correct += 1\ncheck(correct >= 11, f'expected >= 11/12 correct, got {correct}/12')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "For each sample: `dlogits[k] = probs[k] - (1.0 if k == y else 0.0)`, then `dh[j] = sum(dlogits[k] * W2[k][j]) * h[j] * (1 - h[j])`."
+      ]
+    },
+    {
+      "id": "dl-07-02-3",
+      "title": "Gradient of Softmax + Cross-Entropy",
+      "type": "quiz",
+      "instructions": "Select the simplified gradient with respect to output logits.",
+      "question": "When softmax is paired with categorical cross-entropy against one-hot target `y`, what is `dL/dlogit_k`?",
+      "options": [
+        "`p_k - y_k` (predicted probability minus target indicator).",
+        "`p_k * y_k`",
+        "`log(p_k)`",
+        "`(p_k - y_k)^2`"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "The softmax Jacobian and cross-entropy derivative cancel neatly to `p_k - y_k`."
+      ]
+    }
+  ]
+}
