@@ -99,6 +99,12 @@
           "title": "Figures and Captions",
           "theoryFile": "modules/04-images-and-media/02-figures-and-captions.md",
           "exerciseFile": "modules/04-images-and-media/02-figures-and-captions.ex.json"
+        },
+        {
+          "id": "03-audio-and-video-elements",
+          "title": "Native Audio and Video Elements",
+          "theoryFile": "modules/04-images-and-media/03-audio-and-video-elements.md",
+          "exerciseFile": "modules/04-images-and-media/03-audio-and-video-elements.ex.json"
         }
       ]
     }

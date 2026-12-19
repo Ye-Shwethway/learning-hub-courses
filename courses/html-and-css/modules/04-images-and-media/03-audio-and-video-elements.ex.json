@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-audio-and-video-elements",
+  "exercises": [
+    {
+      "id": "html-04-03-1",
+      "type": "quiz",
+      "title": "Why Include the controls Attribute?",
+      "instructions": "Choose the best answer.",
+      "question": "What happens if you embed `<audio><source src=\"clip.mp3\" type=\"audio/mpeg\"></audio>` without the `controls` attribute (and without JavaScript)?",
+      "options": [
+        "The browser displays nothing visible and the user has no way to play the audio.",
+        "The audio automatically plays at maximum volume.",
+        "The browser converts the audio into a video player.",
+        "HTML raises a fatal parse error."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Without `controls`, `<audio>` renders no UI at all."
+      ]
+    },
+    {
+      "id": "html-04-03-2",
+      "type": "code_runner",
+      "title": "Embed a Controlled Video Player",
+      "instructions": "Complete `HTML_DOC` with a `<video>` element having `controls`, `width=\"480\"`, an inner `<source src=\"media/tour.mp4\" type=\"video/mp4\">`, and non-empty fallback text.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Tour</title></head>\n<body>\n  <!-- TODO: video with controls, width, source, and fallback text -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\nvid = find_first(root, \"video\")\ncheck(vid is not None, \"Missing <video>\")\ncheck(\"controls\" in vid.attrs, \"Missing controls attribute on <video>\")\ncheck(vid.attrs.get(\"width\") == \"480\", 'Need width=\"480\"')\nsrc = find_first(vid, \"source\")\ncheck(src is not None and src.attrs.get(\"src\") == \"media/tour.mp4\" and src.attrs.get(\"type\") == \"video/mp4\", 'Need <source src=\"media/tour.mp4\" type=\"video/mp4\">')\ncheck(len(vid.text()) > 0, \"Include fallback text inside <video>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Put `<source src=\"media/tour.mp4\" type=\"video/mp4\">` and fallback text inside `<video controls width=\"480\">...</video>`."
+      ]
+    },
+    {
+      "id": "html-04-03-3",
+      "type": "code_runner",
+      "title": "Embed an Audio Clip",
+      "instructions": "Complete `HTML_DOC` with an `<audio controls>` element containing `<source src=\"media/intro.mp3\" type=\"audio/mpeg\">` and fallback text.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html>\n<html lang=\"en\">\n<head><title>Audio</title></head>\n<body>\n  <!-- TODO: audio with controls, source, and fallback text -->\n</body>\n</html>\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\n\nroot, _ = parse_html(solution.HTML_DOC)\naud = find_first(root, \"audio\")\ncheck(aud is not None and \"controls\" in aud.attrs, \"Missing <audio controls>\")\nsrc = find_first(aud, \"source\")\ncheck(src is not None and src.attrs.get(\"src\") == \"media/intro.mp3\" and src.attrs.get(\"type\") == \"audio/mpeg\", 'Need <source src=\"media/intro.mp3\" type=\"audio/mpeg\">')\ncheck(len(aud.text()) > 0, \"Include fallback text inside <audio>\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `<audio controls><source src=\"media/intro.mp3\" type=\"audio/mpeg\">Fallback text</audio>`."
+      ]
+    }
+  ]
+}
