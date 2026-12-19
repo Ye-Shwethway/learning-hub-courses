@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-normal-flow-and-positioning",
+  "exercises": [
+    {
+      "id": "html-09-01-1",
+      "type": "quiz",
+      "title": "Anchoring an Absolutely Positioned Child",
+      "instructions": "Choose the best answer.",
+      "question": "You put `position: absolute; top: 8px; right: 8px;` on `.badge` inside `.card`, but the badge jumps to the corner of the entire browser window instead of `.card`. What CSS property is missing on `.card`?",
+      "options": [
+        "display: inline;",
+        "margin: 0 auto;",
+        "position: relative;",
+        "color: black;"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "An `absolute` element anchors to the nearest non-static ancestor (`position: relative`)."
+      ]
+    },
+    {
+      "id": "html-09-01-2",
+      "type": "code_runner",
+      "title": "Pin a Badge Inside a Card",
+      "instructions": "In `CSS_DOC`, give `.card` `position: relative;` and `.badge` `position: absolute;`, `top: 8px;`, and `right: 8px;`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html><html lang=\"en\"><body><div class=\"card\"><span class=\"badge\">Open</span></div></body></html>\"\"\"\n\nCSS_DOC = \"\"\"\n/* TODO: .card relative and .badge absolute top/right */\n\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\nimport re\n\ndef parse_css(src):\n    text = re.sub(r\"/\\*.*?\\*/\", \"\", src or \"\", flags=re.S)\n    rules = {}\n    for m in re.finditer(r\"([^{}]+)\\{([^{}]*)\\}\", text):\n        raw_sels, body = m.group(1), m.group(2)\n        decls = {}\n        for part in body.split(\";\"):\n            if \":\" in part:\n                k, v = part.split(\":\", 1)\n                k = k.strip().lower()\n                v = \" \".join(v.strip().lower().split())\n                if k:\n                    decls[k] = v\n        for sel in raw_sels.split(\",\"):\n            s = \" \".join(sel.strip().lower().split())\n            if s:\n                rules.setdefault(s, {}).update(decls)\n    return rules\n\ndef css_prop(rules, selector, prop):\n    return rules.get(\" \".join(selector.strip().lower().split()), {}).get(prop.strip().lower())\n\nrules = parse_css(solution.CSS_DOC)\ncheck(css_prop(rules, \".card\", \"position\") == \"relative\", \"Need .card { position: relative; }\")\ncheck(css_prop(rules, \".badge\", \"position\") == \"absolute\", \"Need .badge { position: absolute; }\")\ncheck(css_prop(rules, \".badge\", \"top\") == \"8px\" and css_prop(rules, \".badge\", \"right\") == \"8px\", \"Need top: 8px; right: 8px; on .badge\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Set `position: relative;` on `.card` and `position: absolute; top: 8px; right: 8px;` on `.badge`."
+      ]
+    },
+    {
+      "id": "html-09-01-3",
+      "type": "code_runner",
+      "title": "Sticky Navigation Header",
+      "instructions": "In `CSS_DOC`, style `.top-nav` with `position: sticky;` and `top: 0;`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html><html lang=\"en\"><body><header class=\"top-nav\">Nav</header></body></html>\"\"\"\n\nCSS_DOC = \"\"\"\n/* TODO: .top-nav sticky at top: 0 */\n\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\nimport re\n\ndef parse_css(src):\n    text = re.sub(r\"/\\*.*?\\*/\", \"\", src or \"\", flags=re.S)\n    rules = {}\n    for m in re.finditer(r\"([^{}]+)\\{([^{}]*)\\}\", text):\n        raw_sels, body = m.group(1), m.group(2)\n        decls = {}\n        for part in body.split(\";\"):\n            if \":\" in part:\n                k, v = part.split(\":\", 1)\n                k = k.strip().lower()\n                v = \" \".join(v.strip().lower().split())\n                if k:\n                    decls[k] = v\n        for sel in raw_sels.split(\",\"):\n            s = \" \".join(sel.strip().lower().split())\n            if s:\n                rules.setdefault(s, {}).update(decls)\n    return rules\n\ndef css_prop(rules, selector, prop):\n    return rules.get(\" \".join(selector.strip().lower().split()), {}).get(prop.strip().lower())\n\nrules = parse_css(solution.CSS_DOC)\ncheck(css_prop(rules, \".top-nav\", \"position\") == \"sticky\", \"Need .top-nav { position: sticky; }\")\ncheck(css_prop(rules, \".top-nav\", \"top\") in (\"0\", \"0px\"), \"Need .top-nav { top: 0; }\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use `position: sticky;` and `top: 0;` on `.top-nav`."
+      ]
+    }
+  ]
+}

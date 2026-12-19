@@ -203,6 +203,18 @@
           "exerciseFile": "modules/08-styling-text-and-boxes/03-borders-margin-and-padding.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-layout",
+      "title": "Layout",
+      "lessons": [
+        {
+          "id": "01-normal-flow-and-positioning",
+          "title": "Normal Flow and CSS Positioning",
+          "theoryFile": "modules/09-layout/01-normal-flow-and-positioning.md",
+          "exerciseFile": "modules/09-layout/01-normal-flow-and-positioning.ex.json"
+        }
+      ]
     }
   ]
 }
