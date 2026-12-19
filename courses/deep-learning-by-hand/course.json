@@ -69,6 +69,12 @@
           "title": "MSE for Networks",
           "theoryFile": "modules/03-loss-functions/01-mse-for-networks.md",
           "exerciseFile": "modules/03-loss-functions/01-mse-for-networks.ex.json"
+        },
+        {
+          "id": "02-cross-entropy",
+          "title": "Cross-Entropy",
+          "theoryFile": "modules/03-loss-functions/02-cross-entropy.md",
+          "exerciseFile": "modules/03-loss-functions/02-cross-entropy.ex.json"
         }
       ]
     }

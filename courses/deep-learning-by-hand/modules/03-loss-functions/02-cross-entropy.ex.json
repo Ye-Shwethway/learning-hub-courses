@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-cross-entropy",
+  "exercises": [
+    {
+      "id": "dl-03-02-1",
+      "title": "Binary Cross-Entropy With Safe Clamping",
+      "type": "code_runner",
+      "instructions": "Write `binary_cross_entropy(preds, targets, eps=1e-12)` that clamps each prediction into `[eps, 1.0 - eps]` and returns the mean binary cross-entropy across all pairs.",
+      "starterCode": "import math\n\ndef binary_cross_entropy(preds, targets, eps=1e-12):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.binary_cross_entropy([0.9, 0.1], [1.0, 0.0]) - (-math.log(0.9))) < 1e-6, 'confident correct')\nbad = solution.binary_cross_entropy([0.01], [1.0])\ngood = solution.binary_cross_entropy([0.99], [1.0])\ncheck(bad > 4.0 and good < 0.02, 'wrong much larger than right')\nsafe = solution.binary_cross_entropy([0.0, 1.0], [1.0, 0.0])\ncheck(math.isfinite(safe) and safe > 20.0, 'clamped no ValueError')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Clamp `p = min(max(p, eps), 1.0 - eps)` before computing `-(y * math.log(p) + (1 - y) * math.log(1 - p))`."
+      ]
+    },
+    {
+      "id": "dl-03-02-2",
+      "title": "Categorical Cross-Entropy",
+      "type": "code_runner",
+      "instructions": "Write `categorical_cross_entropy(probs, one_hot, eps=1e-12)` for a single sample's probability list `probs` and one-hot target list `one_hot`. Clamp each probability to `[eps, 1.0 - eps]` and return `-sum(y * log(p))`.",
+      "starterCode": "import math\n\ndef categorical_cross_entropy(probs, one_hot, eps=1e-12):\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution, math\n\ndef check(cond, name):\n    if not cond:\n        raise AssertionError(f'FAILED: {name}')\n\ncheck(abs(solution.categorical_cross_entropy([0.1, 0.7, 0.2], [0, 1, 0]) - (-math.log(0.7))) < 1e-9, 'class 1')\ncheck(abs(solution.categorical_cross_entropy([0.8, 0.1, 0.1], [1, 0, 0]) - (-math.log(0.8))) < 1e-9, 'class 0')\nsafe = solution.categorical_cross_entropy([0.0, 1.0, 0.0], [1, 0, 0])\ncheck(math.isfinite(safe) and safe > 20.0, 'safe clamp on zero prob')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Only the index where `y == 1` contributes non-zero weight, and clamping avoids `math.log(0)`."
+      ]
+    },
+    {
+      "id": "dl-03-02-3",
+      "title": "Preventing log(0) Crashes",
+      "type": "fill_blank",
+      "instructions": "Fill in the name of the operation that bounds a probability inside `[eps, 1 - eps]` before taking `math.log`.",
+      "promptText": "To avoid `math.log(0)`, we ____ predicted probabilities into `[eps, 1 - eps]`.",
+      "expectedAnswer": "clamp",
+      "hints": [
+        "Also called clipping, starts with 'cl' (5 letters)."
+      ]
+    }
+  ]
+}
