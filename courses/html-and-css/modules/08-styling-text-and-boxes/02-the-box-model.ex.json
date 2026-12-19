@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-the-box-model",
+  "exercises": [
+    {
+      "id": "html-08-02-1",
+      "type": "quiz",
+      "title": "Calculating Rendered Box Width",
+      "instructions": "Choose the best answer.",
+      "question": "Under default `box-sizing: content-box`, an element has `width: 200px; padding: 15px; border: 5px solid black;`. What is its total rendered width?",
+      "options": [
+        "240px (`200 + 2*15 + 2*5`)",
+        "200px",
+        "220px",
+        "160px"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Both left and right padding (`15+15`) and border (`5+5`) add to `200px`."
+      ]
+    },
+    {
+      "id": "html-08-02-2",
+      "type": "code_runner",
+      "title": "Enable Global border-box Sizing",
+      "instructions": "In `CSS_DOC`, add `* { box-sizing: border-box; }` and style `.card` with `width: 320px;` and `padding: 16px;`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html><html lang=\"en\"><body><div class=\"card\">Hi</div></body></html>\"\"\"\n\nCSS_DOC = \"\"\"\n/* TODO: * border-box and .card width + padding */\n\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\nimport re\n\ndef parse_css(src):\n    text = re.sub(r\"/\\*.*?\\*/\", \"\", src or \"\", flags=re.S)\n    rules = {}\n    for m in re.finditer(r\"([^{}]+)\\{([^{}]*)\\}\", text):\n        raw_sels, body = m.group(1), m.group(2)\n        decls = {}\n        for part in body.split(\";\"):\n            if \":\" in part:\n                k, v = part.split(\":\", 1)\n                k = k.strip().lower()\n                v = \" \".join(v.strip().lower().split())\n                if k:\n                    decls[k] = v\n        for sel in raw_sels.split(\",\"):\n            s = \" \".join(sel.strip().lower().split())\n            if s:\n                rules.setdefault(s, {}).update(decls)\n    return rules\n\ndef css_prop(rules, selector, prop):\n    return rules.get(\" \".join(selector.strip().lower().split()), {}).get(prop.strip().lower())\n\nrules = parse_css(solution.CSS_DOC)\ncheck(css_prop(rules, \"*\", \"box-sizing\") == \"border-box\", \"Need * { box-sizing: border-box; }\")\ncheck(css_prop(rules, \".card\", \"width\") == \"320px\", \"Need .card { width: 320px; }\")\ncheck(css_prop(rules, \".card\", \"padding\") == \"16px\", \"Need .card { padding: 16px; }\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Put `box-sizing: border-box;` in `* { ... }` and set `width` and `padding` on `.card`."
+      ]
+    },
+    {
+      "id": "html-08-02-3",
+      "type": "code_runner",
+      "title": "Responsive Container with max-width",
+      "instructions": "In `CSS_DOC`, style `.container` with `max-width: 800px;` and `padding: 24px;`.",
+      "starterCode": "HTML_DOC = \"\"\"<!DOCTYPE html><html lang=\"en\"><body><main class=\"container\">Content</main></body></html>\"\"\"\n\nCSS_DOC = \"\"\"\n/* TODO: .container max-width and padding */\n\"\"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nfrom html.parser import HTMLParser\nimport solution\n\nVOID_TAGS = {\"area\",\"base\",\"br\",\"col\",\"embed\",\"hr\",\"img\",\"input\",\"link\",\"meta\",\"param\",\"source\",\"track\",\"wbr\"}\n\nclass Node:\n    def __init__(self, tag, attrs=None, parent=None):\n        self.tag = tag\n        self.attrs = dict(attrs or {})\n        self.parent = parent\n        self.children = []\n        self.text_parts = []\n\n    def text(self):\n        parts = list(self.text_parts)\n        for ch in self.children:\n            t = ch.text()\n            if t:\n                parts.append(t)\n        return \" \".join(\" \".join(parts).split())\n\nclass TreeBuilder(HTMLParser):\n    def __init__(self):\n        super().__init__(convert_charrefs=True)\n        self.root = Node(\"document\")\n        self.stack = [self.root]\n        self.doctype = None\n\n    def handle_decl(self, decl):\n        if decl.strip().lower().startswith(\"doctype\"):\n            self.doctype = decl.strip().lower()\n\n    def handle_starttag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n        if tag not in VOID_TAGS:\n            self.stack.append(node)\n\n    def handle_startendtag(self, tag, attrs):\n        tag = tag.lower()\n        clean_attrs = {k.lower(): (\"\" if v is None else v) for k, v in attrs}\n        node = Node(tag, clean_attrs, parent=self.stack[-1])\n        self.stack[-1].children.append(node)\n\n    def handle_endtag(self, tag):\n        tag = tag.lower()\n        for i in range(len(self.stack) - 1, 0, -1):\n            if self.stack[i].tag == tag:\n                self.stack = self.stack[:i]\n                break\n\n    def handle_data(self, data):\n        if data.strip():\n            self.stack[-1].text_parts.append(data.strip())\n\ndef parse_html(src):\n    p = TreeBuilder()\n    p.feed(src or \"\")\n    p.close()\n    return p.root, p.doctype\n\ndef find_all(node, tag):\n    tag = tag.lower()\n    out = []\n    for ch in node.children:\n        if ch.tag == tag:\n            out.append(ch)\n        out.extend(find_all(ch, tag))\n    return out\n\ndef find_first(node, tag):\n    res = find_all(node, tag)\n    return res[0] if res else None\n\ndef has_ancestor(node, tag):\n    tag = tag.lower()\n    cur = node.parent\n    while cur is not None:\n        if cur.tag == tag:\n            return True\n        cur = cur.parent\n    return False\n\ndef check(cond, msg):\n    if not cond:\n        print(\"FAIL:\", msg)\n        sys.exit(1)\nimport re\n\ndef parse_css(src):\n    text = re.sub(r\"/\\*.*?\\*/\", \"\", src or \"\", flags=re.S)\n    rules = {}\n    for m in re.finditer(r\"([^{}]+)\\{([^{}]*)\\}\", text):\n        raw_sels, body = m.group(1), m.group(2)\n        decls = {}\n        for part in body.split(\";\"):\n            if \":\" in part:\n                k, v = part.split(\":\", 1)\n                k = k.strip().lower()\n                v = \" \".join(v.strip().lower().split())\n                if k:\n                    decls[k] = v\n        for sel in raw_sels.split(\",\"):\n            s = \" \".join(sel.strip().lower().split())\n            if s:\n                rules.setdefault(s, {}).update(decls)\n    return rules\n\ndef css_prop(rules, selector, prop):\n    return rules.get(\" \".join(selector.strip().lower().split()), {}).get(prop.strip().lower())\n\nrules = parse_css(solution.CSS_DOC)\ncheck(css_prop(rules, \".container\", \"max-width\") == \"800px\", \"Need .container { max-width: 800px; }\")\ncheck(css_prop(rules, \".container\", \"padding\") == \"24px\", \"Need .container { padding: 24px; }\")\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Set `max-width: 800px;` and `padding: 24px;` inside `.container { ... }`."
+      ]
+    }
+  ]
+}

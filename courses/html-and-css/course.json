@@ -189,6 +189,12 @@
           "title": "Fonts and Text Properties",
           "theoryFile": "modules/08-styling-text-and-boxes/01-fonts-and-text-properties.md",
           "exerciseFile": "modules/08-styling-text-and-boxes/01-fonts-and-text-properties.ex.json"
+        },
+        {
+          "id": "02-the-box-model",
+          "title": "The CSS Box Model and box-sizing",
+          "theoryFile": "modules/08-styling-text-and-boxes/02-the-box-model.md",
+          "exerciseFile": "modules/08-styling-text-and-boxes/02-the-box-model.ex.json"
         }
       ]
     }
