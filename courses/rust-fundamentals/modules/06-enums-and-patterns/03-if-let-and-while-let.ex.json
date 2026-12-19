@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-if-let-and-while-let",
+  "exercises": [
+    {
+      "id": "rs-06-03-q1",
+      "type": "quiz",
+      "title": "When to choose match over if let",
+      "instructions": "Select the key trade-off between `if let` and `match`.",
+      "question": "What compile-time guarantee do you give up when you replace a `match` on a multi-variant enum with `if let`?",
+      "options": [
+        "Exhaustiveness checking — adding a new enum variant later will not warn you at the `if let` site.",
+        "Ownership checking — `if let` disables the borrow checker.",
+        "Type checking — `if let` allows mismatched branch types.",
+        "Performance — `if let` allocates on the heap."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`if let` only checks the one pattern you wrote and ignores all other variants."
+      ]
+    },
+    {
+      "id": "rs-06-03-e1",
+      "type": "code_runner",
+      "title": "Drain a Vec with while let",
+      "instructions": "Implement `fn pop_until_negative(stack: &mut Vec<i32>) -> i32` that uses `while let Some(v) = stack.pop()` to sum popped values, stopping immediately (without adding it) if `v < 0`.",
+      "starterCode": "fn pop_until_negative(stack: &mut Vec<i32>) -> i32 {\n    // Pop from stack using while let, summing until a negative value is seen\n    0\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let mut s1 = vec![10, -1, 5, 7];\n    if pop_until_negative(&mut s1) != 12 { panic!(\"s1 should sum 7+5=12\"); }\n    let mut s2 = vec![1, 2, 3];\n    if pop_until_negative(&mut s2) != 6 { panic!(\"s2 should sum 6\"); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "Inside `while let Some(v) = stack.pop()`, write `if v < 0 { break; } total += v;`."
+      ]
+    },
+    {
+      "id": "rs-06-03-e2",
+      "type": "code_runner",
+      "title": "Double an Option in place with if let",
+      "instructions": "Implement `fn double_if_some(opt: &mut Option<i32>)` using `if let Some(n) = opt { *n *= 2; }`.",
+      "starterCode": "fn double_if_some(opt: &mut Option<i32>) {\n    // Double the inner i32 if opt is Some\n}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "include!(\"solution.rs\");\nfn main() {\n    let mut a = Some(7);\n    let mut b: Option<i32> = None;\n    double_if_some(&mut a);\n    double_if_some(&mut b);\n    if a != Some(14) || b != None { panic!(\"a={:?} b={:?}\", a, b); }\n    println!(\"ALL_TESTS_PASSED\");\n}\n"
+      },
+      "hints": [
+        "`if let Some(n) = opt { *n *= 2; }` mutates through the mutable reference `n: &mut i32`."
+      ]
+    }
+  ]
+}

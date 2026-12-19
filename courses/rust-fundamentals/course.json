@@ -149,6 +149,12 @@
           "title": "match in Depth",
           "theoryFile": "modules/06-enums-and-patterns/02-match-in-depth.md",
           "exerciseFile": "modules/06-enums-and-patterns/02-match-in-depth.ex.json"
+        },
+        {
+          "id": "03-if-let-and-while-let",
+          "title": "if let and while let",
+          "theoryFile": "modules/06-enums-and-patterns/03-if-let-and-while-let.md",
+          "exerciseFile": "modules/06-enums-and-patterns/03-if-let-and-while-let.ex.json"
         }
       ]
     }
