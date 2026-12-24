@@ -45,6 +45,51 @@
       "hints": [
         "Skip blank and `#`-commented lines; look for `line.startswith('User=')` and check whether the value is non-empty and not `'root'`."
       ]
+    },
+    {
+      "id": "as-09-02-lab1",
+      "title": "Interactive Terminal Lab: Lock Down Secret File Permissions (`ls -l` + `chmod 600`)",
+      "type": "terminal_lab",
+      "instructions": "Two secret files on this VPS are currently world-readable (`644` / `777`). Fix them:\n1. Run `ls -l` to inspect current permissions.\n2. Lock `/srv/forms/.env` to mode `600` (`sudo chmod 600 /srv/forms/.env`).\n3. Lock `/home/admin/.ssh/id_ed25519` to mode `600` (`chmod 600 /home/admin/.ssh/id_ed25519`).\nThen click **Check Lab**.",
+      "hints": [
+        "Run `ls -l`, then `chmod 600 /srv/forms/.env` and `chmod 600 /home/admin/.ssh/id_ed25519`."
+      ],
+      "terminalLab": {
+        "prompt": "admin@vps1:~$ ",
+        "initialState": {
+          "files": {
+            "/srv/forms/.env": {
+              "mode": "644",
+              "owner": "formsapp",
+              "content": "DB_PASSWORD=redacted\nAPI_KEY=redacted\n"
+            },
+            "/home/admin/.ssh/id_ed25519": {
+              "mode": "777",
+              "owner": "admin",
+              "content": "-----BEGIN OPENSSH PRIVATE KEY-----\n(simulated)\n"
+            }
+          }
+        },
+        "goalChecks": [
+          {
+            "kind": "command_ran",
+            "prefix": "ls",
+            "label": "Inspect file permissions with `ls -l`"
+          },
+          {
+            "kind": "file_mode",
+            "path": "/srv/forms/.env",
+            "equals": "600",
+            "label": "`/srv/forms/.env` locked to mode `600`"
+          },
+          {
+            "kind": "file_mode",
+            "path": "/home/admin/.ssh/id_ed25519",
+            "equals": "600",
+            "label": "`/home/admin/.ssh/id_ed25519` locked to mode `600`"
+          }
+        ]
+      }
     }
   ]
 }
