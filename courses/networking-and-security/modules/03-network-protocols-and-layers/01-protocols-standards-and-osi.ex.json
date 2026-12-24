@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-protocols-standards-and-osi",
+  "exercises": [
+    {
+      "id": "ns-03-01-q1",
+      "type": "quiz",
+      "title": "Matching Devices to OSI Layers",
+      "instructions": "Identify the OSI layer where standard Ethernet switches and MAC addresses operate.",
+      "question": "At which OSI layer do MAC addresses and standard Ethernet switches operate?",
+      "options": [
+        "Layer 1 — Physical",
+        "Layer 3 — Network",
+        "Layer 2 — Data Link",
+        "Layer 7 — Application"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Layer 1 is raw bits/cables; Layer 2 is local LAN frames and MAC addresses; Layer 3 is routers."
+      ]
+    },
+    {
+      "id": "ns-03-01-e1",
+      "type": "code_runner",
+      "title": "Map OSI Layer Number to Name",
+      "instructions": "Implement `osi_layer_name(num: int) -> str` returning the exact OSI layer name for `1..7` (`'Physical'`, `'Data Link'`, `'Network'`, `'Transport'`, `'Session'`, `'Presentation'`, `'Application'`), or `'Unknown'` otherwise.",
+      "starterCode": "def osi_layer_name(num: int) -> str:\n    # Return the OSI layer name for 1..7 or 'Unknown'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nexp = {1:'Physical',2:'Data Link',3:'Network',4:'Transport',5:'Session',6:'Presentation',7:'Application'}\nfor k, v in exp.items():\n    if solution.osi_layer_name(k) != v: raise SystemExit(f'layer {k}')\nif solution.osi_layer_name(9) != 'Unknown': raise SystemExit('unknown')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Store the 7 layer names in a dict mapping `1..7` and use `.get(num, 'Unknown')`."
+      ]
+    },
+    {
+      "id": "ns-03-01-e2",
+      "type": "code_runner",
+      "title": "Calculate Encapsulated Frame Size",
+      "instructions": "Implement `wire_size(payload_bytes: int, header_sizes: list[int], trailer_bytes: int = 4) -> int` returning the total bytes on the wire (`payload_bytes + sum(header_sizes) + trailer_bytes`).",
+      "starterCode": "def wire_size(payload_bytes: int, header_sizes: list[int], trailer_bytes: int = 4) -> int:\n    # Return total encapsulated bytes\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.wire_size(100, [20, 20, 14], 4) != 158: raise SystemExit('158')\nif solution.wire_size(0, [14], 4) != 18: raise SystemExit('18')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return payload_bytes + sum(header_sizes) + trailer_bytes`"
+      ]
+    }
+  ]
+}

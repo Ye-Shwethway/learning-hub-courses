@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-switches-routers-vlans-and-cloud/03-servers-virtualization-and-cloud.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-network-protocols-and-layers",
+      "title": "Network Protocols & Layers",
+      "lessons": [
+        {
+          "id": "01-protocols-standards-and-osi",
+          "title": "Protocols, Standards, and the OSI 7-Layer Model",
+          "theoryFile": "modules/03-network-protocols-and-layers/01-protocols-standards-and-osi.md",
+          "exerciseFile": "modules/03-network-protocols-and-layers/01-protocols-standards-and-osi.ex.json"
+        }
+      ]
     }
   ]
 }
