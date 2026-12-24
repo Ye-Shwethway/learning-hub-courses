@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-injection-xss-and-web-flaws",
+  "exercises": [
+    {
+      "id": "as-04-01-q1",
+      "type": "quiz",
+      "title": "Primary Defense Against SQL Injection",
+      "instructions": "Select the reliable engineering defense against SQL injection.",
+      "question": "What is the most effective way to prevent SQL injection in a Python/SQLite web app?",
+      "options": [
+        "Validate the input only in browser JavaScript.",
+        "Hide the database table names.",
+        "Use parameterized queries (`?` placeholders) so user input is never parsed as SQL code.",
+        "Convert the SQL query to uppercase."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Separate code (SQL template) from data (bound parameters)."
+      ]
+    },
+    {
+      "id": "as-04-01-e1",
+      "type": "code_runner",
+      "title": "Safe Parameterized Lookup in SQLite",
+      "instructions": "Implement `find_user_role(conn, username: str) -> str | None` using a parameterized query `SELECT role FROM users WHERE username = ?` so SQLi payloads return `None`.",
+      "starterCode": "def find_user_role(conn, username: str) -> str | None:\n    # Use a parameterized query to look up username's role\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sqlite3, solution\nc = sqlite3.connect(':memory:')\nc.execute('CREATE TABLE users (username TEXT, role TEXT)')\nc.execute(\"INSERT INTO users VALUES ('admin','superuser'),('lin','staff')\")\nif solution.find_user_role(c, 'lin') != 'staff': raise SystemExit('lin')\nif solution.find_user_role(c, \"' OR '1'='1\") is not None: raise SystemExit('sqli must fail')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`row = conn.execute('SELECT role FROM users WHERE username = ?', (username,)).fetchone(); return row[0] if row else None`"
+      ]
+    },
+    {
+      "id": "as-04-01-e2",
+      "type": "code_runner",
+      "title": "Enforce Object-Level Ownership (Prevent IDOR)",
+      "instructions": "Implement `can_view_record(requester: str, requester_role: str, record_owner: str) -> bool` returning `True` ONLY if `requester == record_owner` OR `requester_role == 'admin'`.",
+      "starterCode": "def can_view_record(requester: str, requester_role: str, record_owner: str) -> bool:\n    # Enforce ownership or admin role\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.can_view_record('alice', 'staff', 'alice'): raise SystemExit('owner')\nif solution.can_view_record('alice', 'staff', 'bob'): raise SystemExit('idor must fail')\nif not solution.can_view_record('root', 'admin', 'bob'): raise SystemExit('admin')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return requester == record_owner or requester_role == 'admin'`"
+      ]
+    }
+  ]
+}

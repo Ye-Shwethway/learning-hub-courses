@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-assessment-vulnerabilities-and-open-ports/03-reading-open-ports-and-vps-audit.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-application-security-and-supply-chain",
+      "title": "Application Security & Supply Chain",
+      "lessons": [
+        {
+          "id": "01-injection-xss-and-web-flaws",
+          "title": "Injection, XSS, and Broken Auth/AuthZ in Web Apps",
+          "theoryFile": "modules/04-application-security-and-supply-chain/01-injection-xss-and-web-flaws.md",
+          "exerciseFile": "modules/04-application-security-and-supply-chain/01-injection-xss-and-web-flaws.ex.json"
+        }
+      ]
     }
   ]
 }
