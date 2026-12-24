@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-server-hardening/03-updates-and-file-permissions.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-firewall-ssh-fail2ban",
+      "title": "Firewall, SSH & Fail2ban",
+      "lessons": [
+        {
+          "id": "01-firewalls-and-ufw",
+          "title": "Firewalls and UFW",
+          "theoryFile": "modules/03-firewall-ssh-fail2ban/01-firewalls-and-ufw.md",
+          "exerciseFile": "modules/03-firewall-ssh-fail2ban/01-firewalls-and-ufw.ex.json"
+        }
+      ]
     }
   ]
 }
