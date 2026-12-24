@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-firewall-ssh-fail2ban/03-fail2ban-and-brute-force.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-exposure-and-tunnels",
+      "title": "Exposure & Tunnels",
+      "lessons": [
+        {
+          "id": "01-loopback-law",
+          "title": "The Loopback Law",
+          "theoryFile": "modules/04-exposure-and-tunnels/01-loopback-law.md",
+          "exerciseFile": "modules/04-exposure-and-tunnels/01-loopback-law.ex.json"
+        }
+      ]
     }
   ]
 }
