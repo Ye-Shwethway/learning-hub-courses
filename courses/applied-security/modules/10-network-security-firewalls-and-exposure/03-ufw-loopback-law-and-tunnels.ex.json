@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-ufw-loopback-law-and-tunnels",
+  "exercises": [
+    {
+      "id": "as-10-03-ex-1",
+      "type": "fill_blank",
+      "title": "Case Study: UFW Firewall, the Loopback Law, and Safe Tunnels: Key Term Check",
+      "instructions": "Fill in the missing term from the lesson.",
+      "promptText": "To ensure a Docker container's published port 8000 is reachable ONLY from the VPS itself (and not exposed to the internet bypassing UFW), bind it to the loopback address: `-p ____:8000:8000`.",
+      "expectedAnswer": "127.0.0.1",
+      "hints": [
+        "Binding to `127.0.0.1` restricts the published port to localhost only, preventing Docker from exposing it publicly."
+      ]
+    },
+    {
+      "id": "as-10-03-ex-2",
+      "type": "code_runner",
+      "title": "Implement violates_loopback_law",
+      "instructions": "Write `violates_loopback_law(sockets: list[dict], public_ports: set[int]) -> list[str]` returning a sorted list of `service` names whose `bind` is NOT `'127.0.0.1'` and NOT `'::1'` AND whose `port` is not in `public_ports`.",
+      "starterCode": "def violates_loopback_law(sockets: list[dict], public_ports: set[int]) -> list[str]:\n    # TODO: return sorted service names bound non-locally on non-public ports\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import violates_loopback_law\nsocks = [\n    {'service': 'nginx', 'bind': '0.0.0.0', 'port': 443},\n    {'service': 'forms', 'bind': '127.0.0.1', 'port': 8000},\n    {'service': 'redis', 'bind': '0.0.0.0', 'port': 6379},\n    {'service': 'admin', 'bind': '::', 'port': 9000},\n]\nassert violates_loopback_law(socks, {22, 443}) == ['admin', 'redis']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `s['bind'] not in ('127.0.0.1', '::1') and s['port'] not in public_ports`."
+      ]
+    },
+    {
+      "id": "as-10-03-ex-3",
+      "type": "code_runner",
+      "title": "Implement ufw_safe_to_enable",
+      "instructions": "Write `ufw_safe_to_enable(allowed_ports: set[int], ssh_port: int = 22) -> bool` that returns `True` only if `ssh_port` is present in `allowed_ports` (preventing SSH lockout when turning UFW on).",
+      "starterCode": "def ufw_safe_to_enable(allowed_ports: set[int], ssh_port: int = 22) -> bool:\n    # TODO: confirm ssh_port is explicitly allowed before enabling UFW\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import ufw_safe_to_enable\nassert ufw_safe_to_enable({22, 443}) is True\nassert ufw_safe_to_enable({80, 443}) is False\nassert ufw_safe_to_enable({2222, 443}, ssh_port=2222) is True\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Simply check `ssh_port in allowed_ports`."
+      ]
+    }
+  ]
+}

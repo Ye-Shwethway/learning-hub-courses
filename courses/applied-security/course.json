@@ -243,6 +243,12 @@
           "title": "Secure Protocols, Wireless Security, and Mobile Devices",
           "theoryFile": "modules/10-network-security-firewalls-and-exposure/02-secure-protocols-wireless-and-mobile.md",
           "exerciseFile": "modules/10-network-security-firewalls-and-exposure/02-secure-protocols-wireless-and-mobile.ex.json"
+        },
+        {
+          "id": "03-ufw-loopback-law-and-tunnels",
+          "title": "Case Study: UFW Firewall, the Loopback Law, and Safe Tunnels",
+          "theoryFile": "modules/10-network-security-firewalls-and-exposure/03-ufw-loopback-law-and-tunnels.md",
+          "exerciseFile": "modules/10-network-security-firewalls-and-exposure/03-ufw-loopback-law-and-tunnels.ex.json"
         }
       ]
     }
