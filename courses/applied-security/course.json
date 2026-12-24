@@ -107,6 +107,18 @@
           "exerciseFile": "modules/04-exposure-and-tunnels/03-port-forwarding-and-public-services.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-docker-and-supply-chain",
+      "title": "Docker & Supply Chain",
+      "lessons": [
+        {
+          "id": "01-docker-sock-is-root",
+          "title": "Docker Socket Is Root",
+          "theoryFile": "modules/05-docker-and-supply-chain/01-docker-sock-is-root.md",
+          "exerciseFile": "modules/05-docker-and-supply-chain/01-docker-sock-is-root.ex.json"
+        }
+      ]
     }
   ]
 }

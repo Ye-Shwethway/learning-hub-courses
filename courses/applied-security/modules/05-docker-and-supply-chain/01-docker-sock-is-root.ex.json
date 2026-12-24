@@ -1,0 +1,53 @@
+{
+  "lessonId": "01-docker-sock-is-root",
+  "exercises": [
+    {
+      "id": "as-05-01-1",
+      "type": "quiz",
+      "title": "Socket mount meaning",
+      "instructions": "Choose the correct statement.",
+      "question": "A container runs as user 'app' but has /var/run/docker.sock mounted. What is true?",
+      "options": [
+        "It is safe because it is non-root",
+        "It can control Docker and effectively gain root on the host",
+        "It can only read container logs",
+        "It is safe if the mount is read-only"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Who runs the Docker daemon, and as which user?",
+        "The socket is a control channel, not a data file."
+      ]
+    },
+    {
+      "id": "as-05-01-2",
+      "type": "code_runner",
+      "title": "Flag risky containers",
+      "instructions": "Write risk_flags(mounts, privileged, user) returning a list of flags in this order: 'docker-socket-mounted' if any mount contains 'docker.sock', 'privileged' if privileged is True, 'runs-as-root' if user is '', 'root' or '0'.",
+      "starterCode": "def risk_flags(mounts, privileged, user):\n    # TODO: return the list of risk flags\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert risk_flags([\"/var/run/docker.sock:/var/run/docker.sock\"], False, \"app\") == [\"docker-socket-mounted\"]\n    assert risk_flags([\"/srv/data:/data:ro\"], False, \"10001\") == []\n    assert risk_flags([], True, \"root\") == [\"privileged\", \"runs-as-root\"]\n    assert risk_flags([\"/run/docker.sock:/run/docker.sock\"], True, \"\") == [\"docker-socket-mounted\", \"privileged\", \"runs-as-root\"]\n    assert risk_flags([], False, \"0\") == [\"runs-as-root\"]\n    print(\"ALL_TESTS_PASSED\")\ncheck()\n"
+      },
+      "hints": [
+        "Check each condition in the stated order.",
+        "Use any(...) with 'docker.sock' in the mount string."
+      ]
+    },
+    {
+      "id": "as-05-01-3",
+      "type": "code_runner",
+      "title": "Harden a config",
+      "instructions": "Write hardening_issues(config) where config is a dict possibly containing 'user', 'privileged', 'read_only', 'cap_drop'. Return issues in order: 'missing-non-root-user' if user is missing/''/'root'/'0'; 'privileged-mode' if privileged is truthy; 'writable-rootfs' if read_only is not True; 'capabilities-not-dropped' if 'ALL' not in cap_drop list.",
+      "starterCode": "def hardening_issues(config):\n    # TODO: inspect config and return issue names\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    good = {\"user\": \"10001\", \"privileged\": False, \"read_only\": True, \"cap_drop\": [\"ALL\"]}\n    assert hardening_issues(good) == []\n    assert hardening_issues({}) == [\"missing-non-root-user\", \"writable-rootfs\", \"capabilities-not-dropped\"]\n    bad = {\"user\": \"root\", \"privileged\": True, \"read_only\": False, \"cap_drop\": []}\n    assert hardening_issues(bad) == [\"missing-non-root-user\", \"privileged-mode\", \"writable-rootfs\", \"capabilities-not-dropped\"]\n    assert hardening_issues({\"user\": \"app\", \"read_only\": True, \"cap_drop\": [\"ALL\", \"NET_RAW\"]}) == []\n    print(\"ALL_TESTS_PASSED\")\ncheck()\n"
+      },
+      "hints": [
+        "Use config.get(...) so missing keys do not crash.",
+        "cap_drop may be missing entirely — default to an empty list."
+      ]
+    }
+  ]
+}
