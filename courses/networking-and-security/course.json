@@ -117,6 +117,12 @@
           "title": "Routers, Default Gateways, and Reading a Routing Table",
           "theoryFile": "modules/05-routing-dhcp-and-dns/01-routing-tables-and-gateways.md",
           "exerciseFile": "modules/05-routing-dhcp-and-dns/01-routing-tables-and-gateways.ex.json"
+        },
+        {
+          "id": "02-dhcp-automatic-addressing",
+          "title": "DHCP: How Devices Get IP Addresses Automatically",
+          "theoryFile": "modules/05-routing-dhcp-and-dns/02-dhcp-automatic-addressing.md",
+          "exerciseFile": "modules/05-routing-dhcp-and-dns/02-dhcp-automatic-addressing.ex.json"
         }
       ]
     }

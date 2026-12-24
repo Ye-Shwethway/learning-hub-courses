@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-dhcp-automatic-addressing",
+  "exercises": [
+    {
+      "id": "ns-05-02-q1",
+      "type": "quiz",
+      "title": "Recognizing an APIPA Address",
+      "instructions": "Diagnose what a `169.254.x.x` address tells you on a client computer.",
+      "question": "A nurse's laptop shows IP address `169.254.42.19` and cannot reach the internet or the hospital server. What does that address immediately tell you?",
+      "options": [
+        "The laptop is connected to a fast IPv6 fiber link.",
+        "The laptop is using a public cloud IP address.",
+        "The laptop's MAC address has expired.",
+        "The laptop could not reach a DHCP server and fell back to an automatic APIPA link-local address."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "`169.254.0.0/16` is the self-assigned APIPA range used when DHCP fails."
+      ]
+    },
+    {
+      "id": "ns-05-02-e1",
+      "type": "code_runner",
+      "title": "Detect APIPA Addresses",
+      "instructions": "Implement `is_apipa(ip: str) -> bool` returning `True` if `ip` belongs to `169.254.0.0/16`, else `False`.",
+      "starterCode": "import ipaddress\n\ndef is_apipa(ip: str) -> bool:\n    # Return True if ip is in 169.254.0.0/16\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.is_apipa('169.254.12.34'): raise SystemExit('apipa')\nif solution.is_apipa('192.168.1.10'): raise SystemExit('lan')\nif solution.is_apipa('169.253.1.1'): raise SystemExit('outside')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `ipaddress.IPv4Address(ip) in ipaddress.IPv4Network('169.254.0.0/16')`."
+      ]
+    },
+    {
+      "id": "ns-05-02-e2",
+      "type": "code_runner",
+      "title": "Allocate Next Free IP from a DHCP Scope",
+      "instructions": "Implement `dhcp_offer(pool: list[str], leased: set[str], excluded: set[str]) -> str | None` returning the first IP in `pool` that is in neither `leased` nor `excluded`, or `None` if exhausted.",
+      "starterCode": "def dhcp_offer(pool: list[str], leased: set[str], excluded: set[str]) -> str | None:\n    # Return first available IP in pool, or None\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\npool = ['10.0.0.10', '10.0.0.11', '10.0.0.12']\nif solution.dhcp_offer(pool, {'10.0.0.10'}, {'10.0.0.11'}) != '10.0.0.12': raise SystemExit('.12')\nif solution.dhcp_offer(pool, {'10.0.0.10', '10.0.0.12'}, {'10.0.0.11'}) is not None: raise SystemExit('full')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Iterate `for ip in pool: if ip not in leased and ip not in excluded: return ip`."
+      ]
+    }
+  ]
+}
