@@ -83,6 +83,18 @@
           "exerciseFile": "modules/03-network-protocols-and-layers/03-tcp-ip-and-the-internet.ex.json"
         }
       ]
+    },
+    {
+      "id": "04-binary-ip-addresses-and-subnetting",
+      "title": "Binary, IP Addresses & Subnetting",
+      "lessons": [
+        {
+          "id": "01-binary-and-ip-addresses",
+          "title": "Binary Numbers and IPv4 / IPv6 Addresses",
+          "theoryFile": "modules/04-binary-ip-addresses-and-subnetting/01-binary-and-ip-addresses.md",
+          "exerciseFile": "modules/04-binary-ip-addresses-and-subnetting/01-binary-and-ip-addresses.ex.json"
+        }
+      ]
     }
   ]
 }

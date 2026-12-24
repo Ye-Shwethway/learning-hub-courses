@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-binary-and-ip-addresses",
+  "exercises": [
+    {
+      "id": "ns-04-01-q1",
+      "type": "quiz",
+      "title": "Valid IPv4 Octet Range",
+      "instructions": "Identify why an IPv4 address with an octet above 255 is impossible.",
+      "question": "Why is `192.168.260.1` an invalid IPv4 address?",
+      "options": [
+        "IPv4 addresses cannot start with 192.",
+        "Each of the four IPv4 octets is 8 bits wide, so its maximum possible value is 255.",
+        "IPv4 addresses must have six octets like MAC addresses.",
+        "The last octet of an IPv4 address can never be 1."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Calculate `128 + 64 + 32 + 16 + 8 + 4 + 2 + 1`."
+      ]
+    },
+    {
+      "id": "ns-04-01-e1",
+      "type": "code_runner",
+      "title": "Convert IPv4 to Dotted Binary",
+      "instructions": "Implement `ipv4_to_binary(ip: str) -> str` returning the 4 octets as 8-bit binary strings joined by `'.'` (e.g. `'10.0.0.1'` -> `'00001010.00000000.00000000.00000001'`).",
+      "starterCode": "def ipv4_to_binary(ip: str) -> str:\n    # Convert IPv4 dotted decimal to dotted 8-bit binary\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.ipv4_to_binary('10.0.0.1') != '00001010.00000000.00000000.00000001': raise SystemExit('10.0.0.1')\nif solution.ipv4_to_binary('192.168.10.25') != '11000000.10101000.00001010.00011001': raise SystemExit('192.168.10.25')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split on `'.'` and format each `int(o)` with `f'{int(o):08b}'`."
+      ]
+    },
+    {
+      "id": "ns-04-01-e2",
+      "type": "code_runner",
+      "title": "Detect IP Version (4, 6, or Invalid)",
+      "instructions": "Implement `ip_version(text: str) -> int` using Python's `ipaddress.ip_address` returning `4` for valid IPv4, `6` for valid IPv6, and `0` for invalid strings.",
+      "starterCode": "import ipaddress\n\ndef ip_version(text: str) -> int:\n    # Return 4, 6, or 0 if invalid\n    return -1\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.ip_version('192.168.1.1') != 4: raise SystemExit('v4')\nif solution.ip_version('2001:db8::1') != 6: raise SystemExit('v6')\nif solution.ip_version('192.168.999.1') != 0: raise SystemExit('invalid')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Wrap `ipaddress.ip_address(text.strip()).version` in `try / except ValueError: return 0`."
+      ]
+    }
+  ]
+}
