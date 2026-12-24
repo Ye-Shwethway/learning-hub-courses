@@ -1,0 +1,20 @@
+{
+  "lessonId": "01-what-is-a-network",
+  "exercises": [
+    {
+      "id": "ns-01-01-q1",
+      "type": "quiz",
+      "title": "Placeholder",
+      "instructions": "Placeholder",
+      "question": "Placeholder?",
+      "options": [
+        "A",
+        "B"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Placeholder"
+      ]
+    }
+  ]
+}
