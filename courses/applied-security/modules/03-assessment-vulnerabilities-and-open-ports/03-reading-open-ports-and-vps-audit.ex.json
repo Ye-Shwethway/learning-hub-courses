@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-reading-open-ports-and-vps-audit",
+  "exercises": [
+    {
+      "id": "as-03-03-q1",
+      "type": "quiz",
+      "title": "Reading Bind Addresses in ss -tulnp",
+      "instructions": "Select the listening socket that is exposed to external network interfaces.",
+      "question": "In `ss -tulnp` on your VPS, which local address means a database is reachable from outside the VPS (assuming no firewall blocks it)?",
+      "options": [
+        "`0.0.0.0:5432`",
+        "`127.0.0.1:5432`",
+        "`[::1]:5432`",
+        "`localhost:5432`"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "`127.0.0.1` and `[::1]` are loopback (local only); `0.0.0.0` binds all interfaces."
+      ]
+    },
+    {
+      "id": "as-03-03-e1",
+      "type": "code_runner",
+      "title": "Audit Public Listening Ports Against an Allowlist",
+      "instructions": "Implement `unexpected_public_ports(sockets: list[str], allowed_ports: set[int]) -> list[int]` where `sockets` contains `'host:port'` strings like `'0.0.0.0:6379'`, `'[::]:8080'`, `'127.0.0.1:5432'`. Return sorted integer ports bound to `0.0.0.0`, `[::]`, or `*` that are NOT in `allowed_ports`.",
+      "starterCode": "def unexpected_public_ports(sockets: list[str], allowed_ports: set[int]) -> list[int]:\n    # Return sorted unexpected public ports\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nsocks = ['0.0.0.0:22', '0.0.0.0:443', '127.0.0.1:5432', '[::]:8080', '0.0.0.0:6379']\nif solution.unexpected_public_ports(socks, {22, 443}) != [6379, 8080]: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split each socket with `host, p = s.rsplit(':', 1)` and check `host in {'0.0.0.0', '[::]', '*'} and int(p) not in allowed_ports`."
+      ]
+    },
+    {
+      "id": "as-03-03-e2",
+      "type": "code_runner",
+      "title": "Fix Docker Port-Publish Flags to Loopback",
+      "instructions": "Implement `enforce_loopback_publish(port_arg: str) -> str` that turns `'5432:5432'` into `'127.0.0.1:5432:5432'` while leaving already-bound strings like `'127.0.0.1:5432:5432'` unchanged.",
+      "starterCode": "def enforce_loopback_publish(port_arg: str) -> str:\n    # Prefix 127.0.0.1: when no host IP is specified\n    return port_arg\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.enforce_loopback_publish('5432:5432') != '127.0.0.1:5432:5432': raise SystemExit('add loopback')\nif solution.enforce_loopback_publish('127.0.0.1:5432:5432') != '127.0.0.1:5432:5432': raise SystemExit('already bound')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "If `port_arg.count(':') == 1`, return `'127.0.0.1:' + port_arg`."
+      ]
+    }
+  ]
+}

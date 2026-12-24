@@ -75,6 +75,12 @@
           "title": "Security Audits, Scanning, and Penetration Testing",
           "theoryFile": "modules/03-assessment-vulnerabilities-and-open-ports/02-audits-scans-and-pentesting.md",
           "exerciseFile": "modules/03-assessment-vulnerabilities-and-open-ports/02-audits-scans-and-pentesting.ex.json"
+        },
+        {
+          "id": "03-reading-open-ports-and-vps-audit",
+          "title": "Case Study: Reading Open Ports (ss/netstat) on Your VPS",
+          "theoryFile": "modules/03-assessment-vulnerabilities-and-open-ports/03-reading-open-ports-and-vps-audit.md",
+          "exerciseFile": "modules/03-assessment-vulnerabilities-and-open-ports/03-reading-open-ports-and-vps-audit.ex.json"
         }
       ]
     }
