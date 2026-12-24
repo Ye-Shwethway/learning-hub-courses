@@ -1,0 +1,53 @@
+{
+  "lessonId": "03-updates-and-file-permissions",
+  "exercises": [
+    {
+      "id": "as-02-03-1",
+      "type": "quiz",
+      "title": "Concept Check: Secret File Permissions",
+      "instructions": "Choose the best answer.",
+      "question": "Your bot's .env file containing its token has mode 644. Who can read the token?",
+      "options": [
+        "Every local user and service on the machine",
+        "Only the file owner",
+        "Only root",
+        "Only the bot process"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "644 = rw-r--r-- : group and others can read.",
+        "Secrets belong at 600."
+      ]
+    },
+    {
+      "id": "as-02-03-2",
+      "type": "code_runner",
+      "title": "Is This Mode Safe for a Secret?",
+      "instructions": "Write `secret_mode_ok(mode)` where mode is an int like 600 or 644 (decimal digits are the octal digits). Return True only if group and others have NO permissions at all and the owner can read (owner digit has the 4 bit).",
+      "starterCode": "def secret_mode_ok(mode):\n    # TODO: only the owner may touch a secret\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\ndef check(cond, name):\n    if not cond:\n        print('FAILED:', name); sys.exit(1)\ncheck(solution.secret_mode_ok(600) is True,'600')\ncheck(solution.secret_mode_ok(400) is True,'400')\ncheck(solution.secret_mode_ok(644) is False,'644')\ncheck(solution.secret_mode_ok(640) is False,'640-group-read')\ncheck(solution.secret_mode_ok(200) is False,'owner-cannot-read')\ncheck(solution.secret_mode_ok(777) is False,'777')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split mode into owner/group/others digits.",
+        "Owner digit & 4 must be non-zero; other digits must be 0."
+      ]
+    },
+    {
+      "id": "as-02-03-3",
+      "type": "code_runner",
+      "title": "Update Action Plan",
+      "instructions": "Write `update_plan(pending, reboot_required)` where pending is a list of package names awaiting update and reboot_required is a bool. Return a list of action strings: 'update:<pkg>' for each package in sorted order, then 'reboot' at the end if reboot_required is True. If nothing is pending and no reboot is required, return ['up-to-date'].",
+      "starterCode": "def update_plan(pending, reboot_required):\n    # TODO: sorted updates, reboot last\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\ndef check(cond, name):\n    if not cond:\n        print('FAILED:', name); sys.exit(1)\ncheck(solution.update_plan([],False)==['up-to-date'],'clean')\ncheck(solution.update_plan([],True)==['reboot'],'reboot-only')\ncheck(solution.update_plan(['openssl','curl'],True)==['update:curl','update:openssl','reboot'],'full')\ncheck(solution.update_plan(['curl'],False)==['update:curl'],'no-reboot')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sort package names before building strings.",
+        "Handle the nothing-to-do case explicitly."
+      ]
+    }
+  ]
+}

@@ -51,6 +51,12 @@
           "title": "Users, Sudo, and Least Privilege",
           "theoryFile": "modules/02-server-hardening/02-users-sudo-and-least-privilege.md",
           "exerciseFile": "modules/02-server-hardening/02-users-sudo-and-least-privilege.ex.json"
+        },
+        {
+          "id": "03-updates-and-file-permissions",
+          "title": "Updates and File Permissions",
+          "theoryFile": "modules/02-server-hardening/03-updates-and-file-permissions.md",
+          "exerciseFile": "modules/02-server-hardening/03-updates-and-file-permissions.ex.json"
         }
       ]
     }
