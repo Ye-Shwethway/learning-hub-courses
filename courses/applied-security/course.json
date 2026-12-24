@@ -131,6 +131,18 @@
           "exerciseFile": "modules/05-cryptography-and-pki/03-crypto-attacks-and-secret-hygiene.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-identity-access-and-sharing-audits",
+      "title": "Identity, Access & Sharing Audits",
+      "lessons": [
+        {
+          "id": "01-identity-authn-mfa-and-accounts",
+          "title": "Identity, Authentication, MFA, and Account Lifecycle",
+          "theoryFile": "modules/06-identity-access-and-sharing-audits/01-identity-authn-mfa-and-accounts.md",
+          "exerciseFile": "modules/06-identity-access-and-sharing-audits/01-identity-authn-mfa-and-accounts.ex.json"
+        }
+      ]
     }
   ]
 }

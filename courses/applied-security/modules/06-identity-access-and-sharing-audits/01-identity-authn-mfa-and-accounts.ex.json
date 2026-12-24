@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-identity-authn-mfa-and-accounts",
+  "exercises": [
+    {
+      "id": "as-06-01-ex-1",
+      "type": "quiz",
+      "title": "Identity, Authentication, MFA, and Account Lifecycle: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "A login screen asks for your password AND your mother's maiden name. Does this count as Multi-Factor Authentication (MFA)?",
+      "options": [
+        "Yes, because it asks two separate questions",
+        "No, because both proofs are 'something you know' (a single factor category)",
+        "Yes, as long as the page uses HTTPS",
+        "No, because biometrics are mandatory for MFA"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "MFA requires proofs from at least two different factor categories (know, have, are). Two knowledge questions are still one factor."
+      ]
+    },
+    {
+      "id": "as-06-01-ex-2",
+      "type": "code_runner",
+      "title": "Implement is_true_mfa",
+      "instructions": "Write `is_true_mfa(factors: list[str]) -> bool` where each factor is one of `'password'`, `'pin'` (know), `'totp'`, `'fido2'`, `'sms'` (have), or `'fingerprint'`, `'face'` (are). Return `True` only if at least two distinct factor categories are present.",
+      "starterCode": "def is_true_mfa(factors: list[str]) -> bool:\n    # TODO: map each factor to know/have/are and check >= 2 distinct categories\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import is_true_mfa\nassert is_true_mfa(['password', 'pin']) is False\nassert is_true_mfa(['password', 'totp']) is True\nassert is_true_mfa(['fido2', 'fingerprint']) is True\nassert is_true_mfa(['totp']) is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Map each factor string to `'know'`, `'have'`, or `'are'`, collect them into a `set`, and check `len(found) >= 2`."
+      ]
+    },
+    {
+      "id": "as-06-01-ex-3",
+      "type": "code_runner",
+      "title": "Implement find_orphaned_users",
+      "instructions": "Write `find_orphaned_users(accounts: list[dict], active_employees: set[str]) -> list[str]` that returns a sorted list of usernames where `account['enabled']` is `True` and `account['user']` is not in `active_employees`.",
+      "starterCode": "def find_orphaned_users(accounts: list[dict], active_employees: set[str]) -> list[str]:\n    # TODO: return sorted enabled accounts whose user is not an active employee\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import find_orphaned_users\naccs = [\n    {'user': 'alice', 'enabled': True},\n    {'user': 'bob', 'enabled': True},\n    {'user': 'cara', 'enabled': False},\n    {'user': 'dave', 'enabled': True},\n]\nassert find_orphaned_users(accs, {'alice'}) == ['bob', 'dave']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter for `a['enabled'] and a['user'] not in active_employees` and sort the usernames."
+      ]
+    }
+  ]
+}
