@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-systematic-troubleshooting",
+  "exercises": [
+    {
+      "id": "ns-08-03-q1",
+      "type": "quiz",
+      "title": "First Step in Bottom-Up Network Troubleshooting",
+      "instructions": "Choose the fastest, highest-signal first question when a user says 'the internet is down.'",
+      "question": "A staff member reports 'the internet is down.' Before changing any router settings, what should you check first?",
+      "options": [
+        "Check scope (is it just this one PC or everyone?) and verify Layer 1 link / IP settings on the affected machine.",
+        "Factory-reset the main hospital router immediately.",
+        "Reinstall the operating system on the staff member's PC.",
+        "Replace every Ethernet switch in the building."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Always narrow down scope (one host vs whole LAN) and start at Layer 1."
+      ]
+    },
+    {
+      "id": "ns-08-03-e1",
+      "type": "code_runner",
+      "title": "Pinpoint the Failing Network Layer",
+      "instructions": "Implement `failing_stage(checks: dict[str, bool]) -> str` checking keys in strict bottom-up order `['link', 'dhcp', 'gateway', 'wan', 'dns']` and returning the first key whose value is `False`, or `'ok'` if all are `True`.",
+      "starterCode": "def failing_stage(checks: dict[str, bool]) -> str:\n    # Check link -> dhcp -> gateway -> wan -> dns in order\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.failing_stage({'link': True, 'dhcp': True, 'gateway': False, 'wan': False, 'dns': False}) != 'gateway': raise SystemExit('gw')\nif solution.failing_stage({'link': True, 'dhcp': True, 'gateway': True, 'wan': True, 'dns': True}) != 'ok': raise SystemExit('ok')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop `for k in ('link', 'dhcp', 'gateway', 'wan', 'dns'): if not checks.get(k, False): return k`."
+      ]
+    },
+    {
+      "id": "ns-08-03-e2",
+      "type": "code_runner",
+      "title": "Classify Outage Scope",
+      "instructions": "Implement `outage_scope(affected: int, total: int) -> str` returning `'single-host'` if `affected == 1`, `'partial'` if `1 < affected < total`, `'site-wide'` if `affected == total and total > 0`, else `'none'`.",
+      "starterCode": "def outage_scope(affected: int, total: int) -> str:\n    # Return 'none', 'single-host', 'partial', or 'site-wide'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.outage_scope(0, 20) != 'none': raise SystemExit('none')\nif solution.outage_scope(1, 20) != 'single-host': raise SystemExit('single')\nif solution.outage_scope(5, 20) != 'partial': raise SystemExit('partial')\nif solution.outage_scope(20, 20) != 'site-wide': raise SystemExit('site')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `affected <= 0` first, then `affected == total`, `affected == 1`, else `'partial'`."
+      ]
+    }
+  ]
+}

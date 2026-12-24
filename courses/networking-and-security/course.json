@@ -195,6 +195,12 @@
           "title": "Path & Name Tools: ping, tracert, nslookup",
           "theoryFile": "modules/08-network-tools-and-troubleshooting/02-testing-paths-and-names.md",
           "exerciseFile": "modules/08-network-tools-and-troubleshooting/02-testing-paths-and-names.ex.json"
+        },
+        {
+          "id": "03-systematic-troubleshooting",
+          "title": "A Step-by-Step Method for Solving Network Problems",
+          "theoryFile": "modules/08-network-tools-and-troubleshooting/03-systematic-troubleshooting.md",
+          "exerciseFile": "modules/08-network-tools-and-troubleshooting/03-systematic-troubleshooting.ex.json"
         }
       ]
     }
