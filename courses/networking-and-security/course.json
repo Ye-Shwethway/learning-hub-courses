@@ -123,6 +123,12 @@
           "title": "DHCP: How Devices Get IP Addresses Automatically",
           "theoryFile": "modules/05-routing-dhcp-and-dns/02-dhcp-automatic-addressing.md",
           "exerciseFile": "modules/05-routing-dhcp-and-dns/02-dhcp-automatic-addressing.ex.json"
+        },
+        {
+          "id": "03-dns-names-queries-and-records",
+          "title": "DNS: Names, Hosts Files, Queries, and Records",
+          "theoryFile": "modules/05-routing-dhcp-and-dns/03-dns-names-queries-and-records.md",
+          "exerciseFile": "modules/05-routing-dhcp-and-dns/03-dns-names-queries-and-records.ex.json"
         }
       ]
     }

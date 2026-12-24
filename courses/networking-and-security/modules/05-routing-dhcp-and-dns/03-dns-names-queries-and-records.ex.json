@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-dns-names-queries-and-records",
+  "exercises": [
+    {
+      "id": "ns-05-03-q1",
+      "type": "quiz",
+      "title": "Matching DNS Record Types",
+      "instructions": "Select the DNS record type that maps a domain name to an IPv4 address.",
+      "question": "Which DNS record type maps `portal.clinic.org` directly to an IPv4 address like `203.0.113.20`?",
+      "options": [
+        "`MX` record",
+        "`A` record",
+        "`TXT` record",
+        "`AAAA` record"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "`A` is for IPv4; `AAAA` (4x longer) is for 128-bit IPv6."
+      ]
+    },
+    {
+      "id": "ns-05-03-e1",
+      "type": "code_runner",
+      "title": "Follow CNAME Chain to A Record",
+      "instructions": "Implement `dns_lookup_a(name: str, records: dict[tuple[str, str], str]) -> str | None` that follows `CNAME` aliases (guarding against loops!) until it finds an `A` record, returning `None` if missing or looped.",
+      "starterCode": "def dns_lookup_a(name: str, records: dict[tuple[str, str], str]) -> str | None:\n    # Follow CNAMEs safely and return the final A record or None\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nrecs = {('a.test', 'CNAME'): 'b.test', ('b.test', 'A'): '1.2.3.4', ('loop1', 'CNAME'): 'loop2', ('loop2', 'CNAME'): 'loop1'}\nif solution.dns_lookup_a('a.test', recs) != '1.2.3.4': raise SystemExit('cname')\nif solution.dns_lookup_a('b.test', recs) != '1.2.3.4': raise SystemExit('direct')\nif solution.dns_lookup_a('loop1', recs) is not None: raise SystemExit('loop')\nif solution.dns_lookup_a('missing', recs) is not None: raise SystemExit('missing')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Track visited names in a `set`; while `(cur, 'CNAME') in records`, follow it or return `None` if already seen."
+      ]
+    },
+    {
+      "id": "ns-05-03-e2",
+      "type": "code_runner",
+      "title": "Parse a Hosts File",
+      "instructions": "Implement `parse_hosts(text: str) -> dict[str, str]` that ignores blank lines and `#` comments, splits each line into `ip host1 [host2 ...]`, and maps each lowercase hostname to its IP.",
+      "starterCode": "def parse_hosts(text: str) -> dict[str, str]:\n    # Parse hosts file text into {hostname_lower: ip}\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nsample = '# comment\\n127.0.0.1 localhost mybox\\n\\n10.0.0.5 DB.LOCAL # inline\\n'\ngot = solution.parse_hosts(sample)\nif got != {'localhost': '127.0.0.1', 'mybox': '127.0.0.1', 'db.local': '10.0.0.5'}: raise SystemExit(f'got {got}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Strip `#` comments with `line.split('#', 1)[0].strip()`, then `parts = clean.split()`."
+      ]
+    }
+  ]
+}
