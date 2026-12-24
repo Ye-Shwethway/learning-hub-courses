@@ -39,6 +39,80 @@
       "hints": [
         "Check `'Status: active'`, `'Default: deny (incoming)'`, and a line matching `^22/tcp\\s+ALLOW\\s+IN\\b`."
       ]
+    },
+    {
+      "id": "as-10-03-lab1",
+      "title": "Interactive Terminal Lab: Audit Sockets (`ss -tulpn`) & Lock Down UFW",
+      "type": "terminal_lab",
+      "instructions": "Audit listening sockets and lock down this VPS with a default-deny UFW policy:\n1. Run `ss -tulpn` to inspect listening ports.\n2. Set default incoming policy to deny: `sudo ufw default deny incoming`.\n3. Allow SSH (`sudo ufw allow 22/tcp`) and HTTPS (`sudo ufw allow 443/tcp`).\n4. Enable UFW (`sudo ufw enable`) and check `sudo ufw status verbose`.\nThen click **Check Lab**.",
+      "hints": [
+        "Run `ss -tulpn`, then `sudo ufw default deny incoming`, `sudo ufw allow 22/tcp`, `sudo ufw allow 443/tcp`, `sudo ufw enable`, and `sudo ufw status verbose`."
+      ],
+      "terminalLab": {
+        "prompt": "admin@vps1:~$ ",
+        "initialState": {
+          "listeners": [
+            {
+              "proto": "tcp",
+              "bind": "0.0.0.0",
+              "port": 22,
+              "process": "sshd"
+            },
+            {
+              "proto": "tcp",
+              "bind": "0.0.0.0",
+              "port": 443,
+              "process": "nginx"
+            },
+            {
+              "proto": "tcp",
+              "bind": "127.0.0.1",
+              "port": 8000,
+              "process": "forms-app"
+            },
+            {
+              "proto": "tcp",
+              "bind": "127.0.0.1",
+              "port": 5432,
+              "process": "postgres"
+            }
+          ],
+          "ufw": {
+            "active": false,
+            "defaultIncoming": "allow",
+            "rules": []
+          }
+        },
+        "goalChecks": [
+          {
+            "kind": "command_ran",
+            "prefix": "ss ",
+            "label": "Audit listening sockets with `ss -tulpn`"
+          },
+          {
+            "kind": "ufw_default_incoming",
+            "equals": "deny",
+            "label": "UFW default incoming policy is `deny`"
+          },
+          {
+            "kind": "ufw_rule_exists",
+            "port": "22/tcp",
+            "action": "ALLOW",
+            "label": "Allow SSH (`22/tcp`)"
+          },
+          {
+            "kind": "ufw_rule_exists",
+            "port": "443/tcp",
+            "action": "ALLOW",
+            "label": "Allow HTTPS (`443/tcp`)"
+          },
+          {
+            "kind": "ufw_active",
+            "equals": true,
+            "label": "Enable UFW"
+          }
+        ]
+      }
     }
   ]
 }
