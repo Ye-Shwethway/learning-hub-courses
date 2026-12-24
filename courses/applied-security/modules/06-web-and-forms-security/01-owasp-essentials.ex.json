@@ -1,0 +1,53 @@
+{
+  "lessonId": "01-owasp-essentials",
+  "exercises": [
+    {
+      "id": "as-06-01-1",
+      "type": "quiz",
+      "title": "Injection defence",
+      "instructions": "Choose the best defence.",
+      "question": "A login query is built by pasting the username into SQL text. What is the correct fix?",
+      "options": [
+        "Block the word OR in usernames",
+        "Hide the login form from search engines",
+        "Make passwords longer",
+        "Use a parameterised query so input stays data, never SQL"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Filtering keywords is brittle; structure beats blocklists.",
+        "The value should travel separately from the command."
+      ]
+    },
+    {
+      "id": "as-06-01-2",
+      "type": "code_runner",
+      "title": "Parameterised query builder",
+      "instructions": "Write find_by_id_query(record_id) returning (sql, params) where sql is exactly 'SELECT * FROM records WHERE id = ?' and params is a one-tuple containing int(record_id). Let int() raise ValueError for non-numeric input.",
+      "starterCode": "def find_by_id_query(record_id):\n    # TODO: return (sql, params) with a placeholder\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    sql, params = find_by_id_query(\"42\")\n    assert sql == \"SELECT * FROM records WHERE id = ?\"\n    assert params == (42,)\n    assert find_by_id_query(7)[1] == (7,)\n    try:\n        find_by_id_query(\"7 OR 1=1\")\n        raise AssertionError(\"should have raised ValueError\")\n    except ValueError:\n        pass\n    print(\"ALL_TESTS_PASSED\")\ncheck()\n"
+      },
+      "hints": [
+        "The SQL string never contains the value.",
+        "params must be a tuple, even with one item: (value,)."
+      ]
+    },
+    {
+      "id": "as-06-01-3",
+      "type": "code_runner",
+      "title": "Access control check",
+      "instructions": "Write can_access(role, user_id, owner_id) returning True if role is 'admin', or role is 'staff' and user_id == owner_id; otherwise False. Unknown roles are always False.",
+      "starterCode": "def can_access(role, user_id, owner_id):\n    # TODO: admin always; staff only their own record\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert can_access(\"admin\", 1, 99) is True\n    assert can_access(\"staff\", 5, 5) is True\n    assert can_access(\"staff\", 5, 6) is False\n    assert can_access(\"guest\", 5, 5) is False\n    assert can_access(\"\", 5, 5) is False\n    print(\"ALL_TESTS_PASSED\")\ncheck()\n"
+      },
+      "hints": [
+        "Check admin first, then the staff-owns-record case.",
+        "Default to False — deny unless a rule allows."
+      ]
+    }
+  ]
+}

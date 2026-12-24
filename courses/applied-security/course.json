@@ -131,6 +131,18 @@
           "exerciseFile": "modules/05-docker-and-supply-chain/03-packages-skills-and-mcp.ex.json"
         }
       ]
+    },
+    {
+      "id": "06-web-and-forms-security",
+      "title": "Web & Forms Security",
+      "lessons": [
+        {
+          "id": "01-owasp-essentials",
+          "title": "OWASP Essentials in Plain Terms",
+          "theoryFile": "modules/06-web-and-forms-security/01-owasp-essentials.md",
+          "exerciseFile": "modules/06-web-and-forms-security/01-owasp-essentials.ex.json"
+        }
+      ]
     }
   ]
 }
