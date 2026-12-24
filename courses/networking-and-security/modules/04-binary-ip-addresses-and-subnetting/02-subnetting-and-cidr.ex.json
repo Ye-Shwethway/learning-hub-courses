@@ -1,0 +1,44 @@
+{
+  "lessonId": "02-subnetting-and-cidr",
+  "exercises": [
+    {
+      "id": "ns-04-02-fb1",
+      "type": "fill_blank",
+      "title": "Usable Hosts in a /24 Subnet",
+      "instructions": "Fill in the exact number of usable host IP addresses in a standard IPv4 `/24` subnet.",
+      "promptText": "A `/24` subnet has 8 host bits (256 total addresses), which leaves ____ usable host addresses after reserving the network and broadcast addresses.",
+      "expectedAnswer": "254",
+      "hints": [
+        "`2^8 - 2 = 256 - 2`."
+      ]
+    },
+    {
+      "id": "ns-04-02-e1",
+      "type": "code_runner",
+      "title": "Summarize an IPv4 CIDR Subnet",
+      "instructions": "Implement `subnet_info(cidr: str) -> dict` using `ipaddress.IPv4Network(cidr, strict=False)` returning `{'network': str, 'broadcast': str, 'netmask': str, 'usable': int}` (where `usable = max(0, net.num_addresses - 2)`).",
+      "starterCode": "import ipaddress\n\ndef subnet_info(cidr: str) -> dict:\n    # Return network, broadcast, netmask, and usable host count\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ngot = solution.subnet_info('192.168.10.0/26')\nexp = {'network': '192.168.10.0', 'broadcast': '192.168.10.63', 'netmask': '255.255.255.192', 'usable': 62}\nif got != exp: raise SystemExit(f'got {got}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Read `str(net.network_address)`, `str(net.broadcast_address)`, `str(net.netmask)`, and `max(0, net.num_addresses - 2)`."
+      ]
+    },
+    {
+      "id": "ns-04-02-e2",
+      "type": "code_runner",
+      "title": "Check If Two Hosts Share a Subnet",
+      "instructions": "Implement `same_subnet(ip1: str, ip2: str, prefix: int) -> bool` returning `True` if `ip1` and `ip2` belong to the same `/prefix` network.",
+      "starterCode": "import ipaddress\n\ndef same_subnet(ip1: str, ip2: str, prefix: int) -> bool:\n    # Return True if ip1 and ip2 are in the same /prefix subnet\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.same_subnet('192.168.10.5', '192.168.10.60', 26): raise SystemExit('same /26')\nif solution.same_subnet('192.168.10.5', '192.168.10.70', 26): raise SystemExit('diff /26')\nif not solution.same_subnet('10.0.1.5', '10.0.2.9', 16): raise SystemExit('same /16')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compare `ipaddress.IPv4Network(f'{ip1}/{prefix}', strict=False) == ipaddress.IPv4Network(f'{ip2}/{prefix}', strict=False)`."
+      ]
+    }
+  ]
+}

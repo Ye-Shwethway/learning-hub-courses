@@ -93,6 +93,12 @@
           "title": "Binary Numbers and IPv4 / IPv6 Addresses",
           "theoryFile": "modules/04-binary-ip-addresses-and-subnetting/01-binary-and-ip-addresses.md",
           "exerciseFile": "modules/04-binary-ip-addresses-and-subnetting/01-binary-and-ip-addresses.ex.json"
+        },
+        {
+          "id": "02-subnetting-and-cidr",
+          "title": "Subnets, Masks, and CIDR Notation Step by Step",
+          "theoryFile": "modules/04-binary-ip-addresses-and-subnetting/02-subnetting-and-cidr.md",
+          "exerciseFile": "modules/04-binary-ip-addresses-and-subnetting/02-subnetting-and-cidr.ex.json"
         }
       ]
     }
