@@ -35,15 +35,15 @@
     {
       "id": "as-11-01-ex-3",
       "type": "code_runner",
-      "title": "Implement flag_unexpected_sudo",
-      "instructions": "Write `flag_unexpected_sudo(log_lines: list[str], allowed_admins: set[str]) -> list[str]` where each line has the format `'USER=<name> CMD=<cmd>'`. Return a sorted list of distinct usernames that ran `sudo` but are NOT in `allowed_admins`.",
-      "starterCode": "def flag_unexpected_sudo(log_lines: list[str], allowed_admins: set[str]) -> list[str]:\n    # TODO: parse USER=<name> from each line and return sorted non-admin users\n    return []\n",
+      "title": "Lab: Detect HTTP 401 Brute-Force Bursts in Raw `nginx` Access Logs",
+      "instructions": "Implement `detect_401_ips(access_log: str, threshold: int = 3) -> list[str]` that parses raw Nginx combined access log lines (`<ip> - - [...] \"POST /login HTTP/1.1\" <status> <bytes>`) and returns a sorted list of IPs that received at least `threshold` HTTP `401` responses.",
+      "starterCode": "SAMPLE_NGINX = \"\"\"\n198.51.100.7 - - [24/Dec/2026:02:14:01 +0000] \"POST /admin HTTP/1.1\" 401 128\n198.51.100.7 - - [24/Dec/2026:02:14:02 +0000] \"POST /admin HTTP/1.1\" 401 128\n198.51.100.7 - - [24/Dec/2026:02:14:03 +0000] \"POST /admin HTTP/1.1\" 401 128\n203.0.113.5 - - [24/Dec/2026:02:14:04 +0000] \"GET / HTTP/1.1\" 200 1024\n\"\"\"\n\ndef detect_401_ips(access_log: str, threshold: int = 3) -> list[str]:\n    # Parse raw nginx access log lines and return sorted IPs with >= threshold 401s\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import flag_unexpected_sudo\nlogs = [\n    'USER=admin CMD=apt update',\n    'USER=www-data CMD=cat /etc/shadow',\n    'USER=formsapp CMD=whoami',\n    'USER=www-data CMD=id',\n]\nassert flag_unexpected_sudo(logs, {'admin'}) == ['formsapp', 'www-data']\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import detect_401_ips\nlog = (\n    '198.51.100.7 - - [24/Dec/2026:02:14:01 +0000] \"POST /admin HTTP/1.1\" 401 128\\n' * 3\n    + '203.0.113.5 - - [24/Dec/2026:02:14:04 +0000] \"GET / HTTP/1.1\" 200 1024\\n'\n    + '203.0.113.5 - - [24/Dec/2026:02:14:05 +0000] \"POST /admin HTTP/1.1\" 401 128\\n'\n)\nassert detect_401_ips(log, 3) == [\"198.51.100.7\"]\nassert detect_401_ips(log, 1) == [\"198.51.100.7\", \"203.0.113.5\"]\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Split the line on whitespace, take the first token `'USER=<name>'`, split on `'='` to extract `<name>`, and check against `allowed_admins`."
+        "Use regex `r'^(\\S+)\\s+.*\"\\s+(\\d{3})\\s+\\d+'` to extract the client IP and HTTP status code."
       ]
     }
   ]
