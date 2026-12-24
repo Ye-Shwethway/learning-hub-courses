@@ -45,6 +45,12 @@
           "title": "Malicious Code: Trojans, Worms, Rootkits, and Ransomware",
           "theoryFile": "modules/02-malware-social-engineering-and-passwords/01-malware-and-ransomware-mechanics.md",
           "exerciseFile": "modules/02-malware-social-engineering-and-passwords/01-malware-and-ransomware-mechanics.ex.json"
+        },
+        {
+          "id": "02-social-engineering-and-password-attacks",
+          "title": "Phishing, Impersonation, Brute Force, and Credential Stuffing",
+          "theoryFile": "modules/02-malware-social-engineering-and-passwords/02-social-engineering-and-password-attacks.md",
+          "exerciseFile": "modules/02-malware-social-engineering-and-passwords/02-social-engineering-and-password-attacks.ex.json"
         }
       ]
     }
