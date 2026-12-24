@@ -1,0 +1,53 @@
+{
+  "lessonId": "02-image-pinning-and-latest",
+  "exercises": [
+    {
+      "id": "as-05-02-1",
+      "type": "quiz",
+      "title": "Tags versus digests",
+      "instructions": "Choose the correct statement.",
+      "question": "Why is pinning by digest stronger than pinning by version tag?",
+      "options": [
+        "Digests download faster",
+        "Digests are shorter to type",
+        "A digest names exact bytes by hash, while a tag can be re-pointed",
+        "Tags only work for official images"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "What happens if a publisher re-pushes the same tag?",
+        "Think about what a hash guarantees."
+      ]
+    },
+    {
+      "id": "as-05-02-2",
+      "type": "code_runner",
+      "title": "Detect digest pinning",
+      "instructions": "Write is_digest_pinned(ref) returning True only if ref ends with '@sha256:' followed by exactly 64 lowercase hex characters (0-9, a-f).",
+      "starterCode": "import re\n\ndef is_digest_pinned(ref):\n    # TODO: check for a trailing sha256 digest\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert is_digest_pinned(\"nginx:1.27@sha256:\" + \"a\" * 64) is True\n    assert is_digest_pinned(\"nginx@sha256:\" + \"0123456789abcdef\" * 4) is True\n    assert is_digest_pinned(\"nginx:latest\") is False\n    assert is_digest_pinned(\"nginx:1.27\") is False\n    assert is_digest_pinned(\"nginx@sha256:\" + \"a\" * 63) is False\n    assert is_digest_pinned(\"nginx@sha256:\" + \"A\" * 64) is False\n    assert is_digest_pinned(\"nginx@sha256:\" + \"g\" * 64) is False\n    print(\"ALL_TESTS_PASSED\")\ncheck()\n"
+      },
+      "hints": [
+        "Anchor the pattern at the end of the string with $.",
+        "Hex characters are 0-9 and a-f, lowercase here."
+      ]
+    },
+    {
+      "id": "as-05-02-3",
+      "type": "code_runner",
+      "title": "Classify an image reference",
+      "instructions": "Write classify_image(ref) returning 'digest-pinned' if it has a valid trailing @sha256:<64 hex> digest, else 'latest' if the tag is 'latest', else 'untagged' if there is no tag, else 'tag-pinned'. A tag is the part after the last ':' that comes after the last '/'.",
+      "starterCode": "import re\n\ndef classify_image(ref):\n    # TODO: classify the reference\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert classify_image(\"nginx:1.27@sha256:\" + \"b\" * 64) == \"digest-pinned\"\n    assert classify_image(\"nginx:latest\") == \"latest\"\n    assert classify_image(\"nginx\") == \"untagged\"\n    assert classify_image(\"nginx:1.27\") == \"tag-pinned\"\n    assert classify_image(\"localhost:5000/myapp\") == \"untagged\"\n    assert classify_image(\"localhost:5000/myapp:v2\") == \"tag-pinned\"\n    assert classify_image(\"ghcr.io/owner/app:latest\") == \"latest\"\n    print(\"ALL_TESTS_PASSED\")\ncheck()\n"
+      },
+      "hints": [
+        "Check the digest first — it wins over any tag.",
+        "A colon before the last slash is a registry port, not a tag."
+      ]
+    }
+  ]
+}
