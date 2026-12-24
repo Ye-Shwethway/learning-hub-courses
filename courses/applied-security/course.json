@@ -69,6 +69,12 @@
           "title": "Vulnerability Management, CVEs, and Severity Scoring",
           "theoryFile": "modules/03-assessment-vulnerabilities-and-open-ports/01-vulnerabilities-cves-and-cvss.md",
           "exerciseFile": "modules/03-assessment-vulnerabilities-and-open-ports/01-vulnerabilities-cves-and-cvss.ex.json"
+        },
+        {
+          "id": "02-audits-scans-and-pentesting",
+          "title": "Security Audits, Scanning, and Penetration Testing",
+          "theoryFile": "modules/03-assessment-vulnerabilities-and-open-ports/02-audits-scans-and-pentesting.md",
+          "exerciseFile": "modules/03-assessment-vulnerabilities-and-open-ports/02-audits-scans-and-pentesting.ex.json"
         }
       ]
     }
