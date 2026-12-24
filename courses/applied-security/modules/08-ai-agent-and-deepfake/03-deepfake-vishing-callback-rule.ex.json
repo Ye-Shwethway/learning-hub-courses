@@ -1,0 +1,51 @@
+{
+  "lessonId": "03-deepfake-vishing-callback-rule",
+  "exercises": [
+    {
+      "id": "as-08-03-1",
+      "type": "quiz",
+      "title": "Callback rule",
+      "instructions": "Choose the single best answer.",
+      "question": "A caller who sounds exactly like the director urgently requests a secret payment. What is the correct response?",
+      "options": [
+        "Hang up, call the known number, and confirm via a second channel before proceeding",
+        "Pay quickly because the voice is convincing",
+        "Call back the number the caller supplied",
+        "Ask the caller to repeat the request more slowly"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Verify by procedure, not by ear."
+      ]
+    },
+    {
+      "id": "as-08-03-2",
+      "type": "code_runner",
+      "title": "May proceed check",
+      "instructions": "Write may_proceed(sensitive, callback_done, second_channel_done). Non-sensitive requests return True. Sensitive requests return True only if both callback_done and second_channel_done are True.",
+      "starterCode": "def may_proceed(sensitive, callback_done, second_channel_done):\n    # TODO\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert may_proceed(True,True,True) is True\n    assert may_proceed(True,False,True) is False\n    assert may_proceed(True,True,False) is False\n    assert may_proceed(False,False,False) is True\n    print('ALL_TESTS_PASSED')\ncheck()\n"
+      },
+      "hints": [
+        "Sensitive requests need both checks."
+      ]
+    },
+    {
+      "id": "as-08-03-3",
+      "type": "code_runner",
+      "title": "Code word check",
+      "instructions": "Write code_word_ok(spoken, expected). Return True only if expected is non-empty after stripping and spoken matches expected ignoring case and surrounding whitespace.",
+      "starterCode": "def code_word_ok(spoken, expected):\n    # TODO\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert code_word_ok('  Blue River ','blue river') is True\n    assert code_word_ok('blue','blue river') is False\n    assert code_word_ok('','') is False\n    assert code_word_ok('anything','   ') is False\n    print('ALL_TESTS_PASSED')\ncheck()\n"
+      },
+      "hints": [
+        "Strip and lower-case both sides.",
+        "Empty expected never passes."
+      ]
+    }
+  ]
+}

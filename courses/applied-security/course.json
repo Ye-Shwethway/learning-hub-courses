@@ -195,6 +195,12 @@
           "title": "Agent Sandboxes and Approvals",
           "theoryFile": "modules/08-ai-agent-and-deepfake/02-agent-sandboxes-and-approvals.md",
           "exerciseFile": "modules/08-ai-agent-and-deepfake/02-agent-sandboxes-and-approvals.ex.json"
+        },
+        {
+          "id": "03-deepfake-vishing-callback-rule",
+          "title": "Deepfake Vishing and the Callback Rule",
+          "theoryFile": "modules/08-ai-agent-and-deepfake/03-deepfake-vishing-callback-rule.md",
+          "exerciseFile": "modules/08-ai-agent-and-deepfake/03-deepfake-vishing-callback-rule.ex.json"
         }
       ]
     }
