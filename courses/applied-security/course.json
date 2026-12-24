@@ -99,6 +99,12 @@
           "title": "Tunnels: Cloudflare and SSH",
           "theoryFile": "modules/04-exposure-and-tunnels/02-tunnels-cloudflare-and-ssh.md",
           "exerciseFile": "modules/04-exposure-and-tunnels/02-tunnels-cloudflare-and-ssh.ex.json"
+        },
+        {
+          "id": "03-port-forwarding-and-public-services",
+          "title": "Port Forwarding and Public Services",
+          "theoryFile": "modules/04-exposure-and-tunnels/03-port-forwarding-and-public-services.md",
+          "exerciseFile": "modules/04-exposure-and-tunnels/03-port-forwarding-and-public-services.ex.json"
         }
       ]
     }

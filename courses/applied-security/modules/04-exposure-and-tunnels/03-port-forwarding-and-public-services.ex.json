@@ -1,0 +1,53 @@
+{
+  "lessonId": "03-port-forwarding-and-public-services",
+  "exercises": [
+    {
+      "id": "as-04-03-1",
+      "type": "quiz",
+      "title": "The Dangerous Forward",
+      "instructions": "Choose the forwarding rule that must never exist.",
+      "question": "Which router port forward is the most dangerous for the hospital network?",
+      "options": [
+        "Forwarding 443 to a patched, authenticated forms server behind a proxy",
+        "Forwarding 3389 (Remote Desktop) straight to a hospital PC",
+        "No forwards at all; staff use a tunnel",
+        "Forwarding to a service that requires login and rate-limits attempts"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Which service gives full control of a desktop if guessed?",
+        "RDP and SMB forwards are ransomware invitations."
+      ]
+    },
+    {
+      "id": "as-04-03-2",
+      "type": "code_runner",
+      "title": "Score the Risk",
+      "instructions": "Write `risk_score(service)` where service is a dict with boolean keys 'public', 'auth', 'rate_limit', 'https'. Score: +2 if public, +3 if auth is missing, +1 if rate_limit is missing, +1 if https is missing. Return the total.",
+      "starterCode": "def risk_score(service):\n    # Add points for exposure and for each missing protection.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\ncheck(risk_score({'public': True, 'auth': False, 'rate_limit': False, 'https': False}) == 7, 'worst case')\ncheck(risk_score({'public': True, 'auth': True, 'rate_limit': True, 'https': True}) == 2, 'public but protected')\ncheck(risk_score({'public': False, 'auth': True, 'rate_limit': True, 'https': True}) == 0, 'private and protected')\ncheck(risk_score({'public': False, 'auth': False, 'rate_limit': True, 'https': True}) == 3, 'no auth still counts')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Start at 0 and add conditionally.",
+        "Missing means the value is False: if not service['auth']."
+      ]
+    },
+    {
+      "id": "as-04-03-3",
+      "type": "code_runner",
+      "title": "Ready to Publish?",
+      "instructions": "Write `public_ready(service)` returning True only when 'public', 'auth', 'rate_limit' and 'https' are all True in the dict. Any missing protection means False.",
+      "starterCode": "def public_ready(service):\n    # Every protection must be present.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\ncheck(public_ready({'public': True, 'auth': True, 'rate_limit': True, 'https': True}) == True, 'all present')\ncheck(public_ready({'public': True, 'auth': True, 'rate_limit': False, 'https': True}) == False, 'no rate limit')\ncheck(public_ready({'public': True, 'auth': False, 'rate_limit': True, 'https': True}) == False, 'no auth')\ncheck(public_ready({'public': False, 'auth': True, 'rate_limit': True, 'https': True}) == False, 'not public')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "all(...) over the four keys does it in one expression.",
+        "One missing layer is enough to wait."
+      ]
+    }
+  ]
+}
