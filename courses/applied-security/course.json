@@ -179,6 +179,18 @@
           "exerciseFile": "modules/07-identity-sharing-service-accounts/03-service-accounts-and-oauth.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-ai-agent-and-deepfake",
+      "title": "AI Agents & Deepfake Defence",
+      "lessons": [
+        {
+          "id": "01-prompt-injection-and-tool-authority",
+          "title": "Prompt Injection and Tool Authority",
+          "theoryFile": "modules/08-ai-agent-and-deepfake/01-prompt-injection-and-tool-authority.md",
+          "exerciseFile": "modules/08-ai-agent-and-deepfake/01-prompt-injection-and-tool-authority.ex.json"
+        }
+      ]
     }
   ]
 }
