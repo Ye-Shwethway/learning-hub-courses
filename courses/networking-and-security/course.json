@@ -147,6 +147,12 @@
           "title": "How the Web Talks: HTTP Requests, Status Codes, Headers",
           "theoryFile": "modules/06-transport-http-and-https/02-http-requests-and-responses.md",
           "exerciseFile": "modules/06-transport-http-and-https/02-http-requests-and-responses.ex.json"
+        },
+        {
+          "id": "03-tls-certificates-and-https",
+          "title": "TLS, Certificates, and What the HTTPS Padlock Means",
+          "theoryFile": "modules/06-transport-http-and-https/03-tls-certificates-and-https.md",
+          "exerciseFile": "modules/06-transport-http-and-https/03-tls-certificates-and-https.ex.json"
         }
       ]
     }

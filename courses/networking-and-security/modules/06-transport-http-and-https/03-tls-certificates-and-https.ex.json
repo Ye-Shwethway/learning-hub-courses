@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-tls-certificates-and-https",
+  "exercises": [
+    {
+      "id": "ns-06-03-q1",
+      "type": "quiz",
+      "title": "What the HTTPS Padlock Actually Guarantees",
+      "instructions": "Select the accurate statement about HTTPS and phishing sites.",
+      "question": "You receive a link to `https://secure-bank-login-check.xyz` and your browser shows a valid HTTPS padlock. What does that padlock guarantee?",
+      "options": [
+        "The site is officially owned by your bank and safe to enter your password.",
+        "The site has passed a malware and fraud audit.",
+        "The site cannot store your password after you submit it.",
+        "Only that your connection to `secure-bank-login-check.xyz` is encrypted in transit — the site itself can still be a phishing scam."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Anyone can obtain a free TLS certificate for a domain they register."
+      ]
+    },
+    {
+      "id": "ns-06-03-e1",
+      "type": "code_runner",
+      "title": "Validate a TLS Certificate Dictionary",
+      "instructions": "Implement `is_cert_valid(cert: dict, host: str, today_iso: str, trusted_cas: set[str]) -> bool` where `cert` has `'issuer'`, `'domains'` (list of str), `'not_before'` (YYYY-MM-DD), `'not_after'` (YYYY-MM-DD). Return `True` only if issuer is trusted, `not_before <= today_iso <= not_after`, and `host.lower()` is in lowercase `domains`.",
+      "starterCode": "def is_cert_valid(cert: dict, host: str, today_iso: str, trusted_cas: set[str]) -> bool:\n    # Validate issuer, date range, and host match\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nc = {'issuer': 'LE', 'domains': ['api.clinic.org'], 'not_before': '2026-01-01', 'not_after': '2026-12-31'}\nif not solution.is_cert_valid(c, 'API.clinic.org', '2026-06-15', {'LE'}): raise SystemExit('valid')\nif solution.is_cert_valid(c, 'api.clinic.org', '2027-01-01', {'LE'}): raise SystemExit('expired')\nif solution.is_cert_valid(c, 'evil.org', '2026-06-15', {'LE'}): raise SystemExit('host')\nif solution.is_cert_valid(c, 'api.clinic.org', '2026-06-15', {'OtherCA'}): raise SystemExit('ca')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "ISO `YYYY-MM-DD` strings compare cleanly with `<=`."
+      ]
+    },
+    {
+      "id": "ns-06-03-e2",
+      "type": "code_runner",
+      "title": "Check URL Scheme Is HTTPS",
+      "instructions": "Implement `is_https_url(url: str) -> bool` using `urllib.parse.urlparse` returning `True` only when `scheme.lower() == 'https'` and `netloc` is non-empty.",
+      "starterCode": "from urllib.parse import urlparse\n\ndef is_https_url(url: str) -> bool:\n    # Return True only for valid https:// URLs with a host\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.is_https_url('https://clinic.org/login'): raise SystemExit('https')\nif solution.is_https_url('http://clinic.org/login'): raise SystemExit('http')\nif solution.is_https_url('https://'): raise SystemExit('no host')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`u = urlparse(url.strip()); return u.scheme.lower() == 'https' and bool(u.netloc)`"
+      ]
+    }
+  ]
+}
