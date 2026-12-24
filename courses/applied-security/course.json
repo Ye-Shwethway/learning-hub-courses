@@ -123,6 +123,12 @@
           "title": "Image Pinning and the Latest Tag",
           "theoryFile": "modules/05-docker-and-supply-chain/02-image-pinning-and-latest.md",
           "exerciseFile": "modules/05-docker-and-supply-chain/02-image-pinning-and-latest.ex.json"
+        },
+        {
+          "id": "03-packages-skills-and-mcp",
+          "title": "Packages, Skills and MCP Servers",
+          "theoryFile": "modules/05-docker-and-supply-chain/03-packages-skills-and-mcp.md",
+          "exerciseFile": "modules/05-docker-and-supply-chain/03-packages-skills-and-mcp.ex.json"
         }
       ]
     }
