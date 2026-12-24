@@ -189,6 +189,12 @@
           "title": "Cloud Models and the Shared Responsibility Matrix",
           "theoryFile": "modules/08-cloud-virtualization-and-containers/01-cloud-models-and-shared-responsibility.md",
           "exerciseFile": "modules/08-cloud-virtualization-and-containers/01-cloud-models-and-shared-responsibility.ex.json"
+        },
+        {
+          "id": "02-cloud-misconfigurations-and-hardening",
+          "title": "Cloud Misconfigurations, Metadata Services, and Hardening",
+          "theoryFile": "modules/08-cloud-virtualization-and-containers/02-cloud-misconfigurations-and-hardening.md",
+          "exerciseFile": "modules/08-cloud-virtualization-and-containers/02-cloud-misconfigurations-and-hardening.ex.json"
         }
       ]
     }

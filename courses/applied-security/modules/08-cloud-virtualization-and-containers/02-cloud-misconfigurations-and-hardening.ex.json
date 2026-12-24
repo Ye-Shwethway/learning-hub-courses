@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-cloud-misconfigurations-and-hardening",
+  "exercises": [
+    {
+      "id": "as-08-02-ex-1",
+      "type": "quiz",
+      "title": "Cloud Misconfigurations, Metadata Services, and Hardening: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Why should a PostgreSQL database port (5432) NEVER be opened to `0.0.0.0/0` in a cloud firewall?",
+      "options": [
+        "PostgreSQL cannot encrypt connections over port 5432",
+        "Cloud providers block all traffic on port 5432",
+        "It exposes the database directly to the entire internet for brute-force and exploit attacks instead of keeping it private",
+        "It prevents the VPS from receiving OS security updates"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Databases should listen only on localhost (`127.0.0.1`) or a private internal network, never on `0.0.0.0/0`."
+      ]
+    },
+    {
+      "id": "as-08-02-ex-2",
+      "type": "code_runner",
+      "title": "Implement risky_rules",
+      "instructions": "Write `risky_rules(rules: list[dict], restricted_ports: set[int]) -> list[int]` returning a sorted list of distinct port numbers that are in `restricted_ports` and have `rule['cidr'] == '0.0.0.0/0'`.",
+      "starterCode": "def risky_rules(rules: list[dict], restricted_ports: set[int]) -> list[int]:\n    # TODO: return sorted restricted ports exposed to 0.0.0.0/0\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import risky_rules\nrs = [\n    {'port': 443, 'cidr': '0.0.0.0/0'},\n    {'port': 5432, 'cidr': '0.0.0.0/0'},\n    {'port': 6379, 'cidr': '127.0.0.1/32'},\n    {'port': 22, 'cidr': '0.0.0.0/0'},\n]\nassert risky_rules(rs, {22, 5432, 6379}) == [22, 5432]\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use a set comprehension for `r['port']` where `r['cidr'] == '0.0.0.0/0'` and `r['port'] in restricted_ports`, then `sorted(...)`."
+      ]
+    },
+    {
+      "id": "as-08-02-ex-3",
+      "type": "code_runner",
+      "title": "Implement is_metadata_ip",
+      "instructions": "Write `is_metadata_ip(host: str) -> bool` that returns `True` if `host.strip()` equals `'169.254.169.254'` or `'metadata.google.internal'` (case-insensitive), else `False`.",
+      "starterCode": "def is_metadata_ip(host: str) -> bool:\n    # TODO: detect cloud metadata endpoint hostnames/IPs\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import is_metadata_ip\nassert is_metadata_ip('169.254.169.254') is True\nassert is_metadata_ip(' Metadata.Google.Internal ') is True\nassert is_metadata_ip('example.com') is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Normalize with `.strip().lower()` and check membership in the two metadata addresses."
+      ]
+    }
+  ]
+}
