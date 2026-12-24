@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-getting-started/03-the-hardening-checklist.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-server-hardening",
+      "title": "Server Hardening",
+      "lessons": [
+        {
+          "id": "01-ssh-key-only",
+          "title": "SSH: Key-Only Access",
+          "theoryFile": "modules/02-server-hardening/01-ssh-key-only.md",
+          "exerciseFile": "modules/02-server-hardening/01-ssh-key-only.ex.json"
+        }
+      ]
     }
   ]
 }
