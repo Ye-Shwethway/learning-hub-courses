@@ -45,6 +45,57 @@
       "hints": [
         "Match `'Failed password for .* from (\\S+)'` (ignoring `Accepted publickey` lines) and count per IP."
       ]
+    },
+    {
+      "id": "as-09-03-lab1",
+      "title": "Interactive Terminal Lab: Harden `/etc/ssh/sshd_config` & Test (`sshd -t`)",
+      "type": "terminal_lab",
+      "instructions": "This VPS still allows root and password SSH logins. Harden it step by step:\n1. Inspect `/etc/ssh/sshd_config` using `cat /etc/ssh/sshd_config`.\n2. Disable root SSH login: `set-sshd PermitRootLogin no`.\n3. Disable password SSH login: `set-sshd PasswordAuthentication no`.\n4. Ensure key login is enabled: `set-sshd PubkeyAuthentication yes`.\n5. Validate syntax with `sudo sshd -t`.\nThen click **Check Lab**.",
+      "hints": [
+        "Run `cat /etc/ssh/sshd_config`, then `set-sshd PermitRootLogin no`, `set-sshd PasswordAuthentication no`, `set-sshd PubkeyAuthentication yes`, and `sudo sshd -t`."
+      ],
+      "terminalLab": {
+        "prompt": "admin@vps2:~$ ",
+        "initialState": {
+          "files": {
+            "/etc/ssh/sshd_config": {
+              "mode": "644",
+              "owner": "root",
+              "content": "# OpenSSH Server Config\nPort 22\nPermitRootLogin yes\nPasswordAuthentication yes\n# PubkeyAuthentication yes\n"
+            }
+          }
+        },
+        "goalChecks": [
+          {
+            "kind": "command_ran",
+            "prefix": "cat /etc/ssh/sshd_config",
+            "label": "Inspect `/etc/ssh/sshd_config`"
+          },
+          {
+            "kind": "sshd_setting",
+            "key": "PermitRootLogin",
+            "equals": "no",
+            "label": "`PermitRootLogin no`"
+          },
+          {
+            "kind": "sshd_setting",
+            "key": "PasswordAuthentication",
+            "equals": "no",
+            "label": "`PasswordAuthentication no`"
+          },
+          {
+            "kind": "sshd_setting",
+            "key": "PubkeyAuthentication",
+            "equals": "yes",
+            "label": "`PubkeyAuthentication yes`"
+          },
+          {
+            "kind": "command_ran",
+            "prefix": "sshd -t",
+            "label": "Validate SSH config syntax with `sshd -t`"
+          }
+        ]
+      }
     }
   ]
 }
