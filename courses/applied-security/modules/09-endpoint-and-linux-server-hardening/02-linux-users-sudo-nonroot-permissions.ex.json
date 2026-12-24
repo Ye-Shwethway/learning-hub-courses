@@ -21,29 +21,29 @@
     {
       "id": "as-09-02-ex-2",
       "type": "code_runner",
-      "title": "Implement is_world_accessible",
-      "instructions": "Write `is_world_accessible(mode: str) -> bool` that takes a 3-digit octal mode string like `'600'`, `'644'`, or `'750'` and returns `True` if the last digit ('others') is not `'0'`.",
-      "starterCode": "def is_world_accessible(mode: str) -> bool:\n    # TODO: return True if the 'others' octal digit is non-zero\n    return False\n",
+      "title": "Lab: Audit Raw `ls -l` Output for Loose Secret File Permissions",
+      "instructions": "Implement `insecure_secret_files(ls_output: str) -> list[str]` that parses raw `ls -l` lines (e.g. `'-rw-r--r-- 1 root root 412 Dec 24 01:00 .env'`). Return a sorted list of filenames whose permission string (column 0) grants ANY group or other permission (i.e. `perms[4:10] != '------'`).",
+      "starterCode": "SAMPLE_LS = \"\"\"\n-rw------- 1 formsapp formsapp 128 Dec 24 01:00 id_ed25519\n-rw-r--r-- 1 formsapp formsapp 412 Dec 24 01:00 .env\n-rwxrwxrwx 1 formsapp formsapp 256 Dec 24 01:00 api_key.pem\n\"\"\"\n\ndef insecure_secret_files(ls_output: str) -> list[str]:\n    # Parse raw ls -l lines and return sorted filenames with group/other bits set\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import is_world_accessible\nassert is_world_accessible('600') is False\nassert is_world_accessible('750') is False\nassert is_world_accessible('644') is True\nassert is_world_accessible('777') is True\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import insecure_secret_files\nraw = (\n    \"-rw------- 1 app app 128 Dec 24 01:00 id_ed25519\\n\"\n    \"-rw-r--r-- 1 app app 412 Dec 24 01:00 .env\\n\"\n    \"-r-------- 1 app app 64  Dec 24 01:00 master.key\\n\"\n    \"-rw-rw---- 1 app app 99  Dec 24 01:00 token.json\\n\"\n)\nassert insecure_secret_files(raw) == [\".env\", \"token.json\"]\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "In a 3-digit octal string like `'644'`, index `2` is the 'others' permission digit."
+        "In `ls -l`, `parts[0]` is the 10-char permission string (`-rw-------`), where indices `4:10` are group + others; `parts[-1]` is the filename."
       ]
     },
     {
       "id": "as-09-02-ex-3",
       "type": "code_runner",
-      "title": "Implement root_services",
-      "instructions": "Write `root_services(unit_configs: dict[str, dict]) -> list[str]` where each value is a dict of systemd directives (e.g. `{'User': 'formsapp'}`). If `'User'` is missing or equals `'root'`, the service runs as root. Return a sorted list of such service names.",
-      "starterCode": "def root_services(unit_configs: dict[str, dict]) -> list[str]:\n    # TODO: return sorted service names missing User= or set to root\n    return []\n",
+      "title": "Lab: Audit Raw systemd `.service` Unit File for Root Execution",
+      "instructions": "Implement `service_runs_as_root(unit_text: str) -> bool` that parses a raw systemd `.service` file (ignoring `#` comments) and returns `True` if there is no `User=` directive or if `User=root`, else `False`.",
+      "starterCode": "SAMPLE_UNIT = \"\"\"\n[Unit]\nDescription=Staff Forms Web App\n[Service]\n# User=formsapp\nExecStart=/usr/bin/python3 /srv/forms/app.py\n\"\"\"\n\ndef service_runs_as_root(unit_text: str) -> bool:\n    # Return True if User= is missing or set to root (ignore # comments)\n    return True\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import root_services\nunits = {\n    'forms.service': {'User': 'formsapp'},\n    'bot.service': {},\n    'backup.service': {'User': 'root'},\n}\nassert root_services(units) == ['backup.service', 'bot.service']\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import service_runs_as_root\nu_ok = \"[Service]\\nUser=formsapp\\nExecStart=/bin/app\\n\"\nu_commented = \"[Service]\\n# User=formsapp\\nExecStart=/bin/app\\n\"\nu_root = \"[Service]\\nUser=root\\nExecStart=/bin/app\\n\"\nassert service_runs_as_root(u_ok) is False\nassert service_runs_as_root(u_commented) is True\nassert service_runs_as_root(u_root) is True\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "In systemd, omitting `User=` defaults to `root`, so check `cfg.get('User', 'root') == 'root'`."
+        "Skip blank and `#`-commented lines; look for `line.startswith('User=')` and check whether the value is non-empty and not `'root'`."
       ]
     }
   ]
