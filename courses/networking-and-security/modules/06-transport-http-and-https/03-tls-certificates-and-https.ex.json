@@ -21,15 +21,15 @@
     {
       "id": "ns-06-03-e1",
       "type": "code_runner",
-      "title": "Validate a TLS Certificate Dictionary",
-      "instructions": "Implement `is_cert_valid(cert: dict, host: str, today_iso: str, trusted_cas: set[str]) -> bool` where `cert` has `'issuer'`, `'domains'` (list of str), `'not_before'` (YYYY-MM-DD), `'not_after'` (YYYY-MM-DD). Return `True` only if issuer is trusted, `not_before <= today_iso <= not_after`, and `host.lower()` is in lowercase `domains`.",
-      "starterCode": "def is_cert_valid(cert: dict, host: str, today_iso: str, trusted_cas: set[str]) -> bool:\n    # Validate issuer, date range, and host match\n    return False\n",
+      "title": "Lab: Parse and Validate Raw TLS Certificate Metadata",
+      "instructions": "Implement `check_cert_text(cert_text: str, host: str, today: str) -> bool` that parses a raw multi-line certificate summary (`SAN: a.org, www.a.org`, `NotAfter: YYYY-MM-DD`, `Issuer: ...`) and returns `True` only if `host` is in the `SAN:` list, `today <= NotAfter`, and `Issuer` is not `'Self-Signed'`.",
+      "starterCode": "SAMPLE_CERT = \"\"\"\nSubject: CN=forms.clinic.org\nIssuer: Let's Encrypt R10\nNotBefore: 2026-01-01\nNotAfter: 2026-04-01\nSAN: forms.clinic.org, www.clinic.org\n\"\"\"\n\ndef check_cert_text(cert_text: str, host: str, today: str) -> bool:\n    # Parse Issuer, NotAfter, and SAN lines from cert_text\n    return False\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "import solution\nc = {'issuer': 'LE', 'domains': ['api.clinic.org'], 'not_before': '2026-01-01', 'not_after': '2026-12-31'}\nif not solution.is_cert_valid(c, 'API.clinic.org', '2026-06-15', {'LE'}): raise SystemExit('valid')\nif solution.is_cert_valid(c, 'api.clinic.org', '2027-01-01', {'LE'}): raise SystemExit('expired')\nif solution.is_cert_valid(c, 'evil.org', '2026-06-15', {'LE'}): raise SystemExit('host')\nif solution.is_cert_valid(c, 'api.clinic.org', '2026-06-15', {'OtherCA'}): raise SystemExit('ca')\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "import solution\ngood = \"Subject: CN=forms.clinic.org\\nIssuer: Let's Encrypt R10\\nNotAfter: 2026-06-01\\nSAN: forms.clinic.org, www.clinic.org\\n\"\nself_signed = \"Subject: CN=forms.clinic.org\\nIssuer: Self-Signed\\nNotAfter: 2026-06-01\\nSAN: forms.clinic.org\\n\"\nif not solution.check_cert_text(good, \"forms.clinic.org\", \"2026-03-01\"): raise SystemExit(\"valid failed\")\nif solution.check_cert_text(good, \"other.org\", \"2026-03-01\"): raise SystemExit(\"wrong host\")\nif solution.check_cert_text(good, \"forms.clinic.org\", \"2026-07-01\"): raise SystemExit(\"expired\")\nif solution.check_cert_text(self_signed, \"forms.clinic.org\", \"2026-03-01\"): raise SystemExit(\"self-signed\")\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "ISO `YYYY-MM-DD` strings compare cleanly with `<=`."
+        "Split each non-empty line on `':'` (`split(':', 1)`), split `SAN` on `','`, and compare `today <= not_after`."
       ]
     },
     {
