@@ -21,15 +21,15 @@
     {
       "id": "as-06-03-ex-2",
       "type": "code_runner",
-      "title": "Implement flag_public_risks",
-      "instructions": "Write `flag_public_risks(files: list[dict]) -> list[str]` where each file has `'name'`, `'visibility'` (`'private'`, `'org'`, `'anyone'`), and `'sensitive'` (`bool`). Return a sorted list of names where `visibility == 'anyone'` and `sensitive` is `True`.",
-      "starterCode": "def flag_public_risks(files: list[dict]) -> list[str]:\n    # TODO: return sorted names of sensitive files shared with 'anyone'\n    return []\n",
+      "title": "Lab: Audit Raw Drive Sharing & `appsscript.json` Export",
+      "instructions": "Implement `audit_workspace_json(raw_json: str) -> list[str]` that parses a JSON string containing `'files'` (each with `'name'`, `'visibility'`, `'sensitive'`) and `'apps_scripts'` (each with `'name'`, `'webapp': {'executeAs': ..., 'access': ...}`). Return a sorted list of risky item names: any sensitive file with `visibility == 'anyone'`, plus any Apps Script with `executeAs == 'USER_DEPLOYING'` and `access == 'ANYONE_ANONYMOUS'`.",
+      "starterCode": "import json\n\nSAMPLE_EXPORT = \"\"\"{\n  \"files\": [\n    {\"name\": \"brochure.pdf\", \"visibility\": \"anyone\", \"sensitive\": false},\n    {\"name\": \"staff-payroll.xlsx\", \"visibility\": \"anyone\", \"sensitive\": true}\n  ],\n  \"apps_scripts\": [\n    {\"name\": \"form-hook\", \"webapp\": {\"executeAs\": \"USER_DEPLOYING\", \"access\": \"ANYONE_ANONYMOUS\"}}\n  ]\n}\"\"\"\n\ndef audit_workspace_json(raw_json: str) -> list[str]:\n    # Parse raw_json with json.loads and return sorted risky item names\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import flag_public_risks\ndata = [\n    {'name': 'menu.pdf', 'visibility': 'anyone', 'sensitive': False},\n    {'name': 'roster.xlsx', 'visibility': 'anyone', 'sensitive': True},\n    {'name': 'keys.txt', 'visibility': 'private', 'sensitive': True},\n    {'name': 'audit.csv', 'visibility': 'anyone', 'sensitive': True},\n]\nassert flag_public_risks(data) == ['audit.csv', 'roster.xlsx']\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "import json\nfrom solution import audit_workspace_json\npayload = json.dumps({\n    \"files\": [\n        {\"name\": \"brochure.pdf\", \"visibility\": \"anyone\", \"sensitive\": False},\n        {\"name\": \"roster.xlsx\", \"visibility\": \"anyone\", \"sensitive\": True},\n        {\"name\": \"keys.txt\", \"visibility\": \"private\", \"sensitive\": True},\n    ],\n    \"apps_scripts\": [\n        {\"name\": \"intake-script\", \"webapp\": {\"executeAs\": \"USER_DEPLOYING\", \"access\": \"ANYONE_ANONYMOUS\"}},\n        {\"name\": \"internal-tool\", \"webapp\": {\"executeAs\": \"USER_ACCESSING\", \"access\": \"DOMAIN\"}},\n    ],\n})\nassert audit_workspace_json(payload) == [\"intake-script\", \"roster.xlsx\"]\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Keep files where `f['visibility'] == 'anyone' and f['sensitive']`, then sort their names."
+        "Call `json.loads(raw_json)` and inspect both `data.get('files', [])` and `data.get('apps_scripts', [])`."
       ]
     },
     {
