@@ -1,0 +1,53 @@
+{
+  "lessonId": "03-write-the-report",
+  "exercises": [
+    {
+      "id": "as-10-03-1",
+      "type": "quiz",
+      "title": "Fix now or escalate?",
+      "instructions": "Choose the correct handling.",
+      "question": "Your audit finds an env file at mode 644 (safe, reversible fix) and an unknown SSH user with sudo (unknown origin). What is the correct handling?",
+      "options": [
+        "Fix both silently today",
+        "Tighten the env file now; escalate the unknown sudo user as a decision with evidence",
+        "Escalate both and fix nothing",
+        "Delete the unknown user immediately without checking"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Safe reversible fixes should not wait.",
+        "An unknown privileged account is a decision, not a silent edit."
+      ]
+    },
+    {
+      "id": "as-10-03-2",
+      "type": "code_runner",
+      "title": "Grade the finding",
+      "instructions": "Write grade_finding(exposed, sensitive, exploited). If exploited, return 'critical'. Else if exposed and sensitive, return 'high'. Else if exposed or sensitive, return 'medium'. Else return 'low'.",
+      "starterCode": "def grade_finding(exposed, sensitive, exploited):\n    # Severity by exploitability and sensitivity.\n    return 'low'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(grade_finding(True, True, True) == 'critical', 'exploited')\ncheck(grade_finding(False, False, True) == 'critical', 'exploited alone')\ncheck(grade_finding(True, True, False) == 'high', 'exposed sensitive')\ncheck(grade_finding(True, False, False) == 'medium', 'exposed only')\ncheck(grade_finding(False, True, False) == 'medium', 'sensitive only')\ncheck(grade_finding(False, False, False) == 'low', 'hygiene')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check exploited first; it outranks everything.",
+        "Then both, then either, then neither."
+      ]
+    },
+    {
+      "id": "as-10-03-3",
+      "type": "code_runner",
+      "title": "Split fix-now from escalate",
+      "instructions": "Write action_lists(findings). findings is a list of (name, severity, safe_to_fix) tuples. Return {'fix_now': [...], 'escalate': [...]} preserving input order in each list. A finding goes to fix_now only if safe_to_fix is True and severity is 'medium' or 'low'; everything else escalates.",
+      "starterCode": "def action_lists(findings):\n    # Safe and low-risk: fix now. Everything else: escalate.\n    return {'fix_now': [], 'escalate': []}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(action_lists([('env 644', 'medium', True), ('unknown user', 'critical', False), ('stale share', 'low', True)]) == {'fix_now': ['env 644', 'stale share'], 'escalate': ['unknown user']}, 'mixed')\ncheck(action_lists([]) == {'fix_now': [], 'escalate': []}, 'empty')\ncheck(action_lists([('open db', 'high', True)]) == {'fix_now': [], 'escalate': ['open db']}, 'high escalates even if safe')\ncheck(action_lists([('old token', 'low', False)]) == {'fix_now': [], 'escalate': ['old token']}, 'unsafe escalates')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Both conditions must hold for fix_now.",
+        "Append in input order; do not sort."
+      ]
+    }
+  ]
+}

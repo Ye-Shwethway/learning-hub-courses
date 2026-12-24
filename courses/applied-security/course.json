@@ -243,6 +243,12 @@
           "title": "Audit Accounts and Sharing",
           "theoryFile": "modules/10-capstone-audit/02-audit-accounts-and-sharing.md",
           "exerciseFile": "modules/10-capstone-audit/02-audit-accounts-and-sharing.ex.json"
+        },
+        {
+          "id": "03-write-the-report",
+          "title": "Write the Report",
+          "theoryFile": "modules/10-capstone-audit/03-write-the-report.md",
+          "exerciseFile": "modules/10-capstone-audit/03-write-the-report.ex.json"
         }
       ]
     }
