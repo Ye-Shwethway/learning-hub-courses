@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-backups-that-restore-and-ransomware",
+  "exercises": [
+    {
+      "id": "as-07-03-ex-1",
+      "type": "quiz",
+      "title": "Case Study: Backups That Actually Restore & Ransomware Playbook: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "A receptionist's PC suddenly displays a ransom note and starts renaming shared-folder files. What is the VERY FIRST action to take?",
+      "options": [
+        "Plug in the offline backup USB drive to copy remaining files",
+        "Immediately disconnect the PC from the network (unplug Ethernet / disable Wi-Fi) to stop spread",
+        "Email the attacker to ask for the decryption price",
+        "Install a free decryptor tool from a random search result"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Containing network spread immediately prevents the ransomware from encrypting other machines and shared drives. Never plug an offline backup drive into an infected PC."
+      ]
+    },
+    {
+      "id": "as-07-03-ex-2",
+      "type": "code_runner",
+      "title": "Implement latest_clean_snapshot",
+      "instructions": "Write `latest_clean_snapshot(snapshots: list[dict], infection_date: str) -> str | None` where each snapshot has `'id'` and `'date'` (`YYYY-MM-DD`). Return the `'id'` of the latest snapshot strictly BEFORE `infection_date` (`date < infection_date`), or `None` if none exist.",
+      "starterCode": "def latest_clean_snapshot(snapshots: list[dict], infection_date: str):\n    # TODO: return id of latest snapshot strictly before infection_date\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import latest_clean_snapshot\nsnaps = [\n    {'id': 'snap-1', 'date': '2026-05-01'},\n    {'id': 'snap-2', 'date': '2026-05-03'},\n    {'id': 'snap-3', 'date': '2026-05-05'},\n]\nassert latest_clean_snapshot(snaps, '2026-05-04') == 'snap-2'\nassert latest_clean_snapshot(snaps, '2026-05-01') is None\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter for `s['date'] < infection_date`, then pick the item with `max(..., key=lambda s: s['date'])`."
+      ]
+    },
+    {
+      "id": "as-07-03-ex-3",
+      "type": "code_runner",
+      "title": "Implement audit_backups",
+      "instructions": "Write `audit_backups(backups: list[dict]) -> list[str]` where each backup has `'name'`, `'size_bytes'`, and `'verified'` (`bool`). Return a sorted list of backup names that are unhealthy (`size_bytes == 0` or `verified` is `False`).",
+      "starterCode": "def audit_backups(backups: list[dict]) -> list[str]:\n    # TODO: return sorted names of empty or unverified backups\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import audit_backups\nbs = [\n    {'name': 'db-mon', 'size_bytes': 1024, 'verified': True},\n    {'name': 'db-tue', 'size_bytes': 0, 'verified': True},\n    {'name': 'db-wed', 'size_bytes': 2048, 'verified': False},\n]\nassert audit_backups(bs) == ['db-tue', 'db-wed']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Flag any backup with `b['size_bytes'] == 0 or not b['verified']` and sort the names."
+      ]
+    }
+  ]
+}

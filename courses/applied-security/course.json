@@ -171,6 +171,12 @@
           "title": "Backup Architecture and the 3-2-1-1 Rule",
           "theoryFile": "modules/07-resilience-backups-and-ransomware/02-backup-architecture-3-2-1.md",
           "exerciseFile": "modules/07-resilience-backups-and-ransomware/02-backup-architecture-3-2-1.ex.json"
+        },
+        {
+          "id": "03-backups-that-restore-and-ransomware",
+          "title": "Case Study: Backups That Actually Restore & Ransomware Playbook",
+          "theoryFile": "modules/07-resilience-backups-and-ransomware/03-backups-that-restore-and-ransomware.md",
+          "exerciseFile": "modules/07-resilience-backups-and-ransomware/03-backups-that-restore-and-ransomware.ex.json"
         }
       ]
     }
