@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-ssh-key-only-and-fail2ban",
+  "exercises": [
+    {
+      "id": "as-09-03-ex-1",
+      "type": "quiz",
+      "title": "Case Study: SSH Key-Only Login and fail2ban: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Before closing your existing SSH session after setting `PasswordAuthentication no` and reloading `sshd`, what MUST you do?",
+      "options": [
+        "Reboot the VPS immediately",
+        "Delete your local private key so nobody can steal it",
+        "Open a second terminal and verify that your SSH key login works cleanly",
+        "Temporarily enable `PermitRootLogin yes`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Testing key login in a second terminal while keeping the original session open guarantees you will not lock yourself out if a key or permission is misconfigured."
+      ]
+    },
+    {
+      "id": "as-09-03-ex-2",
+      "type": "code_runner",
+      "title": "Implement sshd_is_hardened",
+      "instructions": "Write `sshd_is_hardened(config: dict[str, str]) -> bool` returning `True` only if `PermitRootLogin` is `'no'`, `PasswordAuthentication` is `'no'`, and `PubkeyAuthentication` is `'yes'` (case-insensitive).",
+      "starterCode": "def sshd_is_hardened(config: dict[str, str]) -> bool:\n    # TODO: check all three required sshd_config settings\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import sshd_is_hardened\ngood = {'PermitRootLogin': 'no', 'PasswordAuthentication': 'NO', 'PubkeyAuthentication': 'yes'}\nassert sshd_is_hardened(good) is True\nassert sshd_is_hardened({'PermitRootLogin': 'yes', 'PasswordAuthentication': 'no', 'PubkeyAuthentication': 'yes'}) is False\nassert sshd_is_hardened({'PermitRootLogin': 'no'}) is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `config.get(key, '').lower()` for all three directives."
+      ]
+    },
+    {
+      "id": "as-09-03-ex-3",
+      "type": "code_runner",
+      "title": "Implement find_ban_candidates",
+      "instructions": "Write `find_ban_candidates(failed_ips: list[str], threshold: int) -> list[str]` returning a sorted list of IPs that appear at least `threshold` times in `failed_ips`.",
+      "starterCode": "def find_ban_candidates(failed_ips: list[str], threshold: int) -> list[str]:\n    # TODO: return sorted IPs with failure count >= threshold\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import find_ban_candidates\nips = ['1.2.3.4', '5.6.7.8', '1.2.3.4', '1.2.3.4', '9.9.9.9', '5.6.7.8']\nassert find_ban_candidates(ips, 3) == ['1.2.3.4']\nassert find_ban_candidates(ips, 2) == ['1.2.3.4', '5.6.7.8']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count occurrences in a dictionary, then return sorted keys with count `>= threshold`."
+      ]
+    }
+  ]
+}

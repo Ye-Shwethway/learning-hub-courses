@@ -219,6 +219,12 @@
           "title": "Case Study: Linux Users, sudo, Non-Root Services, and File Permissions",
           "theoryFile": "modules/09-endpoint-and-linux-server-hardening/02-linux-users-sudo-nonroot-permissions.md",
           "exerciseFile": "modules/09-endpoint-and-linux-server-hardening/02-linux-users-sudo-nonroot-permissions.ex.json"
+        },
+        {
+          "id": "03-ssh-key-only-and-fail2ban",
+          "title": "Case Study: SSH Key-Only Login and fail2ban",
+          "theoryFile": "modules/09-endpoint-and-linux-server-hardening/03-ssh-key-only-and-fail2ban.md",
+          "exerciseFile": "modules/09-endpoint-and-linux-server-hardening/03-ssh-key-only-and-fail2ban.ex.json"
         }
       ]
     }
