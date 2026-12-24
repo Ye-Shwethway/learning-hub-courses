@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-capstone-full-security-audit",
+  "exercises": [
+    {
+      "id": "as-11-03-ex-1",
+      "type": "quiz",
+      "title": "Capstone: Full Security Audit of Your Systems: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Your full-environment audit returns three findings: (A) an unused brochure PDF is public, (B) SSH password login is still enabled for `root` on a public VPS, and (C) a backup restore drill is 35 days old. Which finding must you fix FIRST?",
+      "options": [
+        "Finding A (the public brochure)",
+        "Finding C (the restore drill)",
+        "Wait until the monthly maintenance window to fix all three together",
+        "Finding B (SSH password login enabled for `root` on a public VPS)"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "An internet-exposed root SSH password is an immediate CRITICAL compromise risk and must be closed first, followed by the restore drill (HIGH)."
+      ]
+    },
+    {
+      "id": "as-11-03-ex-2",
+      "type": "code_runner",
+      "title": "Implement audit_summary",
+      "instructions": "Write `audit_summary(findings: list[tuple[str, str]]) -> dict[str, int]` that takes `(severity, code)` tuples (severities `'CRITICAL'`, `'HIGH'`, `'MEDIUM'`, `'LOW'`) and returns a dict with counts for all four keys (defaulting to `0` if absent).",
+      "starterCode": "def audit_summary(findings: list[tuple[str, str]]) -> dict[str, int]:\n    # TODO: count findings by severity for CRITICAL, HIGH, MEDIUM, LOW\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import audit_summary\nfs = [('CRITICAL', 'ssh_root'), ('HIGH', 'ufw_off'), ('CRITICAL', 'no_mfa')]\nassert audit_summary(fs) == {'CRITICAL': 2, 'HIGH': 1, 'MEDIUM': 0, 'LOW': 0}\nassert audit_summary([]) == {'CRITICAL': 0, 'HIGH': 0, 'MEDIUM': 0, 'LOW': 0}\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Initialize `counts = {'CRITICAL': 0, 'HIGH': 0, 'MEDIUM': 0, 'LOW': 0}` and increment for each `(sev, _)`."
+      ]
+    },
+    {
+      "id": "as-11-03-ex-3",
+      "type": "code_runner",
+      "title": "Implement prioritize_findings",
+      "instructions": "Write `prioritize_findings(findings: list[tuple[str, str]]) -> list[str]` that returns the finding `code` strings sorted by severity (`CRITICAL` first, then `HIGH`, `MEDIUM`, `LOW`), breaking ties alphabetically by `code`.",
+      "starterCode": "def prioritize_findings(findings: list[tuple[str, str]]) -> list[str]:\n    # TODO: return finding codes ordered CRITICAL -> HIGH -> MEDIUM -> LOW, then alphabetically\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import prioritize_findings\nfs = [\n    ('LOW', 'typo'),\n    ('HIGH', 'ufw_off'),\n    ('CRITICAL', 'ssh_root'),\n    ('CRITICAL', 'admin_mfa'),\n    ('MEDIUM', 'old_banner'),\n]\nassert prioritize_findings(fs) == ['admin_mfa', 'ssh_root', 'ufw_off', 'old_banner', 'typo']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sort by `(rank[severity], code)` and extract `code`."
+      ]
+    }
+  ]
+}
