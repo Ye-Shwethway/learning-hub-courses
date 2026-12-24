@@ -1,0 +1,47 @@
+{
+  "lessonId": "03-incident-response-first-hour",
+  "exercises": [
+    {
+      "id": "as-09-03-1",
+      "type": "fill_blank",
+      "title": "Contain first",
+      "instructions": "Fill in the missing first-hour action.",
+      "promptText": "In the first hour, before investigating, you ____ the affected host from the network so the damage cannot spread.",
+      "expectedAnswer": "isolate",
+      "hints": [
+        "One word: disconnect it from everything else.",
+        "It is step one of the ransomware playbook too."
+      ]
+    },
+    {
+      "id": "as-09-03-2",
+      "type": "code_runner",
+      "title": "Rotate in priority order",
+      "instructions": "Write rotation_order(credentials). credentials is a list of (name, privilege) tuples where privilege is an int (higher = more powerful). Return the names sorted by privilege descending, then name ascending for ties.",
+      "starterCode": "def rotation_order(credentials):\n    # Most powerful credentials rotate first.\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(rotation_order([('bot-token', 5), ('ssh-key', 10), ('drive', 5)]) == ['ssh-key', 'bot-token', 'drive'], 'privilege then name')\ncheck(rotation_order([]) == [], 'empty')\ncheck(rotation_order([('a', 1)]) == ['a'], 'single')\ncheck(rotation_order([('z', 9), ('a', 9), ('m', 1)]) == ['a', 'z', 'm'], 'tie alphabetical')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sort with a key: negative privilege, then name.",
+        "Return only the names, not the tuples."
+      ]
+    },
+    {
+      "id": "as-09-03-3",
+      "type": "code_runner",
+      "title": "First-hour status",
+      "instructions": "Write incident_status(minutes, contained, logs_preserved, reported). In priority order: if not contained return 'contain now'; elif not logs_preserved return 'preserve logs'; elif not reported return 'report'; elif minutes > 60 return 'contained late - review'; else return 'contained and reported'.",
+      "starterCode": "def incident_status(minutes, contained, logs_preserved, reported):\n    # Follow the priority order in the instructions.\n    return 'contained and reported'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(incident_status(10, False, False, False) == 'contain now', 'contain')\ncheck(incident_status(10, True, False, False) == 'preserve logs', 'logs')\ncheck(incident_status(10, True, True, False) == 'report', 'report')\ncheck(incident_status(90, True, True, True) == 'contained late - review', 'late')\ncheck(incident_status(45, True, True, True) == 'contained and reported', 'good')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use if/elif in the exact priority order.",
+        "The late check only applies once everything else is done."
+      ]
+    }
+  ]
+}
