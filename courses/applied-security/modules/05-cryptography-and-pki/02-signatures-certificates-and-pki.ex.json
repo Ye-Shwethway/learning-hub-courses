@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-signatures-certificates-and-pki",
+  "exercises": [
+    {
+      "id": "as-05-02-ex-1",
+      "type": "quiz",
+      "title": "Digital Signatures, Certificates, and PKI: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Which key is used to CREATE a digital signature, and which key is used by recipients to VERIFY it?",
+      "options": [
+        "Created with the recipient's public key; verified with the recipient's private key",
+        "Created with a shared symmetric AES key; verified with SHA-256",
+        "Created with the signer's public key; verified with the signer's private key",
+        "Created with the signer's private key; verified with the signer's public key"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Only the signer holds their private key, so signing with the private key proves origin, and anyone with the matching public key can verify it."
+      ]
+    },
+    {
+      "id": "as-05-02-ex-2",
+      "type": "code_runner",
+      "title": "Implement is_cert_valid",
+      "instructions": "Write `is_cert_valid(cert: dict, host: str, today: str, trusted_cas: set) -> bool` returning `True` only when `host` is in `cert['san']`, `cert['not_before'] <= today <= cert['not_after']`, `cert['issuer']` is in `trusted_cas`, and `cert.get('revoked', False)` is `False`.",
+      "starterCode": "def is_cert_valid(cert: dict, host: str, today: str, trusted_cas: set) -> bool:\n    # TODO: check SAN, date range, trusted issuer, and not revoked\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import is_cert_valid\nc = {'san': ['a.org', 'www.a.org'], 'issuer': 'CA1', 'not_before': '2026-01-01', 'not_after': '2026-06-01', 'revoked': False}\nassert is_cert_valid(c, 'a.org', '2026-03-01', {'CA1'}) is True\nassert is_cert_valid(c, 'b.org', '2026-03-01', {'CA1'}) is False\nassert is_cert_valid(c, 'a.org', '2026-07-01', {'CA1'}) is False\nassert is_cert_valid(c, 'a.org', '2026-03-01', {'CA2'}) is False\nc_rev = dict(c, revoked=True)\nassert is_cert_valid(c_rev, 'a.org', '2026-03-01', {'CA1'}) is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check all four conditions and return `False` if any single one fails."
+      ]
+    },
+    {
+      "id": "as-05-02-ex-3",
+      "type": "code_runner",
+      "title": "Implement expiring_soon",
+      "instructions": "Write `expiring_soon(certs: list[dict], cutoff_date: str) -> list[str]` that returns a sorted list of `domain` names for certificates whose `not_after` ISO date string (`YYYY-MM-DD`) is `<= cutoff_date`.",
+      "starterCode": "def expiring_soon(certs: list[dict], cutoff_date: str) -> list[str]:\n    # TODO: return sorted domains expiring on or before cutoff_date\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import expiring_soon\ncerts = [\n    {'domain': 'forms.local', 'not_after': '2026-04-10'},\n    {'domain': 'api.local', 'not_after': '2026-04-01'},\n    {'domain': 'docs.local', 'not_after': '2026-09-01'},\n]\nassert expiring_soon(certs, '2026-04-10') == ['api.local', 'forms.local']\nassert expiring_soon(certs, '2026-03-01') == []\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "ISO dates (`YYYY-MM-DD`) compare chronologically as plain strings."
+      ]
+    }
+  ]
+}
