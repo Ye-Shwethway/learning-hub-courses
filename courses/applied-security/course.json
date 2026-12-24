@@ -21,6 +21,12 @@
           "title": "Your Systems, Your Attack Surface",
           "theoryFile": "modules/01-getting-started/01-hello.md",
           "exerciseFile": "modules/01-getting-started/01-hello.ex.json"
+        },
+        {
+          "id": "02-what-attackers-actually-do",
+          "title": "What Attackers Actually Do",
+          "theoryFile": "modules/01-getting-started/02-what-attackers-actually-do.md",
+          "exerciseFile": "modules/01-getting-started/02-what-attackers-actually-do.ex.json"
         }
       ]
     }
