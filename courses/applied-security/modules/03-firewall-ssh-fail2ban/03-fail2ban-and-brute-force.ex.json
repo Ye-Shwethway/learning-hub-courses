@@ -1,0 +1,53 @@
+{
+  "lessonId": "03-fail2ban-and-brute-force",
+  "exercises": [
+    {
+      "id": "as-03-03-1",
+      "type": "quiz",
+      "title": "Layers, Not Magic",
+      "instructions": "Choose the strongest SSH defence combination.",
+      "question": "Your VPS SSH port is scanned daily. Which setup best stops brute-force login?",
+      "options": [
+        "Fail2ban alone, with password login still enabled",
+        "A strong password and no other changes",
+        "Moving SSH to port 2222 and nothing else",
+        "Key-only login (PasswordAuthentication no) plus fail2ban watching the log"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Which option removes the prize guessing is after?",
+        "Layers multiply: remove passwords, then slow the scanners."
+      ]
+    },
+    {
+      "id": "as-03-03-2",
+      "type": "code_runner",
+      "title": "Count Failed Logins",
+      "instructions": "Write `count_failures(lines, ip)` returning how many log lines contain both 'Failed password' and the given `ip` string.",
+      "starterCode": "def count_failures(lines, ip):\n    # Count lines containing both markers.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\nlog = ['Failed password for root from 203.0.113.9', 'Accepted publickey for deco from 198.51.100.2', 'Failed password for admin from 203.0.113.9', 'Failed password for root from 192.0.2.7']\ncheck(count_failures(log, '203.0.113.9') == 2, 'two failures')\ncheck(count_failures(log, '198.51.100.2') == 0, 'accepted is not failed')\ncheck(count_failures([], '203.0.113.9') == 0, 'empty log')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Use 'in' twice per line, joined with and.",
+        "sum(1 for line in lines if ...) counts matching lines."
+      ]
+    },
+    {
+      "id": "as-03-03-3",
+      "type": "code_runner",
+      "title": "The Ban Decision",
+      "instructions": "Write `should_ban(timestamps, now, findtime, maxretry)`. Count failures with now - findtime < t <= now; return True when that count is at least maxretry.",
+      "starterCode": "def should_ban(timestamps, now, findtime, maxretry):\n    # Count failures inside the findtime window ending at now.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\ncheck(should_ban([0, 60, 120, 180, 240], 300, 600, 5) == True, 'burst bans')\ncheck(should_ban([0, 60, 120], 300, 600, 5) == False, 'too few')\ncheck(should_ban([0, 60, 120, 180, 240], 5000, 600, 5) == False, 'old failures expire')\ncheck(should_ban([100, 200, 300], 300, 200, 3) == False, 'window edge excluded')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "The window test is now - findtime < t <= now.",
+        "Compare the count with >= maxretry."
+      ]
+    }
+  ]
+}

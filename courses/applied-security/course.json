@@ -75,6 +75,12 @@
           "title": "Reading Open Ports",
           "theoryFile": "modules/03-firewall-ssh-fail2ban/02-reading-open-ports.md",
           "exerciseFile": "modules/03-firewall-ssh-fail2ban/02-reading-open-ports.ex.json"
+        },
+        {
+          "id": "03-fail2ban-and-brute-force",
+          "title": "Fail2ban and Brute Force",
+          "theoryFile": "modules/03-firewall-ssh-fail2ban/03-fail2ban-and-brute-force.md",
+          "exerciseFile": "modules/03-firewall-ssh-fail2ban/03-fail2ban-and-brute-force.ex.json"
         }
       ]
     }
