@@ -45,6 +45,77 @@
       "hints": [
         "Split each line with `.split()`, check `len(p) == 3 and p[2] in ('dynamic', 'static')`."
       ]
+    },
+    {
+      "id": "ns-08-01-lab1",
+      "title": "Interactive Terminal Lab: Inspect Listening Sockets (`ss -tulpn`) & Firewall",
+      "type": "terminal_lab",
+      "instructions": "Audit this server's network exposure in the simulated terminal:\n1. Run `ss -tulpn` to inspect listening ports.\n2. Check `ip addr` to see the server's interface.\n3. Check `sudo ufw status` to verify firewall state.\nThen click **Check Lab**.",
+      "hints": [
+        "Run `ss -tulpn`, `ip addr`, and `ufw status` (with or without `sudo`)."
+      ],
+      "terminalLab": {
+        "prompt": "admin@vps1:~$ ",
+        "initialState": {
+          "interfaces": [
+            {
+              "name": "eth0",
+              "cidr": "203.0.113.10/24"
+            }
+          ],
+          "listeners": [
+            {
+              "proto": "tcp",
+              "bind": "0.0.0.0",
+              "port": 22,
+              "process": "sshd"
+            },
+            {
+              "proto": "tcp",
+              "bind": "0.0.0.0",
+              "port": 443,
+              "process": "nginx"
+            },
+            {
+              "proto": "tcp",
+              "bind": "127.0.0.1",
+              "port": 8000,
+              "process": "forms-app"
+            }
+          ],
+          "ufw": {
+            "active": true,
+            "defaultIncoming": "deny",
+            "rules": [
+              {
+                "port": "22/tcp",
+                "action": "ALLOW"
+              },
+              {
+                "port": "443/tcp",
+                "action": "ALLOW"
+              }
+            ]
+          }
+        },
+        "goalChecks": [
+          {
+            "kind": "command_ran",
+            "prefix": "ss ",
+            "label": "List open sockets with `ss -tulpn`"
+          },
+          {
+            "kind": "command_ran",
+            "prefix": "ip addr",
+            "label": "Check server interface with `ip addr`"
+          },
+          {
+            "kind": "command_ran",
+            "prefix": "ufw status",
+            "label": "Inspect firewall with `ufw status`"
+          }
+        ]
+      }
     }
   ]
 }
