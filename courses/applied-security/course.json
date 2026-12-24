@@ -27,6 +27,12 @@
           "title": "What Attackers Actually Do",
           "theoryFile": "modules/01-getting-started/02-what-attackers-actually-do.md",
           "exerciseFile": "modules/01-getting-started/02-what-attackers-actually-do.ex.json"
+        },
+        {
+          "id": "03-the-hardening-checklist",
+          "title": "The Hardening Checklist",
+          "theoryFile": "modules/01-getting-started/03-the-hardening-checklist.md",
+          "exerciseFile": "modules/01-getting-started/03-the-hardening-checklist.ex.json"
         }
       ]
     }
