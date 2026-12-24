@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-first-hour-ir-and-governance-risk",
+  "exercises": [
+    {
+      "id": "as-11-02-ex-1",
+      "type": "quiz",
+      "title": "First-Hour IR Playbook, Risk Management, and Governance: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "You realize an old unused test web server on your VPS has no business value and only adds attack surface, so you shut it down and delete it permanently. Which risk-management strategy is this?",
+      "options": [
+        "Risk avoidance",
+        "Risk transfer",
+        "Risk acceptance",
+        "Risk delegation"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Eliminating the risky activity or asset altogether is risk avoidance."
+      ]
+    },
+    {
+      "id": "as-11-02-ex-2",
+      "type": "code_runner",
+      "title": "Implement classify_risk",
+      "instructions": "Write `classify_risk(likelihood: int, impact: int) -> str` returning `'CRITICAL'` if `likelihood * impact >= 16`, `'HIGH'` if `>= 10`, `'MEDIUM'` if `>= 5`, else `'LOW'`.",
+      "starterCode": "def classify_risk(likelihood: int, impact: int) -> str:\n    # TODO: return CRITICAL, HIGH, MEDIUM, or LOW based on likelihood * impact\n    return 'LOW'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import classify_risk\nassert classify_risk(5, 4) == 'CRITICAL'\nassert classify_risk(4, 4) == 'CRITICAL'\nassert classify_risk(3, 4) == 'HIGH'\nassert classify_risk(2, 3) == 'MEDIUM'\nassert classify_risk(1, 3) == 'LOW'\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compute `score = likelihood * impact` and check thresholds from highest (`>= 16`) to lowest."
+      ]
+    },
+    {
+      "id": "as-11-02-ex-3",
+      "type": "code_runner",
+      "title": "Implement find_rogue_keys",
+      "instructions": "Write `find_rogue_keys(authorized_keys: list[str], known_good_keys: set[str]) -> list[str]` returning a sorted list of keys present in `authorized_keys` that are NOT in `known_good_keys` (persistence check).",
+      "starterCode": "def find_rogue_keys(authorized_keys: list[str], known_good_keys: set[str]) -> list[str]:\n    # TODO: return sorted unrecognized keys in authorized_keys\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import find_rogue_keys\nauth = ['ssh-ed25519 AAAA_laptop', 'ssh-ed25519 AAAA_unknown', 'ssh-ed25519 AAAA_backup']\ngood = {'ssh-ed25519 AAAA_laptop', 'ssh-ed25519 AAAA_backup'}\nassert find_rogue_keys(auth, good) == ['ssh-ed25519 AAAA_unknown']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter for `k not in known_good_keys` and sort the result."
+      ]
+    }
+  ]
+}

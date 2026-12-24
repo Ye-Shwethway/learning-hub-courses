@@ -261,6 +261,12 @@
           "title": "Monitoring, Logs, and the Incident Response Lifecycle",
           "theoryFile": "modules/11-incident-response-governance-and-capstone/01-monitoring-logs-and-ir-lifecycle.md",
           "exerciseFile": "modules/11-incident-response-governance-and-capstone/01-monitoring-logs-and-ir-lifecycle.ex.json"
+        },
+        {
+          "id": "02-first-hour-ir-and-governance-risk",
+          "title": "First-Hour IR Playbook, Risk Management, and Governance",
+          "theoryFile": "modules/11-incident-response-governance-and-capstone/02-first-hour-ir-and-governance-risk.md",
+          "exerciseFile": "modules/11-incident-response-governance-and-capstone/02-first-hour-ir-and-governance-risk.ex.json"
         }
       ]
     }
