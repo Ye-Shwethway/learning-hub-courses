@@ -213,6 +213,12 @@
           "title": "Why Small Networks Need Security: CIA Triad & NIST CSF",
           "theoryFile": "modules/09-network-security-fundamentals/01-cybersecurity-pillars-and-cia.md",
           "exerciseFile": "modules/09-network-security-fundamentals/01-cybersecurity-pillars-and-cia.ex.json"
+        },
+        {
+          "id": "02-users-passwords-and-mfa",
+          "title": "Securing Users: AuthN vs AuthZ, Passwords, and MFA",
+          "theoryFile": "modules/09-network-security-fundamentals/02-users-passwords-and-mfa.md",
+          "exerciseFile": "modules/09-network-security-fundamentals/02-users-passwords-and-mfa.ex.json"
         }
       ]
     }
