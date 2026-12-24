@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-vpns-and-remote-access",
+  "exercises": [
+    {
+      "id": "ns-07-03-fb1",
+      "type": "fill_blank",
+      "title": "Split vs Full Tunnel Mode",
+      "instructions": "Fill in the one-word prefix for a VPN mode that sends ONLY internal office subnet traffic through the VPN while regular web browsing goes directly to the internet.",
+      "promptText": "A ____-tunnel VPN sends only traffic destined for private internal subnets through the encrypted tunnel, while ordinary internet traffic goes directly.",
+      "expectedAnswer": "split",
+      "hints": [
+        "The opposite of a `full`-tunnel VPN."
+      ]
+    },
+    {
+      "id": "ns-07-03-e1",
+      "type": "code_runner",
+      "title": "Classify VPN Tunnel Path",
+      "instructions": "Implement `choose_vpn_path(dst_ip: str, vpn_subnets: list[str], full_tunnel: bool) -> str` returning `'vpn'` if `full_tunnel` is `True` or `dst_ip` is in any subnet in `vpn_subnets`, else `'direct'`.",
+      "starterCode": "import ipaddress\n\ndef choose_vpn_path(dst_ip: str, vpn_subnets: list[str], full_tunnel: bool) -> str:\n    # Return 'vpn' or 'direct'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.choose_vpn_path('10.20.0.5', ['10.20.0.0/16'], False) != 'vpn': raise SystemExit('internal')\nif solution.choose_vpn_path('8.8.8.8', ['10.20.0.0/16'], False) != 'direct': raise SystemExit('direct')\nif solution.choose_vpn_path('8.8.8.8', ['10.20.0.0/16'], True) != 'vpn': raise SystemExit('full')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if full_tunnel: return 'vpn'`, then test `ipaddress.IPv4Address(dst_ip) in ipaddress.IPv4Network(s)`."
+      ]
+    },
+    {
+      "id": "ns-07-03-e2",
+      "type": "code_runner",
+      "title": "Validate WireGuard Peer AllowedIPs",
+      "instructions": "Implement `has_full_tunnel_route(allowed_ips: list[str]) -> bool` returning `True` if `'0.0.0.0/0'` (or `'::/0'`) appears in `allowed_ips`.",
+      "starterCode": "def has_full_tunnel_route(allowed_ips: list[str]) -> bool:\n    # Return True if 0.0.0.0/0 or ::/0 is in allowed_ips\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.has_full_tunnel_route(['0.0.0.0/0']): raise SystemExit('v4 full')\nif not solution.has_full_tunnel_route(['10.0.0.0/24', '::/0']): raise SystemExit('v6 full')\nif solution.has_full_tunnel_route(['10.8.0.0/24', '192.168.10.0/24']): raise SystemExit('split')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `any(x.strip() in {'0.0.0.0/0', '::/0'} for x in allowed_ips)`."
+      ]
+    }
+  ]
+}

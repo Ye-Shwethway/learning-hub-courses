@@ -171,6 +171,12 @@
           "title": "Securing Wi-Fi (WPA2/WPA3) and Small-Network Shapes",
           "theoryFile": "modules/07-wireless-networks-and-vpns/02-wifi-security-and-lan-shapes.md",
           "exerciseFile": "modules/07-wireless-networks-and-vpns/02-wifi-security-and-lan-shapes.ex.json"
+        },
+        {
+          "id": "03-vpns-and-remote-access",
+          "title": "Virtual Private Networks (VPNs) and Remote Access",
+          "theoryFile": "modules/07-wireless-networks-and-vpns/03-vpns-and-remote-access.md",
+          "exerciseFile": "modules/07-wireless-networks-and-vpns/03-vpns-and-remote-access.ex.json"
         }
       ]
     }
