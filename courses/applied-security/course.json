@@ -213,6 +213,12 @@
           "title": "Backups That Actually Restore",
           "theoryFile": "modules/09-backup-ransomware-incident/01-backups-that-actually-restore.md",
           "exerciseFile": "modules/09-backup-ransomware-incident/01-backups-that-actually-restore.ex.json"
+        },
+        {
+          "id": "02-ransomware-playbook",
+          "title": "The Ransomware Playbook",
+          "theoryFile": "modules/09-backup-ransomware-incident/02-ransomware-playbook.md",
+          "exerciseFile": "modules/09-backup-ransomware-incident/02-ransomware-playbook.ex.json"
         }
       ]
     }
