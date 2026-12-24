@@ -165,6 +165,12 @@
           "title": "Sharing Permissions Audit",
           "theoryFile": "modules/07-identity-sharing-service-accounts/01-sharing-permissions-audit.md",
           "exerciseFile": "modules/07-identity-sharing-service-accounts/01-sharing-permissions-audit.ex.json"
+        },
+        {
+          "id": "02-apps-script-anyone-case",
+          "title": "The Apps Script Anyone Case",
+          "theoryFile": "modules/07-identity-sharing-service-accounts/02-apps-script-anyone-case.md",
+          "exerciseFile": "modules/07-identity-sharing-service-accounts/02-apps-script-anyone-case.ex.json"
         }
       ]
     }

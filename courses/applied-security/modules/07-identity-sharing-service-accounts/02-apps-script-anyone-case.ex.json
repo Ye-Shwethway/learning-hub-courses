@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-apps-script-anyone-case",
+  "exercises": [
+    {
+      "id": "as-07-02-1",
+      "type": "quiz",
+      "title": "Three different doors",
+      "instructions": "Choose the single best answer.",
+      "question": "An Anyone Apps Script deployment is archived. What may still remain exposed?",
+      "options": [
+        "Nothing; archiving closes every door",
+        "Only the owner's password",
+        "File sharing or publish-to-web, because they are separate settings",
+        "The spreadsheet's revision history only"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Sharing, publishing, and deployment are separate."
+      ]
+    },
+    {
+      "id": "as-07-02-2",
+      "type": "code_runner",
+      "title": "List open doors",
+      "instructions": "Write open_doors(state) returning open doors in this order: 'sharing' if state['sharing_anyone'], 'publish' if state['publish_to_web'], 'deployment' if state['deployment_anyone'].",
+      "starterCode": "def open_doors(state):\n    # TODO\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert open_doors({'sharing_anyone':False,'publish_to_web':True,'deployment_anyone':False})==['publish']\n    assert open_doors({'sharing_anyone':True,'publish_to_web':False,'deployment_anyone':True})==['sharing','deployment']\n    assert open_doors({'sharing_anyone':False,'publish_to_web':False,'deployment_anyone':False})==[]\n    print('ALL_TESTS_PASSED')\ncheck()\n"
+      },
+      "hints": [
+        "Append in the stated order."
+      ]
+    },
+    {
+      "id": "as-07-02-3",
+      "type": "code_runner",
+      "title": "Deployment action",
+      "instructions": "Write deployment_action(access, archived). Return 'archived' if archived is True, 'archive_now' if access is 'anyone', otherwise 'review'.",
+      "starterCode": "def deployment_action(access, archived):\n    # TODO\n    return 'review'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert deployment_action('anyone',True)=='archived'\n    assert deployment_action('anyone',False)=='archive_now'\n    assert deployment_action('organisation',False)=='review'\n    print('ALL_TESTS_PASSED')\ncheck()\n"
+      },
+      "hints": [
+        "Archived state takes precedence."
+      ]
+    }
+  ]
+}
