@@ -4,16 +4,46 @@
     {
       "id": "ns-01-01-q1",
       "type": "quiz",
-      "title": "Placeholder",
-      "instructions": "Placeholder",
-      "question": "Placeholder?",
+      "title": "Client vs Server Roles",
+      "instructions": "Select the statement that accurately describes clients and servers.",
+      "question": "In a client-server network, what is the primary difference between a client and a server?",
       "options": [
-        "A",
-        "B"
+        "A server must always be physically larger than every client.",
+        "A client initiates requests for resources, while a server listens for and fulfills those requests.",
+        "Clients can only run on Wi-Fi, while servers can only run on fiber cables.",
+        "Peer-to-peer networks require at least two dedicated servers."
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hints": [
-        "Placeholder"
+        "Think about which side asks for data and which side answers."
+      ]
+    },
+    {
+      "id": "ns-01-01-e1",
+      "type": "code_runner",
+      "title": "Classify Network Scope (PAN, LAN, WAN)",
+      "instructions": "Implement `classify_scope(sites: list[str], max_meters: int) -> str` returning:\n- `'PAN'` if `len(set(sites)) == 1` and `max_meters <= 10`\n- `'LAN'` if `len(set(sites)) == 1` and `max_meters > 10`\n- `'WAN'` if `len(set(sites)) > 1`",
+      "starterCode": "def classify_scope(sites: list[str], max_meters: int) -> str:\n    # Return 'PAN', 'LAN', or 'WAN'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.classify_scope(['desk'], 3) != 'PAN': raise SystemExit('PAN failed')\nif solution.classify_scope(['hospital'], 200) != 'LAN': raise SystemExit('LAN failed')\nif solution.classify_scope(['hospital', 'branch'], 5000) != 'WAN': raise SystemExit('WAN failed')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count unique sites with `len(set(sites))`."
+      ]
+    },
+    {
+      "id": "ns-01-01-e2",
+      "type": "code_runner",
+      "title": "Count Clients and Servers",
+      "instructions": "Implement `count_roles(nodes: list[dict]) -> dict[str, int]` that takes a list of `{'name': ..., 'role': 'client'|'server'}` dicts and returns `{'client': c, 'server': s}`.",
+      "starterCode": "def count_roles(nodes: list[dict]) -> dict[str, int]:\n    # Count how many nodes are 'client' and 'server'\n    return {'client': 0, 'server': 0}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ndata = [{'name': 'a', 'role': 'client'}, {'name': 'b', 'role': 'server'}, {'name': 'c', 'role': 'client'}]\nif solution.count_roles(data) != {'client': 2, 'server': 1}: raise SystemExit('mismatch')\nif solution.count_roles([]) != {'client': 0, 'server': 0}: raise SystemExit('empty')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Initialize `counts = {'client': 0, 'server': 0}` and increment `counts[n['role']]`."
       ]
     }
   ]
