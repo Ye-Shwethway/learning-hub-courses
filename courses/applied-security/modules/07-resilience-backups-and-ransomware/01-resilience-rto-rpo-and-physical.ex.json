@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-resilience-rto-rpo-and-physical",
+  "exercises": [
+    {
+      "id": "as-07-01-ex-1",
+      "type": "quiz",
+      "title": "Resilience, RTO/RPO, and Physical Security: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "A clinic says: 'If our server crashes, we can afford to lose at most 1 hour of newly entered forms.' Which recovery metric does '1 hour of data' describe?",
+      "options": [
+        "RPO (Recovery Point Objective)",
+        "RTO (Recovery Time Objective)",
+        "SPOF (Single Point of Failure)",
+        "MTBF (Mean Time Between Failures)"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "RPO measures maximum acceptable data loss in time (how fresh backups must be). RTO measures maximum acceptable downtime."
+      ]
+    },
+    {
+      "id": "as-07-01-ex-2",
+      "type": "code_runner",
+      "title": "Implement plan_gaps",
+      "instructions": "Write `plan_gaps(backup_interval_min: int, restore_min: int, target_rpo: int, target_rto: int) -> list[str]` returning a list containing `'RPO'` if `backup_interval_min > target_rpo` and `'RTO'` if `restore_min > target_rto` (in that order).",
+      "starterCode": "def plan_gaps(backup_interval_min: int, restore_min: int, target_rpo: int, target_rto: int) -> list[str]:\n    # TODO: return list of missed targets ('RPO', 'RTO')\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import plan_gaps\nassert plan_gaps(15, 30, 15, 60) == []\nassert plan_gaps(60, 30, 15, 60) == ['RPO']\nassert plan_gaps(10, 90, 15, 60) == ['RTO']\nassert plan_gaps(120, 90, 15, 60) == ['RPO', 'RTO']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compare `backup_interval_min > target_rpo` first, then `restore_min > target_rto`."
+      ]
+    },
+    {
+      "id": "as-07-01-ex-3",
+      "type": "code_runner",
+      "title": "Implement find_spofs",
+      "instructions": "Write `find_spofs(components: list[dict]) -> list[str]` where each item has `'name'` and `'count'` (number of active redundant units). Return a sorted list of component names with `count < 2`.",
+      "starterCode": "def find_spofs(components: list[dict]) -> list[str]:\n    # TODO: return sorted names where count < 2\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import find_spofs\ncomps = [\n    {'name': 'power_supply', 'count': 2},\n    {'name': 'isp_link', 'count': 1},\n    {'name': 'router', 'count': 1},\n    {'name': 'db_replica', 'count': 3},\n]\nassert find_spofs(comps) == ['isp_link', 'router']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "A component with `count < 2` has no redundancy and is a single point of failure."
+      ]
+    }
+  ]
+}

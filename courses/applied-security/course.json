@@ -155,6 +155,18 @@
           "exerciseFile": "modules/06-identity-access-and-sharing-audits/03-sharing-apps-script-and-bot-authority.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-resilience-backups-and-ransomware",
+      "title": "Resilience, Backups & Ransomware",
+      "lessons": [
+        {
+          "id": "01-resilience-rto-rpo-and-physical",
+          "title": "Resilience, RTO/RPO, and Physical Security",
+          "theoryFile": "modules/07-resilience-backups-and-ransomware/01-resilience-rto-rpo-and-physical.md",
+          "exerciseFile": "modules/07-resilience-backups-and-ransomware/01-resilience-rto-rpo-and-physical.ex.json"
+        }
+      ]
     }
   ]
 }
