@@ -237,6 +237,12 @@
           "title": "Capstone: Audit a VPS",
           "theoryFile": "modules/10-capstone-audit/01-audit-a-vps.md",
           "exerciseFile": "modules/10-capstone-audit/01-audit-a-vps.ex.json"
+        },
+        {
+          "id": "02-audit-accounts-and-sharing",
+          "title": "Audit Accounts and Sharing",
+          "theoryFile": "modules/10-capstone-audit/02-audit-accounts-and-sharing.md",
+          "exerciseFile": "modules/10-capstone-audit/02-audit-accounts-and-sharing.ex.json"
         }
       ]
     }

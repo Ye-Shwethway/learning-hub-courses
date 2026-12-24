@@ -1,0 +1,47 @@
+{
+  "lessonId": "02-audit-accounts-and-sharing",
+  "exercises": [
+    {
+      "id": "as-10-02-1",
+      "type": "fill_blank",
+      "title": "The bot's guest list",
+      "instructions": "Fill in the missing term.",
+      "promptText": "Your bot should serve only you and approved groups, checked against an ____ of permitted chats and users, and stay silent everywhere else.",
+      "expectedAnswer": "allowlist",
+      "hints": [
+        "The opposite of a blocklist.",
+        "It lists who is allowed in."
+      ]
+    },
+    {
+      "id": "as-10-02-2",
+      "type": "code_runner",
+      "title": "Find stale access",
+      "instructions": "Write stale_access(members, allowed). Return a sorted list of the unique members who are not in allowed.",
+      "starterCode": "def stale_access(members, allowed):\n    # Live access minus intended access.\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(stale_access(['creator', 'staff-a', 'old-helper'], ['creator', 'staff-a']) == ['old-helper'], 'one stale')\ncheck(stale_access(['a', 'b'], ['a', 'b']) == [], 'clean')\ncheck(stale_access(['x', 'x', 'y'], []) == ['x', 'y'], 'dedup')\ncheck(stale_access([], ['a']) == [], 'empty members')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Set difference finds members who should not be there.",
+        "Sort for a stable report."
+      ]
+    },
+    {
+      "id": "as-10-02-3",
+      "type": "code_runner",
+      "title": "Tokens expiring soon",
+      "instructions": "Write expiring_tokens(tokens, today_day, within_days). tokens is a list of (name, expiry_day) tuples. Return the names whose expiry_day - today_day <= within_days (including already expired), sorted by expiry_day ascending, then name ascending.",
+      "starterCode": "def expiring_tokens(tokens, today_day, within_days):\n    # Flag tokens to rotate before they break a job.\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(expiring_tokens([('bot', 100), ('mexc', 85), ('drive', 200)], 80, 30) == ['mexc', 'bot'], 'within window sorted')\ncheck(expiring_tokens([('old', 70)], 80, 30) == ['old'], 'already expired')\ncheck(expiring_tokens([('far', 500)], 80, 30) == [], 'none soon')\ncheck(expiring_tokens([('b', 90), ('a', 90)], 80, 30) == ['a', 'b'], 'tie by name')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter first, then sort by (expiry_day, name).",
+        "Expired tokens have a negative difference, still <= within_days."
+      ]
+    }
+  ]
+}
