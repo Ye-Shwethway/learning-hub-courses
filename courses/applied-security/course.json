@@ -27,6 +27,12 @@
           "title": "Threat Actors, Attack Vectors, and Attack Surfaces",
           "theoryFile": "modules/01-security-foundations-and-threats/02-threat-actors-and-attack-surfaces.md",
           "exerciseFile": "modules/01-security-foundations-and-threats/02-threat-actors-and-attack-surfaces.ex.json"
+        },
+        {
+          "id": "03-mapping-your-own-systems",
+          "title": "Case Study: Threat-Modeling Your Two VPS Servers, Bot & Forms",
+          "theoryFile": "modules/01-security-foundations-and-threats/03-mapping-your-own-systems.md",
+          "exerciseFile": "modules/01-security-foundations-and-threats/03-mapping-your-own-systems.ex.json"
         }
       ]
     }

@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-mapping-your-own-systems",
+  "exercises": [
+    {
+      "id": "as-01-03-q1",
+      "type": "quiz",
+      "title": "Prioritizing Hardening Across Multiple Assets",
+      "instructions": "Choose which asset deserves immediate hardening priority first.",
+      "question": "You have four assets. Which one carries the highest immediate risk and should be hardened first?",
+      "options": [
+        "An offline USB archive locked in a drawer.",
+        "A local note file on an encrypted laptop.",
+        "A public-facing Linux VPS running your staff forms and database with SSH open to the internet.",
+        "A test script that has never been deployed."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Combine internet exposure with high data/operational impact."
+      ]
+    },
+    {
+      "id": "as-01-03-e1",
+      "type": "code_runner",
+      "title": "Rank Assets by Risk Score",
+      "instructions": "Implement `top_risk_assets(assets: list[dict]) -> list[str]` where risk score is `(impact * 2) if internet_facing else impact`. Return asset names sorted by highest risk score first (break ties alphabetically by name).",
+      "starterCode": "def top_risk_assets(assets: list[dict]) -> list[str]:\n    # Return asset names sorted by descending risk score, then name\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\na = [{'name': 'bot', 'internet_facing': False, 'impact': 4}, {'name': 'vps', 'internet_facing': True, 'impact': 4}, {'name': 'forms', 'internet_facing': True, 'impact': 3}]\nif solution.top_risk_assets(a) != ['vps', 'forms', 'bot']: raise SystemExit('order')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sort with `key=lambda x: (-(x['impact'] * (2 if x['internet_facing'] else 1)), x['name'])`."
+      ]
+    },
+    {
+      "id": "as-01-03-e2",
+      "type": "code_runner",
+      "title": "Flag Forgotten Unmaintained Assets",
+      "instructions": "Implement `stale_assets(assets: list[dict], max_days: int) -> list[str]` returning sorted names of assets where `days_since_review > max_days`.",
+      "starterCode": "def stale_assets(assets: list[dict], max_days: int) -> list[str]:\n    # Return sorted names of assets overdue for review\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\na = [{'name': 'vps1', 'days_since_review': 20}, {'name': 'old-script', 'days_since_review': 180}, {'name': 'test-vm', 'days_since_review': 95}]\nif solution.stale_assets(a, 90) != ['old-script', 'test-vm']: raise SystemExit('stale')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return sorted(x['name'] for x in assets if x['days_since_review'] > max_days)`"
+      ]
+    }
+  ]
+}
