@@ -123,6 +123,12 @@
           "title": "Digital Signatures, Certificates, and PKI",
           "theoryFile": "modules/05-cryptography-and-pki/02-signatures-certificates-and-pki.md",
           "exerciseFile": "modules/05-cryptography-and-pki/02-signatures-certificates-and-pki.ex.json"
+        },
+        {
+          "id": "03-crypto-attacks-and-secret-hygiene",
+          "title": "Crypto Attacks, Password Hashing, and Secret Hygiene",
+          "theoryFile": "modules/05-cryptography-and-pki/03-crypto-attacks-and-secret-hygiene.md",
+          "exerciseFile": "modules/05-cryptography-and-pki/03-crypto-attacks-and-secret-hygiene.ex.json"
         }
       ]
     }
