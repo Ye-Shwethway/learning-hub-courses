@@ -219,6 +219,12 @@
           "title": "Securing Users: AuthN vs AuthZ, Passwords, and MFA",
           "theoryFile": "modules/09-network-security-fundamentals/02-users-passwords-and-mfa.md",
           "exerciseFile": "modules/09-network-security-fundamentals/02-users-passwords-and-mfa.ex.json"
+        },
+        {
+          "id": "03-firewalls-malware-and-attacks",
+          "title": "Firewalls, Antivirus, and Common Network Attacks",
+          "theoryFile": "modules/09-network-security-fundamentals/03-firewalls-malware-and-attacks.md",
+          "exerciseFile": "modules/09-network-security-fundamentals/03-firewalls-malware-and-attacks.ex.json"
         }
       ]
     }
