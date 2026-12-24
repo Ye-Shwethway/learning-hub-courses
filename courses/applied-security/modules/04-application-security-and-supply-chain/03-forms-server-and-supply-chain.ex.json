@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-forms-server-and-supply-chain",
+  "exercises": [
+    {
+      "id": "as-04-03-q1",
+      "type": "quiz",
+      "title": "Why Sequential Form URLs Are Unsafe",
+      "instructions": "Select the risk of using sequential IDs like `/form/42` for private staff submission links.",
+      "question": "Why should a private staff form link use `secrets.token_urlsafe(32)` instead of a sequential ID like `/form/1042`?",
+      "options": [
+        "Sequential numbers do not work in HTTPS URLs.",
+        "Sequential IDs are trivial to guess and enumerate (`/form/1043`, `/form/1044`), whereas a 256-bit random token cannot be guessed.",
+        "`secrets.token_urlsafe(32)` automatically encrypts the database.",
+        "Rate limiting only works with long URLs."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Predictable IDs invite trivial enumeration attacks."
+      ]
+    },
+    {
+      "id": "as-04-03-e1",
+      "type": "code_runner",
+      "title": "Sliding-Window Rate Limiter",
+      "instructions": "Implement `allow_request(history: list[int], now: int, window: int, limit: int) -> bool` returning `True` if strictly fewer than `limit` timestamps in `history` satisfy `0 <= now - t < window`.",
+      "starterCode": "def allow_request(history: list[int], now: int, window: int, limit: int) -> bool:\n    # Return True if recent request count within window is < limit\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.allow_request([10, 20], 50, 60, 3): raise SystemExit('2 < 3')\nif solution.allow_request([10, 20, 30], 50, 60, 3): raise SystemExit('3 == 3')\nif not solution.allow_request([1, 2, 3], 100, 60, 3): raise SystemExit('expired')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count `sum(1 for t in history if 0 <= now - t < window) < limit`."
+      ]
+    },
+    {
+      "id": "as-04-03-e2",
+      "type": "code_runner",
+      "title": "Audit Unpinned Supply-Chain Dependencies",
+      "instructions": "Implement `unpinned_packages(lines: list[str]) -> list[str]` that inspects `requirements.txt`-style lines (ignoring blank lines and `#` comments) and returns the sorted list of lines that do NOT contain `'=='` (exact version pin).",
+      "starterCode": "def unpinned_packages(lines: list[str]) -> list[str]:\n    # Return sorted non-comment lines missing exact '==' version pin\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nreqs = ['# deps', 'requests==2.32.3', 'flask>=3.0', 'pyyaml', '']\nif solution.unpinned_packages(reqs) != ['flask>=3.0', 'pyyaml']: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Strip each line; skip empty or `#` lines; collect if `'==' not in s`."
+      ]
+    }
+  ]
+}

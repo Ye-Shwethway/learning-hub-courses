@@ -99,6 +99,12 @@
           "title": "Input Validation, Output Encoding, and App Controls",
           "theoryFile": "modules/04-application-security-and-supply-chain/02-secure-coding-and-input-validation.md",
           "exerciseFile": "modules/04-application-security-and-supply-chain/02-secure-coding-and-input-validation.ex.json"
+        },
+        {
+          "id": "03-forms-server-and-supply-chain",
+          "title": "Case Study: Staff Forms Server & Supply-Chain Verification",
+          "theoryFile": "modules/04-application-security-and-supply-chain/03-forms-server-and-supply-chain.md",
+          "exerciseFile": "modules/04-application-security-and-supply-chain/03-forms-server-and-supply-chain.ex.json"
         }
       ]
     }
