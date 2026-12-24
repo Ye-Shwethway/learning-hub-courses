@@ -1,0 +1,44 @@
+{
+  "lessonId": "03-packets-broadcasts-and-wireless",
+  "exercises": [
+    {
+      "id": "ns-01-03-fb1",
+      "type": "fill_blank",
+      "title": "Special Broadcast MAC Address",
+      "instructions": "Fill in the special 6-byte hexadecimal MAC address used to send a broadcast to every device on a local network.",
+      "promptText": "A frame addressed to ____ is a broadcast frame delivered to every device on the local network.",
+      "expectedAnswer": "FF:FF:FF:FF:FF:FF",
+      "hints": [
+        "All 48 bits are set to 1 — six pairs of `FF` separated by colons."
+      ]
+    },
+    {
+      "id": "ns-01-03-e1",
+      "type": "code_runner",
+      "title": "Count Packets Needed for a Payload",
+      "instructions": "Implement `packet_count(total_bytes: int, max_payload: int) -> int` returning how many packets are required to transmit `total_bytes` (return `0` if `total_bytes <= 0`).",
+      "starterCode": "def packet_count(total_bytes: int, max_payload: int) -> int:\n    # Return number of packets needed\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.packet_count(0, 1500) != 0: raise SystemExit('0')\nif solution.packet_count(1500, 1500) != 1: raise SystemExit('exact')\nif solution.packet_count(1501, 1500) != 2: raise SystemExit('1501')\nif solution.packet_count(5000, 1460) != 4: raise SystemExit('5000')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use ceiling division: `(total_bytes + max_payload - 1) // max_payload`."
+      ]
+    },
+    {
+      "id": "ns-01-03-e2",
+      "type": "code_runner",
+      "title": "Reassemble Out-of-Order Packets",
+      "instructions": "Implement `reassemble(packets: list[dict]) -> bytes` where each dict has `'seq'` (int) and `'payload'` (bytes). Sort by `'seq'` and join the payloads into one `bytes` object.",
+      "starterCode": "def reassemble(packets: list[dict]) -> bytes:\n    # Sort packets by seq and join their payloads\n    return b''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\npkts = [{'seq': 2, 'payload': b'net'}, {'seq': 0, 'payload': b'hel'}, {'seq': 1, 'payload': b'lo-'}]\nif solution.reassemble(pkts) != b'hello-net': raise SystemExit('mismatch')\nif solution.reassemble([]) != b'': raise SystemExit('empty')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Sort with `sorted(packets, key=lambda p: p['seq'])` and `b''.join(...)`."
+      ]
+    }
+  ]
+}

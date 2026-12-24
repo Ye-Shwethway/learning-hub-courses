@@ -27,6 +27,12 @@
           "title": "Infrastructure, Topologies, and MAC Addresses",
           "theoryFile": "modules/01-getting-started-with-networking/02-infrastructure-cables-and-mac.md",
           "exerciseFile": "modules/01-getting-started-with-networking/02-infrastructure-cables-and-mac.ex.json"
+        },
+        {
+          "id": "03-packets-broadcasts-and-wireless",
+          "title": "Packets, Collisions, Broadcasts, and Wireless Intro",
+          "theoryFile": "modules/01-getting-started-with-networking/03-packets-broadcasts-and-wireless.md",
+          "exerciseFile": "modules/01-getting-started-with-networking/03-packets-broadcasts-and-wireless.ex.json"
         }
       ]
     }
