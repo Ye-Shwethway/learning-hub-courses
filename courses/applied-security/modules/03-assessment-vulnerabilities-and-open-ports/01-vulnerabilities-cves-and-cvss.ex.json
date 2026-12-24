@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-vulnerabilities-cves-and-cvss",
+  "exercises": [
+    {
+      "id": "as-03-01-q1",
+      "type": "quiz",
+      "title": "What a Zero-Day Vulnerability Means",
+      "instructions": "Select the accurate definition of a zero-day vulnerability.",
+      "question": "What makes a vulnerability a **zero-day**?",
+      "options": [
+        "It has a CVSS score of 0.0.",
+        "It is discovered or exploited before the software vendor has released a patch for it.",
+        "It only affects servers that have been running for less than 24 hours.",
+        "It is automatically fixed at midnight."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "'Zero days' refers to how many days the defender has had to patch it."
+      ]
+    },
+    {
+      "id": "as-03-01-e1",
+      "type": "code_runner",
+      "title": "Classify CVSS Severity Band",
+      "instructions": "Implement `cvss_band(score: float) -> str` returning `'Critical'` (`>= 9.0`), `'High'` (`>= 7.0`), `'Medium'` (`>= 4.0`), `'Low'` (`> 0.0`), or `'None'` (`<= 0.0`).",
+      "starterCode": "def cvss_band(score: float) -> str:\n    # Return CVSS severity label\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfor s, b in [(9.8,'Critical'),(9.0,'Critical'),(7.2,'High'),(5.0,'Medium'),(3.1,'Low'),(0.0,'None')]:\n    if solution.cvss_band(s) != b: raise SystemExit(f'{s}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check from highest threshold (`>= 9.0`) down to `> 0.0`."
+      ]
+    },
+    {
+      "id": "as-03-01-e2",
+      "type": "code_runner",
+      "title": "Filter Urgent Public CVEs",
+      "instructions": "Implement `urgent_cves(items: list[dict]) -> list[str]` returning sorted CVE `'id'` strings where `cvss >= 7.0` AND `internet_facing` is `True`.",
+      "starterCode": "def urgent_cves(items: list[dict]) -> list[str]:\n    # Return sorted CVE IDs that are High/Critical AND internet-facing\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ndata = [{'id':'CVE-2026-0002','cvss':9.1,'internet_facing':True},{'id':'CVE-2026-0001','cvss':8.5,'internet_facing':False},{'id':'CVE-2026-0003','cvss':7.0,'internet_facing':True}]\nif solution.urgent_cves(data) != ['CVE-2026-0002', 'CVE-2026-0003']: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return sorted(x['id'] for x in items if x['cvss'] >= 7.0 and x['internet_facing'])`"
+      ]
+    }
+  ]
+}

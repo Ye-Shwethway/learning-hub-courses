@@ -59,6 +59,18 @@
           "exerciseFile": "modules/02-malware-social-engineering-and-passwords/03-deepfake-vishing-callback-rule.ex.json"
         }
       ]
+    },
+    {
+      "id": "03-assessment-vulnerabilities-and-open-ports",
+      "title": "Assessment, Vulnerabilities & Open Ports",
+      "lessons": [
+        {
+          "id": "01-vulnerabilities-cves-and-cvss",
+          "title": "Vulnerability Management, CVEs, and Severity Scoring",
+          "theoryFile": "modules/03-assessment-vulnerabilities-and-open-ports/01-vulnerabilities-cves-and-cvss.md",
+          "exerciseFile": "modules/03-assessment-vulnerabilities-and-open-ports/01-vulnerabilities-cves-and-cvss.ex.json"
+        }
+      ]
     }
   ]
 }
