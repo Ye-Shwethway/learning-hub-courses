@@ -203,6 +203,18 @@
           "exerciseFile": "modules/08-ai-agent-and-deepfake/03-deepfake-vishing-callback-rule.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-backup-ransomware-incident",
+      "title": "Backup, Ransomware & Incident Response",
+      "lessons": [
+        {
+          "id": "01-backups-that-actually-restore",
+          "title": "Backups That Actually Restore",
+          "theoryFile": "modules/09-backup-ransomware-incident/01-backups-that-actually-restore.md",
+          "exerciseFile": "modules/09-backup-ransomware-incident/01-backups-that-actually-restore.ex.json"
+        }
+      ]
     }
   ]
 }

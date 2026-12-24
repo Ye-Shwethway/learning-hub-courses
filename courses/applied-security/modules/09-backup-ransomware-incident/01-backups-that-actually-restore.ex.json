@@ -1,0 +1,53 @@
+{
+  "lessonId": "01-backups-that-actually-restore",
+  "exercises": [
+    {
+      "id": "as-09-01-1",
+      "type": "quiz",
+      "title": "What proves a backup works?",
+      "instructions": "Choose the strongest evidence that a backup can save you.",
+      "question": "Your nightly backup job has reported success for a month. What proves it will actually save you after a failure?",
+      "options": [
+        "The job log shows no errors",
+        "The backup folder is large",
+        "You restored a real file to a scratch location and opened it",
+        "The backup runs every night automatically"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "A log proves the job ran, not that the data is usable.",
+        "Think about what you would need on the worst day."
+      ]
+    },
+    {
+      "id": "as-09-01-2",
+      "type": "code_runner",
+      "title": "Check the 3-2-1 rule",
+      "instructions": "Write missing_backup_rules(copies, media_types, offsite_copies, offline_copies). Return a list of problem strings in this exact order, including each only when its rule fails: 'need 3 copies' if copies < 3, 'need 2 media types' if media_types < 2, 'need 1 offsite copy' if offsite_copies < 1, 'need 1 offline copy' if offline_copies < 1. Return [] when all rules pass.",
+      "starterCode": "def missing_backup_rules(copies, media_types, offsite_copies, offline_copies):\n    # Return the list of failed rules, in order.\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(missing_backup_rules(3, 2, 1, 1) == [], 'all pass')\ncheck(missing_backup_rules(2, 1, 0, 0) == ['need 3 copies', 'need 2 media types', 'need 1 offsite copy', 'need 1 offline copy'], 'all fail')\ncheck(missing_backup_rules(5, 3, 2, 0) == ['need 1 offline copy'], 'only offline')\ncheck(missing_backup_rules(3, 2, 0, 1) == ['need 1 offsite copy'], 'only offsite')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Start with an empty list and append each failed rule.",
+        "Check the four rules in the order given."
+      ]
+    },
+    {
+      "id": "as-09-01-3",
+      "type": "code_runner",
+      "title": "Is the restore test due?",
+      "instructions": "Write restore_status(days_since_test, max_days=30). If days_since_test is None, return 'never tested'. If it is greater than max_days, return 'overdue'. If it is at least max_days - 7, return 'due soon'. Otherwise return 'ok'.",
+      "starterCode": "def restore_status(days_since_test, max_days=30):\n    # None means the restore has never been tested.\n    return 'ok'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(restore_status(None) == 'never tested', 'never')\ncheck(restore_status(31) == 'overdue', 'overdue')\ncheck(restore_status(30) == 'due soon', 'boundary due soon')\ncheck(restore_status(23) == 'due soon', 'within week')\ncheck(restore_status(22) == 'ok', 'ok')\ncheck(restore_status(8, max_days=7) == 'overdue', 'custom max')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Handle None first, before any comparison.",
+        "Order matters: overdue before due soon."
+      ]
+    }
+  ]
+}
