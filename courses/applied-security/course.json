@@ -179,6 +179,18 @@
           "exerciseFile": "modules/07-resilience-backups-and-ransomware/03-backups-that-restore-and-ransomware.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-cloud-virtualization-and-containers",
+      "title": "Cloud, Virtualization & Containers",
+      "lessons": [
+        {
+          "id": "01-cloud-models-and-shared-responsibility",
+          "title": "Cloud Models and the Shared Responsibility Matrix",
+          "theoryFile": "modules/08-cloud-virtualization-and-containers/01-cloud-models-and-shared-responsibility.md",
+          "exerciseFile": "modules/08-cloud-virtualization-and-containers/01-cloud-models-and-shared-responsibility.ex.json"
+        }
+      ]
     }
   ]
 }

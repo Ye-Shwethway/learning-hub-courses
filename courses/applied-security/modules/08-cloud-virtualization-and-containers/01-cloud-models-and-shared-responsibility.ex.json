@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-cloud-models-and-shared-responsibility",
+  "exercises": [
+    {
+      "id": "as-08-01-ex-1",
+      "type": "quiz",
+      "title": "Cloud Models and the Shared Responsibility Matrix: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Under the cloud Shared Responsibility Model, which responsibility ALWAYS remains with the customer across IaaS, PaaS, and SaaS?",
+      "options": [
+        "Physical security of the data-center racks",
+        "Hypervisor firmware updates",
+        "Operating-system kernel patching",
+        "User accounts, access permissions, and data protection"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Even in SaaS, the customer is always responsible for who has access, MFA enforcement, sharing settings, and the data stored in the service."
+      ]
+    },
+    {
+      "id": "as-08-01-ex-2",
+      "type": "code_runner",
+      "title": "Implement customer_layers",
+      "instructions": "Write `customer_layers(model: str) -> list[str]` returning the layers owned by the customer from `['os', 'runtime', 'app', 'data']`: all four for `'IaaS'`, `['app', 'data']` for `'PaaS'`, and `['data']` for `'SaaS'`.",
+      "starterCode": "def customer_layers(model: str) -> list[str]:\n    # TODO: return customer-owned layers for IaaS, PaaS, or SaaS\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import customer_layers\nassert customer_layers('IaaS') == ['os', 'runtime', 'app', 'data']\nassert customer_layers('PaaS') == ['app', 'data']\nassert customer_layers('SaaS') == ['data']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use a dictionary mapping `'IaaS'`, `'PaaS'`, and `'SaaS'` to their customer-owned layer lists."
+      ]
+    },
+    {
+      "id": "as-08-01-ex-3",
+      "type": "code_runner",
+      "title": "Implement unowned_tasks",
+      "instructions": "Write `unowned_tasks(tasks: list[dict]) -> list[str]` where each task has `'name'`, `'provider_handles'` (`bool`), and `'customer_configured'` (`bool`). Return a sorted list of task names that neither the provider handles nor the customer has configured.",
+      "starterCode": "def unowned_tasks(tasks: list[dict]) -> list[str]:\n    # TODO: return sorted task names with provider_handles=False and customer_configured=False\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import unowned_tasks\nts = [\n    {'name': 'rack_locks', 'provider_handles': True, 'customer_configured': False},\n    {'name': 'vps_firewall', 'provider_handles': False, 'customer_configured': False},\n    {'name': 'vps_backups', 'provider_handles': False, 'customer_configured': True},\n    {'name': 'os_updates', 'provider_handles': False, 'customer_configured': False},\n]\nassert unowned_tasks(ts) == ['os_updates', 'vps_firewall']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter for `not t['provider_handles'] and not t['customer_configured']` and sort the names."
+      ]
+    }
+  ]
+}
