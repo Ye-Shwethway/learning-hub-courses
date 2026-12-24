@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-tcp-vs-udp-and-handshakes",
+  "exercises": [
+    {
+      "id": "ns-06-01-q1",
+      "type": "quiz",
+      "title": "TCP Three-Way Handshake Sequence",
+      "instructions": "Select the exact order of flags exchanged to open a TCP connection.",
+      "question": "In what order are flags exchanged during a normal TCP three-way handshake?",
+      "options": [
+        "`ACK` -> `SYN` -> `FIN`",
+        "`SYN` -> `ACK` -> `SYN-ACK`",
+        "`SYN` -> `SYN-ACK` -> `ACK`",
+        "`HELLO` -> `OK` -> `DATA`"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Client synchronizes, server synchronizes+acknowledges, client acknowledges."
+      ]
+    },
+    {
+      "id": "ns-06-01-e1",
+      "type": "code_runner",
+      "title": "Parse an 8-Byte UDP Header",
+      "instructions": "Implement `parse_udp_header(raw: bytes) -> dict` using `struct.unpack('!HHHH', raw[:8])` returning `{'src_port': int, 'dst_port': int, 'length': int, 'checksum': int}`.",
+      "starterCode": "import struct\n\ndef parse_udp_header(raw: bytes) -> dict:\n    # Unpack 8-byte big-endian UDP header\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import struct, solution\nraw = struct.pack('!HHHH', 51000, 53, 40, 0x1234)\ngot = solution.parse_udp_header(raw)\nif got != {'src_port': 51000, 'dst_port': 53, 'length': 40, 'checksum': 0x1234}: raise SystemExit(f'got {got}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`sp, dp, ln, cs = struct.unpack('!HHHH', raw[:8])`"
+      ]
+    },
+    {
+      "id": "ns-06-01-e2",
+      "type": "code_runner",
+      "title": "Choose TCP or UDP for an App",
+      "instructions": "Implement `choose_transport(needs_reliable: bool) -> str` returning `'TCP'` when `needs_reliable` is `True` and `'UDP'` when `False`.",
+      "starterCode": "def choose_transport(needs_reliable: bool) -> str:\n    # Return 'TCP' or 'UDP'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.choose_transport(True) != 'TCP': raise SystemExit('TCP')\nif solution.choose_transport(False) != 'UDP': raise SystemExit('UDP')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `'TCP' if needs_reliable else 'UDP'`."
+      ]
+    }
+  ]
+}
