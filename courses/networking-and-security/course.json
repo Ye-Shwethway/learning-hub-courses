@@ -227,6 +227,18 @@
           "exerciseFile": "modules/09-network-security-fundamentals/03-firewalls-malware-and-attacks.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-resilience-and-capstone",
+      "title": "Resilience & Capstone",
+      "lessons": [
+        {
+          "id": "01-backups-and-disaster-recovery",
+          "title": "Backups, Storage Basics, and Disaster Recovery",
+          "theoryFile": "modules/10-resilience-and-capstone/01-backups-and-disaster-recovery.md",
+          "exerciseFile": "modules/10-resilience-and-capstone/01-backups-and-disaster-recovery.ex.json"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-backups-and-disaster-recovery",
+  "exercises": [
+    {
+      "id": "ns-10-01-q1",
+      "type": "quiz",
+      "title": "Why RAID Is Not a Backup",
+      "instructions": "Select the exact reason RAID disk mirroring does not protect against ransomware or accidental deletion.",
+      "question": "Your server uses RAID 1 (two mirrored hard drives). If ransomware encrypts all files on the server, what happens to the mirrored second drive?",
+      "options": [
+        "The second drive automatically disconnects and stays clean.",
+        "RAID 1 converts the encrypted files back to plaintext.",
+        "RAID 1 mirrors the encryption immediately onto the second drive as well, so both drives end up encrypted.",
+        "Ransomware cannot run on RAID drives."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "RAID replicates every write — including deletes and ransomware encryption — in real time."
+      ]
+    },
+    {
+      "id": "ns-10-01-e1",
+      "type": "code_runner",
+      "title": "Check 3-2-1 Backup Compliance",
+      "instructions": "Implement `meets_321(copies: int, media_types: int, offsite: bool) -> bool` returning `True` only when `copies >= 3`, `media_types >= 2`, and `offsite` is `True`.",
+      "starterCode": "def meets_321(copies: int, media_types: int, offsite: bool) -> bool:\n    # Return True if 3-2-1 backup rule is satisfied\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.meets_321(3, 2, True): raise SystemExit('3-2-1 pass')\nif solution.meets_321(3, 2, False): raise SystemExit('no offsite')\nif solution.meets_321(2, 2, True): raise SystemExit('only 2 copies')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return copies >= 3 and media_types >= 2 and bool(offsite)`"
+      ]
+    },
+    {
+      "id": "ns-10-01-e2",
+      "type": "code_runner",
+      "title": "Count Backup Files Needed for Full + Incremental Restore",
+      "instructions": "Implement `files_to_restore(days_since_full: int, mode: str) -> int`:\n- If `days_since_full == 0`: return `1` (just the full backup).\n- If `mode == 'incremental'`: return `1 + days_since_full` (full + every daily incremental).\n- If `mode == 'differential'`: return `2` (full + latest differential).",
+      "starterCode": "def files_to_restore(days_since_full: int, mode: str) -> int:\n    # Return number of backup sets needed to restore\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.files_to_restore(0, 'incremental') != 1: raise SystemExit('day 0')\nif solution.files_to_restore(4, 'incremental') != 5: raise SystemExit('inc 4')\nif solution.files_to_restore(4, 'differential') != 2: raise SystemExit('diff 4')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Differential always needs just 2 sets (full + latest differential) when `days_since_full > 0`."
+      ]
+    }
+  ]
+}
