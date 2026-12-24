@@ -45,6 +45,12 @@
           "title": "How Switches and VLANs Organize a Local Network",
           "theoryFile": "modules/02-switches-routers-vlans-and-cloud/01-switches-and-vlans.md",
           "exerciseFile": "modules/02-switches-routers-vlans-and-cloud/01-switches-and-vlans.ex.json"
+        },
+        {
+          "id": "02-routers-and-connecting-networks",
+          "title": "How Routers Connect Different Networks",
+          "theoryFile": "modules/02-switches-routers-vlans-and-cloud/02-routers-and-connecting-networks.md",
+          "exerciseFile": "modules/02-switches-routers-vlans-and-cloud/02-routers-and-connecting-networks.ex.json"
         }
       ]
     }

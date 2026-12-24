@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-routers-and-connecting-networks",
+  "exercises": [
+    {
+      "id": "ns-02-02-q1",
+      "type": "quiz",
+      "title": "Switch vs Router Responsibility",
+      "instructions": "Select the statement that accurately contrasts switches and routers.",
+      "question": "Why do routers NOT forward local broadcast frames (`FF:FF:FF:FF:FF:FF`) to other networks?",
+      "options": [
+        "Routers only work with Wi-Fi and cannot read wired frames.",
+        "Routers do not have MAC addresses.",
+        "Routers cannot send packets larger than 64 bytes.",
+        "Routers separate broadcast domains so local LAN broadcasts do not flood other networks or the internet."
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Think about what would happen to the internet if every LAN broadcast crossed every router."
+      ]
+    },
+    {
+      "id": "ns-02-02-e1",
+      "type": "code_runner",
+      "title": "Choose Switch or Router Path",
+      "instructions": "Implement `next_device(src_net: str, dst_net: str) -> str` returning `'switch'` if `src_net == dst_net`, otherwise `'router'`.",
+      "starterCode": "def next_device(src_net: str, dst_net: str) -> str:\n    # Return 'switch' for same network, 'router' for different networks\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.next_device('lan-a', 'lan-a') != 'switch': raise SystemExit('same')\nif solution.next_device('lan-a', 'wan') != 'router': raise SystemExit('diff')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compare `src_net == dst_net`."
+      ]
+    },
+    {
+      "id": "ns-02-02-e2",
+      "type": "code_runner",
+      "title": "Count Broadcast Domains",
+      "instructions": "Implement `count_broadcast_domains(router_interfaces: int) -> int` returning the number of separate broadcast domains connected to a router with `router_interfaces` active interfaces (each router interface terminates one broadcast domain; return `0` if `<= 0`).",
+      "starterCode": "def count_broadcast_domains(router_interfaces: int) -> int:\n    # Each active router interface defines one broadcast domain\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.count_broadcast_domains(3) != 3: raise SystemExit('3')\nif solution.count_broadcast_domains(0) != 0: raise SystemExit('0')\nif solution.count_broadcast_domains(-1) != 0: raise SystemExit('-1')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Return `max(0, router_interfaces)`."
+      ]
+    }
+  ]
+}
