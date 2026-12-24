@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-capstone-diagnose-and-design",
+  "exercises": [
+    {
+      "id": "ns-10-03-q1",
+      "type": "quiz",
+      "title": "Validating a Safe Small-Clinic Network Design",
+      "instructions": "Choose the design that applies every core networking and security principle from this course.",
+      "question": "Which combination represents a properly segmented and resilient small-clinic network?",
+      "options": [
+        "One flat subnet for staff and patients, WEP Wi-Fi, and RAID 1 with no offsite backup.",
+        "Overlapping `/24` subnets for staff and guest, port 5432 open publicly, and no MFA.",
+        "Separate non-overlapping VLAN subnets for Staff and Guest, WPA3 Wi-Fi with a separate router admin password, default-deny inbound firewall, MFA, and tested 3-2-1 backups.",
+        "Hiding the Wi-Fi SSID and disabling DHCP."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Combine VLAN segmentation, strong Wi-Fi, default-deny firewall, MFA, and 3-2-1 backups."
+      ]
+    },
+    {
+      "id": "ns-10-03-e1",
+      "type": "code_runner",
+      "title": "Detect Overlapping VLAN Subnets",
+      "instructions": "Implement `has_subnet_overlap(cidrs: list[str]) -> bool` returning `True` if any two IPv4 CIDR strings in `cidrs` overlap, else `False`.",
+      "starterCode": "import ipaddress\n\ndef has_subnet_overlap(cidrs: list[str]) -> bool:\n    # Return True if any pair of subnets overlaps\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.has_subnet_overlap(['192.168.10.0/24', '192.168.20.0/24', '10.0.0.0/24']): raise SystemExit('no overlap')\nif not solution.has_subnet_overlap(['192.168.10.0/24', '192.168.10.128/25']): raise SystemExit('overlap')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Convert to `IPv4Network` objects and check `nets[i].overlaps(nets[j])` for all pairs `i < j`."
+      ]
+    },
+    {
+      "id": "ns-10-03-e2",
+      "type": "code_runner",
+      "title": "Score a Small-Network Audit Checklist",
+      "instructions": "Implement `audit_summary(plan: dict) -> str` checking 4 boolean keys (`'vlan_isolated'`, `'wpa3'`, `'default_deny'`, `'backup_321'`) and returning `'PASS (4/4)'` if all 4 are `True`, otherwise `'REVIEW (<n>/4)'` where `<n>` is the count of `True` items.",
+      "starterCode": "def audit_summary(plan: dict) -> str:\n    # Return 'PASS (4/4)' or 'REVIEW (<n>/4)'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ngood = {'vlan_isolated': True, 'wpa3': True, 'default_deny': True, 'backup_321': True}\npartial = {'vlan_isolated': True, 'wpa3': False, 'default_deny': True, 'backup_321': True}\nif solution.audit_summary(good) != 'PASS (4/4)': raise SystemExit('good')\nif solution.audit_summary(partial) != 'REVIEW (3/4)': raise SystemExit('partial')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Count `n = sum(1 for k in ('vlan_isolated', 'wpa3', 'default_deny', 'backup_321') if plan.get(k))`."
+      ]
+    }
+  ]
+}
