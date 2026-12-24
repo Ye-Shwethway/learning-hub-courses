@@ -21,15 +21,15 @@
     {
       "id": "as-03-03-e1",
       "type": "code_runner",
-      "title": "Audit Public Listening Ports Against an Allowlist",
-      "instructions": "Implement `unexpected_public_ports(sockets: list[str], allowed_ports: set[int]) -> list[int]` where `sockets` contains `'host:port'` strings like `'0.0.0.0:6379'`, `'[::]:8080'`, `'127.0.0.1:5432'`. Return sorted integer ports bound to `0.0.0.0`, `[::]`, or `*` that are NOT in `allowed_ports`.",
-      "starterCode": "def unexpected_public_ports(sockets: list[str], allowed_ports: set[int]) -> list[int]:\n    # Return sorted unexpected public ports\n    return []\n",
+      "title": "Lab: Audit Raw `ss -tulpn` Output Against an Allowlist",
+      "instructions": "Implement `unexpected_public_ports(ss_output: str, allowed_ports: set[int]) -> list[int]` that parses raw `ss -tulpn` output and returns a sorted list of integer ports bound to `0.0.0.0`, `*`, or `[::]` that are NOT in `allowed_ports`.",
+      "starterCode": "SAMPLE_SS = \"\"\"\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*         users:((\"sshd\",pid=412))\ntcp   LISTEN 0      128    0.0.0.0:443        0.0.0.0:*         users:((\"nginx\",pid=610))\ntcp   LISTEN 0      511    127.0.0.1:8000     0.0.0.0:*         users:((\"gunicorn\",pid=901))\ntcp   LISTEN 0      128    0.0.0.0:6379       0.0.0.0:*         users:((\"redis-server\",pid=711))\n\"\"\"\n\ndef unexpected_public_ports(ss_output: str, allowed_ports: set[int]) -> list[int]:\n    # Parse raw ss -tulpn output and return sorted unexpected public ports\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "import solution\nsocks = ['0.0.0.0:22', '0.0.0.0:443', '127.0.0.1:5432', '[::]:8080', '0.0.0.0:6379']\nif solution.unexpected_public_ports(socks, {22, 443}) != [6379, 8080]: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "import solution\nraw = (\n    \"Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\\n\"\n    \"tcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*         sshd\\n\"\n    \"tcp   LISTEN 0      128    0.0.0.0:443        0.0.0.0:*         nginx\\n\"\n    \"tcp   LISTEN 0      511    127.0.0.1:8000     0.0.0.0:*         gunicorn\\n\"\n    \"tcp   LISTEN 0      128    0.0.0.0:6379       0.0.0.0:*         redis\\n\"\n    \"tcp   LISTEN 0      128    [::]:9090          [::]:*            admin\\n\"\n)\nif solution.unexpected_public_ports(raw, {22, 443}) != [6379, 9090]: raise SystemExit(\"unexpected\")\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Split each socket with `host, p = s.rsplit(':', 1)` and check `host in {'0.0.0.0', '[::]', '*'} and int(p) not in allowed_ports`."
+        "Split each line, take `parts[4].rsplit(':', 1)`, and flag public binds whose port is not in `allowed_ports`."
       ]
     },
     {
