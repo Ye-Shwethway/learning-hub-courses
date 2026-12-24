@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-monitoring-logs-and-ir-lifecycle",
+  "exercises": [
+    {
+      "id": "as-11-01-ex-1",
+      "type": "quiz",
+      "title": "Monitoring, Logs, and the Incident Response Lifecycle: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "In the Incident Response lifecycle, immediately disconnecting an infected workstation from the network to stop ransomware from spreading belongs to which phase?",
+      "options": [
+        "Preparation",
+        "Recovery",
+        "Containment",
+        "Lessons Learned"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Containment limits the scope and impact of an active incident (such as isolating a host or revoking a compromised token) before eradication and recovery."
+      ]
+    },
+    {
+      "id": "as-11-01-ex-2",
+      "type": "code_runner",
+      "title": "Implement next_ir_phase",
+      "instructions": "Write `next_ir_phase(current: str) -> str | None` following the 6-phase order `['preparation', 'detection', 'containment', 'eradication', 'recovery', 'lessons_learned']`. Return the next phase name, or `None` if `current` is `'lessons_learned'`.",
+      "starterCode": "def next_ir_phase(current: str):\n    # TODO: return the next IR lifecycle phase, or None at the end\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import next_ir_phase\nassert next_ir_phase('preparation') == 'detection'\nassert next_ir_phase('containment') == 'eradication'\nassert next_ir_phase('lessons_learned') is None\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Look up `current` in the ordered list of 6 phases and return `phases[idx + 1]` unless it is the last element."
+      ]
+    },
+    {
+      "id": "as-11-01-ex-3",
+      "type": "code_runner",
+      "title": "Implement flag_unexpected_sudo",
+      "instructions": "Write `flag_unexpected_sudo(log_lines: list[str], allowed_admins: set[str]) -> list[str]` where each line has the format `'USER=<name> CMD=<cmd>'`. Return a sorted list of distinct usernames that ran `sudo` but are NOT in `allowed_admins`.",
+      "starterCode": "def flag_unexpected_sudo(log_lines: list[str], allowed_admins: set[str]) -> list[str]:\n    # TODO: parse USER=<name> from each line and return sorted non-admin users\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import flag_unexpected_sudo\nlogs = [\n    'USER=admin CMD=apt update',\n    'USER=www-data CMD=cat /etc/shadow',\n    'USER=formsapp CMD=whoami',\n    'USER=www-data CMD=id',\n]\nassert flag_unexpected_sudo(logs, {'admin'}) == ['formsapp', 'www-data']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split the line on whitespace, take the first token `'USER=<name>'`, split on `'='` to extract `<name>`, and check against `allowed_admins`."
+      ]
+    }
+  ]
+}

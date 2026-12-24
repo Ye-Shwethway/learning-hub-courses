@@ -251,6 +251,18 @@
           "exerciseFile": "modules/10-network-security-firewalls-and-exposure/03-ufw-loopback-law-and-tunnels.ex.json"
         }
       ]
+    },
+    {
+      "id": "11-incident-response-governance-and-capstone",
+      "title": "Incident Response, Governance & Capstone",
+      "lessons": [
+        {
+          "id": "01-monitoring-logs-and-ir-lifecycle",
+          "title": "Monitoring, Logs, and the Incident Response Lifecycle",
+          "theoryFile": "modules/11-incident-response-governance-and-capstone/01-monitoring-logs-and-ir-lifecycle.md",
+          "exerciseFile": "modules/11-incident-response-governance-and-capstone/01-monitoring-logs-and-ir-lifecycle.ex.json"
+        }
+      ]
     }
   ]
 }
