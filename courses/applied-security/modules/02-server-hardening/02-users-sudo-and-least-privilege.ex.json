@@ -1,0 +1,53 @@
+{
+  "lessonId": "02-users-sudo-and-least-privilege",
+  "exercises": [
+    {
+      "id": "as-02-02-1",
+      "type": "quiz",
+      "title": "Concept Check: Least Privilege",
+      "instructions": "Choose the best answer.",
+      "question": "Your bot currently runs as root. What is the main risk, and the fix?",
+      "options": [
+        "It is slower; add more RAM",
+        "It uses too much disk; rotate logs",
+        "Any bot bug becomes full server takeover; run it as a dedicated non-root user",
+        "Root cannot use the network; open the firewall"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Blast radius: what can a compromised process do?",
+        "Dedicated service user, minimal rights."
+      ]
+    },
+    {
+      "id": "as-02-02-2",
+      "type": "code_runner",
+      "title": "Flag Dangerous Sudo Rules",
+      "instructions": "Write `risky_sudo(rules)` where rules is a list of sudoers lines like 'deploy ALL=(ALL) NOPASSWD: ALL'. Return the sorted list of usernames (first word) whose rule contains 'NOPASSWD:' and ends with 'ALL' after stripping. Narrow NOPASSWD commands are fine.",
+      "starterCode": "def risky_sudo(rules):\n    # TODO: passwordless + unrestricted is the emergency\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\ndef check(cond, name):\n    if not cond:\n        print('FAILED:', name); sys.exit(1)\ncheck(solution.risky_sudo([])==[],'empty')\ncheck(solution.risky_sudo(['deco ALL=(ALL:ALL) ALL'])==[],'password-required')\ncheck(solution.risky_sudo(['bot ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart orison-bot'])==[],'narrow')\ncheck(solution.risky_sudo(['deploy ALL=(ALL) NOPASSWD: ALL','aaa ALL=(ALL) NOPASSWD: ALL '])==['aaa','deploy'],'flagged-sorted')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Both conditions must hold: NOPASSWD: and ends with ALL.",
+        "Username is rule.split()[0]."
+      ]
+    },
+    {
+      "id": "as-02-02-3",
+      "type": "code_runner",
+      "title": "Stale Keys Audit",
+      "instructions": "Write `stale_keys(keys, active_users, max_age_days)` where keys is a list of dicts with 'user' and 'age_days'. Return a sorted list of 'user' values (distinct) whose key belongs to a user not in active_users OR is older than max_age_days.",
+      "starterCode": "def stale_keys(keys, active_users, max_age_days):\n    # TODO: unknown owner or too old means stale\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\ndef check(cond, name):\n    if not cond:\n        print('FAILED:', name); sys.exit(1)\ncheck(solution.stale_keys([],{'deco'},90)==[],'empty')\ncheck(solution.stale_keys([{'user':'deco','age_days':10}],{'deco'},90)==[],'fresh')\ncheck(solution.stale_keys([{'user':'deco','age_days':200},{'user':'ghost','age_days':5},{'user':'deco','age_days':300}],{'deco'},90)==['deco','ghost'],'stale')\ncheck(solution.stale_keys([{'user':'deco','age_days':90}],{'deco'},90)==[],'boundary-ok')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Older than means strictly greater than max_age_days.",
+        "Deduplicate with a set, then sort."
+      ]
+    }
+  ]
+}

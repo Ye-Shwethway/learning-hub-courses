@@ -45,6 +45,12 @@
           "title": "SSH: Key-Only Access",
           "theoryFile": "modules/02-server-hardening/01-ssh-key-only.md",
           "exerciseFile": "modules/02-server-hardening/01-ssh-key-only.ex.json"
+        },
+        {
+          "id": "02-users-sudo-and-least-privilege",
+          "title": "Users, Sudo, and Least Privilege",
+          "theoryFile": "modules/02-server-hardening/02-users-sudo-and-least-privilege.md",
+          "exerciseFile": "modules/02-server-hardening/02-users-sudo-and-least-privilege.ex.json"
         }
       ]
     }
