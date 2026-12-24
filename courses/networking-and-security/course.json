@@ -75,6 +75,12 @@
           "title": "Ethernet: How Frames Move Across the Local Network",
           "theoryFile": "modules/03-network-protocols-and-layers/02-ethernet-and-the-local-wire.md",
           "exerciseFile": "modules/03-network-protocols-and-layers/02-ethernet-and-the-local-wire.ex.json"
+        },
+        {
+          "id": "03-tcp-ip-and-the-internet",
+          "title": "The TCP/IP 4-Layer Model and the Internet",
+          "theoryFile": "modules/03-network-protocols-and-layers/03-tcp-ip-and-the-internet.md",
+          "exerciseFile": "modules/03-network-protocols-and-layers/03-tcp-ip-and-the-internet.ex.json"
         }
       ]
     }

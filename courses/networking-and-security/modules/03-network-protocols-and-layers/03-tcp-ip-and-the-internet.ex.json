@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-tcp-ip-and-the-internet",
+  "exercises": [
+    {
+      "id": "ns-03-03-q1",
+      "type": "quiz",
+      "title": "Mapping OSI to TCP/IP",
+      "instructions": "Select how OSI Layers 5, 6, and 7 map into the 4-layer TCP/IP model.",
+      "question": "In the 4-layer TCP/IP model, which single layer corresponds to OSI Layers 5 (Session), 6 (Presentation), and 7 (Application)?",
+      "options": [
+        "Link layer",
+        "Internet layer",
+        "Transport layer",
+        "Application layer"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "TCP/IP merges the top three OSI layers into one."
+      ]
+    },
+    {
+      "id": "ns-03-03-e1",
+      "type": "code_runner",
+      "title": "Convert OSI Layer Number to TCP/IP Layer",
+      "instructions": "Implement `to_tcpip_layer(osi_num: int) -> str` returning `'Link'` for 1–2, `'Internet'` for 3, `'Transport'` for 4, `'Application'` for 5–7, and `'Unknown'` otherwise.",
+      "starterCode": "def to_tcpip_layer(osi_num: int) -> str:\n    # Map OSI layer 1..7 to TCP/IP layer name\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.to_tcpip_layer(1) != 'Link' or solution.to_tcpip_layer(2) != 'Link': raise SystemExit('Link')\nif solution.to_tcpip_layer(3) != 'Internet': raise SystemExit('Internet')\nif solution.to_tcpip_layer(4) != 'Transport': raise SystemExit('Transport')\nif solution.to_tcpip_layer(7) != 'Application': raise SystemExit('App')\nif solution.to_tcpip_layer(0) != 'Unknown': raise SystemExit('Unknown')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use a dict or `if/elif` ranges for `1..2`, `3`, `4`, `5..7`."
+      ]
+    },
+    {
+      "id": "ns-03-03-e2",
+      "type": "code_runner",
+      "title": "Group Protocols by TCP/IP Layer",
+      "instructions": "Implement `protocol_layer(proto: str) -> str` (case-insensitive) mapping:\n- `'ethernet'`, `'wifi'` -> `'Link'`\n- `'ip'` -> `'Internet'`\n- `'tcp'`, `'udp'` -> `'Transport'`\n- `'http'`, `'https'`, `'dns'`, `'ssh'` -> `'Application'`\n- anything else -> `'Unknown'`",
+      "starterCode": "def protocol_layer(proto: str) -> str:\n    # Return the TCP/IP layer for proto\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.protocol_layer('Ethernet') != 'Link': raise SystemExit('eth')\nif solution.protocol_layer('IP') != 'Internet': raise SystemExit('ip')\nif solution.protocol_layer('tcp') != 'Transport': raise SystemExit('tcp')\nif solution.protocol_layer('DNS') != 'Application': raise SystemExit('dns')\nif solution.protocol_layer('foo') != 'Unknown': raise SystemExit('foo')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Lowercase `proto.strip().lower()` and look it up in a dictionary."
+      ]
+    }
+  ]
+}
