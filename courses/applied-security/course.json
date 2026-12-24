@@ -195,6 +195,12 @@
           "title": "Cloud Misconfigurations, Metadata Services, and Hardening",
           "theoryFile": "modules/08-cloud-virtualization-and-containers/02-cloud-misconfigurations-and-hardening.md",
           "exerciseFile": "modules/08-cloud-virtualization-and-containers/02-cloud-misconfigurations-and-hardening.ex.json"
+        },
+        {
+          "id": "03-docker-socket-and-image-pinning",
+          "title": "Case Study: Containers, Docker Socket Risk, and Image Pinning",
+          "theoryFile": "modules/08-cloud-virtualization-and-containers/03-docker-socket-and-image-pinning.md",
+          "exerciseFile": "modules/08-cloud-virtualization-and-containers/03-docker-socket-and-image-pinning.ex.json"
         }
       ]
     }

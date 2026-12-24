@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-docker-socket-and-image-pinning",
+  "exercises": [
+    {
+      "id": "as-08-03-ex-1",
+      "type": "quiz",
+      "title": "Case Study: Containers, Docker Socket Risk, and Image Pinning: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Why is mounting `/var/run/docker.sock` into a web-facing container considered equivalent to giving that container root access to the host VPS?",
+      "options": [
+        "It disables HTTPS on the host web server",
+        "It forces the container to use the `:latest` image tag",
+        "It deletes the host firewall rules automatically",
+        "Anyone who can talk to the Docker socket can launch a new container that mounts the host's `/` filesystem as root"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "The Docker daemon runs as root. Access to `docker.sock` lets a caller create a container mounting the host root filesystem and gain full host control."
+      ]
+    },
+    {
+      "id": "as-08-03-ex-2",
+      "type": "code_runner",
+      "title": "Implement has_docker_socket_mount",
+      "instructions": "Write `has_docker_socket_mount(volumes: list[str]) -> bool` that returns `True` if any volume string in `volumes` contains `'docker.sock'` (catching both `'/var/run/docker.sock'` and `'/var/run/docker.sock:/var/run/docker.sock:ro'`).",
+      "starterCode": "def has_docker_socket_mount(volumes: list[str]) -> bool:\n    # TODO: detect docker.sock in any volume mount entry\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import has_docker_socket_mount\nassert has_docker_socket_mount(['/var/run/docker.sock:/var/run/docker.sock']) is True\nassert has_docker_socket_mount(['/var/run/docker.sock:/var/run/docker.sock:ro']) is True\nassert has_docker_socket_mount(['/srv/app:/app']) is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `any('docker.sock' in v for v in volumes)`."
+      ]
+    },
+    {
+      "id": "as-08-03-ex-3",
+      "type": "code_runner",
+      "title": "Implement is_image_pinned",
+      "instructions": "Write `is_image_pinned(image: str) -> bool` that returns `True` if `image` contains `'@sha256:'`, OR has a `':'` tag that is neither empty nor `'latest'`; otherwise `False`.",
+      "starterCode": "def is_image_pinned(image: str) -> bool:\n    # TODO: reject untagged images and :latest; accept pinned tags or @sha256 digests\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import is_image_pinned\nassert is_image_pinned('nginx:latest') is False\nassert is_image_pinned('nginx') is False\nassert is_image_pinned('nginx:1.27-alpine') is True\nassert is_image_pinned('nginx@sha256:abc123') is True\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `'@sha256:' in image` first, then split the tag after the last `':'` and make sure it is non-empty and not `'latest'`."
+      ]
+    }
+  ]
+}
