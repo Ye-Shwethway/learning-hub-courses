@@ -51,6 +51,12 @@
           "title": "Phishing, Impersonation, Brute Force, and Credential Stuffing",
           "theoryFile": "modules/02-malware-social-engineering-and-passwords/02-social-engineering-and-password-attacks.md",
           "exerciseFile": "modules/02-malware-social-engineering-and-passwords/02-social-engineering-and-password-attacks.ex.json"
+        },
+        {
+          "id": "03-deepfake-vishing-callback-rule",
+          "title": "Case Study: Deepfake Vishing and the Callback Rule",
+          "theoryFile": "modules/02-malware-social-engineering-and-passwords/03-deepfake-vishing-callback-rule.md",
+          "exerciseFile": "modules/02-malware-social-engineering-and-passwords/03-deepfake-vishing-callback-rule.ex.json"
         }
       ]
     }
