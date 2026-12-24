@@ -165,6 +165,12 @@
           "title": "Resilience, RTO/RPO, and Physical Security",
           "theoryFile": "modules/07-resilience-backups-and-ransomware/01-resilience-rto-rpo-and-physical.md",
           "exerciseFile": "modules/07-resilience-backups-and-ransomware/01-resilience-rto-rpo-and-physical.ex.json"
+        },
+        {
+          "id": "02-backup-architecture-3-2-1",
+          "title": "Backup Architecture and the 3-2-1-1 Rule",
+          "theoryFile": "modules/07-resilience-backups-and-ransomware/02-backup-architecture-3-2-1.md",
+          "exerciseFile": "modules/07-resilience-backups-and-ransomware/02-backup-architecture-3-2-1.ex.json"
         }
       ]
     }

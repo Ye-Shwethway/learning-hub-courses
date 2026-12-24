@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-backup-architecture-3-2-1",
+  "exercises": [
+    {
+      "id": "as-07-02-ex-1",
+      "type": "quiz",
+      "title": "Backup Architecture and the 3-2-1-1 Rule: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Why does modern backup advice add the extra '-1' (offline or immutable) to the classic 3-2-1 rule?",
+      "options": [
+        "To make daily backup jobs run faster over slow internet",
+        "To prevent ransomware or an attacker on the live server from deleting or encrypting the backups too",
+        "Because cloud providers require at least four copies by law",
+        "To replace the need for encrypting backups"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Ransomware actively hunts for mounted drives and writable backup buckets. An offline or immutable (append-only/object-locked) copy cannot be wiped by a compromised server."
+      ]
+    },
+    {
+      "id": "as-07-02-ex-2",
+      "type": "code_runner",
+      "title": "Implement passes_3211",
+      "instructions": "Write `passes_3211(copies: list[dict]) -> bool` where each copy has `'medium'`, `'offsite'` (`bool`), and `'protected'` (`bool`, meaning offline or immutable). Return `True` only if there are `>= 3` copies, `>= 2` distinct media, at least one `offsite`, and at least one `protected`.",
+      "starterCode": "def passes_3211(copies: list[dict]) -> bool:\n    # TODO: verify all four 3-2-1-1 conditions\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import passes_3211\ngood = [\n    {'medium': 'ssd', 'offsite': False, 'protected': False},\n    {'medium': 'usb', 'offsite': False, 'protected': True},\n    {'medium': 's3', 'offsite': True, 'protected': False},\n]\nassert passes_3211(good) is True\nno_prot = [dict(c, protected=False) for c in good]\nassert passes_3211(no_prot) is False\nassert passes_3211(good[:2]) is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check all four conditions: `len(copies) >= 3`, `len(media_set) >= 2`, `any(offsite)`, and `any(protected)`."
+      ]
+    },
+    {
+      "id": "as-07-02-ex-3",
+      "type": "code_runner",
+      "title": "Implement restore_chain_length",
+      "instructions": "Write `restore_chain_length(backup_type: str, days_since_full: int) -> int` returning how many backup archives must be read to restore: `1` for `'full'`, `1 + days_since_full` for `'incremental'`, and `1 if days_since_full == 0 else 2` for `'differential'`.",
+      "starterCode": "def restore_chain_length(backup_type: str, days_since_full: int) -> int:\n    # TODO: return number of archives needed to restore\n    return 0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import restore_chain_length\nassert restore_chain_length('full', 5) == 1\nassert restore_chain_length('incremental', 5) == 6\nassert restore_chain_length('differential', 5) == 2\nassert restore_chain_length('differential', 0) == 1\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Incremental needs the full plus every daily incremental; differential needs only the full plus the single latest differential (if `days_since_full > 0`)."
+      ]
+    }
+  ]
+}
