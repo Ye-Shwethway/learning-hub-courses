@@ -147,6 +147,12 @@
           "title": "Token Links and Rate Limits",
           "theoryFile": "modules/06-web-and-forms-security/02-token-links-and-rate-limits.md",
           "exerciseFile": "modules/06-web-and-forms-security/02-token-links-and-rate-limits.ex.json"
+        },
+        {
+          "id": "03-input-validation-and-output-encoding",
+          "title": "Input Validation and Output Encoding",
+          "theoryFile": "modules/06-web-and-forms-security/03-input-validation-and-output-encoding.md",
+          "exerciseFile": "modules/06-web-and-forms-security/03-input-validation-and-output-encoding.ex.json"
         }
       ]
     }
