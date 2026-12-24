@@ -69,6 +69,12 @@
           "title": "Protocols, Standards, and the OSI 7-Layer Model",
           "theoryFile": "modules/03-network-protocols-and-layers/01-protocols-standards-and-osi.md",
           "exerciseFile": "modules/03-network-protocols-and-layers/01-protocols-standards-and-osi.ex.json"
+        },
+        {
+          "id": "02-ethernet-and-the-local-wire",
+          "title": "Ethernet: How Frames Move Across the Local Network",
+          "theoryFile": "modules/03-network-protocols-and-layers/02-ethernet-and-the-local-wire.md",
+          "exerciseFile": "modules/03-network-protocols-and-layers/02-ethernet-and-the-local-wire.ex.json"
         }
       ]
     }

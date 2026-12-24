@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-ethernet-and-the-local-wire",
+  "exercises": [
+    {
+      "id": "ns-03-02-q1",
+      "type": "quiz",
+      "title": "Purpose of the Ethernet FCS (CRC-32)",
+      "instructions": "Select what the 4-byte Ethernet Frame Check Sequence actually protects against.",
+      "question": "What is the purpose of the 4-byte FCS (CRC-32) trailer at the end of an Ethernet frame?",
+      "options": [
+        "It detects accidental bit corruption during transmission so damaged frames are discarded.",
+        "It encrypts the payload so nobody on the LAN can read it.",
+        "It routes the frame across the internet.",
+        "It assigns a MAC address to a new network card."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "CRC-32 is an error-detection checksum, not encryption."
+      ]
+    },
+    {
+      "id": "ns-03-02-e1",
+      "type": "code_runner",
+      "title": "Parse an Ethernet Header",
+      "instructions": "Implement `parse_eth_header(frame: bytes) -> dict` that reads the first 14 bytes of `frame` and returns `{'dst': 'AA:BB:...', 'src': '11:22:...', 'ethertype': '0x0800'}` (uppercase MACs, lowercase `0x` + 4-digit hex EtherType).",
+      "starterCode": "def parse_eth_header(frame: bytes) -> dict:\n    # Parse 6-byte dst MAC, 6-byte src MAC, 2-byte EtherType\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nraw = bytes.fromhex('aabbccddeeff1122334455660800') + b'data'\ngot = solution.parse_eth_header(raw)\nif got != {'dst': 'AA:BB:CC:DD:EE:FF', 'src': '11:22:33:44:55:66', 'ethertype': '0x0800'}: raise SystemExit(f'got {got}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Format 6 bytes as `':'.join(f'{b:02X}' for b in raw[:6])` and EtherType as `f'0x{int.from_bytes(raw[12:14], \"big\"):04x}'`."
+      ]
+    },
+    {
+      "id": "ns-03-02-e2",
+      "type": "code_runner",
+      "title": "Verify Frame Integrity with CRC-32",
+      "instructions": "Implement `check_fcs(frame: bytes) -> bool` returning `True` if `len(frame) >= 18` and the trailing 4-byte big-endian CRC-32 matches `zlib.crc32(frame[:-4]) & 0xFFFFFFFF`.",
+      "starterCode": "import zlib\n\ndef check_fcs(frame: bytes) -> bool:\n    # Verify trailing 4-byte CRC-32 checksum\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import zlib, solution\nbody = bytes(14) + b'hello'\ngood = body + (zlib.crc32(body) & 0xFFFFFFFF).to_bytes(4, 'big')\nbad = body + (0).to_bytes(4, 'big')\nif not solution.check_fcs(good): raise SystemExit('good failed')\nif solution.check_fcs(bad): raise SystemExit('bad passed')\nif solution.check_fcs(b'short'): raise SystemExit('short passed')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Compare `int.from_bytes(frame[-4:], 'big') == (zlib.crc32(frame[:-4]) & 0xFFFFFFFF)`."
+      ]
+    }
+  ]
+}
