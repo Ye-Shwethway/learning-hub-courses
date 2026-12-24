@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-sharing-apps-script-and-bot-authority",
+  "exercises": [
+    {
+      "id": "as-06-03-ex-1",
+      "type": "quiz",
+      "title": "Case Study: Sharing Audits, Apps Script, and Bot Tool Authority: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Why is deploying a Google Apps Script with 'Execute as: Me' and 'Who has access: Anyone' risky?",
+      "options": [
+        "Google charges extra fees for public Apps Scripts",
+        "The script can only run on Windows computers",
+        "It disables HTTPS encryption on the script URL",
+        "Any unauthenticated caller on the internet can trigger code running with your account's permissions"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "'Execute as: Me' runs the script under your identity, and 'Anyone' removes login checks, letting any caller invoke your permissions."
+      ]
+    },
+    {
+      "id": "as-06-03-ex-2",
+      "type": "code_runner",
+      "title": "Implement flag_public_risks",
+      "instructions": "Write `flag_public_risks(files: list[dict]) -> list[str]` where each file has `'name'`, `'visibility'` (`'private'`, `'org'`, `'anyone'`), and `'sensitive'` (`bool`). Return a sorted list of names where `visibility == 'anyone'` and `sensitive` is `True`.",
+      "starterCode": "def flag_public_risks(files: list[dict]) -> list[str]:\n    # TODO: return sorted names of sensitive files shared with 'anyone'\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import flag_public_risks\ndata = [\n    {'name': 'menu.pdf', 'visibility': 'anyone', 'sensitive': False},\n    {'name': 'roster.xlsx', 'visibility': 'anyone', 'sensitive': True},\n    {'name': 'keys.txt', 'visibility': 'private', 'sensitive': True},\n    {'name': 'audit.csv', 'visibility': 'anyone', 'sensitive': True},\n]\nassert flag_public_risks(data) == ['audit.csv', 'roster.xlsx']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Keep files where `f['visibility'] == 'anyone' and f['sensitive']`, then sort their names."
+      ]
+    },
+    {
+      "id": "as-06-03-ex-3",
+      "type": "code_runner",
+      "title": "Implement authorize_bot_call",
+      "instructions": "Write `authorize_bot_call(tool: str, approved_tools: set[str], read_only_tools: set[str]) -> str` that returns `'ALLOW'` if `tool` is in `read_only_tools` or in `approved_tools`, otherwise `'DENY_NEEDS_APPROVAL'`.",
+      "starterCode": "def authorize_bot_call(tool: str, approved_tools: set[str], read_only_tools: set[str]) -> str:\n    # TODO: allow read-only or explicitly approved tools; deny everything else\n    return 'DENY_NEEDS_APPROVAL'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import authorize_bot_call\nro = {'read_file', 'list_dir'}\nassert authorize_bot_call('read_file', set(), ro) == 'ALLOW'\nassert authorize_bot_call('delete_file', set(), ro) == 'DENY_NEEDS_APPROVAL'\nassert authorize_bot_call('delete_file', {'delete_file'}, ro) == 'ALLOW'\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `tool in read_only_tools or tool in approved_tools`."
+      ]
+    }
+  ]
+}

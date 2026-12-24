@@ -147,6 +147,12 @@
           "title": "Access Control Models, Service Accounts, and OAuth Scopes",
           "theoryFile": "modules/06-identity-access-and-sharing-audits/02-access-control-service-accounts-oauth.md",
           "exerciseFile": "modules/06-identity-access-and-sharing-audits/02-access-control-service-accounts-oauth.ex.json"
+        },
+        {
+          "id": "03-sharing-apps-script-and-bot-authority",
+          "title": "Case Study: Sharing Audits, Apps Script, and Bot Tool Authority",
+          "theoryFile": "modules/06-identity-access-and-sharing-audits/03-sharing-apps-script-and-bot-authority.md",
+          "exerciseFile": "modules/06-identity-access-and-sharing-audits/03-sharing-apps-script-and-bot-authority.ex.json"
         }
       ]
     }
