@@ -4,16 +4,46 @@
     {
       "id": "as-01-01-q1",
       "type": "quiz",
-      "title": "Placeholder",
-      "instructions": "Placeholder",
-      "question": "Placeholder?",
+      "title": "Classifying Preventive vs Detective vs Corrective Controls",
+      "instructions": "Match a real control to its Security+ functional type.",
+      "question": "Restoring a clean database snapshot after a ransomware infection is an example of which control function?",
       "options": [
-        "A",
-        "B"
+        "Preventive control",
+        "Corrective control",
+        "Deterrent control",
+        "Physical control"
       ],
-      "correctIndex": 0,
+      "correctIndex": 1,
       "hints": [
-        "Placeholder"
+        "It restores the system *after* damage has occurred."
+      ]
+    },
+    {
+      "id": "as-01-01-e1",
+      "type": "code_runner",
+      "title": "Classify Control Function",
+      "instructions": "Implement `control_function(control: str) -> str` mapping `'firewall'`/`'mfa'` -> `'Preventive'`, `'logs'`/`'audit'` -> `'Detective'`, `'backup_restore'`/`'patch'` -> `'Corrective'`, else `'Other'`.",
+      "starterCode": "def control_function(control: str) -> str:\n    # Return 'Preventive', 'Detective', 'Corrective', or 'Other'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfor k, v in [('firewall','Preventive'),('logs','Detective'),('backup_restore','Corrective'),('x','Other')]:\n    if solution.control_function(k) != v: raise SystemExit(k)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use a dict mapping lowercase control names to function strings."
+      ]
+    },
+    {
+      "id": "as-01-01-e2",
+      "type": "code_runner",
+      "title": "Check Defense-in-Depth Control Functions",
+      "instructions": "Implement `missing_functions(present: list[str]) -> list[str]` returning the sorted list of functions from `{'Preventive', 'Detective', 'Corrective'}` not covered by `present`.",
+      "starterCode": "def missing_functions(present: list[str]) -> list[str]:\n    # Return sorted missing core control functions\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.missing_functions(['Preventive']) != ['Corrective', 'Detective']: raise SystemExit('missing 2')\nif solution.missing_functions(['Preventive', 'Detective', 'Corrective']) != []: raise SystemExit('all')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return sorted({'Preventive', 'Detective', 'Corrective'} - set(present))`"
       ]
     }
   ]
