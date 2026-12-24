@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-symmetric-asymmetric-and-hashing",
+  "exercises": [
+    {
+      "id": "as-05-01-ex-1",
+      "type": "quiz",
+      "title": "Symmetric, Asymmetric, and Hashing: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "You need to encrypt a 50 GB database backup before uploading it to off-site storage. Which cryptographic primitive is designed to encrypt bulk data quickly?",
+      "options": [
+        "Symmetric encryption (such as AES)",
+        "SHA-256 hashing",
+        "Asymmetric RSA encryption on every byte of the 50 GB file",
+        "Base64 encoding"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Symmetric algorithms like AES are built for fast bulk encryption. Hashing is one-way, Base64 is encoding (not encryption), and raw RSA is too slow and size-limited for bulk files."
+      ]
+    },
+    {
+      "id": "as-05-01-ex-2",
+      "type": "code_runner",
+      "title": "Implement sha256_hex",
+      "instructions": "Write `sha256_hex(text: str) -> str` that encodes `text` as UTF-8 and returns its lowercase SHA-256 hex digest using `hashlib`.",
+      "starterCode": "import hashlib\n\ndef sha256_hex(text: str) -> str:\n    # TODO: return lowercase SHA-256 hex digest of UTF-8 text\n    return \"\"\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import hashlib\nfrom solution import sha256_hex\nfor s in ['', 'hello', 'backup-2026']:\n    exp = hashlib.sha256(s.encode('utf-8')).hexdigest()\n    got = sha256_hex(s)\n    assert got == exp, f'For {s!r}: expected {exp}, got {got}'\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Encode the string with `.encode('utf-8')`, pass it to `hashlib.sha256(...)`, and call `.hexdigest()`."
+      ]
+    },
+    {
+      "id": "as-05-01-ex-3",
+      "type": "code_runner",
+      "title": "Implement verify_webhook_mac",
+      "instructions": "Write `verify_webhook_mac(secret: str, payload: str, signature_hex: str) -> bool` that computes an HMAC-SHA256 over UTF-8 `payload` using UTF-8 `secret` and returns `True` only if it matches `signature_hex` using `hmac.compare_digest`.",
+      "starterCode": "import hashlib\nimport hmac\n\ndef verify_webhook_mac(secret: str, payload: str, signature_hex: str) -> bool:\n    # TODO: compute HMAC-SHA256 and compare safely\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import hashlib, hmac\nfrom solution import verify_webhook_mac\nsec = 'k-99'\npay = '{\"ok\":true}'\ngood = hmac.new(sec.encode(), pay.encode(), hashlib.sha256).hexdigest()\nassert verify_webhook_mac(sec, pay, good) is True\nassert verify_webhook_mac(sec, pay, '0'*64) is False\nassert verify_webhook_mac('wrong', pay, good) is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `hmac.new(secret.encode('utf-8'), payload.encode('utf-8'), hashlib.sha256).hexdigest()` and compare with `hmac.compare_digest`."
+      ]
+    }
+  ]
+}

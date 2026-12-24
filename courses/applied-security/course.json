@@ -107,6 +107,18 @@
           "exerciseFile": "modules/04-application-security-and-supply-chain/03-forms-server-and-supply-chain.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-cryptography-and-pki",
+      "title": "Cryptography & PKI",
+      "lessons": [
+        {
+          "id": "01-symmetric-asymmetric-and-hashing",
+          "title": "Symmetric, Asymmetric, and Hashing",
+          "theoryFile": "modules/05-cryptography-and-pki/01-symmetric-asymmetric-and-hashing.md",
+          "exerciseFile": "modules/05-cryptography-and-pki/01-symmetric-asymmetric-and-hashing.ex.json"
+        }
+      ]
     }
   ]
 }
