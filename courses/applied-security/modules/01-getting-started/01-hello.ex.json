@@ -2,17 +2,51 @@
   "lessonId": "01-hello",
   "exercises": [
     {
-      "id": "hello-ex-1",
-      "title": "Step 1: Say Hello",
+      "id": "as-01-01-1",
+      "type": "quiz",
+      "title": "Concept Check: Exposure",
+      "instructions": "Choose the best answer.",
+      "question": "A bot API listens on 127.0.0.1:8081 on your VPS. Who can connect to it directly?",
+      "options": [
+        "Anyone on the internet who knows the port",
+        "Anyone on your local network",
+        "Only processes running on that same VPS",
+        "Only users with the bot token, from anywhere"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "127.0.0.1 is the loopback address.",
+        "Loopback traffic never leaves the machine."
+      ]
+    },
+    {
+      "id": "as-01-01-2",
       "type": "code_runner",
-      "instructions": "Write a python program that prints exactly: Hello, World!",
-      "starterCode": "",
+      "title": "Score the Exposure Map",
+      "instructions": "Write `exposure_score(services)` where services is a list of dicts with keys 'bind' and 'auth'. A service bound to '0.0.0.0' adds 2 if auth is 'none', else 1. Loopback services add 0. Return the total.",
+      "starterCode": "def exposure_score(services):\n    # TODO: sum the exposure of public services\n    return 0\n",
       "validation": {
-        "mode": "stdout_exact",
-        "expectedOutput": "Hello, World!"
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\ndef check(cond, name):\n    if not cond:\n        print('FAILED:', name); sys.exit(1)\ncheck(solution.exposure_score([])==0,'empty')\ncheck(solution.exposure_score([{'bind':'127.0.0.1','auth':'none'}])==0,'loopback')\ncheck(solution.exposure_score([{'bind':'0.0.0.0','auth':'key'},{'bind':'0.0.0.0','auth':'none'},{'bind':'127.0.0.1','auth':'token'}])==3,'mixed')\ncheck(solution.exposure_score([{'bind':'0.0.0.0','auth':'none'}]*3)==6,'all-open')\nprint('ALL_TESTS_PASSED')\n"
       },
       "hints": [
-        "Keep the output to a single line."
+        "Skip anything not bound to '0.0.0.0'.",
+        "Public + no auth is the worst case: +2."
+      ]
+    },
+    {
+      "id": "as-01-01-3",
+      "type": "code_runner",
+      "title": "Find the Inventory Gaps",
+      "instructions": "Write `inventory_gaps(assets, required)` where assets is a list of dicts and required is a list of field names. Return a sorted list of asset 'name' values that are missing at least one required field or have it set to None or ''. Assume every asset has a 'name'.",
+      "starterCode": "def inventory_gaps(assets, required):\n    # TODO: return sorted names with missing/empty required fields\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import sys\nimport solution\ndef check(cond, name):\n    if not cond:\n        print('FAILED:', name); sys.exit(1)\ncheck(solution.inventory_gaps([],['owner'])==[],'empty')\ncheck(solution.inventory_gaps([{'name':'vps','owner':'deco','recovery':'console'}],['owner','recovery'])==[],'complete')\ncheck(solution.inventory_gaps([{'name':'bot','owner':'deco'},{'name':'form','owner':'','recovery':'x'},{'name':'pc','owner':None,'recovery':'y'}],['owner','recovery'])==['bot','form','pc'],'gaps')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "A field counts as missing if absent, None, or ''.",
+        "Collect names, then sort before returning."
       ]
     }
   ]

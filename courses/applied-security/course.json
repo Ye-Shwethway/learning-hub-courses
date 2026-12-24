@@ -1,6 +1,6 @@
 {
   "id": "applied-security",
-  "title": "Applied Security \u2014 Securing Your Own Systems",
+  "title": "Applied Security — Securing Your Own Systems",
   "language": "python",
   "version": "1.0.0",
   "runner": {
@@ -18,7 +18,7 @@
       "lessons": [
         {
           "id": "01-hello",
-          "title": "Hello, World",
+          "title": "Your Systems, Your Attack Surface",
           "theoryFile": "modules/01-getting-started/01-hello.md",
           "exerciseFile": "modules/01-getting-started/01-hello.ex.json"
         }
