@@ -171,6 +171,12 @@
           "title": "The Apps Script Anyone Case",
           "theoryFile": "modules/07-identity-sharing-service-accounts/02-apps-script-anyone-case.md",
           "exerciseFile": "modules/07-identity-sharing-service-accounts/02-apps-script-anyone-case.ex.json"
+        },
+        {
+          "id": "03-service-accounts-and-oauth",
+          "title": "Service Accounts and OAuth",
+          "theoryFile": "modules/07-identity-sharing-service-accounts/03-service-accounts-and-oauth.md",
+          "exerciseFile": "modules/07-identity-sharing-service-accounts/03-service-accounts-and-oauth.ex.json"
         }
       ]
     }
