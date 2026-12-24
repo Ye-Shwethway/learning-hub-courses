@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-cybersecurity-pillars-and-cia",
+  "exercises": [
+    {
+      "id": "ns-09-01-q1",
+      "type": "quiz",
+      "title": "Identifying Integrity vs Confidentiality vs Availability",
+      "instructions": "Match the security incident to the CIA Triad pillar primarily violated.",
+      "question": "An attacker secretly modifies a patient's medication dosage inside a clinic database without taking the server offline. Which CIA pillar is directly violated?",
+      "options": [
+        "Availability",
+        "Bandwidth",
+        "Topology",
+        "Integrity"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Integrity means data has not been tampered with."
+      ]
+    },
+    {
+      "id": "ns-09-01-e1",
+      "type": "code_runner",
+      "title": "Map Incident Types to CIA Pillars",
+      "instructions": "Implement `cia_pillar(event: str) -> str` mapping `'leak'`/`'eavesdrop'` -> `'Confidentiality'`, `'tamper'`/`'corrupt'` -> `'Integrity'`, `'outage'`/`'ddos'` -> `'Availability'`, else `'Unknown'`.",
+      "starterCode": "def cia_pillar(event: str) -> str:\n    # Map event keyword to CIA pillar\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfor e, p in [('leak','Confidentiality'),('tamper','Integrity'),('ddos','Availability'),('other','Unknown')]:\n    if solution.cia_pillar(e) != p: raise SystemExit(e)\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use a dictionary mapping lowercase event strings to pillar names."
+      ]
+    },
+    {
+      "id": "ns-09-01-e2",
+      "type": "code_runner",
+      "title": "Verify Defense-in-Depth Coverage",
+      "instructions": "Implement `missing_layers(enabled: set[str]) -> list[str]` checking that all four baseline layers `{'firewall', 'mfa', 'patching', 'backups'}` are enabled, returning the sorted list of missing layers.",
+      "starterCode": "def missing_layers(enabled: set[str]) -> list[str]:\n    # Return sorted baseline layers missing from enabled\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.missing_layers({'firewall', 'backups'}) != ['mfa', 'patching']: raise SystemExit('missing 2')\nif solution.missing_layers({'firewall', 'mfa', 'patching', 'backups'}) != []: raise SystemExit('complete')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return sorted({'firewall', 'mfa', 'patching', 'backups'} - set(enabled))`"
+      ]
+    }
+  ]
+}

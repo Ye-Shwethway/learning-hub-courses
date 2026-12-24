@@ -203,6 +203,18 @@
           "exerciseFile": "modules/08-network-tools-and-troubleshooting/03-systematic-troubleshooting.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-network-security-fundamentals",
+      "title": "Network Security Fundamentals",
+      "lessons": [
+        {
+          "id": "01-cybersecurity-pillars-and-cia",
+          "title": "Why Small Networks Need Security: CIA Triad & NIST CSF",
+          "theoryFile": "modules/09-network-security-fundamentals/01-cybersecurity-pillars-and-cia.md",
+          "exerciseFile": "modules/09-network-security-fundamentals/01-cybersecurity-pillars-and-cia.ex.json"
+        }
+      ]
     }
   ]
 }
