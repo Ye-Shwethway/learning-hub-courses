@@ -15,29 +15,29 @@
     {
       "id": "as-10-03-ex-2",
       "type": "code_runner",
-      "title": "Implement violates_loopback_law",
-      "instructions": "Write `violates_loopback_law(sockets: list[dict], public_ports: set[int]) -> list[str]` returning a sorted list of `service` names whose `bind` is NOT `'127.0.0.1'` and NOT `'::1'` AND whose `port` is not in `public_ports`.",
-      "starterCode": "def violates_loopback_law(sockets: list[dict], public_ports: set[int]) -> list[str]:\n    # TODO: return sorted service names bound non-locally on non-public ports\n    return []\n",
+      "title": "Lab: Catch Loopback-Law Violations in Raw `ss -tulpn` Output",
+      "instructions": "Implement `loopback_violations(ss_output: str, public_ports: set[int]) -> list[int]` that parses raw `ss -tulpn` output and returns a sorted list of integer ports bound to a non-loopback address (anything other than `127.0.0.1` or `[::1]`) that are NOT in `public_ports`.",
+      "starterCode": "SAMPLE_SS = \"\"\"\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*         sshd\ntcp   LISTEN 0      128    127.0.0.1:8000     0.0.0.0:*         forms-app\ntcp   LISTEN 0      128    0.0.0.0:5432       0.0.0.0:*         postgres\n\"\"\"\n\ndef loopback_violations(ss_output: str, public_ports: set[int]) -> list[int]:\n    # Return sorted non-loopback ports not in public_ports\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import violates_loopback_law\nsocks = [\n    {'service': 'nginx', 'bind': '0.0.0.0', 'port': 443},\n    {'service': 'forms', 'bind': '127.0.0.1', 'port': 8000},\n    {'service': 'redis', 'bind': '0.0.0.0', 'port': 6379},\n    {'service': 'admin', 'bind': '::', 'port': 9000},\n]\nassert violates_loopback_law(socks, {22, 443}) == ['admin', 'redis']\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import loopback_violations\nraw = (\n    \"Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\\n\"\n    \"tcp   LISTEN 0      128    0.0.0.0:443        0.0.0.0:*         nginx\\n\"\n    \"tcp   LISTEN 0      128    127.0.0.1:8000     0.0.0.0:*         forms\\n\"\n    \"tcp   LISTEN 0      128    0.0.0.0:5432       0.0.0.0:*         postgres\\n\"\n    \"tcp   LISTEN 0      128    [::]:9090          [::]:*            admin\\n\"\n)\nassert loopback_violations(raw, {22, 443}) == [5432, 9090]\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Check `s['bind'] not in ('127.0.0.1', '::1') and s['port'] not in public_ports`."
+        "Split each line, parse `parts[4].rsplit(':', 1)`, and flag hosts outside `('127.0.0.1', '[::1]', '::1')` when `port not in public_ports`."
       ]
     },
     {
       "id": "as-10-03-ex-3",
       "type": "code_runner",
-      "title": "Implement ufw_safe_to_enable",
-      "instructions": "Write `ufw_safe_to_enable(allowed_ports: set[int], ssh_port: int = 22) -> bool` that returns `True` only if `ssh_port` is present in `allowed_ports` (preventing SSH lockout when turning UFW on).",
-      "starterCode": "def ufw_safe_to_enable(allowed_ports: set[int], ssh_port: int = 22) -> bool:\n    # TODO: confirm ssh_port is explicitly allowed before enabling UFW\n    return False\n",
+      "title": "Lab: Audit Raw `ufw status verbose` Output",
+      "instructions": "Implement `ufw_baseline_ok(ufw_verbose: str) -> bool` that parses raw `ufw status verbose` output and returns `True` only if `'Status: active'` is present, `'Default: deny (incoming)'` is present, and `'22/tcp'` has an `'ALLOW IN'` rule.",
+      "starterCode": "SAMPLE_UFW = \"\"\"\nStatus: active\nDefault: deny (incoming), allow (outgoing), disabled (routed)\nTo                         Action      From\n--                         ------      ----\n22/tcp                     ALLOW IN    Anywhere\n443/tcp                    ALLOW IN    Anywhere\n\"\"\"\n\ndef ufw_baseline_ok(ufw_verbose: str) -> bool:\n    # Verify Status: active, Default: deny (incoming), and 22/tcp ALLOW IN\n    return False\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import ufw_safe_to_enable\nassert ufw_safe_to_enable({22, 443}) is True\nassert ufw_safe_to_enable({80, 443}) is False\nassert ufw_safe_to_enable({2222, 443}, ssh_port=2222) is True\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import ufw_baseline_ok\nok = \"Status: active\\nDefault: deny (incoming), allow (outgoing)\\n22/tcp                     ALLOW IN    Anywhere\\n\"\ninactive = ok.replace(\"Status: active\", \"Status: inactive\")\nopen_def = ok.replace(\"Default: deny (incoming)\", \"Default: allow (incoming)\")\nno_ssh = \"Status: active\\nDefault: deny (incoming), allow (outgoing)\\n443/tcp                    ALLOW IN    Anywhere\\n\"\nassert ufw_baseline_ok(ok) is True\nassert ufw_baseline_ok(inactive) is False\nassert ufw_baseline_ok(open_def) is False\nassert ufw_baseline_ok(no_ssh) is False\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Simply check `ssh_port in allowed_ports`."
+        "Check `'Status: active'`, `'Default: deny (incoming)'`, and a line matching `^22/tcp\\s+ALLOW\\s+IN\\b`."
       ]
     }
   ]
