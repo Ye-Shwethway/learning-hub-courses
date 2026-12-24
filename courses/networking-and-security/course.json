@@ -179,6 +179,18 @@
           "exerciseFile": "modules/07-wireless-networks-and-vpns/03-vpns-and-remote-access.ex.json"
         }
       ]
+    },
+    {
+      "id": "08-network-tools-and-troubleshooting",
+      "title": "Network Tools & Troubleshooting",
+      "lessons": [
+        {
+          "id": "01-inspecting-your-host-network",
+          "title": "Host Inspection Tools: ipconfig/ip, arp, netstat, route",
+          "theoryFile": "modules/08-network-tools-and-troubleshooting/01-inspecting-your-host-network.md",
+          "exerciseFile": "modules/08-network-tools-and-troubleshooting/01-inspecting-your-host-network.ex.json"
+        }
+      ]
     }
   ]
 }

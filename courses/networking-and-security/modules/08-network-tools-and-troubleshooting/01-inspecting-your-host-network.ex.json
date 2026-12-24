@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-inspecting-your-host-network",
+  "exercises": [
+    {
+      "id": "ns-08-01-q1",
+      "type": "quiz",
+      "title": "What ARP Does on a Local Network",
+      "instructions": "Select the exact job of ARP (Address Resolution Protocol).",
+      "question": "Before your laptop can send an Ethernet frame to your router (`192.168.1.1`), what does ARP resolve?",
+      "options": [
+        "It translates a domain name like `google.com` into an IP address.",
+        "It discovers the Layer 2 MAC address corresponding to a local LAN IPv4 address.",
+        "It encrypts the payload with TLS.",
+        "It assigns a new IP address from a DHCP scope."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "DNS resolves names -> IPs; ARP resolves local IPs -> MACs."
+      ]
+    },
+    {
+      "id": "ns-08-01-e1",
+      "type": "code_runner",
+      "title": "Find Publicly Exposed Listening Ports from netstat Lines",
+      "instructions": "Implement `exposed_ports(lines: list[str]) -> list[int]` where each line has format `'TCP 0.0.0.0:80 LISTENING'` or `'TCP 127.0.0.1:5432 LISTENING'`. Return sorted integer ports listening on `'0.0.0.0'` (ignoring `'127.0.0.1'`).",
+      "starterCode": "def exposed_ports(lines: list[str]) -> list[int]:\n    # Return sorted ports bound to 0.0.0.0 in LISTENING state\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nsample = ['TCP 0.0.0.0:443 LISTENING', 'TCP 127.0.0.1:5432 LISTENING', 'TCP 0.0.0.0:22 LISTENING', 'TCP 0.0.0.0:80 ESTABLISHED']\nif solution.exposed_ports(sample) != [22, 443]: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split each line; check `parts[2] == 'LISTENING'` and `parts[1].startswith('0.0.0.0:')`."
+      ]
+    },
+    {
+      "id": "ns-08-01-e2",
+      "type": "code_runner",
+      "title": "Parse an ARP Table Text Block",
+      "instructions": "Implement `parse_arp(text: str) -> dict[str, str]` returning `{ip: MAC_UPPER_COLON}` for every line with 3 whitespace-separated fields where the 3rd field is `'dynamic'` or `'static'`.",
+      "starterCode": "def parse_arp(text: str) -> dict[str, str]:\n    # Parse arp -a rows into {ip: AA:BB:CC:DD:EE:FF}\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ntxt = 'Header line\\n  10.0.0.1  aa-bb-cc-dd-ee-ff  dynamic\\n  10.0.0.2  11-22-33-44-55-66  static\\n'\nif solution.parse_arp(txt) != {'10.0.0.1': 'AA:BB:CC:DD:EE:FF', '10.0.0.2': '11:22:33:44:55:66'}: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split each line with `.split()`, check `len(p) == 3 and p[2] in ('dynamic', 'static')`."
+      ]
+    }
+  ]
+}
