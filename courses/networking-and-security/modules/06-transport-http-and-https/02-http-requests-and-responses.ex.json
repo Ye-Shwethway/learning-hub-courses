@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-http-requests-and-responses",
+  "exercises": [
+    {
+      "id": "ns-06-02-q1",
+      "type": "quiz",
+      "title": "Distinguishing 4xx vs 5xx Status Codes",
+      "instructions": "Identify what a `502 Bad Gateway` or `503 Service Unavailable` status code indicates.",
+      "question": "When your browser receives HTTP status `503 Service Unavailable`, which side of the conversation failed?",
+      "options": [
+        "The server side (5xx codes indicate a server-side failure or overload).",
+        "The browser typed an invalid URL (client error).",
+        "The page permanently moved to a new URL (redirect).",
+        "The request succeeded with an empty body."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "4xx = client error; 5xx = server error."
+      ]
+    },
+    {
+      "id": "ns-06-02-e1",
+      "type": "code_runner",
+      "title": "Classify HTTP Status Code Band",
+      "instructions": "Implement `status_family(code: int) -> str` returning `'success'` (200–299), `'redirect'` (300–399), `'client_error'` (400–499), `'server_error'` (500–599), or `'other'`.",
+      "starterCode": "def status_family(code: int) -> str:\n    # Return status family string\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfor c, f in [(200,'success'),(301,'redirect'),(404,'client_error'),(502,'server_error'),(100,'other')]:\n    if solution.status_family(c) != f: raise SystemExit(f'{c}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `200 <= code <= 299`, `300 <= code <= 399`, etc."
+      ]
+    },
+    {
+      "id": "ns-06-02-e2",
+      "type": "code_runner",
+      "title": "Parse an HTTP Request Line and Headers",
+      "instructions": "Implement `parse_http_request(raw: str) -> dict` returning `{'method': str, 'path': str, 'headers': dict[str, str], 'body': str}` (lowercasing header names).",
+      "starterCode": "def parse_http_request(raw: str) -> dict:\n    # Parse raw HTTP/1.1 request string\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nreq = 'GET /health HTTP/1.1\\r\\nHost: vps.local\\r\\nX-Req: 7\\r\\n\\r\\nok'\ngot = solution.parse_http_request(req)\nexp = {'method': 'GET', 'path': '/health', 'headers': {'host': 'vps.local', 'x-req': '7'}, 'body': 'ok'}\nif got != exp: raise SystemExit(f'got {got}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Split on `'\\r\\n\\r\\n'` into head and body, then parse lines of head."
+      ]
+    }
+  ]
+}

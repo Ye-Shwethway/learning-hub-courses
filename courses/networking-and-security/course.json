@@ -141,6 +141,12 @@
           "title": "TCP Reliability (Handshake) vs UDP Speed",
           "theoryFile": "modules/06-transport-http-and-https/01-tcp-vs-udp-and-handshakes.md",
           "exerciseFile": "modules/06-transport-http-and-https/01-tcp-vs-udp-and-handshakes.ex.json"
+        },
+        {
+          "id": "02-http-requests-and-responses",
+          "title": "How the Web Talks: HTTP Requests, Status Codes, Headers",
+          "theoryFile": "modules/06-transport-http-and-https/02-http-requests-and-responses.md",
+          "exerciseFile": "modules/06-transport-http-and-https/02-http-requests-and-responses.ex.json"
         }
       ]
     }
