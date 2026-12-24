@@ -21,15 +21,15 @@
     {
       "id": "as-08-03-ex-2",
       "type": "code_runner",
-      "title": "Implement has_docker_socket_mount",
-      "instructions": "Write `has_docker_socket_mount(volumes: list[str]) -> bool` that returns `True` if any volume string in `volumes` contains `'docker.sock'` (catching both `'/var/run/docker.sock'` and `'/var/run/docker.sock:/var/run/docker.sock:ro'`).",
-      "starterCode": "def has_docker_socket_mount(volumes: list[str]) -> bool:\n    # TODO: detect docker.sock in any volume mount entry\n    return False\n",
+      "title": "Lab: Audit Raw `docker-compose.yml` for Socket, Privileged, and `:latest`",
+      "instructions": "Implement `audit_compose_text(compose_yml: str) -> list[str]` that scans raw `docker-compose.yml` text and returns a sorted list of findings present: `'docker_socket'` if `'docker.sock'` appears, `'privileged'` if `'privileged: true'` appears, and `'unpinned_latest'` if any `image:` line ends with `':latest'`.",
+      "starterCode": "SAMPLE_COMPOSE = \"\"\"\nservices:\n  web:\n    image: python:latest\n    privileged: true\n    volumes:\n      - /var/run/docker.sock:/var/run/docker.sock\n\"\"\"\n\ndef audit_compose_text(compose_yml: str) -> list[str]:\n    # Scan raw docker-compose.yml text for the three container risks\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import has_docker_socket_mount\nassert has_docker_socket_mount(['/var/run/docker.sock:/var/run/docker.sock']) is True\nassert has_docker_socket_mount(['/var/run/docker.sock:/var/run/docker.sock:ro']) is True\nassert has_docker_socket_mount(['/srv/app:/app']) is False\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import audit_compose_text\nbad = \"services:\\n  app:\\n    image: nginx:latest\\n    privileged: true\\n    volumes:\\n      - /var/run/docker.sock:/var/run/docker.sock\\n\"\ngood = \"services:\\n  app:\\n    image: nginx:1.27-alpine\\n    user: appuser\\n    volumes:\\n      - /srv/data:/data\\n\"\nassert audit_compose_text(bad) == [\"docker_socket\", \"privileged\", \"unpinned_latest\"]\nassert audit_compose_text(good) == []\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Use `any('docker.sock' in v for v in volumes)`."
+        "Check each stripped line for `'docker.sock'`, `'privileged: true'`, and `image:` ending in `':latest'`."
       ]
     },
     {
