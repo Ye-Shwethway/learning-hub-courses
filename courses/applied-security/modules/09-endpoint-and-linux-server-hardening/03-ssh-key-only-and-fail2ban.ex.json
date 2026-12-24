@@ -21,29 +21,29 @@
     {
       "id": "as-09-03-ex-2",
       "type": "code_runner",
-      "title": "Implement sshd_is_hardened",
-      "instructions": "Write `sshd_is_hardened(config: dict[str, str]) -> bool` returning `True` only if `PermitRootLogin` is `'no'`, `PasswordAuthentication` is `'no'`, and `PubkeyAuthentication` is `'yes'` (case-insensitive).",
-      "starterCode": "def sshd_is_hardened(config: dict[str, str]) -> bool:\n    # TODO: check all three required sshd_config settings\n    return False\n",
+      "title": "Lab: Audit Raw `/etc/ssh/sshd_config` File Text",
+      "instructions": "Implement `audit_sshd_config_text(config_text: str) -> list[str]` that parses a raw `/etc/ssh/sshd_config` file (skipping blank lines and `#` comments). Verify that `PermitRootLogin` is `'no'`, `PasswordAuthentication` is `'no'`, and `PubkeyAuthentication` is `'yes'` (case-insensitive). Return a sorted list of any directive names that are missing or misconfigured.",
+      "starterCode": "SAMPLE_SSHD_CONFIG = \"\"\"\n# OpenSSH server config\nPort 22\nPermitRootLogin yes\n# PasswordAuthentication no\nPubkeyAuthentication yes\n\"\"\"\n\ndef audit_sshd_config_text(config_text: str) -> list[str]:\n    # Parse raw sshd_config (ignoring # comments) and return sorted failing directives\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import sshd_is_hardened\ngood = {'PermitRootLogin': 'no', 'PasswordAuthentication': 'NO', 'PubkeyAuthentication': 'yes'}\nassert sshd_is_hardened(good) is True\nassert sshd_is_hardened({'PermitRootLogin': 'yes', 'PasswordAuthentication': 'no', 'PubkeyAuthentication': 'yes'}) is False\nassert sshd_is_hardened({'PermitRootLogin': 'no'}) is False\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import audit_sshd_config_text\ngood = \"# hardened\\nPermitRootLogin no\\nPasswordAuthentication no\\nPubkeyAuthentication yes\\n\"\nbad = \"PermitRootLogin yes\\n# PasswordAuthentication no\\nPubkeyAuthentication yes\\n\"\nassert audit_sshd_config_text(good) == []\nassert audit_sshd_config_text(bad) == [\"PasswordAuthentication\", \"PermitRootLogin\"]\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Use `config.get(key, '').lower()` for all three directives."
+        "Skip blank lines and lines starting with `'#'`; split each active line with `line.split(None, 1)` into directive and value."
       ]
     },
     {
       "id": "as-09-03-ex-3",
       "type": "code_runner",
-      "title": "Implement find_ban_candidates",
-      "instructions": "Write `find_ban_candidates(failed_ips: list[str], threshold: int) -> list[str]` returning a sorted list of IPs that appear at least `threshold` times in `failed_ips`.",
-      "starterCode": "def find_ban_candidates(failed_ips: list[str], threshold: int) -> list[str]:\n    # TODO: return sorted IPs with failure count >= threshold\n    return []\n",
+      "title": "Lab: Parse Raw `/var/log/auth.log` for `fail2ban` Bans",
+      "instructions": "Implement `fail2ban_candidates(auth_log: str, maxretry: int = 5) -> list[str]` that parses raw `/var/log/auth.log` lines containing `'Failed password for ... from <ip>'` and returns a sorted list of source IPs with at least `maxretry` failed attempts.",
+      "starterCode": "SAMPLE_LOG = \"\"\"\nDec 24 03:00:01 vps2 sshd[501]: Failed password for root from 198.51.100.9 port 40111 ssh2\nDec 24 03:00:02 vps2 sshd[502]: Failed password for root from 198.51.100.9 port 40112 ssh2\nDec 24 03:00:03 vps2 sshd[503]: Accepted publickey for admin from 203.0.113.5 port 55100 ssh2\n\"\"\"\n\ndef fail2ban_candidates(auth_log: str, maxretry: int = 5) -> list[str]:\n    # Extract IPs from Failed password lines and return sorted IPs with count >= maxretry\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "from solution import find_ban_candidates\nips = ['1.2.3.4', '5.6.7.8', '1.2.3.4', '1.2.3.4', '9.9.9.9', '5.6.7.8']\nassert find_ban_candidates(ips, 3) == ['1.2.3.4']\nassert find_ban_candidates(ips, 2) == ['1.2.3.4', '5.6.7.8']\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "from solution import fail2ban_candidates\nlog = (\n    \"Dec 24 03:00:01 vps2 sshd[1]: Failed password for root from 198.51.100.9 port 1 ssh2\\n\" * 3\n    + \"Dec 24 03:00:02 vps2 sshd[2]: Failed password for invalid user test from 203.0.113.4 port 2 ssh2\\n\"\n    + \"Dec 24 03:00:03 vps2 sshd[3]: Accepted publickey for admin from 198.51.100.9 port 3 ssh2\\n\"\n)\nassert fail2ban_candidates(log, maxretry=3) == [\"198.51.100.9\"]\nassert fail2ban_candidates(log, maxretry=4) == []\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Count occurrences in a dictionary, then return sorted keys with count `>= threshold`."
+        "Match `'Failed password for .* from (\\S+)'` (ignoring `Accepted publickey` lines) and count per IP."
       ]
     }
   ]
