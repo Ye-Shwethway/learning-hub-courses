@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-testing-paths-and-names",
+  "exercises": [
+    {
+      "id": "ns-08-02-q1",
+      "type": "quiz",
+      "title": "Separating DNS Failures from Routing Failures",
+      "instructions": "Diagnose the root cause from two simple `ping` results.",
+      "question": "`ping 1.1.1.1` succeeds with 12 ms latency, but `ping github.com` fails with 'could not find host'. What is broken?",
+      "options": [
+        "Your Ethernet cable is unplugged.",
+        "Your Wi-Fi password is wrong.",
+        "DNS name resolution is failing, while IP routing to the internet is working.",
+        "Your switch MAC table is full."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Connecting by raw IP succeeded; translating the name failed."
+      ]
+    },
+    {
+      "id": "ns-08-02-e1",
+      "type": "code_runner",
+      "title": "Compute Ping Packet Loss Percentage",
+      "instructions": "Implement `packet_loss_pct(sent: int, received: int) -> float` returning `round(((sent - received) / sent) * 100, 1)` (return `0.0` if `sent <= 0`).",
+      "starterCode": "def packet_loss_pct(sent: int, received: int) -> float:\n    # Return packet loss percentage rounded to 1 decimal\n    return 0.0\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.packet_loss_pct(4, 4) != 0.0: raise SystemExit('0%')\nif solution.packet_loss_pct(4, 3) != 25.0: raise SystemExit('25%')\nif solution.packet_loss_pct(4, 0) != 100.0: raise SystemExit('100%')\nif solution.packet_loss_pct(0, 0) != 0.0: raise SystemExit('empty')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Guard `if sent <= 0: return 0.0`."
+      ]
+    },
+    {
+      "id": "ns-08-02-e2",
+      "type": "code_runner",
+      "title": "Find the First Failing Hop in a Traceroute",
+      "instructions": "Implement `find_cutoff_hop(hops: list[str | None]) -> int | None` where `hops[i]` is the IP at hop `i + 1` (or `None` if `* * *`). Return the 1-based hop number where traffic permanently stops (all remaining hops are `None`), or `None` if the final hop replied.",
+      "starterCode": "def find_cutoff_hop(hops: list[str | None]) -> int | None:\n    # Return 1-based hop where permanent timeout begins, or None if destination replied\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.find_cutoff_hop(['192.168.1.1', None, '8.8.8.8']) is not None: raise SystemExit('reached dst')\nif solution.find_cutoff_hop(['192.168.1.1', '10.0.0.1', None, None]) != 3: raise SystemExit('hop 3')\nif solution.find_cutoff_hop([None, None]) != 1: raise SystemExit('hop 1')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "If `hops[-1]` is not `None`, return `None`. Otherwise walk backwards while `hops[i]` is `None`."
+      ]
+    }
+  ]
+}

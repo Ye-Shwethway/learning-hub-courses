@@ -189,6 +189,12 @@
           "title": "Host Inspection Tools: ipconfig/ip, arp, netstat, route",
           "theoryFile": "modules/08-network-tools-and-troubleshooting/01-inspecting-your-host-network.md",
           "exerciseFile": "modules/08-network-tools-and-troubleshooting/01-inspecting-your-host-network.ex.json"
+        },
+        {
+          "id": "02-testing-paths-and-names",
+          "title": "Path & Name Tools: ping, tracert, nslookup",
+          "theoryFile": "modules/08-network-tools-and-troubleshooting/02-testing-paths-and-names.md",
+          "exerciseFile": "modules/08-network-tools-and-troubleshooting/02-testing-paths-and-names.ex.json"
         }
       ]
     }
