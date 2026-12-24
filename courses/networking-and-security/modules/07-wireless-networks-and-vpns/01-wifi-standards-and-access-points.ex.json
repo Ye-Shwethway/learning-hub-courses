@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-wifi-standards-and-access-points",
+  "exercises": [
+    {
+      "id": "ns-07-01-q1",
+      "type": "quiz",
+      "title": "Non-Overlapping 2.4 GHz Wi-Fi Channels",
+      "instructions": "Select the three non-overlapping channels on the 2.4 GHz Wi-Fi band.",
+      "question": "Which three channels do not overlap each other on the 2.4 GHz Wi-Fi band?",
+      "options": [
+        "Channels 1, 2, and 3",
+        "Channels 1, 6, and 11",
+        "Channels 2, 4, and 8",
+        "Channels 36, 40, and 44"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "They are spaced 5 channels apart starting at 1."
+      ]
+    },
+    {
+      "id": "ns-07-01-e1",
+      "type": "code_runner",
+      "title": "Select Optimal Band for Wall Penetration vs Speed",
+      "instructions": "Implement `recommend_band(walls: int, high_speed: bool) -> str` returning `'2.4GHz'` if `walls >= 3`, else `'5GHz'` if `high_speed` else `'2.4GHz'`.",
+      "starterCode": "def recommend_band(walls: int, high_speed: bool) -> str:\n    # Return '2.4GHz' or '5GHz'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.recommend_band(3, True) != '2.4GHz': raise SystemExit('thick walls')\nif solution.recommend_band(1, True) != '5GHz': raise SystemExit('fast')\nif solution.recommend_band(1, False) != '2.4GHz': raise SystemExit('default')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if walls >= 3: return '2.4GHz'` first."
+      ]
+    },
+    {
+      "id": "ns-07-01-e2",
+      "type": "code_runner",
+      "title": "Find Overlapping 2.4 GHz Access Points",
+      "instructions": "Implement `bad_24_channels(ap_channels: dict[str, int]) -> list[str]` returning the sorted names of 2.4 GHz APs whose channel is NOT in `{1, 6, 11}`.",
+      "starterCode": "def bad_24_channels(ap_channels: dict[str, int]) -> list[str]:\n    # Return sorted AP names not on channels 1, 6, or 11\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ngot = solution.bad_24_channels({'ap1': 1, 'ap2': 4, 'ap3': 6, 'ap4': 9})\nif got != ['ap2', 'ap4']: raise SystemExit(f'got {got}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return sorted(name for name, ch in ap_channels.items() if ch not in {1, 6, 11})`"
+      ]
+    }
+  ]
+}

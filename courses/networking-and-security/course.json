@@ -155,6 +155,18 @@
           "exerciseFile": "modules/06-transport-http-and-https/03-tls-certificates-and-https.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-wireless-networks-and-vpns",
+      "title": "Wireless Networks & VPNs",
+      "lessons": [
+        {
+          "id": "01-wifi-standards-and-access-points",
+          "title": "Wi-Fi Basics, Access Points, and Channels",
+          "theoryFile": "modules/07-wireless-networks-and-vpns/01-wifi-standards-and-access-points.md",
+          "exerciseFile": "modules/07-wireless-networks-and-vpns/01-wifi-standards-and-access-points.ex.json"
+        }
+      ]
     }
   ]
 }
