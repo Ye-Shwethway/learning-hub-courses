@@ -21,6 +21,12 @@
           "title": "Security Objectives (CIA/AAA) and Control Categories",
           "theoryFile": "modules/01-security-foundations-and-threats/01-cia-aaa-and-security-controls.md",
           "exerciseFile": "modules/01-security-foundations-and-threats/01-cia-aaa-and-security-controls.ex.json"
+        },
+        {
+          "id": "02-threat-actors-and-attack-surfaces",
+          "title": "Threat Actors, Attack Vectors, and Attack Surfaces",
+          "theoryFile": "modules/01-security-foundations-and-threats/02-threat-actors-and-attack-surfaces.md",
+          "exerciseFile": "modules/01-security-foundations-and-threats/02-threat-actors-and-attack-surfaces.ex.json"
         }
       ]
     }

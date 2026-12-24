@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-threat-actors-and-attack-surfaces",
+  "exercises": [
+    {
+      "id": "as-01-02-q1",
+      "type": "quiz",
+      "title": "What Shrinking the Attack Surface Means",
+      "instructions": "Select the action that directly reduces a server's attack surface.",
+      "question": "Which action directly reduces a Linux VPS's public attack surface?",
+      "options": [
+        "Choosing a longer hostname for the server.",
+        "Binding the database to `127.0.0.1` instead of `0.0.0.0` and closing unused inbound ports.",
+        "Adding more RAM to the virtual machine.",
+        "Changing the terminal prompt color."
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "Fewer exposed ports and services = smaller attack surface."
+      ]
+    },
+    {
+      "id": "as-01-02-e1",
+      "type": "code_runner",
+      "title": "Find Unnecessarily Exposed Services",
+      "instructions": "Implement `unnecessary_exposures(services: list[dict]) -> list[str]` returning the sorted names of services where `public` is `True` and `needed_public` is `False`.",
+      "starterCode": "def unnecessary_exposures(services: list[dict]) -> list[str]:\n    # Return sorted names of services that are public but not needed_public\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ns = [{'name': 'db', 'public': True, 'needed_public': False}, {'name': 'web', 'public': True, 'needed_public': True}, {'name': 'redis', 'public': True, 'needed_public': False}]\nif solution.unnecessary_exposures(s) != ['db', 'redis']: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter `s['public'] and not s['needed_public']` and sort the names."
+      ]
+    },
+    {
+      "id": "as-01-02-e2",
+      "type": "code_runner",
+      "title": "Count Attack Vectors by Category",
+      "instructions": "Implement `count_vectors(events: list[str]) -> dict[str, int]` returning a dictionary of `{vector: count}` for each non-empty stripped string in `events`.",
+      "starterCode": "def count_vectors(events: list[str]) -> dict[str, int]:\n    # Count occurrences of each vector\n    return {}\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.count_vectors(['phishing', 'ssh', 'phishing', '']) != {'phishing': 2, 'ssh': 1}: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Skip empty stripped strings and increment `counts[v] = counts.get(v, 0) + 1`."
+      ]
+    }
+  ]
+}
