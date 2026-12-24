@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-wifi-security-and-lan-shapes",
+  "exercises": [
+    {
+      "id": "ns-07-02-q1",
+      "type": "quiz",
+      "title": "Wi-Fi Password vs Router Admin Password",
+      "instructions": "Select the most critical reason to keep the router admin password separate from the Wi-Fi password.",
+      "question": "Why must your router's admin login password be completely different from your Wi-Fi password?",
+      "options": [
+        "Routers refuse to boot if both passwords match.",
+        "Wi-Fi passwords only allow numbers while admin passwords only allow letters.",
+        "Anyone who knows the Wi-Fi password could log into the router admin panel and alter DNS, firewall rules, or port forwards.",
+        "Using different passwords doubles your Wi-Fi speed."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Think about who has the Wi-Fi password vs who should control the router itself."
+      ]
+    },
+    {
+      "id": "ns-07-02-e1",
+      "type": "code_runner",
+      "title": "Check Wi-Fi Encryption Strength",
+      "instructions": "Implement `is_secure_wifi(mode: str) -> bool` returning `True` only for `'WPA2-AES'` or `'WPA3'` (case-insensitive).",
+      "starterCode": "def is_secure_wifi(mode: str) -> bool:\n    # Return True only for WPA2-AES or WPA3\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.is_secure_wifi('WPA3'): raise SystemExit('WPA3')\nif not solution.is_secure_wifi('wpa2-aes'): raise SystemExit('WPA2-AES')\nif solution.is_secure_wifi('WEP'): raise SystemExit('WEP')\nif solution.is_secure_wifi('OPEN'): raise SystemExit('OPEN')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return mode.strip().upper() in {'WPA2-AES', 'WPA3'}`"
+      ]
+    },
+    {
+      "id": "ns-07-02-e2",
+      "type": "code_runner",
+      "title": "Verify Guest-to-Staff Segmentation Rule",
+      "instructions": "Implement `allow_guest_packet(dst_ip: str, staff_cidr: str) -> bool` returning `False` if `dst_ip` is inside `staff_cidr` (blocked!), and `True` otherwise (internet allowed).",
+      "starterCode": "import ipaddress\n\ndef allow_guest_packet(dst_ip: str, staff_cidr: str) -> bool:\n    # Block guest traffic destined for staff_cidr\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.allow_guest_packet('192.168.10.25', '192.168.10.0/24'): raise SystemExit('must block staff')\nif not solution.allow_guest_packet('8.8.8.8', '192.168.10.0/24'): raise SystemExit('must allow internet')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return ipaddress.IPv4Address(dst_ip) not in ipaddress.IPv4Network(staff_cidr)`"
+      ]
+    }
+  ]
+}

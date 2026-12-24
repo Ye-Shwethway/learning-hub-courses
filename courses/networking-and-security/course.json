@@ -165,6 +165,12 @@
           "title": "Wi-Fi Basics, Access Points, and Channels",
           "theoryFile": "modules/07-wireless-networks-and-vpns/01-wifi-standards-and-access-points.md",
           "exerciseFile": "modules/07-wireless-networks-and-vpns/01-wifi-standards-and-access-points.ex.json"
+        },
+        {
+          "id": "02-wifi-security-and-lan-shapes",
+          "title": "Securing Wi-Fi (WPA2/WPA3) and Small-Network Shapes",
+          "theoryFile": "modules/07-wireless-networks-and-vpns/02-wifi-security-and-lan-shapes.md",
+          "exerciseFile": "modules/07-wireless-networks-and-vpns/02-wifi-security-and-lan-shapes.ex.json"
         }
       ]
     }
