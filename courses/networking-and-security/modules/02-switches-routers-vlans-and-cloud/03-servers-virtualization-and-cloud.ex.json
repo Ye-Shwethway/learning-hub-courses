@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-servers-virtualization-and-cloud",
+  "exercises": [
+    {
+      "id": "ns-02-03-q1",
+      "type": "quiz",
+      "title": "Identifying IaaS, PaaS, and SaaS",
+      "instructions": "Match the cloud service model to renting a raw Linux VPS.",
+      "question": "You rent a blank Ubuntu Linux VPS where you install Docker, configure the firewall, and manage OS updates yourself. Which cloud service model is this?",
+      "options": [
+        "SaaS (Software as a Service)",
+        "IaaS (Infrastructure as a Service)",
+        "Peer-to-Peer LAN",
+        "Physical Star Topology"
+      ],
+      "correctIndex": 1,
+      "hints": [
+        "You are renting virtual infrastructure (OS and up is your responsibility)."
+      ]
+    },
+    {
+      "id": "ns-02-03-e1",
+      "type": "code_runner",
+      "title": "Classify Cloud Service Model",
+      "instructions": "Implement `cloud_model(manages_os: bool, manages_app: bool) -> str`:\n- If the user manages both OS and app -> `'IaaS'`\n- If the user manages only app (not OS) -> `'PaaS'`\n- If the user manages neither -> `'SaaS'`",
+      "starterCode": "def cloud_model(manages_os: bool, manages_app: bool) -> str:\n    # Return 'IaaS', 'PaaS', or 'SaaS'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.cloud_model(True, True) != 'IaaS': raise SystemExit('IaaS')\nif solution.cloud_model(False, True) != 'PaaS': raise SystemExit('PaaS')\nif solution.cloud_model(False, False) != 'SaaS': raise SystemExit('SaaS')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `manages_os` first, then `manages_app`."
+      ]
+    },
+    {
+      "id": "ns-02-03-e2",
+      "type": "code_runner",
+      "title": "Compute Remaining Host RAM",
+      "instructions": "Implement `remaining_ram(host_gb: int, reserve_gb: int, vms_gb: list[int]) -> int` returning remaining free RAM (never negative; return `0` if overcommitted).",
+      "starterCode": "def remaining_ram(host_gb: int, reserve_gb: int, vms_gb: list[int]) -> int:\n    # Return free RAM after host reserve and VMs, floored at 0\n    return -1\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.remaining_ram(32, 4, [8, 8, 4]) != 8: raise SystemExit('8')\nif solution.remaining_ram(16, 4, [8, 8]) != 0: raise SystemExit('0')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return max(0, host_gb - reserve_gb - sum(vms_gb))`"
+      ]
+    }
+  ]
+}

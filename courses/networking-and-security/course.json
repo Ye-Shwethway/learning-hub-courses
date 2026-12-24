@@ -51,6 +51,12 @@
           "title": "How Routers Connect Different Networks",
           "theoryFile": "modules/02-switches-routers-vlans-and-cloud/02-routers-and-connecting-networks.md",
           "exerciseFile": "modules/02-switches-routers-vlans-and-cloud/02-routers-and-connecting-networks.ex.json"
+        },
+        {
+          "id": "03-servers-virtualization-and-cloud",
+          "title": "Servers, Virtualization, and Cloud Computing",
+          "theoryFile": "modules/02-switches-routers-vlans-and-cloud/03-servers-virtualization-and-cloud.md",
+          "exerciseFile": "modules/02-switches-routers-vlans-and-cloud/03-servers-virtualization-and-cloud.ex.json"
         }
       ]
     }
