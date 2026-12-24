@@ -1,0 +1,19 @@
+{
+  "lessonId": "01-hello",
+  "exercises": [
+    {
+      "id": "hello-ex-1",
+      "title": "Step 1: Say Hello",
+      "type": "code_runner",
+      "instructions": "Write a python program that prints exactly: Hello, World!",
+      "starterCode": "",
+      "validation": {
+        "mode": "stdout_exact",
+        "expectedOutput": "Hello, World!"
+      },
+      "hints": [
+        "Keep the output to a single line."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "applied-security",
+  "title": "Applied Security \u2014 Securing Your Own Systems",
+  "language": "python",
+  "version": "1.0.0",
+  "runner": {
+    "command": "python3",
+    "args": [
+      "{file}"
+    ],
+    "fileExtension": ".py",
+    "timeoutSeconds": 10
+  },
+  "modules": [
+    {
+      "id": "01-getting-started",
+      "title": "Getting Started",
+      "lessons": [
+        {
+          "id": "01-hello",
+          "title": "Hello, World",
+          "theoryFile": "modules/01-getting-started/01-hello.md",
+          "exerciseFile": "modules/01-getting-started/01-hello.ex.json"
+        }
+      ]
+    }
+  ]
+}
