@@ -1,0 +1,44 @@
+{
+  "lessonId": "01-os-vulnerabilities-patching-assets",
+  "exercises": [
+    {
+      "id": "as-09-01-ex-1",
+      "type": "fill_blank",
+      "title": "OS Hardening, Patching, and Asset Inventory: Key Term Check",
+      "instructions": "Fill in the missing term from the lesson.",
+      "promptText": "Software or an operating system that no longer receives vendor security patches has reached ____ (three-letter abbreviation).",
+      "expectedAnswer": "EOL",
+      "hints": [
+        "EOL stands for End of Life — once a product reaches EOL, newly discovered vulnerabilities are never patched by the vendor."
+      ]
+    },
+    {
+      "id": "as-09-01-ex-2",
+      "type": "code_runner",
+      "title": "Implement needs_reboot",
+      "instructions": "Write `needs_reboot(hosts: list[dict]) -> list[str]` where each host has `'name'` and `'reboot_required'` (`bool`). Return a sorted list of host names that still need a reboot to activate kernel patches.",
+      "starterCode": "def needs_reboot(hosts: list[dict]) -> list[str]:\n    # TODO: return sorted names where reboot_required is True\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import needs_reboot\nhs = [\n    {'name': 'vps-2', 'reboot_required': True},\n    {'name': 'vps-1', 'reboot_required': False},\n    {'name': 'vps-3', 'reboot_required': True},\n]\nassert needs_reboot(hs) == ['vps-2', 'vps-3']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Filter for `h['reboot_required']` and return `sorted(...)`."
+      ]
+    },
+    {
+      "id": "as-09-01-ex-3",
+      "type": "code_runner",
+      "title": "Implement unused_services",
+      "instructions": "Write `unused_services(running: set[str], required: set[str]) -> list[str]` returning a sorted list of services that are currently `running` but not in `required` (candidates to disable during hardening).",
+      "starterCode": "def unused_services(running: set[str], required: set[str]) -> list[str]:\n    # TODO: return sorted running services not in required\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import unused_services\nassert unused_services({'sshd', 'nginx', 'cups', 'avahi'}, {'sshd', 'nginx'}) == ['avahi', 'cups']\nassert unused_services({'sshd'}, {'sshd', 'nginx'}) == []\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use set difference `running - required` and sort the result."
+      ]
+    }
+  ]
+}

@@ -203,6 +203,18 @@
           "exerciseFile": "modules/08-cloud-virtualization-and-containers/03-docker-socket-and-image-pinning.ex.json"
         }
       ]
+    },
+    {
+      "id": "09-endpoint-and-linux-server-hardening",
+      "title": "Endpoint & Linux Server Hardening",
+      "lessons": [
+        {
+          "id": "01-os-vulnerabilities-patching-assets",
+          "title": "OS Hardening, Patching, and Asset Inventory",
+          "theoryFile": "modules/09-endpoint-and-linux-server-hardening/01-os-vulnerabilities-patching-assets.md",
+          "exerciseFile": "modules/09-endpoint-and-linux-server-hardening/01-os-vulnerabilities-patching-assets.ex.json"
+        }
+      ]
     }
   ]
 }
