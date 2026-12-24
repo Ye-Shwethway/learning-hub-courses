@@ -52,6 +52,20 @@
                 "expectedAnswer"
               ]
             }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "terminal_lab"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "terminalLab"
+              ]
+            }
           }
         ],
         "properties": {
@@ -104,6 +118,31 @@
           "starterCode": {
             "type": "string"
           },
+          "terminalLab": {
+            "additionalProperties": false,
+            "description": "Terminal-lab only (Schema v1.3): offline virtual host state and declarative goalChecks.",
+            "properties": {
+              "goalChecks": {
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "initialState": {
+                "type": "object"
+              },
+              "prompt": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "initialState",
+              "goalChecks"
+            ],
+            "type": "object"
+          },
           "title": {
             "minLength": 1,
             "type": "string"
@@ -112,7 +151,8 @@
             "enum": [
               "code_runner",
               "quiz",
-              "fill_blank"
+              "fill_blank",
+              "terminal_lab"
             ],
             "type": "string"
           },
@@ -191,6 +231,6 @@
     "lessonId",
     "exercises"
   ],
-  "title": "Learning Hub Exercise File (Schema v1.2)",
+  "title": "Learning Hub Exercise File (Schema v1.3)",
   "type": "object"
 }

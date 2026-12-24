@@ -174,12 +174,13 @@ def validate_pack(pack_dir, schema_dir=None) -> list[str]:
                     errors.append(f"A6: duplicate exercise id '{eid}' in lesson '{lid}'")
                 seen_exercises.add(eid)
 
-                # A11 (v1.2): fields must match the exercise type.
+                # A11 (v1.2/v1.3): fields must match the exercise type.
                 ex_type = ex.get("type")
                 foreign = {
-                    "code_runner": ("question", "options", "correctIndex", "promptText", "expectedAnswer"),
-                    "quiz": ("starterCode", "validation", "promptText", "expectedAnswer"),
-                    "fill_blank": ("starterCode", "validation", "question", "options", "correctIndex"),
+                    "code_runner": ("question", "options", "correctIndex", "promptText", "expectedAnswer", "terminalLab"),
+                    "quiz": ("starterCode", "validation", "promptText", "expectedAnswer", "terminalLab"),
+                    "fill_blank": ("starterCode", "validation", "question", "options", "correctIndex", "terminalLab"),
+                    "terminal_lab": ("starterCode", "validation", "question", "options", "correctIndex", "promptText", "expectedAnswer"),
                 }.get(ex_type, ())
                 for field in foreign:
                     if field in ex:
@@ -207,6 +208,13 @@ def validate_pack(pack_dir, schema_dir=None) -> list[str]:
                     if not str(ex.get("expectedAnswer", "")).strip():
                         errors.append(
                             f"A10: exercise '{eid}' (lesson '{lid}') fill_blank expectedAnswer is empty/whitespace"
+                        )
+                elif ex_type == "terminal_lab":
+                    # A12 (v1.3): terminal_lab must have non-empty goalChecks.
+                    lab = ex.get("terminalLab") or {}
+                    if not isinstance(lab.get("goalChecks"), list) or len(lab["goalChecks"]) == 0:
+                        errors.append(
+                            f"A12: exercise '{eid}' (lesson '{lid}') terminal_lab requires at least one goalCheck"
                         )
 
                 validation = ex.get("validation", {})
