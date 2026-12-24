@@ -69,6 +69,12 @@
           "title": "Firewalls and UFW",
           "theoryFile": "modules/03-firewall-ssh-fail2ban/01-firewalls-and-ufw.md",
           "exerciseFile": "modules/03-firewall-ssh-fail2ban/01-firewalls-and-ufw.ex.json"
+        },
+        {
+          "id": "02-reading-open-ports",
+          "title": "Reading Open Ports",
+          "theoryFile": "modules/03-firewall-ssh-fail2ban/02-reading-open-ports.md",
+          "exerciseFile": "modules/03-firewall-ssh-fail2ban/02-reading-open-ports.ex.json"
         }
       ]
     }

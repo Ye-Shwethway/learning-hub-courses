@@ -1,0 +1,53 @@
+{
+  "lessonId": "02-reading-open-ports",
+  "exercises": [
+    {
+      "id": "as-03-02-1",
+      "type": "quiz",
+      "title": "Spot the Exposure",
+      "instructions": "Read the ss output and choose the dangerous line.",
+      "question": "Which listening socket is reachable from other machines on the network?",
+      "options": [
+        "tcp LISTEN 0 4096 0.0.0.0:8000 0.0.0.0:*",
+        "tcp LISTEN 0 4096 127.0.0.1:5432 0.0.0.0:*",
+        "tcp LISTEN 0 4096 127.0.0.1:22 0.0.0.0:*",
+        "tcp LISTEN 0 4096 [::1]:8080 [::]:*"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Look at the Local Address column, not the port number.",
+        "127.0.0.1 and ::1 are loopback; 0.0.0.0 is all interfaces."
+      ]
+    },
+    {
+      "id": "as-03-02-2",
+      "type": "code_runner",
+      "title": "Parse an ss Line",
+      "instructions": "Write `parse_listen(line)` for an ss line like 'tcp LISTEN 0 4096 0.0.0.0:8000 0.0.0.0:*'. Return a tuple (address, port) where port is an int. The local address is field index 4 when split by whitespace.",
+      "starterCode": "def parse_listen(line):\n    # Split, take field 4, split address from port at the last colon.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\ncheck(parse_listen('tcp LISTEN 0 4096 0.0.0.0:8000 0.0.0.0:*') == ('0.0.0.0', 8000), 'all interfaces')\ncheck(parse_listen('tcp LISTEN 0 4096 127.0.0.1:5432 0.0.0.0:*') == ('127.0.0.1', 5432), 'loopback')\ncheck(parse_listen('tcp LISTEN 0 4096 [::1]:8080 [::]:*') == ('[::1]', 8080), 'ipv6')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "line.split()[4] is the local address:port field.",
+        "rsplit(':', 1) survives IPv6 colons; convert the port with int()."
+      ]
+    },
+    {
+      "id": "as-03-02-3",
+      "type": "code_runner",
+      "title": "Classify the Bind",
+      "instructions": "Write `classify_bind(address)`. Return 'loopback' for '127.0.0.1' and '::1', 'all interfaces' for '0.0.0.0' and '::', and 'specific interface' for anything else.",
+      "starterCode": "def classify_bind(address):\n    # Three cases: loopback, all interfaces, specific interface.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\ncheck(classify_bind('127.0.0.1') == 'loopback', 'v4 loopback')\ncheck(classify_bind('::1') == 'loopback', 'v6 loopback')\ncheck(classify_bind('0.0.0.0') == 'all interfaces', 'v4 all')\ncheck(classify_bind('::') == 'all interfaces', 'v6 all')\ncheck(classify_bind('192.168.1.10') == 'specific interface', 'lan')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Membership tests: address in ('127.0.0.1', '::1').",
+        "The final else covers specific interface addresses."
+      ]
+    }
+  ]
+}
