@@ -21,15 +21,15 @@
     {
       "id": "ns-08-01-e1",
       "type": "code_runner",
-      "title": "Find Publicly Exposed Listening Ports from netstat Lines",
-      "instructions": "Implement `exposed_ports(lines: list[str]) -> list[int]` where each line has format `'TCP 0.0.0.0:80 LISTENING'` or `'TCP 127.0.0.1:5432 LISTENING'`. Return sorted integer ports listening on `'0.0.0.0'` (ignoring `'127.0.0.1'`).",
-      "starterCode": "def exposed_ports(lines: list[str]) -> list[int]:\n    # Return sorted ports bound to 0.0.0.0 in LISTENING state\n    return []\n",
+      "title": "Lab: Parse Raw `ss -tulpn` Output for Public Ports",
+      "instructions": "Implement `find_public_ports(ss_output: str) -> list[int]` that parses raw `ss -tulpn` output (skipping the header line). Extract the Local Address:Port column (5th whitespace-separated field); return a sorted list of distinct integer ports bound to `0.0.0.0`, `*`, or `[::]` (not `127.0.0.1` or `[::1]`).",
+      "starterCode": "SAMPLE_SS = \"\"\"\nNetid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\ntcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*         users:((\"sshd\",pid=412))\ntcp   LISTEN 0      511    127.0.0.1:8000     0.0.0.0:*         users:((\"python3\",pid=901))\ntcp   LISTEN 0      128    0.0.0.0:5432       0.0.0.0:*         users:((\"postgres\",pid=520))\n\"\"\"\n\ndef find_public_ports(ss_output: str) -> list[int]:\n    # Parse raw ss -tulpn lines and return sorted publicly bound ports\n    return []\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "import solution\nsample = ['TCP 0.0.0.0:443 LISTENING', 'TCP 127.0.0.1:5432 LISTENING', 'TCP 0.0.0.0:22 LISTENING', 'TCP 0.0.0.0:80 ESTABLISHED']\nif solution.exposed_ports(sample) != [22, 443]: raise SystemExit('mismatch')\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "import solution\nraw = (\n    \"Netid State  Recv-Q Send-Q Local Address:Port Peer Address:Port Process\\n\"\n    \"tcp   LISTEN 0      128    0.0.0.0:22         0.0.0.0:*         sshd\\n\"\n    \"tcp   LISTEN 0      511    127.0.0.1:8000     0.0.0.0:*         python3\\n\"\n    \"tcp   LISTEN 0      128    [::]:443           [::]:*            nginx\\n\"\n    \"tcp   LISTEN 0      128    0.0.0.0:5432       0.0.0.0:*         postgres\\n\"\n)\nif solution.find_public_ports(raw) != [22, 443, 5432]: raise SystemExit(\"wrong ports\")\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Split each line; check `parts[2] == 'LISTENING'` and `parts[1].startswith('0.0.0.0:')`."
+        "Split each line with `.split()`, skip the header (`parts[0] == 'Netid'`), and use `parts[4].rsplit(':', 1)` to separate host and port."
       ]
     },
     {
