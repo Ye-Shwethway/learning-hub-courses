@@ -1,0 +1,53 @@
+{
+  "lessonId": "01-audit-a-vps",
+  "exercises": [
+    {
+      "id": "as-10-01-1",
+      "type": "quiz",
+      "title": "Reading the audit",
+      "instructions": "Choose the correct judgement.",
+      "question": "Your VPS audit shows ports 22 and 443 open as expected, plus 6379 listening that nobody can explain, and the bot .env file is mode 644. What is the correct judgement?",
+      "options": [
+        "All fine, because SSH is open as expected",
+        "Only the .env mode matters",
+        "Only the extra port matters",
+        "Two findings: an unjustified listening port and an env file readable by group/other"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Every listening port needs a justification.",
+        "Mode 644 means group and others can read the secrets."
+      ]
+    },
+    {
+      "id": "as-10-01-2",
+      "type": "code_runner",
+      "title": "Find unexpected ports",
+      "instructions": "Write unexpected_ports(open_ports, allowed_ports). Return a sorted list of the unique ports that are open but not allowed.",
+      "starterCode": "def unexpected_ports(open_ports, allowed_ports):\n    # Open minus allowed, sorted, no duplicates.\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(unexpected_ports([22, 443, 6379], [22, 443]) == [6379], 'one extra')\ncheck(unexpected_ports([22, 443], [22, 443]) == [], 'clean')\ncheck(unexpected_ports([8080, 22, 8080, 9000], [22]) == [8080, 9000], 'dedup and sort')\ncheck(unexpected_ports([], [22]) == [], 'none open')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Set difference removes the allowed ports.",
+        "sorted() gives the required order."
+      ]
+    },
+    {
+      "id": "as-10-01-3",
+      "type": "code_runner",
+      "title": "Env file permissions",
+      "instructions": "Write env_permission_ok(mode). mode is an int like 0o600. Return True only if no group or other permission bits are set, that is, mode & 0o077 == 0.",
+      "starterCode": "def env_permission_ok(mode):\n    # Owner-only means no group/other bits at all.\n    return True\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError('FAILED: ' + name)\ncheck(env_permission_ok(0o600) is True, '600 ok')\ncheck(env_permission_ok(0o400) is True, '400 ok')\ncheck(env_permission_ok(0o640) is False, '640 group read')\ncheck(env_permission_ok(0o604) is False, '604 other read')\ncheck(env_permission_ok(0o777) is False, '777 wide open')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Mask the mode with 0o077 to isolate group/other bits.",
+        "The result must be exactly zero."
+      ]
+    }
+  ]
+}

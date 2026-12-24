@@ -227,6 +227,18 @@
           "exerciseFile": "modules/09-backup-ransomware-incident/03-incident-response-first-hour.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-capstone-audit",
+      "title": "Capstone: Audit Your Own System",
+      "lessons": [
+        {
+          "id": "01-audit-a-vps",
+          "title": "Capstone: Audit a VPS",
+          "theoryFile": "modules/10-capstone-audit/01-audit-a-vps.md",
+          "exerciseFile": "modules/10-capstone-audit/01-audit-a-vps.ex.json"
+        }
+      ]
     }
   ]
 }
