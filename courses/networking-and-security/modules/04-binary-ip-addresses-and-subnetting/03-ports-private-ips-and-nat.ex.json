@@ -1,0 +1,50 @@
+{
+  "lessonId": "03-ports-private-ips-and-nat",
+  "exercises": [
+    {
+      "id": "ns-04-03-q1",
+      "type": "quiz",
+      "title": "Why NAT Is Not a Firewall",
+      "instructions": "Select the accurate statement about NAT and security.",
+      "question": "Which statement about NAT (Network Address Translation) is true?",
+      "options": [
+        "NAT encrypts all traffic leaving your LAN.",
+        "NAT inspects payloads for malware and blocks phishing links.",
+        "NAT maps private LAN addresses to a public IP using a translation table, but it does not replace a firewall.",
+        "NAT assigns a unique public IPv4 address to every phone on your Wi-Fi."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "NAT is an address-translation mechanism, not a security policy engine."
+      ]
+    },
+    {
+      "id": "ns-04-03-e1",
+      "type": "code_runner",
+      "title": "Check If an IPv4 Address Is Private (RFC 1918)",
+      "instructions": "Implement `is_rfc1918(ip: str) -> bool` returning `True` only if `ip` falls inside `10.0.0.0/8`, `172.16.0.0/12`, or `192.168.0.0/16`.",
+      "starterCode": "import ipaddress\n\ndef is_rfc1918(ip: str) -> bool:\n    # Return True if ip is in one of the three RFC 1918 private ranges\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.is_rfc1918('10.20.30.40'): raise SystemExit('10/8')\nif not solution.is_rfc1918('172.20.1.5'): raise SystemExit('172.16/12')\nif not solution.is_rfc1918('192.168.0.1'): raise SystemExit('192.168/16')\nif solution.is_rfc1918('172.32.0.1'): raise SystemExit('172.32 is public')\nif solution.is_rfc1918('8.8.8.8'): raise SystemExit('8.8.8.8 is public')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `any(addr in net for net in (...))` with the three `IPv4Network` ranges."
+      ]
+    },
+    {
+      "id": "ns-04-03-e2",
+      "type": "code_runner",
+      "title": "Classify Well-Known Ports",
+      "instructions": "Implement `port_service(port: int) -> str` returning `'SSH'` for `22`, `'DNS'` for `53`, `'HTTP'` for `80`, `'HTTPS'` for `443`, and `'UNKNOWN'` otherwise.",
+      "starterCode": "def port_service(port: int) -> str:\n    # Return service name for well-known port\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nfor p, name in [(22,'SSH'),(53,'DNS'),(80,'HTTP'),(443,'HTTPS'),(9999,'UNKNOWN')]:\n    if solution.port_service(p) != name: raise SystemExit(f'{p}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `{22: 'SSH', 53: 'DNS', 80: 'HTTP', 443: 'HTTPS'}.get(port, 'UNKNOWN')`."
+      ]
+    }
+  ]
+}

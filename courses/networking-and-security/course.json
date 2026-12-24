@@ -99,6 +99,12 @@
           "title": "Subnets, Masks, and CIDR Notation Step by Step",
           "theoryFile": "modules/04-binary-ip-addresses-and-subnetting/02-subnetting-and-cidr.md",
           "exerciseFile": "modules/04-binary-ip-addresses-and-subnetting/02-subnetting-and-cidr.ex.json"
+        },
+        {
+          "id": "03-ports-private-ips-and-nat",
+          "title": "Ports, Private Addresses, and NAT",
+          "theoryFile": "modules/04-binary-ip-addresses-and-subnetting/03-ports-private-ips-and-nat.md",
+          "exerciseFile": "modules/04-binary-ip-addresses-and-subnetting/03-ports-private-ips-and-nat.ex.json"
         }
       ]
     }
