@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-security-foundations-and-threats/03-mapping-your-own-systems.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-malware-social-engineering-and-passwords",
+      "title": "Malware, Social Engineering & Passwords",
+      "lessons": [
+        {
+          "id": "01-malware-and-ransomware-mechanics",
+          "title": "Malicious Code: Trojans, Worms, Rootkits, and Ransomware",
+          "theoryFile": "modules/02-malware-social-engineering-and-passwords/01-malware-and-ransomware-mechanics.md",
+          "exerciseFile": "modules/02-malware-social-engineering-and-passwords/01-malware-and-ransomware-mechanics.ex.json"
+        }
+      ]
     }
   ]
 }
