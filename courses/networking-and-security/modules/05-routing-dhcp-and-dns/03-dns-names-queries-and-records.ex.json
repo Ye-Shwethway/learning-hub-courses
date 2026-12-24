@@ -45,6 +45,60 @@
       "hints": [
         "Strip `#` comments with `line.split('#', 1)[0].strip()`, then `parts = clean.split()`."
       ]
+    },
+    {
+      "id": "ns-05-03-lab1",
+      "title": "Interactive Terminal Lab: Inspect IP, Route, and DNS (`ip` + `dig`)",
+      "type": "terminal_lab",
+      "instructions": "Use the simulated Linux terminal to diagnose host connectivity step by step:\n1. Inspect the host's IP address with `ip addr`.\n2. Check the default gateway with `ip route`.\n3. Resolve `forms.clinic.org` with `dig forms.clinic.org`.\nThen click **Check Lab**.",
+      "hints": [
+        "Run `ip addr`, then `ip route`, then `dig forms.clinic.org`.",
+        "Type `help` at any time to see the available lab commands."
+      ],
+      "terminalLab": {
+        "prompt": "learner@clinic-pc:~$ ",
+        "initialState": {
+          "interfaces": [
+            {
+              "name": "eth0",
+              "cidr": "192.168.10.42/24"
+            }
+          ],
+          "routes": [
+            {
+              "dest": "default",
+              "via": "192.168.10.1",
+              "dev": "eth0"
+            },
+            {
+              "dest": "192.168.10.0/24",
+              "via": "0.0.0.0",
+              "dev": "eth0"
+            }
+          ],
+          "dns": {
+            "forms.clinic.org": "203.0.113.10",
+            "portal.clinic.org": "203.0.113.20"
+          }
+        },
+        "goalChecks": [
+          {
+            "kind": "command_ran",
+            "prefix": "ip addr",
+            "label": "Inspect host IP with `ip addr`"
+          },
+          {
+            "kind": "command_ran",
+            "prefix": "ip route",
+            "label": "Inspect default gateway with `ip route`"
+          },
+          {
+            "kind": "command_ran",
+            "prefix": "dig forms.clinic.org",
+            "label": "Resolve `forms.clinic.org` with `dig`"
+          }
+        ]
+      }
     }
   ]
 }
