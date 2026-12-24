@@ -227,6 +227,18 @@
           "exerciseFile": "modules/09-endpoint-and-linux-server-hardening/03-ssh-key-only-and-fail2ban.ex.json"
         }
       ]
+    },
+    {
+      "id": "10-network-security-firewalls-and-exposure",
+      "title": "Network Security, Firewalls & Exposure",
+      "lessons": [
+        {
+          "id": "01-secure-network-design-and-firewalls",
+          "title": "Secure Network Design, Segmentation, and Firewalls",
+          "theoryFile": "modules/10-network-security-firewalls-and-exposure/01-secure-network-design-and-firewalls.md",
+          "exerciseFile": "modules/10-network-security-firewalls-and-exposure/01-secure-network-design-and-firewalls.ex.json"
+        }
+      ]
     }
   ]
 }

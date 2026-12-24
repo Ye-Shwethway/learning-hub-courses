@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-secure-network-design-and-firewalls",
+  "exercises": [
+    {
+      "id": "as-10-01-ex-1",
+      "type": "quiz",
+      "title": "Secure Network Design, Segmentation, and Firewalls: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "What is the key difference between an IDS (Intrusion Detection System) and an IPS (Intrusion Prevention System)?",
+      "options": [
+        "An IDS only works on Wi-Fi, while an IPS only works on Ethernet",
+        "An IDS encrypts traffic, while an IPS decrypts it",
+        "An IDS alerts on suspicious traffic passively, whereas an IPS sits inline and can actively block/drop malicious traffic",
+        "An IDS replaces the need for a firewall"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "IDS is detective (alerts only); IPS is preventive (inline, actively drops or blocks matching attacks)."
+      ]
+    },
+    {
+      "id": "as-10-01-ex-2",
+      "type": "code_runner",
+      "title": "Implement check_firewall",
+      "instructions": "Write `check_firewall(port: int, rules: list[tuple[str, int | str]]) -> str` that evaluates `(action, rule_port)` tuples top to bottom, returning the first `action` where `rule_port == '*'` or `rule_port == port`, or `'DENY'` if no rule matches.",
+      "starterCode": "def check_firewall(port: int, rules: list) -> str:\n    # TODO: first-match top-to-bottom firewall evaluation with default DENY\n    return 'DENY'\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import check_firewall\nrs = [('DENY', 23), ('ALLOW', 443), ('ALLOW', 80)]\nassert check_firewall(443, rs) == 'ALLOW'\nassert check_firewall(23, rs) == 'DENY'\nassert check_firewall(3306, rs) == 'DENY'\nassert check_firewall(22, [('ALLOW', '*')]) == 'ALLOW'\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Loop through `rules`; return `action` immediately on the first match, else return `'DENY'` after the loop."
+      ]
+    },
+    {
+      "id": "as-10-01-ex-3",
+      "type": "code_runner",
+      "title": "Implement guest_can_reach_internal",
+      "instructions": "Write `guest_can_reach_internal(rules: list[dict]) -> bool` returning `True` if ANY rule has `src == 'guest'`, `dst == 'internal'`, and `action == 'ALLOW'`.",
+      "starterCode": "def guest_can_reach_internal(rules: list[dict]) -> bool:\n    # TODO: detect any rule allowing guest -> internal traffic\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import guest_can_reach_internal\nsafe = [{'src': 'guest', 'dst': 'internet', 'action': 'ALLOW'}, {'src': 'guest', 'dst': 'internal', 'action': 'DENY'}]\nunsafe = [{'src': 'guest', 'dst': 'internal', 'action': 'ALLOW'}]\nassert guest_can_reach_internal(safe) is False\nassert guest_can_reach_internal(unsafe) is True\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `any(...)` checking `src`, `dst`, and `action`."
+      ]
+    }
+  ]
+}
