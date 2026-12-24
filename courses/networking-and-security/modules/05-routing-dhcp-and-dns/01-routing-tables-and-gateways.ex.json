@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-routing-tables-and-gateways",
+  "exercises": [
+    {
+      "id": "ns-05-01-q1",
+      "type": "quiz",
+      "title": "Longest Prefix Match Rule",
+      "instructions": "Select which route a router chooses when multiple entries match the destination IP.",
+      "question": "A router has entries for `0.0.0.0/0`, `10.0.0.0/8`, and `10.0.2.0/24`. Which route does it choose for destination `10.0.2.45`?",
+      "options": [
+        "`10.0.2.0/24` because it has the longest (most specific) prefix length.",
+        "`0.0.0.0/0` because it is listed first in the table.",
+        "`10.0.0.0/8` because `/8` holds more addresses.",
+        "It splits the packet across all three routes."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Routers always prefer the most specific matching network (largest `/prefix`)."
+      ]
+    },
+    {
+      "id": "ns-05-01-e1",
+      "type": "code_runner",
+      "title": "Implement Longest-Prefix Route Lookup",
+      "instructions": "Implement `next_hop(routes: list[tuple[str, str]], dst_ip: str) -> str | None` where `routes` is a list of `(cidr, gateway)` tuples. Return the `gateway` of the matching route with the largest prefix length, or `None` if nothing matches.",
+      "starterCode": "import ipaddress\n\ndef next_hop(routes: list[tuple[str, str]], dst_ip: str) -> str | None:\n    # Return gateway for longest matching prefix, or None\n    return None\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nrt = [('0.0.0.0/0', 'gw-default'), ('10.0.0.0/8', 'gw-10'), ('10.1.2.0/24', 'gw-1012')]\nif solution.next_hop(rt, '1.1.1.1') != 'gw-default': raise SystemExit('default')\nif solution.next_hop(rt, '10.9.9.9') != 'gw-10': raise SystemExit('/8')\nif solution.next_hop(rt, '10.1.2.50') != 'gw-1012': raise SystemExit('/24')\nif solution.next_hop([('10.0.0.0/8', 'gw-10')], '8.8.8.8') is not None: raise SystemExit('none')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `addr in net`, track the highest `net.prefixlen`, and return its gateway."
+      ]
+    },
+    {
+      "id": "ns-05-01-e2",
+      "type": "code_runner",
+      "title": "Validate a Host's Default Gateway",
+      "instructions": "Implement `is_valid_gateway(host_cidr: str, gw_ip: str) -> bool` returning `True` if `gw_ip` is inside the same subnet as `host_cidr`, is not the network or broadcast address, and is not equal to the host's own IP.",
+      "starterCode": "import ipaddress\n\ndef is_valid_gateway(host_cidr: str, gw_ip: str) -> bool:\n    # Return True if gw_ip is a valid usable gateway in host_cidr's subnet\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.is_valid_gateway('192.168.1.20/24', '192.168.1.1'): raise SystemExit('valid')\nif solution.is_valid_gateway('192.168.1.20/24', '192.168.2.1'): raise SystemExit('wrong subnet')\nif solution.is_valid_gateway('192.168.1.20/24', '192.168.1.0'): raise SystemExit('network addr')\nif solution.is_valid_gateway('192.168.1.20/24', '192.168.1.20'): raise SystemExit('self')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Use `iface = ipaddress.IPv4Interface(host_cidr)`, check `gw in iface.network`, `gw != iface.ip`, `gw != iface.network.network_address`, `gw != iface.network.broadcast_address`."
+      ]
+    }
+  ]
+}

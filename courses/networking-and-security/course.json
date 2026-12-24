@@ -107,6 +107,18 @@
           "exerciseFile": "modules/04-binary-ip-addresses-and-subnetting/03-ports-private-ips-and-nat.ex.json"
         }
       ]
+    },
+    {
+      "id": "05-routing-dhcp-and-dns",
+      "title": "Routing, DHCP & DNS",
+      "lessons": [
+        {
+          "id": "01-routing-tables-and-gateways",
+          "title": "Routers, Default Gateways, and Reading a Routing Table",
+          "theoryFile": "modules/05-routing-dhcp-and-dns/01-routing-tables-and-gateways.md",
+          "exerciseFile": "modules/05-routing-dhcp-and-dns/01-routing-tables-and-gateways.ex.json"
+        }
+      ]
     }
   ]
 }
