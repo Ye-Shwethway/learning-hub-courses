@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-infrastructure-cables-and-mac",
+  "exercises": [
+    {
+      "id": "ns-01-02-q1",
+      "type": "quiz",
+      "title": "Why Star Topology Dominates Modern LANs",
+      "instructions": "Choose the main practical advantage of a star topology.",
+      "question": "In a modern star-topology LAN wired to a central switch, what happens if one workstation's Ethernet cable is accidentally cut?",
+      "options": [
+        "Every workstation on the switch immediately loses network access.",
+        "The switch automatically converts the network into a ring topology.",
+        "Only that one workstation loses connectivity; all other devices keep working normally.",
+        "All remaining devices lose their MAC addresses."
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Each device has its own dedicated cable to the central switch."
+      ]
+    },
+    {
+      "id": "ns-01-02-e1",
+      "type": "code_runner",
+      "title": "Validate a 48-bit MAC Address",
+      "instructions": "Implement `is_valid_mac(text: str) -> bool` that returns `True` if `text` (accepting `:` or `-` separators) consists of 6 valid two-digit hexadecimal octets, otherwise `False`.",
+      "starterCode": "def is_valid_mac(text: str) -> bool:\n    # Return True if text is a valid 6-byte MAC address\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.is_valid_mac('00:1A:2B:3C:4D:5E'): raise SystemExit('colon valid')\nif not solution.is_valid_mac('aa-bb-cc-dd-ee-ff'): raise SystemExit('dash valid')\nif solution.is_valid_mac('00:1A:2B:3C:4D'): raise SystemExit('too short')\nif solution.is_valid_mac('00:1A:2B:3C:4D:ZZ'): raise SystemExit('non-hex')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Replace `'-'` with `':'`, split on `':'`, check `len == 6`, each part length 2, and `int(part, 16)`."
+      ]
+    },
+    {
+      "id": "ns-01-02-e2",
+      "type": "code_runner",
+      "title": "Extract the Manufacturer OUI",
+      "instructions": "Implement `extract_oui(mac: str) -> str` that returns the first three octets in uppercase colon-separated form (e.g. `'aa-bb-cc-11-22-33'` -> `'AA:BB:CC'`).",
+      "starterCode": "def extract_oui(mac: str) -> str:\n    # Return uppercase OUI (first 3 bytes)\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.extract_oui('aa-bb-cc-11-22-33') != 'AA:BB:CC': raise SystemExit('dash')\nif solution.extract_oui('00:1b:63:84:45:e6') != '00:1B:63': raise SystemExit('colon')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Normalize `mac.strip().upper().replace('-', ':').split(':')[:3]` and join with `':'`."
+      ]
+    }
+  ]
+}

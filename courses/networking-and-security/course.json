@@ -21,6 +21,12 @@
           "title": "What a Network Is: Clients, Servers, and Size",
           "theoryFile": "modules/01-getting-started-with-networking/01-what-is-a-network.md",
           "exerciseFile": "modules/01-getting-started-with-networking/01-what-is-a-network.ex.json"
+        },
+        {
+          "id": "02-infrastructure-cables-and-mac",
+          "title": "Infrastructure, Topologies, and MAC Addresses",
+          "theoryFile": "modules/01-getting-started-with-networking/02-infrastructure-cables-and-mac.md",
+          "exerciseFile": "modules/01-getting-started-with-networking/02-infrastructure-cables-and-mac.ex.json"
         }
       ]
     }
