@@ -1,0 +1,51 @@
+{
+  "lessonId": "02-agent-sandboxes-and-approvals",
+  "exercises": [
+    {
+      "id": "as-08-02-1",
+      "type": "quiz",
+      "title": "Containment before incidents",
+      "instructions": "Choose the single best answer.",
+      "question": "Which design best limits a rogue or mistaken agent?",
+      "options": [
+        "Production credentials plus a stern prompt",
+        "No logs, to protect privacy",
+        "A dedicated sandbox, scoped credentials, quotas, rollback, and approval gates",
+        "Unlimited retries until success"
+      ],
+      "correctIndex": 2,
+      "hints": [
+        "Assume the agent can be wrong or manipulated."
+      ]
+    },
+    {
+      "id": "as-08-02-2",
+      "type": "code_runner",
+      "title": "Approval gate",
+      "instructions": "Write needs_approval(action, amount=0). Return True for 'delete', 'send_external', 'change_permissions', or 'deploy'; True for 'pay' when amount > 50; otherwise False.",
+      "starterCode": "def needs_approval(action, amount=0):\n    # TODO\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert needs_approval('delete') is True\n    assert needs_approval('send_external') is True\n    assert needs_approval('pay',75) is True\n    assert needs_approval('pay',50) is False\n    assert needs_approval('read') is False\n    print('ALL_TESTS_PASSED')\ncheck()\n"
+      },
+      "hints": [
+        "Check the high-risk set, then payment threshold."
+      ]
+    },
+    {
+      "id": "as-08-02-3",
+      "type": "code_runner",
+      "title": "Sandbox path check",
+      "instructions": "Write in_sandbox(path, root). Return True only if path equals root or starts with root + '/', and path contains no '..' segment. Otherwise False.",
+      "starterCode": "def in_sandbox(path, root):\n    # TODO\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check():\n    assert in_sandbox('/work/agent/file.txt','/work/agent') is True\n    assert in_sandbox('/work/agent','/work/agent') is True\n    assert in_sandbox('/work/agent2/file.txt','/work/agent') is False\n    assert in_sandbox('/work/agent/../secret','/work/agent') is False\n    print('ALL_TESTS_PASSED')\ncheck()\n"
+      },
+      "hints": [
+        "Beware prefix tricks like agent2.",
+        "Reject '..' segments."
+      ]
+    }
+  ]
+}

@@ -189,6 +189,12 @@
           "title": "Prompt Injection and Tool Authority",
           "theoryFile": "modules/08-ai-agent-and-deepfake/01-prompt-injection-and-tool-authority.md",
           "exerciseFile": "modules/08-ai-agent-and-deepfake/01-prompt-injection-and-tool-authority.ex.json"
+        },
+        {
+          "id": "02-agent-sandboxes-and-approvals",
+          "title": "Agent Sandboxes and Approvals",
+          "theoryFile": "modules/08-ai-agent-and-deepfake/02-agent-sandboxes-and-approvals.md",
+          "exerciseFile": "modules/08-ai-agent-and-deepfake/02-agent-sandboxes-and-approvals.ex.json"
         }
       ]
     }
