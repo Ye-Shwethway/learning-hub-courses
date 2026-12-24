@@ -155,6 +155,18 @@
           "exerciseFile": "modules/06-web-and-forms-security/03-input-validation-and-output-encoding.ex.json"
         }
       ]
+    },
+    {
+      "id": "07-identity-sharing-service-accounts",
+      "title": "Identity, Sharing & Service Accounts",
+      "lessons": [
+        {
+          "id": "01-sharing-permissions-audit",
+          "title": "Sharing Permissions Audit",
+          "theoryFile": "modules/07-identity-sharing-service-accounts/01-sharing-permissions-audit.md",
+          "exerciseFile": "modules/07-identity-sharing-service-accounts/01-sharing-permissions-audit.ex.json"
+        }
+      ]
     }
   ]
 }
