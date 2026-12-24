@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-incident-response-basics",
+  "exercises": [
+    {
+      "id": "ns-10-02-q1",
+      "type": "quiz",
+      "title": "First Action When Ransomware Appears on a LAN PC",
+      "instructions": "Choose the immediate containment action when a staff PC starts encrypting files.",
+      "question": "A staff workstation suddenly displays a ransomware screen while plugged into the office LAN. What is the immediate **Containment** step?",
+      "options": [
+        "Disconnect the PC from the network (unplug Ethernet / disable Wi-Fi) to stop it from spreading to shared drives and other PCs.",
+        "Pay the ransom immediately.",
+        "Email the infected file to the rest of the team as a warning.",
+        "Format the backup drive."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Containment means isolating the affected host from the network immediately."
+      ]
+    },
+    {
+      "id": "ns-10-02-e1",
+      "type": "code_runner",
+      "title": "Return the Next Incident Response Phase",
+      "instructions": "Implement `next_phase(phase: str) -> str` for the 6 phases `['Preparation', 'Identification', 'Containment', 'Eradication', 'Recovery', 'Lessons Learned']`, returning the next phase name, `'Complete'` after `'Lessons Learned'`, or `'Unknown'` if invalid.",
+      "starterCode": "def next_phase(phase: str) -> str:\n    # Return next IR phase, 'Complete', or 'Unknown'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.next_phase('Identification') != 'Containment': raise SystemExit('containment')\nif solution.next_phase('Lessons Learned') != 'Complete': raise SystemExit('complete')\nif solution.next_phase('Bogus') != 'Unknown': raise SystemExit('unknown')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Look up `phase` in the ordered list and return `phases[i + 1]` if `i + 1 < len(phases)`."
+      ]
+    },
+    {
+      "id": "ns-10-02-e2",
+      "type": "code_runner",
+      "title": "Triage Incident Severity",
+      "instructions": "Implement `triage_severity(hosts_affected: int, data_exposed: bool) -> str` returning `'CRITICAL'` if `data_exposed` or `hosts_affected >= 5`, `'HIGH'` if `hosts_affected >= 2`, else `'MEDIUM'`.",
+      "starterCode": "def triage_severity(hosts_affected: int, data_exposed: bool) -> str:\n    # Return 'CRITICAL', 'HIGH', or 'MEDIUM'\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.triage_severity(1, True) != 'CRITICAL': raise SystemExit('exposed')\nif solution.triage_severity(5, False) != 'CRITICAL': raise SystemExit('5 hosts')\nif solution.triage_severity(3, False) != 'HIGH': raise SystemExit('3 hosts')\nif solution.triage_severity(1, False) != 'MEDIUM': raise SystemExit('1 host')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Check `if data_exposed or hosts_affected >= 5: return 'CRITICAL'` first."
+      ]
+    }
+  ]
+}
