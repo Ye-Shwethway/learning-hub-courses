@@ -93,6 +93,12 @@
           "title": "Injection, XSS, and Broken Auth/AuthZ in Web Apps",
           "theoryFile": "modules/04-application-security-and-supply-chain/01-injection-xss-and-web-flaws.md",
           "exerciseFile": "modules/04-application-security-and-supply-chain/01-injection-xss-and-web-flaws.ex.json"
+        },
+        {
+          "id": "02-secure-coding-and-input-validation",
+          "title": "Input Validation, Output Encoding, and App Controls",
+          "theoryFile": "modules/04-application-security-and-supply-chain/02-secure-coding-and-input-validation.md",
+          "exerciseFile": "modules/04-application-security-and-supply-chain/02-secure-coding-and-input-validation.ex.json"
         }
       ]
     }

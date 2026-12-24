@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-secure-coding-and-input-validation",
+  "exercises": [
+    {
+      "id": "as-04-02-q1",
+      "type": "quiz",
+      "title": "Allowlist vs Denylist Input Validation",
+      "instructions": "Choose why allowlist validation is stronger than denylist filtering.",
+      "question": "Why is an **allowlist** (e.g. allowing only `A-Z`, `0-9`, `-` of length 3–20) safer than a **denylist** (e.g. stripping `<script>`)?",
+      "options": [
+        "Allowlists are harder to bypass because everything not explicitly permitted is rejected by default.",
+        "Denylists cannot be written in Python.",
+        "Allowlists automatically encrypt the database.",
+        "Denylists only work on integer inputs."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Default-deny for input characters works just like default-deny for firewalls."
+      ]
+    },
+    {
+      "id": "as-04-02-e1",
+      "type": "code_runner",
+      "title": "Render a Safe HTML Greeting",
+      "instructions": "Implement `render_greeting(name: str) -> str` returning `f'<p>Hello, {safe}!</p>'` where `safe` is `html.escape(name.strip(), quote=True)`.",
+      "starterCode": "import html\n\ndef render_greeting(name: str) -> str:\n    # Return HTML-escaped greeting paragraph\n    return ''\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif solution.render_greeting('Lin') != '<p>Hello, Lin!</p>': raise SystemExit('normal')\ngot = solution.render_greeting('<script>x()</script>')\nif '<script>' in got or '&lt;script&gt;' not in got: raise SystemExit(f'xss not escaped: {got}')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return f'<p>Hello, {html.escape(name.strip(), quote=True)}!</p>'`"
+      ]
+    },
+    {
+      "id": "as-04-02-e2",
+      "type": "code_runner",
+      "title": "Block Path Traversal Filenames",
+      "instructions": "Implement `is_safe_filename(name: str) -> bool` using an allowlist regex `^[A-Za-z0-9_-]+\\.[a-z]{2,5}$` (rejecting any `/`, `\\`, `..`, or spaces).",
+      "starterCode": "import re\n\ndef is_safe_filename(name: str) -> bool:\n    # Allow only simple safe filenames matching the allowlist regex\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\nif not solution.is_safe_filename('lab_report-1.pdf'): raise SystemExit('valid')\nif solution.is_safe_filename('../secret.txt'): raise SystemExit('traversal')\nif solution.is_safe_filename('a/b.txt'): raise SystemExit('slash')\nif solution.is_safe_filename('bad file.pdf'): raise SystemExit('space')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "`return bool(re.fullmatch(r'[A-Za-z0-9_-]+\\.[a-z]{2,5}', name))`"
+      ]
+    }
+  ]
+}
