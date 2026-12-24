@@ -21,29 +21,29 @@
     {
       "id": "ns-08-02-e1",
       "type": "code_runner",
-      "title": "Compute Ping Packet Loss Percentage",
-      "instructions": "Implement `packet_loss_pct(sent: int, received: int) -> float` returning `round(((sent - received) / sent) * 100, 1)` (return `0.0` if `sent <= 0`).",
-      "starterCode": "def packet_loss_pct(sent: int, received: int) -> float:\n    # Return packet loss percentage rounded to 1 decimal\n    return 0.0\n",
+      "title": "Lab: Parse Raw `ping` Output for Packet Loss",
+      "instructions": "Implement `parse_ping_loss(ping_output: str) -> float` that reads raw `ping` output containing a summary line like `'4 packets transmitted, 3 received, 25% packet loss'` and returns the packet loss percentage as a `float` (computed from transmitted and received counts).",
+      "starterCode": "SAMPLE_PING = \"\"\"\nPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.\n64 bytes from 8.8.8.8: icmp_seq=1 ttl=57 time=14.2 ms\n64 bytes from 8.8.8.8: icmp_seq=2 ttl=57 time=15.0 ms\n--- 8.8.8.8 ping statistics ---\n4 packets transmitted, 2 received, 50% packet loss, time 3005ms\n\"\"\"\n\ndef parse_ping_loss(ping_output: str) -> float:\n    # Extract transmitted & received counts from the statistics line\n    return 0.0\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "import solution\nif solution.packet_loss_pct(4, 4) != 0.0: raise SystemExit('0%')\nif solution.packet_loss_pct(4, 3) != 25.0: raise SystemExit('25%')\nif solution.packet_loss_pct(4, 0) != 100.0: raise SystemExit('100%')\nif solution.packet_loss_pct(0, 0) != 0.0: raise SystemExit('empty')\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "import solution\np1 = \"PING 1.1.1.1\\n4 packets transmitted, 3 received, 25% packet loss\\n\"\np2 = \"PING 1.1.1.1\\n5 packets transmitted, 5 received, 0% packet loss\\n\"\np3 = \"PING 1.1.1.1\\n4 packets transmitted, 0 received, 100% packet loss\\n\"\nif solution.parse_ping_loss(p1) != 25.0: raise SystemExit(\"25\")\nif solution.parse_ping_loss(p2) != 0.0: raise SystemExit(\"0\")\nif solution.parse_ping_loss(p3) != 100.0: raise SystemExit(\"100\")\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "Guard `if sent <= 0: return 0.0`."
+        "Use `re.search(r'(\\d+)\\s+packets transmitted,\\s+(\\d+)\\s+received', ping_output)` and compute `(sent - recv) * 100.0 / sent`."
       ]
     },
     {
       "id": "ns-08-02-e2",
       "type": "code_runner",
-      "title": "Find the First Failing Hop in a Traceroute",
-      "instructions": "Implement `find_cutoff_hop(hops: list[str | None]) -> int | None` where `hops[i]` is the IP at hop `i + 1` (or `None` if `* * *`). Return the 1-based hop number where traffic permanently stops (all remaining hops are `None`), or `None` if the final hop replied.",
-      "starterCode": "def find_cutoff_hop(hops: list[str | None]) -> int | None:\n    # Return 1-based hop where permanent timeout begins, or None if destination replied\n    return None\n",
+      "title": "Lab: Find First Timed-Out Hop in Raw `traceroute` Output",
+      "instructions": "Implement `first_timeout_hop(trace_output: str) -> int | None` that reads raw `traceroute` output (e.g. `' 1  192.168.1.1  1.1 ms'`, `' 3  * * *'`) and returns the integer hop number of the first line containing `'* * *'`, or `None` if all hops responded.",
+      "starterCode": "SAMPLE_TRACE = \"\"\"\ntraceroute to 93.184.216.34, 30 hops max\n 1  192.168.1.1  1.2 ms\n 2  10.40.0.1    8.5 ms\n 3  * * *\n 4  93.184.216.34  22.1 ms\n\"\"\"\n\ndef first_timeout_hop(trace_output: str):\n    # Return the first hop number whose line contains \"* * *\", else None\n    return None\n",
       "validation": {
         "mode": "test_harness",
-        "testCode": "import solution\nif solution.find_cutoff_hop(['192.168.1.1', None, '8.8.8.8']) is not None: raise SystemExit('reached dst')\nif solution.find_cutoff_hop(['192.168.1.1', '10.0.0.1', None, None]) != 3: raise SystemExit('hop 3')\nif solution.find_cutoff_hop([None, None]) != 1: raise SystemExit('hop 1')\nprint('ALL_TESTS_PASSED')\n"
+        "testCode": "import solution\nt1 = \"traceroute to 1.1.1.1\\n 1  192.168.1.1 1.0 ms\\n 2  * * *\\n 3  1.1.1.1 9.0 ms\\n\"\nt2 = \"traceroute to 1.1.1.1\\n 1  192.168.1.1 1.0 ms\\n 2  1.1.1.1 9.0 ms\\n\"\nif solution.first_timeout_hop(t1) != 2: raise SystemExit(\"hop 2\")\nif solution.first_timeout_hop(t2) is not None: raise SystemExit(\"none\")\nprint(\"ALL_TESTS_PASSED\")\n"
       },
       "hints": [
-        "If `hops[-1]` is not `None`, return `None`. Otherwise walk backwards while `hops[i]` is `None`."
+        "Check each line where `parts[0].isdigit()` and `'* * *' in line`."
       ]
     }
   ]
