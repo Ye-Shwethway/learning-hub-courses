@@ -93,6 +93,12 @@
           "title": "The Loopback Law",
           "theoryFile": "modules/04-exposure-and-tunnels/01-loopback-law.md",
           "exerciseFile": "modules/04-exposure-and-tunnels/01-loopback-law.ex.json"
+        },
+        {
+          "id": "02-tunnels-cloudflare-and-ssh",
+          "title": "Tunnels: Cloudflare and SSH",
+          "theoryFile": "modules/04-exposure-and-tunnels/02-tunnels-cloudflare-and-ssh.md",
+          "exerciseFile": "modules/04-exposure-and-tunnels/02-tunnels-cloudflare-and-ssh.ex.json"
         }
       ]
     }

@@ -1,0 +1,53 @@
+{
+  "lessonId": "02-tunnels-cloudflare-and-ssh",
+  "exercises": [
+    {
+      "id": "as-04-02-1",
+      "type": "quiz",
+      "title": "Why a Tunnel?",
+      "instructions": "Choose what a tunnel changes about exposure.",
+      "question": "Staff forms run on a machine with no public address. What does a Cloudflare Tunnel do?",
+      "options": [
+        "Opens an inbound port on the router automatically",
+        "Publishes the machine's whole network to the internet",
+        "Removes the need for authentication on the forms",
+        "Dials out to a relay, so no inbound port or port forwarding is needed"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "Think about which direction the connection is made.",
+        "Default-deny stays intact because nothing dials in."
+      ]
+    },
+    {
+      "id": "as-04-02-2",
+      "type": "code_runner",
+      "title": "Redact the Token",
+      "instructions": "Write `redact_token(cmdline)` returning the command with the word after '--token' replaced by '***', and any '--token=VALUE' replaced by '--token=***'. Other words stay unchanged, joined by single spaces.",
+      "starterCode": "def redact_token(cmdline):\n    # Handle both '--token VALUE' and '--token=VALUE'.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\ncheck(redact_token('cloudflared tunnel run --token abc123') == 'cloudflared tunnel run --token ***', 'space form')\ncheck(redact_token('cloudflared tunnel run --token=abc123') == 'cloudflared tunnel run --token=***', 'equals form')\ncheck(redact_token('cloudflared tunnel run --token-file /etc/cf/token') == 'cloudflared tunnel run --token-file /etc/cf/token', 'token file untouched')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Split into words and walk with an index so you can see the previous word.",
+        "startswith('--token=') catches the equals form; '--token-file' must not match."
+      ]
+    },
+    {
+      "id": "as-04-02-3",
+      "type": "code_runner",
+      "title": "Inbound or Not?",
+      "instructions": "Write `needs_inbound_port(mode)`. Return False for 'cloudflare-tunnel' and 'ssh-reverse-tunnel', True for 'port-forward' and 'direct-bind'. For any other mode, return True (assume exposure until proven otherwise).",
+      "starterCode": "def needs_inbound_port(mode):\n    # Tunnels dial out; the rest need an open inbound path.\n    pass\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "def check(cond, name):\n    if not cond:\n        raise AssertionError(name)\ncheck(needs_inbound_port('cloudflare-tunnel') == False, 'cloudflare')\ncheck(needs_inbound_port('ssh-reverse-tunnel') == False, 'ssh reverse')\ncheck(needs_inbound_port('port-forward') == True, 'forward')\ncheck(needs_inbound_port('direct-bind') == True, 'direct')\ncheck(needs_inbound_port('something-new') == True, 'unknown assumes exposure')\nprint(\"ALL_TESTS_PASSED\")\n"
+      },
+      "hints": [
+        "Only the two tunnel modes return False.",
+        "A single membership test plus a default covers every case."
+      ]
+    }
+  ]
+}
