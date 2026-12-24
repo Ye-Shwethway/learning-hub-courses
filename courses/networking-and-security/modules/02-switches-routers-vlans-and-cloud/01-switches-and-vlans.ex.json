@@ -1,0 +1,50 @@
+{
+  "lessonId": "01-switches-and-vlans",
+  "exercises": [
+    {
+      "id": "ns-02-01-q1",
+      "type": "quiz",
+      "title": "How a Switch Learns Port Locations",
+      "instructions": "Choose how an Ethernet switch populates its MAC address table.",
+      "question": "Which field of an incoming Ethernet frame does a switch read to learn which port a device is plugged into?",
+      "options": [
+        "The source MAC address of the incoming frame.",
+        "The destination MAC address of the incoming frame.",
+        "The payload length of the frame.",
+        "The broadcast address FF:FF:FF:FF:FF:FF."
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "A switch learns where the *sender* lives by seeing which port the frame arrived on."
+      ]
+    },
+    {
+      "id": "ns-02-01-e1",
+      "type": "code_runner",
+      "title": "Forward or Flood on a Switch",
+      "instructions": "Implement `switch_forward(mac_table: dict[str, int], in_port: int, src_mac: str, dst_mac: str, all_ports: list[int]) -> list[int]` that updates `mac_table[src_mac] = in_port` and returns `[dst_port]` if `dst_mac` is known and not broadcast, else all ports in `all_ports` except `in_port`.",
+      "starterCode": "def switch_forward(mac_table: dict[str, int], in_port: int, src_mac: str, dst_mac: str, all_ports: list[int]) -> list[int]:\n    # Update mac_table and return destination port list\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\ntbl = {}\nif solution.switch_forward(tbl, 1, 'A', 'B', [1, 2, 3]) != [2, 3]: raise SystemExit('flood')\nif tbl.get('A') != 1: raise SystemExit('learn')\nif solution.switch_forward(tbl, 2, 'B', 'A', [1, 2, 3]) != [1]: raise SystemExit('unicast')\nif solution.switch_forward(tbl, 1, 'A', 'FF:FF:FF:FF:FF:FF', [1, 2, 3]) != [2, 3]: raise SystemExit('bcast')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Record `mac_table[src_mac] = in_port` first, then check `dst_mac == 'FF:FF:FF:FF:FF:FF' or dst_mac not in mac_table`."
+      ]
+    },
+    {
+      "id": "ns-02-01-e2",
+      "type": "code_runner",
+      "title": "Enforce VLAN Isolation",
+      "instructions": "Implement `vlan_flood_ports(port_vlans: dict[int, int], in_port: int) -> list[int]` returning the sorted list of ports that share the same VLAN as `in_port`, excluding `in_port` itself.",
+      "starterCode": "def vlan_flood_ports(port_vlans: dict[int, int], in_port: int) -> list[int]:\n    # Return sorted ports in the same VLAN as in_port (excluding in_port)\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "import solution\npv = {1: 10, 2: 20, 3: 10, 4: 10, 5: 20}\nif solution.vlan_flood_ports(pv, 1) != [3, 4]: raise SystemExit('vlan 10')\nif solution.vlan_flood_ports(pv, 2) != [5]: raise SystemExit('vlan 20')\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Look up `target = port_vlans[in_port]` and return `sorted(p for p, v in port_vlans.items() if v == target and p != in_port)`."
+      ]
+    }
+  ]
+}

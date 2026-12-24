@@ -35,6 +35,18 @@
           "exerciseFile": "modules/01-getting-started-with-networking/03-packets-broadcasts-and-wireless.ex.json"
         }
       ]
+    },
+    {
+      "id": "02-switches-routers-vlans-and-cloud",
+      "title": "Switches, Routers, VLANs & Cloud",
+      "lessons": [
+        {
+          "id": "01-switches-and-vlans",
+          "title": "How Switches and VLANs Organize a Local Network",
+          "theoryFile": "modules/02-switches-routers-vlans-and-cloud/01-switches-and-vlans.md",
+          "exerciseFile": "modules/02-switches-routers-vlans-and-cloud/01-switches-and-vlans.ex.json"
+        }
+      ]
     }
   ]
 }
