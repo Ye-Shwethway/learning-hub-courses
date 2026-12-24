@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-secure-protocols-wireless-and-mobile",
+  "exercises": [
+    {
+      "id": "as-10-02-ex-1",
+      "type": "quiz",
+      "title": "Secure Protocols, Wireless Security, and Mobile Devices: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Which Wi-Fi security standard provides the strongest modern protection against offline passphrase cracking?",
+      "options": [
+        "WEP",
+        "WPA-TKIP",
+        "Open Wi-Fi with a hidden SSID",
+        "WPA3"
+      ],
+      "correctIndex": 3,
+      "hints": [
+        "WPA3 uses Simultaneous Authentication of Equals (SAE) to resist offline dictionary attacks. WEP and WPA-TKIP are broken, and hiding an SSID provides no real security."
+      ]
+    },
+    {
+      "id": "as-10-02-ex-2",
+      "type": "code_runner",
+      "title": "Implement cleartext_ports",
+      "instructions": "Write `cleartext_ports(open_ports: list[int]) -> list[int]` returning a sorted list of insecure cleartext ports found in `open_ports`, where cleartext ports are `{21, 23, 80}` (FTP, Telnet, HTTP).",
+      "starterCode": "def cleartext_ports(open_ports: list[int]) -> list[int]:\n    # TODO: return sorted cleartext ports (21, 23, 80) present in open_ports\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import cleartext_ports\nassert cleartext_ports([22, 80, 443, 23]) == [23, 80]\nassert cleartext_ports([22, 443]) == []\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "Intersect `set(open_ports)` with `{21, 23, 80}` and sort."
+      ]
+    },
+    {
+      "id": "as-10-02-ex-3",
+      "type": "code_runner",
+      "title": "Implement mobile_compliant",
+      "instructions": "Write `mobile_compliant(device: dict) -> bool` returning `True` only if `device['encrypted']`, `device['screen_lock']`, and `device['remote_wipe']` are all `True` and `device['os_outdated']` is `False`.",
+      "starterCode": "def mobile_compliant(device: dict) -> bool:\n    # TODO: verify all four mobile security checks\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import mobile_compliant\nok = {'encrypted': True, 'screen_lock': True, 'remote_wipe': True, 'os_outdated': False}\nassert mobile_compliant(ok) is True\nassert mobile_compliant(dict(ok, os_outdated=True)) is False\nassert mobile_compliant(dict(ok, remote_wipe=False)) is False\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "All three security controls must be `True` and `os_outdated` must be `False`."
+      ]
+    }
+  ]
+}

@@ -237,6 +237,12 @@
           "title": "Secure Network Design, Segmentation, and Firewalls",
           "theoryFile": "modules/10-network-security-firewalls-and-exposure/01-secure-network-design-and-firewalls.md",
           "exerciseFile": "modules/10-network-security-firewalls-and-exposure/01-secure-network-design-and-firewalls.ex.json"
+        },
+        {
+          "id": "02-secure-protocols-wireless-and-mobile",
+          "title": "Secure Protocols, Wireless Security, and Mobile Devices",
+          "theoryFile": "modules/10-network-security-firewalls-and-exposure/02-secure-protocols-wireless-and-mobile.md",
+          "exerciseFile": "modules/10-network-security-firewalls-and-exposure/02-secure-protocols-wireless-and-mobile.ex.json"
         }
       ]
     }
