@@ -213,6 +213,12 @@
           "title": "OS Hardening, Patching, and Asset Inventory",
           "theoryFile": "modules/09-endpoint-and-linux-server-hardening/01-os-vulnerabilities-patching-assets.md",
           "exerciseFile": "modules/09-endpoint-and-linux-server-hardening/01-os-vulnerabilities-patching-assets.ex.json"
+        },
+        {
+          "id": "02-linux-users-sudo-nonroot-permissions",
+          "title": "Case Study: Linux Users, sudo, Non-Root Services, and File Permissions",
+          "theoryFile": "modules/09-endpoint-and-linux-server-hardening/02-linux-users-sudo-nonroot-permissions.md",
+          "exerciseFile": "modules/09-endpoint-and-linux-server-hardening/02-linux-users-sudo-nonroot-permissions.ex.json"
         }
       ]
     }

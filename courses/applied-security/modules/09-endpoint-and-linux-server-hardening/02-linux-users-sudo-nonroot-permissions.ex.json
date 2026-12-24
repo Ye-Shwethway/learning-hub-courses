@@ -1,0 +1,50 @@
+{
+  "lessonId": "02-linux-users-sudo-nonroot-permissions",
+  "exercises": [
+    {
+      "id": "as-09-02-ex-1",
+      "type": "quiz",
+      "title": "Case Study: Linux Users, sudo, Non-Root Services, and File Permissions: Concept Check",
+      "instructions": "Select the single best answer based on the lesson.",
+      "question": "Which Linux permission mode should you set on a server's `.env` file containing database credentials and API keys?",
+      "options": [
+        "600 (owner read/write only; no access for group or others)",
+        "644 (world-readable)",
+        "755 (world-readable and executable)",
+        "777 (world-writable)"
+      ],
+      "correctIndex": 0,
+      "hints": [
+        "Mode `600` ensures only the owning service account can read or edit the `.env` file; other local users and services are blocked."
+      ]
+    },
+    {
+      "id": "as-09-02-ex-2",
+      "type": "code_runner",
+      "title": "Implement is_world_accessible",
+      "instructions": "Write `is_world_accessible(mode: str) -> bool` that takes a 3-digit octal mode string like `'600'`, `'644'`, or `'750'` and returns `True` if the last digit ('others') is not `'0'`.",
+      "starterCode": "def is_world_accessible(mode: str) -> bool:\n    # TODO: return True if the 'others' octal digit is non-zero\n    return False\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import is_world_accessible\nassert is_world_accessible('600') is False\nassert is_world_accessible('750') is False\nassert is_world_accessible('644') is True\nassert is_world_accessible('777') is True\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "In a 3-digit octal string like `'644'`, index `2` is the 'others' permission digit."
+      ]
+    },
+    {
+      "id": "as-09-02-ex-3",
+      "type": "code_runner",
+      "title": "Implement root_services",
+      "instructions": "Write `root_services(unit_configs: dict[str, dict]) -> list[str]` where each value is a dict of systemd directives (e.g. `{'User': 'formsapp'}`). If `'User'` is missing or equals `'root'`, the service runs as root. Return a sorted list of such service names.",
+      "starterCode": "def root_services(unit_configs: dict[str, dict]) -> list[str]:\n    # TODO: return sorted service names missing User= or set to root\n    return []\n",
+      "validation": {
+        "mode": "test_harness",
+        "testCode": "from solution import root_services\nunits = {\n    'forms.service': {'User': 'formsapp'},\n    'bot.service': {},\n    'backup.service': {'User': 'root'},\n}\nassert root_services(units) == ['backup.service', 'bot.service']\nprint('ALL_TESTS_PASSED')\n"
+      },
+      "hints": [
+        "In systemd, omitting `User=` defaults to `root`, so check `cfg.get('User', 'root') == 'root'`."
+      ]
+    }
+  ]
+}
