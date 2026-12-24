@@ -141,6 +141,12 @@
           "title": "Identity, Authentication, MFA, and Account Lifecycle",
           "theoryFile": "modules/06-identity-access-and-sharing-audits/01-identity-authn-mfa-and-accounts.md",
           "exerciseFile": "modules/06-identity-access-and-sharing-audits/01-identity-authn-mfa-and-accounts.ex.json"
+        },
+        {
+          "id": "02-access-control-service-accounts-oauth",
+          "title": "Access Control Models, Service Accounts, and OAuth Scopes",
+          "theoryFile": "modules/06-identity-access-and-sharing-audits/02-access-control-service-accounts-oauth.md",
+          "exerciseFile": "modules/06-identity-access-and-sharing-audits/02-access-control-service-accounts-oauth.ex.json"
         }
       ]
     }
